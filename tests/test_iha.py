@@ -76,3 +76,43 @@ def test_dataset_small(tmp_path):
     for r in recs:
         if r["conflict"] is None:
             assert r["stable"] == (r["static_margin"] > 0)
+
+
+def test_classical_baseline_on_clean_drawing(uavs):
+    from iha.classical import analytic_neutral_point, extract_geometry, scale_geometry
+    u = uavs[0]
+    img, _ = render(u, "drawing", rng=np.random.default_rng(0))
+    g = extract_geometry(img)
+    assert g is not None
+    G = scale_geometry(g, u.span)
+    assert abs(G["fus_len"] - u.fus_len) / u.fus_len < 0.06
+    assert abs(G["wing"].mac() - u.wing.mac()) / u.wing.mac() < 0.10
+    x_np = neutral_point(u)
+    assert abs(analytic_neutral_point(G["wing"], G["htail"]) - x_np) / u.wing.mac() < 0.08
+
+
+def test_unet_shapes_and_oracle_geometry(uavs):
+    import torch
+    from iha.classical import analytic_neutral_point, scale_geometry
+    from iha.segment import UNet, geometry_from_classes
+    out = UNet()(torch.zeros(2, 3, 128, 128))
+    assert out.shape == (2, 5, 128, 128)
+    u = uavs[1]
+    _, mask = render(u, "sketch", rng=np.random.default_rng(4))      # rotated sketch: tests the deskew
+    g = geometry_from_classes(np.array(mask))
+    G = scale_geometry(g, u.span)
+    assert abs(analytic_neutral_point(G["wing"], G["htail"]) - neutral_point(u)) / u.wing.mac() < 0.08
+
+
+def test_baselines_harness_runs(tmp_path):
+    """Structure only (tiny data): every method returns a prediction per test record and saves files."""
+    pytest.importorskip("open_clip")
+    from iha.baselines import run, text_features
+    from iha.dataset import build
+    build(tmp_path, n=14, n_ood=0, layouts=2, seed=2, workers=2)
+    res = run(tmp_path, None, "val", tmp_path / "out", style="drawing", seed=0)
+    assert set(res["methods"]) >= {"text_only", "image_only", "classical", "oracle_geom", "shuffled"}
+    assert (tmp_path / "out" / "predictions_val_drawing.csv").exists()
+    assert res["methods"]["oracle_geom"]["stable_acc"] > 0.9          # oracle reproduces the label
+    assert text_features("Wingspan 200 cm. Structure: wing 400 g, horizontal tail 50 g, fin 20 g, fuselage 300 g. "
+                         "Equipment: motor 100 g at 2 cm from the nose; battery 300 g at 20 cm from the nose.").shape == (21,)

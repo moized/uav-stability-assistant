@@ -70,6 +70,27 @@ def payload(uav: UAV, rng: np.random.Generator, battery_x_range=(0.08, 0.55)) ->
     return comps
 
 
+BATTERY_X_LIMITS = (0.04, 0.75)   # battery must sit inside the fuselage, as a fraction of its length
+
+
+def realistic_layout(uav: UAV, x_np: float, rng: np.random.Generator, tries: int = 20):
+    """Payload layout whose static margin follows a realistic mixture: most student designs near a
+    comfortable margin, some with mistakes. Target margin ~ 0.7 N(0.15, 0.15) + 0.3 N(-0.10, 0.20), clipped
+    to [-0.6, 0.8]; the battery is placed to hit it and must fit inside the fuselage (else redraw)."""
+    struct_m = structural_masses(uav, rng)
+    comps = payload(uav, rng)
+    L = uav.fus_len
+    for _ in range(tries):
+        target = float(np.clip(rng.normal(0.15, 0.15) if rng.random() < 0.7 else rng.normal(-0.10, 0.20), -0.6, 0.8))
+        x_b = battery_position_for_margin(uav, struct_m, comps, x_np, target)
+        if BATTERY_X_LIMITS[0] * L <= x_b <= BATTERY_X_LIMITS[1] * L:
+            comps["battery"] = (comps["battery"][0], x_b)
+            return struct_m, comps, target
+        comps = payload(uav, rng)  # redraw the other parts and try again
+    comps["battery"] = (comps["battery"][0], float(np.clip(x_b, *(f * L for f in BATTERY_X_LIMITS))))
+    return struct_m, comps, None
+
+
 def centre_of_gravity(uav: UAV, struct_m: dict, comps: dict) -> tuple[float, float]:
     """Total mass [kg] and x of the centre of gravity [m]."""
     pos = structural_cg_positions(uav)

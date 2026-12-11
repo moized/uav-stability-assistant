@@ -24,3 +24,17 @@ def test_moment_transfer_identity():
 def test_vlm_matches_analytic_wing_tail():
     for row in verify.tail_sweep():
         assert abs(row["vlm_minus_analytic_pct_mac"]) < 2.0
+
+
+@pytest.mark.skipif(not __import__("os").environ.get("AVL_BIN"), reason="AVL not built (aero/build_avl.sh)")
+def test_avl_agrees_with_vlm():
+    import numpy as np
+    from aero.avl import neutral_point as avl_np
+    from iha.geometry import sample_uav
+    from iha.physics import neutral_point as vlm_np
+    rng = np.random.default_rng(5)
+    diffs = []
+    for _ in range(8):
+        u = sample_uav(rng)
+        diffs.append(abs(avl_np(u) - vlm_np(u)) / u.wing.mac())
+    assert np.median(diffs) < 0.04 and max(diffs) < 0.12   # label-uncertainty band, % of MAC

@@ -19,8 +19,8 @@ from pathlib import Path
 import numpy as np
 
 from iha.geometry import UAV, sample_uav, structural_cg_positions
-from iha.physics import (battery_position_for_margin, centre_of_gravity, neutral_point, payload, static_margin,
-                         structural_masses)
+from iha.physics import (BATTERY_X_LIMITS, battery_position_for_margin, centre_of_gravity, neutral_point,
+                         realistic_layout, static_margin)
 from iha.render import render
 from iha.text import describe
 
@@ -40,7 +40,15 @@ def _geometry_job(args):
     uav = sample_uav(rng, ranges=OOD_RANGES if ood else None)
     t0 = time.perf_counter()
     x_np = neutral_point(uav)
-    return gid, uav.to_dict(), x_np, time.perf_counter() - t0
+    dt = time.perf_counter() - t0
+    x_np_avl = None
+    if os.environ.get("AVL_BIN"):          # second method, stored as a label-uncertainty check
+        from aero.avl import neutral_point as avl_neutral_point
+        try:
+            x_np_avl = avl_neutral_point(uav)
+        except Exception:
+            x_np_avl = None
+    return gid, uav.to_dict(), x_np, x_np_avl, dt
 
 
 def _conflict(rec: dict, rng: np.random.Generator) -> dict:
@@ -70,12 +78,12 @@ def build(out: Path, n: int, n_ood: int, layouts: int, seed: int, workers: int =
         geoms = pool.map(_geometry_job, jobs, chunksize=8)
     t_geom = time.perf_counter() - t0
     rng = np.random.default_rng(seed)
-    gids = [g for g, *_ in geoms if g.startswith("g")]
+    gids = [g[0] for g in geoms if g[0].startswith("g")]
     perm = rng.permutation(len(gids))
     n_tr, n_va = int(0.7 * len(gids)), int(0.15 * len(gids))
     split_of = {gids[i]: ("train" if k < n_tr else "val" if k < n_tr + n_va else "test") for k, i in enumerate(perm)}
     records, vlm_times = [], []
-    for gid, ud, x_np, dt in geoms:
+    for gid, ud, x_np, x_np_avl, dt in geoms:
         vlm_times.append(dt)
         uav = UAV.from_dict(ud)
         split = split_of.get(gid, "ood")
@@ -85,17 +93,16 @@ def build(out: Path, n: int, n_ood: int, layouts: int, seed: int, workers: int =
             mask.save(out / "img" / f"{gid}_{style}_mask.png")
         for k in range(layouts):
             lrng = np.random.default_rng(_seed(seed, gid, k))
-            sm_ = structural_masses(uav, lrng)
-            comps = payload(uav, lrng)
+            sm_, comps, _ = realistic_layout(uav, x_np, lrng)
             m, x_cg = centre_of_gravity(uav, sm_, comps)
             SM = static_margin(x_np, x_cg, uav.wing.mac())
             x_bat = battery_position_for_margin(uav, sm_, comps, x_np, TARGET_SM)
             rec = {"id": f"{gid}_l{k}", "geometry_id": gid, "split": split, "family": uav.family,
                    "span": uav.span, "span_text": uav.span, "fus_len": uav.fus_len, "mac": uav.wing.mac(),
-                   "x_le_mac": uav.wing.x_le_mac(), "x_np": x_np, "x_cg": x_cg, "mass": m,
+                   "x_le_mac": uav.wing.x_le_mac(), "x_np": x_np, "x_np_avl": x_np_avl, "x_cg": x_cg, "mass": m,
                    "static_margin": SM, "stable": bool(SM > 0), "in_band": bool(SM_BAND[0] <= SM <= SM_BAND[1]),
                    "battery_x_for_target": x_bat,
-                   "battery_target_inside": bool(0.05 * uav.fus_len <= x_bat <= 0.75 * uav.fus_len),
+                   "battery_target_inside": bool(BATTERY_X_LIMITS[0] * uav.fus_len <= x_bat <= BATTERY_X_LIMITS[1] * uav.fus_len),
                    "struct_m": sm_, "struct_x": structural_cg_positions(uav),
                    "comps": {c: list(v) for c, v in comps.items()},
                    "text": describe(uav.span, sm_, comps), "conflict": None,
@@ -118,6 +125,10 @@ def build(out: Path, n: int, n_ood: int, layouts: int, seed: int, workers: int =
         "stable_fraction": float(np.mean([r["stable"] for r in plain])),
         "in_band_fraction": float(np.mean([r["in_band"] for r in plain])),
         "static_margin_pct": {q: float(np.percentile([100 * r["static_margin"] for r in plain], q)) for q in (5, 50, 95)},
+        "avl_minus_vlm_pct_mac": (lambda d: {"n": len(d), "median": float(np.median(d)) if d else None,
+                                              "abs_median": float(np.median(np.abs(d))) if d else None,
+                                              "abs_p95": float(np.percentile(np.abs(d), 95)) if d else None})(
+            [100 * (r["x_np_avl"] - r["x_np"]) / r["mac"] for r in plain if r["x_np_avl"] is not None]),
         "vlm_seconds_per_geometry": {"p50": float(np.percentile(vlm_times, 50)), "p95": float(np.percentile(vlm_times, 95))},
         "wall_seconds_geometry_stage": t_geom, "workers": workers,
         "target_static_margin": TARGET_SM, "band": SM_BAND, "ood_ranges": OOD_RANGES,

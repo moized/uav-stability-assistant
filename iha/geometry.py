@@ -31,6 +31,7 @@ RANGES = {
     "vv": (0.025, 0.05),           # vertical-tail volume coefficient
     "ar_v": (1.2, 2.0),
     "taper_v": (0.5, 0.9),
+    "tail_z_ratio": (0.03, 0.12),  # classic tail height above the wing plane / tail arm (avoids a coplanar tail)
 }
 
 
@@ -123,7 +124,7 @@ def sample_uav(rng: np.random.Generator, family: str | None = None, ranges: dict
             z_h = h_v
         else:
             x_h = fus_len - c_h
-            z_h = 0.0
+            z_h = p["tail_z_ratio"] * l_t
         htail = Trapezoid(x_h, c_h, x_h + 0.15 * c_h * (1 - p["taper_h"]), c_h * p["taper_h"], b_h / 2, z=z_h)
         l_t = htail.x_frac_mac(0.25) - wing.x_frac_mac(0.25)
     vtail = Trapezoid(x_v, c_v, x_v + c_v * (1 - p["taper_v"]), c_v * p["taper_v"], h_v)
