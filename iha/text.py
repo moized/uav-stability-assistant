@@ -24,12 +24,23 @@ _STRUCT = re.compile(r"(wing|horizontal tail|fin|fuselage) (\d+(?:\.\d+)?) g")
 _EQUIP = re.compile(r"(motor|battery|flight controller and receiver|camera) (\d+(?:\.\d+)?) g at (\d+(?:\.\d+)?) cm")
 
 
+_MENTION = re.compile(r"(motor|battery|flight controller and receiver|camera) (\d+(?:\.\d+)?) g")
+
+
 def parse(text: str) -> dict:
-    """Exact parser for the generated template (the text side does not need learning for this template)."""
-    span = float(_SPAN.search(text).group(1)) / 100
+    """Exact parser for the generated template (the text side does not need learning for this template).
+
+    "missing" lists what the text leaves out that the physics needs: the wingspan (the scale), a structural mass,
+    or the position of a payload part whose mass is given. A part without a position is not silently dropped."""
+    m = _SPAN.search(text)
+    span = float(m.group(1)) / 100 if m else None
     struct_section = text.split("Equipment:")[0]
     inv_s = {v: k for k, v in STRUCT_NAMES.items()}
     struct = {inv_s[n]: float(g) / 1000 for n, g in _STRUCT.findall(struct_section)}
     inv_c = {v: k for k, v in NAMES.items()}
     comps = {inv_c[n]: (float(g) / 1000, float(cm) / 100) for n, g, cm in _EQUIP.findall(text)}
-    return {"span": span, "struct": struct, "comps": comps}
+    mentioned = {inv_c[n] for n, _ in _MENTION.findall(text)}
+    missing = ([] if span else ["the wingspan"]) + \
+        [f"the mass of the {STRUCT_NAMES[k]}" for k in STRUCT_NAMES if k not in struct] + \
+        [f"the position of the {NAMES[k]}" for k in sorted(mentioned - set(comps))]
+    return {"span": span, "struct": struct, "comps": comps, "missing": missing}

@@ -1,9 +1,10 @@
 """Hybrid path, perception stage: a small U-Net segments the top view into fuselage / wing / tail / fin.
 
 Geometry is then read from the predicted class masks (trapezoid fits, as in iha/classical.py) and passed to the
-physics (analytic formula or VLM). Trained on CPU at 128 x 128 pixels.
+physics (analytic formula or VLM). Trained on CPU; v0 at 128 x 128 pixels, v1 at a higher resolution.
+The input size and width are saved next to the weights (unet.json) and read back by load_unet().
 
-Run: python -m iha.segment --data data/iha_v1 --out results/seg_v1 --epochs 8 --seed 0
+Run: python -m iha.segment --data data/iha_v1 --out results/seg_v1 --epochs 8 --seed 0 [--size 192]
 """
 from __future__ import annotations
 
@@ -22,7 +23,12 @@ from iha.classical import _fit_trapezoid, analytic_neutral_point
 from iha.geometry import Trapezoid
 
 N_CLASSES = 5
-SIZE = 128
+SIZE = 128   # network input size in pixels; set by train() and load_unet()
+
+
+def set_size(size: int) -> None:
+    global SIZE
+    SIZE = int(size)
 
 
 def _block(cin, cout):
@@ -104,6 +110,18 @@ def deskew_classes(cls: np.ndarray) -> np.ndarray:
     return ndimage.rotate(cls, angle, reshape=False, order=0, mode="constant", cval=0)
 
 
+def load_unet(path: Path) -> UNet:
+    """Weights plus the sidecar unet.json (input size, width). Without a sidecar: v0 defaults (128 px, base 16)."""
+    path = Path(path)
+    meta_path = path.with_suffix(".json")
+    meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+    set_size(meta.get("size", 128))
+    model = UNet(base=meta.get("base", 16))
+    model.load_state_dict(torch.load(path, map_location="cpu"))
+    model.eval()
+    return model
+
+
 def predict_classes(model: nn.Module, img_path: Path, out_size: int = 256) -> np.ndarray:
     """U-Net class map at full resolution (logits upsampled before the argmax)."""
     with torch.no_grad():
@@ -141,14 +159,16 @@ def geometry_from_classes(cls: np.ndarray) -> dict | None:
     return out
 
 
-def train(data: Path, out: Path, epochs: int, seed: int, batch: int = 16, lr: float = 2e-3) -> dict:
+def train(data: Path, out: Path, epochs: int, seed: int, batch: int = 16, lr: float = 2e-3, size: int = 128,
+          base: int = 16) -> dict:
+    set_size(size)
     torch.manual_seed(seed)
     np.random.seed(seed)
     torch.set_num_threads(4)
     out.mkdir(parents=True, exist_ok=True)
     Xtr, Ytr = tensors(data, geometry_records(data, "train"))
     Xva, Yva = tensors(data, geometry_records(data, "val"))
-    model = UNet()
+    model = UNet(base=base)
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=lr, total_steps=epochs * ((len(Xtr) + batch - 1) // batch))
     w = torch.tensor([0.2, 1.0, 1.0, 1.5, 2.0])   # rare thin parts (tail, fin) weigh more
@@ -173,8 +193,10 @@ def train(data: Path, out: Path, epochs: int, seed: int, batch: int = 16, lr: fl
         log.append({"epoch": ep, "train_loss": tot / len(Xtr), "val_miou_parts": m["mean_parts"],
                     "seconds": time.perf_counter() - t0})
         print(json.dumps(log[-1]), flush=True)
-    torch.save(model.state_dict(), out / "unet.pt")
-    res = {"seed": seed, "epochs": epochs, "batch": batch, "lr": lr, "size": SIZE, "n_train_images": len(Xtr),
+        torch.save(model.state_dict(), out / "unet.pt")   # saved every epoch, so a cut-off run keeps its weights
+        (out / "unet.json").write_text(json.dumps({"size": SIZE, "base": base, "epochs_done": ep + 1}) + "\n",
+                                       encoding="utf-8")
+    res = {"seed": seed, "epochs": epochs, "batch": batch, "lr": lr, "size": SIZE, "base": base, "n_train_images": len(Xtr),
            "n_val_images": len(Xva), "params": sum(p.numel() for p in model.parameters()), "log": log,
            "val_miou": m}
     (out / "train_log.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
@@ -187,8 +209,10 @@ def main():
     ap.add_argument("--out", default="results/seg_v1")
     ap.add_argument("--epochs", type=int, default=8)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--size", type=int, default=128)
+    ap.add_argument("--base", type=int, default=16)
     a = ap.parse_args()
-    train(Path(a.data), Path(a.out), a.epochs, a.seed)
+    train(Path(a.data), Path(a.out), a.epochs, a.seed, size=a.size, base=a.base)
 
 
 if __name__ == "__main__":

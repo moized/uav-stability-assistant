@@ -1,5 +1,6 @@
 """Tests for the stability-assistant data pipeline: geometry, physics labels, text, rendering, dataset."""
 import json
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -111,8 +112,114 @@ def test_baselines_harness_runs(tmp_path):
     from iha.dataset import build
     build(tmp_path, n=14, n_ood=0, layouts=2, seed=2, workers=2)
     res = run(tmp_path, None, "val", tmp_path / "out", style="drawing", seed=0)
-    assert set(res["methods"]) >= {"text_only", "image_only", "classical", "oracle_geom", "shuffled"}
+    assert set(res["methods"]) >= {"text_only", "image_only", "classical", "oracle_geom", "shuffled", "end2end",
+                                   "end2end_no_text", "end2end_no_image", "hybrid_unet_vlm"}
     assert (tmp_path / "out" / "predictions_val_drawing.csv").exists()
     assert res["methods"]["oracle_geom"]["stable_acc"] > 0.9          # oracle reproduces the label
+    assert res["methods"]["oracle_geom"]["sm_mae_pct_mac"] < 1.0      # ... up to the rounding of the text
+    assert res["methods"]["end2end"]["coverage"] == 1.0
+    assert res["config"]["tail_height_ratio_assumed"] > 0
     assert text_features("Wingspan 200 cm. Structure: wing 400 g, horizontal tail 50 g, fin 20 g, fuselage 300 g. "
                          "Equipment: motor 100 g at 2 cm from the nose; battery 300 g at 20 cm from the nose.").shape == (21,)
+
+
+def test_assistant_end_to_end_on_a_known_design(tmp_path):
+    """The user-facing assistant on a rendered design with known physics: the static margin is close to the
+    label, and moving the battery where it says brings the true margin close to the 10 % target."""
+    from iha.assistant import assess
+    from iha.geometry import sample_uav
+    from iha.physics import centre_of_gravity, neutral_point, payload, structural_masses
+    from iha.render import render
+    from iha.text import describe
+    rng = np.random.default_rng(5)
+    u = sample_uav(rng, "classic")
+    img, _ = render(u, "drawing", rng=rng)
+    img.save(tmp_path / "d.png")
+    struct, comps = structural_masses(u, rng), payload(u, rng)
+    x_np = neutral_point(u)
+    sm_true = (x_np - centre_of_gravity(u, struct, comps)[1]) / u.wing.mac()
+    r = assess(tmp_path / "d.png", describe(u.span, struct, comps), solver="analytic")
+    assert r["ok"] and abs(r["static_margin"] - sm_true) < 0.08
+    moved = dict(comps, battery=(comps["battery"][0], r["battery"]["x_for_target_m"]))
+    sm_after = (x_np - centre_of_gravity(u, struct, moved)[1]) / u.wing.mac()
+    assert abs(sm_after - 0.10) < 0.08
+    assert r["conflicts"] == [] and "Static margin" in r["message"]
+    far = dict(comps, camera=(0.1, 3.0 * u.fus_len))                    # a part placed behind the tail
+    assert assess(tmp_path / "d.png", describe(u.span, struct, far), solver="analytic")["conflicts"]
+
+
+def test_system_evaluation_known_case(tmp_path):
+    """Leaving the battery where it is reproduces the label; the system evaluation runs and saves its files."""
+    from iha.baselines import load
+    from iha.dataset import build
+    from iha.eval_system import run, true_margin_after
+    build(tmp_path, n=10, n_ood=0, layouts=2, seed=3, workers=2)
+    r = load(tmp_path, "train")[0]
+    assert abs(true_margin_after(r, r["comps"]["battery"][1]) - r["static_margin"]) < 1e-9
+    res = run(tmp_path, None, "train", tmp_path / "sys", style="drawing", solver="analytic")
+    assert 0.0 <= res["success_in_band"] <= 1.0 and res["n"] == len(load(tmp_path, "train"))
+    assert (tmp_path / "sys" / "system_train_drawing_classical_analytic.json").exists()
+
+
+def test_report_tables_from_saved_results():
+    """Tables are built from a saved summary only; every method present becomes one row."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("make_tables", Path(__file__).parents[1] / "report" / "make_tables.py")
+    mt = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mt)
+    r = {"coverage": 1.0, "sm_mae_pct_mac": 2.0, "sm_mae_95ci": [1.5, 2.5], "sm_medae_pct_mac": 1.0,
+         "stable_acc": 0.9, "stable_acc_95ci": [0.85, 0.95], "band_acc": 0.8, "band_acc_95ci": [0.7, 0.9],
+         "latency_ms_p50": 1.0, "latency_ms_p95": 2.0}
+    t = mt.baselines_table({"split": "val", "style": "sketch", "n": 10, "seed": 0,
+                            "methods": {"text_only": r, "oracle_geom": r}})
+    assert t.count("\n| ") == 3 and "| 90.0 [85.0, 95.0] |" in t
+
+
+def test_assistant_abstains_on_missing_text(tmp_path):
+    """Missing scale or a part without a position: the assistant says what is missing instead of guessing."""
+    from iha.assistant import assess
+    from iha.render import render
+    from iha.text import parse
+    u = sample_uav(np.random.default_rng(6), "classic")
+    render(u, "drawing", rng=np.random.default_rng(6))[0].save(tmp_path / "d.png")
+    full = ("Wingspan 200 cm. Structure: wing 400 g, horizontal tail 50 g, fin 20 g, fuselage 300 g. "
+            "Equipment: motor 100 g at 2 cm from the nose; battery 300 g at 20 cm from the nose.")
+    assert parse(full)["missing"] == []
+    r = assess(tmp_path / "d.png", full.replace("Wingspan 200 cm. ", ""), solver="analytic")
+    assert not r["ok"] and "wingspan" in r["message"]
+    r = assess(tmp_path / "d.png", full.replace("battery 300 g at 20 cm from the nose", "battery 300 g"),
+               solver="analytic")
+    assert not r["ok"] and "position of the battery" in r["message"]
+
+
+def test_corruptions_and_corrupted_view(tmp_path):
+    """Every corruption keeps the image size and changes it; the view corrupts only the chosen split."""
+    from iha.dataset import build
+    from iha.eval_robustness import KINDS, corrupt, make_view
+    from PIL import Image
+    build(tmp_path / "d", n=10, n_ood=0, layouts=1, seed=4, workers=2)
+    recs = [json.loads(line) for line in open(tmp_path / "d" / "records.jsonl", encoding="utf-8")]
+    img = Image.open(tmp_path / "d" / recs[0]["images"]["sketch"]).convert("RGB")
+    for k in KINDS:
+        c = corrupt(img, k, np.random.default_rng(0))
+        assert c.size == img.size and np.abs(np.asarray(c, float) - np.asarray(img, float)).mean() > 0.1, k
+    v = make_view(tmp_path / "d", "val", "blur", tmp_path / "views")
+    val = next(r for r in recs if r["split"] == "val")
+    train = next(r for r in recs if r["split"] == "train")
+    assert not (v / val["images"]["sketch"]).is_symlink() and (v / train["images"]["sketch"]).is_symlink()
+    assert (v / val["masks"]["sketch"]).is_symlink()          # ground-truth masks are never corrupted
+
+
+def test_stage_decomposition_known_errors():
+    """A method whose only error is a neutral point 0.02 m aft (MAC 0.2 m) shows +10 % MAC in the NP stage and in
+    the static margin, nothing in the CG and MAC stages."""
+    from iha.eval_stages import decompose
+    rows = []
+    for i in range(5):
+        x_np, x_cg, mac = 0.30 + 0.01 * i, 0.28, 0.2
+        rows.append({"x_np": x_np, "x_cg": x_cg, "mac": mac, "hybrid_unet:x_np": x_np + 0.02,
+                     "hybrid_unet:x_cg": x_cg, "hybrid_unet:mac": mac})
+    d = decompose(rows, "hybrid_unet")
+    assert abs(d["np_error"]["median"] - 10.0) < 1e-9 and abs(d["sm_error_only_np"]["median"] - 10.0) < 1e-9
+    assert d["cg_error"]["median_abs"] == 0.0 and d["sm_error_only_mac"]["median_abs"] == 0.0
+    assert d["decision_flip_rate"] == 0.0
