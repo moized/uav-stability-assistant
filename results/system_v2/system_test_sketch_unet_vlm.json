@@ -1,0 +1,20 @@
+{
+  "split": "test",
+  "style": "sketch",
+  "solver": "vlm",
+  "n": 600,
+  "coverage": 1.0,
+  "perception": "unet",
+  "tail_height_ratio_assumed": 0.157,
+  "success_in_band": 0.9816666666666667,
+  "success_in_band_95ci": [
+    0.97,
+    0.9916666666666667
+  ],
+  "already_in_band_before": 0.39,
+  "target_error_median_pct_mac": 2.7206760494492945,
+  "target_error_p90_pct_mac": 8.603416642257733,
+  "fits_agreement": 0.9966666666666667,
+  "latency_ms_p50": 335.3648910001539,
+  "latency_ms_p95": 383.08774769971023
+}

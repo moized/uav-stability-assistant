@@ -1,0 +1,59 @@
+"""Main claim I2, tested with a paired bootstrap on the saved per-item predictions.
+
+I2: on the out-of-distribution split, the hybrid path's median static-margin error (% MAC) is at least 30 % lower
+than the end-to-end model's. The same reduction is reported on the in-distribution test split for comparison.
+Records are resampled together for both methods (paired); 5000 resamples, seed 0.
+
+Run: python -m iha.eval_claim --pred-dir results/baselines_v2 --style sketch
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+from pathlib import Path
+
+import numpy as np
+
+THRESHOLD = 0.30
+
+
+def reduction(err_hybrid: np.ndarray, err_e2e: np.ndarray, rng: np.random.Generator, n: int = 5000) -> dict:
+    red = 1 - np.median(err_hybrid) / np.median(err_e2e)
+    idx = rng.integers(0, len(err_e2e), (n, len(err_e2e)))
+    boots = 1 - np.median(err_hybrid[idx], axis=1) / np.median(err_e2e[idx], axis=1)
+    lo, hi = np.percentile(boots, [2.5, 97.5])
+    return {"reduction": float(red), "ci95": [float(lo), float(hi)], "median_hybrid": float(np.median(err_hybrid)),
+            "median_end2end": float(np.median(err_e2e))}
+
+
+def run(pred_dir: Path, style: str = "sketch", seed: int = 0, n: int = 5000) -> dict:
+    rng = np.random.default_rng(seed)
+    out = {}
+    for split in ("test", "ood"):
+        rows = list(csv.DictReader(open(pred_dir / f"predictions_{split}_{style}.csv", encoding="utf-8")))
+        y = np.array([float(r["static_margin"]) for r in rows])
+        e2e = np.abs(np.array([float(r["end2end"]) for r in rows]) - y) * 100
+        for hyb in ("hybrid_unet_vlm", "hybrid_unet"):
+            h = np.abs(np.array([float(r[hyb]) for r in rows]) - y) * 100
+            out[f"{split}:{hyb}"] = reduction(h, e2e, rng, n)
+    main = out["ood:hybrid_unet_vlm"]
+    res = {"claim": "I2: on the OOD split the hybrid path's median static-margin error is at least 30 % lower than "
+                    "the end-to-end model's", "threshold": THRESHOLD, "paired_bootstrap_resamples": n, "seed": seed,
+           "holds": bool(main["ci95"][0] > THRESHOLD), "results": out}
+    (pred_dir / "claim_I2.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+    return res
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--pred-dir", default="results/baselines_v2")
+    ap.add_argument("--style", default="sketch")
+    a = ap.parse_args()
+    r = run(Path(a.pred_dir), a.style)
+    print(json.dumps({k: {kk: round(vv, 3) if isinstance(vv, float) else vv for kk, vv in v.items()}
+                      for k, v in r["results"].items()}, indent=1), "\nholds:", r["holds"])
+
+
+if __name__ == "__main__":
+    main()

@@ -24,11 +24,14 @@ _STRUCT = re.compile(r"(wing|horizontal tail|fin|fuselage) (\d+(?:\.\d+)?) g")
 _EQUIP = re.compile(r"(motor|battery|flight controller and receiver|camera) (\d+(?:\.\d+)?) g at (\d+(?:\.\d+)?) cm")
 
 
+_ITEM = re.compile(r"([A-Za-z][A-Za-z0-9 \-]*?) (\d+(?:\.\d+)?) g at (\d+(?:\.\d+)?) cm from the nose")
 _MENTION = re.compile(r"(motor|battery|flight controller and receiver|camera) (\d+(?:\.\d+)?) g")
 
 
 def parse(text: str) -> dict:
     """Exact parser for the generated template (the text side does not need learning for this template).
+    Equipment lines with other part names ("main landing gear 254 g at 67 cm from the nose") are kept too, so a
+    real parts list can be used; the end-to-end model's 21 fixed features ignore them, the physics does not.
 
     "missing" lists what the text leaves out that the physics needs: the wingspan (the scale), a structural mass,
     or the position of a payload part whose mass is given. A part without a position is not silently dropped."""
@@ -38,7 +41,13 @@ def parse(text: str) -> dict:
     inv_s = {v: k for k, v in STRUCT_NAMES.items()}
     struct = {inv_s[n]: float(g) / 1000 for n, g in _STRUCT.findall(struct_section)}
     inv_c = {v: k for k, v in NAMES.items()}
-    comps = {inv_c[n]: (float(g) / 1000, float(cm) / 100) for n, g, cm in _EQUIP.findall(text)}
+    comps = {}
+    equipment = text.split("Equipment:", 1)[1] if "Equipment:" in text else ""
+    for item in equipment.split(";"):
+        m = _ITEM.search(item)
+        if m:      # any named part with mass and position; the template's names map to their keys
+            name = m.group(1).strip().lower()
+            comps[inv_c.get(name, name)] = (float(m.group(2)) / 1000, float(m.group(3)) / 100)
     mentioned = {inv_c[n] for n, _ in _MENTION.findall(text)}
     missing = ([] if span else ["the wingspan"]) + \
         [f"the mass of the {STRUCT_NAMES[k]}" for k in STRUCT_NAMES if k not in struct] + \

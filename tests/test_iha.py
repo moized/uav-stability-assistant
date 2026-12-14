@@ -223,3 +223,45 @@ def test_stage_decomposition_known_errors():
     assert abs(d["np_error"]["median"] - 10.0) < 1e-9 and abs(d["sm_error_only_np"]["median"] - 10.0) < 1e-9
     assert d["cg_error"]["median_abs"] == 0.0 and d["sm_error_only_mac"]["median_abs"] == 0.0
     assert d["decision_flip_rate"] == 0.0
+
+
+def test_runnable_example_with_pinned_weights():
+    """The README example runs with the pinned U-Net weights and lands near the physics answer."""
+    from iha.assistant import assess
+    from iha.segment import load_unet
+    root = Path(__file__).parents[1]
+    truth = json.loads((root / "examples" / "uav_truth.json").read_text())
+    r = assess(root / "examples" / "uav_sketch.png", (root / "examples" / "uav_text.txt").read_text().strip(),
+               load_unet(root / "results" / "seg_v3" / "unet.pt"))
+    assert r["ok"] and abs(r["static_margin"] - truth["true_static_margin"]) < 0.05
+    assert abs(r["battery"]["x_for_target_m"] - truth["true_battery_x_for_10pct_margin_m"]) < 0.10
+
+
+def test_real_aircraft_physics_matches_the_team():
+    """External check on a real aircraft (VIPER, DBF 2025): the extracted wing reproduces the reported MAC, and our
+    VLM neutral point is within 2 % MAC of the team's own vortex-lattice result (SURFACES, 43.4 % MAC)."""
+    from iha.real_examples import VIPER, physics_check
+    r = physics_check(VIPER)
+    assert abs(r["mac_in"] - 14.6) < 0.05
+    ours = r["ours"]["VLM (AeroSandbox)"]
+    assert abs(ours["np_pct_mac"] - VIPER["reported"]["np_pct_mac"]["SURFACES"]) < 2.0
+    assert abs(ours["static_margin_pct_at_reported_cg"] - VIPER["reported"]["static_margin_pct"]["SURFACES"]) < 2.0
+
+
+def test_parser_keeps_other_parts():
+    """Real parts lists name other parts; they enter the centre of gravity instead of being dropped."""
+    from iha.text import parse
+    t = ("Wingspan 183 cm. Structure: wing 1869 g, horizontal tail 136 g, fin 163 g, fuselage 1052 g. Equipment: "
+         "motor 871 g at 5 cm from the nose; main landing gear 254 g at 67 cm from the nose; "
+         "flight controller and receiver 844 g at 18 cm from the nose; battery 708 g at 33 cm from the nose.")
+    p = parse(t)
+    assert p["missing"] == [] and set(p["comps"]) == {"motor", "main landing gear", "avionics", "battery"}
+    assert p["comps"]["main landing gear"] == (0.254, 0.67)
+
+
+def test_claim_reduction_known_case():
+    """A hybrid with exactly half the end-to-end error gives a 50 % reduction with a tight interval."""
+    from iha.eval_claim import reduction
+    e = np.linspace(1, 10, 200)
+    r = reduction(e / 2, e, np.random.default_rng(0), n=500)
+    assert abs(r["reduction"] - 0.5) < 1e-12 and r["ci95"][0] > 0.49 and r["ci95"][1] < 0.51

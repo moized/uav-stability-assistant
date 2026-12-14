@@ -1,0 +1,49 @@
+{
+  "text": "Wingspan 183 cm. Structure: wing 1869 g, horizontal tail 136 g, fin 163 g, fuselage 1052 g. Equipment: motor 871 g at 5 cm from the nose; flight controller and receiver 844 g at 18 cm from the nose; battery 708 g at 33 cm from the nose; main landing gear 254 g at 67 cm from the nose; nose landing gear 64 g at 13 cm from the nose; tail boom 200 g at 118 cm from the nose; internal fuel tank 6804 g at 60 cm from the nose; external fuel tanks 4536 g at 68 cm from the nose; X-1 vehicle 73 g at 67 cm from the nose.",
+  "reported": {
+    "np_pct_mac": {
+      "DATCOM": 42.8,
+      "SURFACES": 43.4
+    },
+    "static_margin_pct": {
+      "DATCOM": 17.8,
+      "SURFACES": 18.4
+    },
+    "x_cg_m2_in": 23.3
+  },
+  "runs": {
+    "unet/vlm": {
+      "static_margin_pct": 4.7530144876753715,
+      "x_np_in": 26.068052402432123,
+      "x_cg_in": 24.30097663366476,
+      "mac_in": 37.17800089499867,
+      "fuselage_length_in": 74.80650025129837,
+      "message": "Static margin 5 % of the mean chord (stable, below the 5-25 % band). For a 10 % margin, move the battery 123 cm forward (to -90 cm from the nose; NOT inside the fuselage: change another mass)."
+    },
+    "unet/analytic": {
+      "static_margin_pct": 8.799073829415608,
+      "x_np_in": 27.572296380716487,
+      "x_cg_in": 24.30097663366476,
+      "mac_in": 37.17800089499867,
+      "fuselage_length_in": 74.80650025129837,
+      "message": "Static margin 9 % of the mean chord (stable, inside the 5-25 % band). For a 10 % margin, move the battery 28 cm forward (to 5 cm from the nose; NOT inside the fuselage: change another mass)."
+    },
+    "classical/vlm": {
+      "static_margin_pct": 32.34850842052503,
+      "x_np_in": 29.486120417098903,
+      "x_cg_in": 24.10123753218998,
+      "mac_in": 16.646464235402682,
+      "fuselage_length_in": 71.44433828616611,
+      "message": "Static margin 32 % of the mean chord (stable, above the 5-25 % band). For a 10 % margin, move the battery 235 cm aft (to 268 cm from the nose; NOT inside the fuselage: change another mass)."
+    },
+    "classical/analytic": {
+      "static_margin_pct": 28.923983081296882,
+      "x_np_in": 28.916058031271987,
+      "x_cg_in": 24.10123753218998,
+      "mac_in": 16.646464235402682,
+      "fuselage_length_in": 71.44433828616611,
+      "message": "Static margin 29 % of the mean chord (stable, above the 5-25 % band). For a 10 % margin, move the battery 199 cm aft (to 232 cm from the nose; NOT inside the fuselage: change another mass)."
+    }
+  },
+  "image_sha256": "ce1af7e9bb58fadfb5ea1d29d254809a2f35035b303587ee41e2267264510a99"
+}

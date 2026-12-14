@@ -1,0 +1,1 @@
+Wingspan 288 cm. Structure: wing 942 g, horizontal tail 202 g, fin 138 g, fuselage 549 g. Equipment: motor 94 g at 3 cm from the nose; battery 470 g at 90 cm from the nose; flight controller and receiver 100 g at 58 cm from the nose; camera 533 g at 34 cm from the nose.
