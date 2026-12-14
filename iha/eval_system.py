@@ -20,10 +20,11 @@ from pathlib import Path
 import numpy as np
 
 from iha.assistant import Z_RATIO, assess
-from iha.baselines import boot_ci, load
+from iha.baselines import BOOTSTRAP_NOTE, load
 from iha.dataset import SM_BAND, TARGET_SM
 from iha.geometry import UAV
 from iha.physics import BATTERY_X_LIMITS, centre_of_gravity
+from iha.stats import boot_ci, geometry_of
 
 
 def true_margin_after(rec: dict, x_battery: float) -> float:
@@ -44,29 +45,37 @@ def run(data: Path, unet_path: Path | None, split: str, out: Path, style: str = 
     rows = []
     for r in recs:
         a = assess(data / r["images"][style], r["text"], unet, solver)
-        row = {"id": r["id"], "family": r["family"], "sm_true_before": r["static_margin"], "ok": a["ok"]}
+        row = {"id": r["id"], "geometry_id": r["geometry_id"], "family": r["family"],
+               "sm_true_before": r["static_margin"], "ok": a["ok"]}
         if a["ok"] and "battery" in a:
             b = a["battery"]
             sm_after = true_margin_after(r, b["x_for_target_m"])
             L = r["fus_len"]
             fits_true = BATTERY_X_LIMITS[0] * L <= b["x_for_target_m"] <= BATTERY_X_LIMITS[1] * L
+            u_true = UAV.from_dict(r["geometry"])
+            ideal_true = r["x_np"] - TARGET_SM * u_true.wing.mac()
+            row["ideal_cg_error_pct_mac"] = 100 * (a["cg_range"]["ideal_m"] - ideal_true) / u_true.wing.mac()
             row.update({"x_battery_suggested": b["x_for_target_m"], "sm_true_after": sm_after,
                         "in_band_after": SM_BAND[0] <= sm_after <= SM_BAND[1], "fits_said": b["fits_in_fuselage"],
                         "fits_true": fits_true, "seconds": a["seconds"]})
         rows.append(row)
     rng = np.random.default_rng(seed)
     succ = np.array([float(x.get("in_band_after", False)) for x in rows])
+    groups = np.array([geometry_of(x["id"]) for x in rows])
     done = [x for x in rows if "sm_true_after" in x]
     err = np.array([abs(x["sm_true_after"] - TARGET_SM) * 100 for x in done])
     fit_ok = np.array([float(x["fits_said"] == x["fits_true"]) for x in done])
     t = np.array([x["seconds"] for x in done])
     res = {"split": split, "style": style, "solver": solver, "n": len(rows), "coverage": len(done) / len(rows),
            "perception": "unet" if unet is not None else "classical", "tail_height_ratio_assumed": Z_RATIO,
-           "success_in_band": float(succ.mean()), "success_in_band_95ci": boot_ci(succ, rng),
+           "success_in_band": float(succ.mean()), "success_in_band_95ci": boot_ci(succ, rng, groups=groups),
+           "bootstrap": BOOTSTRAP_NOTE,
            "already_in_band_before": float(np.mean([SM_BAND[0] <= x["sm_true_before"] <= SM_BAND[1] for x in rows])),
            "target_error_median_pct_mac": float(np.median(err)) if len(err) else None,
            "target_error_p90_pct_mac": float(np.percentile(err, 90)) if len(err) else None,
            "fits_agreement": float(fit_ok.mean()) if len(fit_ok) else None,
+           "ideal_cg_error_median_abs_pct_mac": float(np.median([abs(x["ideal_cg_error_pct_mac"]) for x in done]))
+           if done else None,
            "latency_ms_p50": float(np.percentile(t, 50) * 1000) if len(t) else None,
            "latency_ms_p95": float(np.percentile(t, 95) * 1000) if len(t) else None}
     out.mkdir(parents=True, exist_ok=True)
@@ -80,6 +89,18 @@ def run(data: Path, unet_path: Path | None, split: str, out: Path, style: str = 
     return res
 
 
+def recompute_ci(json_path: Path, csv_path: Path, seed: int = 0) -> dict:
+    """Recompute the success-rate interval of a saved run from its per-item CSV (cluster bootstrap)."""
+    res = json.loads(Path(json_path).read_text(encoding="utf-8"))
+    rows = list(csv.DictReader(open(csv_path, encoding="utf-8")))
+    succ = np.array([float(x.get("in_band_after") == "True") for x in rows])
+    res["success_in_band_95ci"] = boot_ci(succ, np.random.default_rng(seed),
+                                          groups=np.array([geometry_of(x["id"]) for x in rows]))
+    res["bootstrap"] = BOOTSTRAP_NOTE
+    Path(json_path).write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+    return res
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="data/iha_v1")
@@ -88,7 +109,12 @@ def main():
     ap.add_argument("--style", default="sketch")
     ap.add_argument("--solver", default="vlm", choices=("vlm", "analytic"))
     ap.add_argument("--out", default="results/system_v1")
+    ap.add_argument("--recompute-ci", action="store_true", help="only recompute the interval of a saved run in --out")
     a = ap.parse_args()
+    if a.recompute_ci:
+        stem = Path(a.out) / f"system_{a.split}_{a.style}_{'unet' if a.unet else 'classical'}_{a.solver}"
+        print(json.dumps(recompute_ci(stem.with_suffix(".json"), stem.with_suffix(".csv")), indent=2))
+        return
     print(json.dumps(run(Path(a.data), Path(a.unet) if a.unet else None, a.split, Path(a.out), a.style, a.solver),
                      indent=2))
 

@@ -1,0 +1,31 @@
+{
+  "calibration": "99.5th percentile of each score on clean val drawings (both styles), with floors {'fragments': 0.005}",
+  "n_images": 600,
+  "unet": "results/seg_v3/unet.pt",
+  "thresholds": {
+    "noise": 8.208837337493897,
+    "fragments": 0.005,
+    "asymmetry": 0.20504658712850246
+  },
+  "clean_score_quantiles": {
+    "noise": {
+      "50": 4.425660729408264,
+      "90": 7.25727972984314,
+      "99": 8.065775690078736,
+      "100": 8.49639892578125
+    },
+    "fragments": {
+      "50": 0.0,
+      "90": 0.0,
+      "99": 0.0,
+      "100": 0.00014455044810635087
+    },
+    "asymmetry": {
+      "50": 0.04900954590897033,
+      "90": 0.10164703185976996,
+      "99": 0.17934175455927592,
+      "100": 0.2935303514376997
+    }
+  },
+  "clean_rejected_fraction": 0.01
+}

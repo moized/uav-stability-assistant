@@ -8,6 +8,9 @@ Image corruptions, applied to every image of one split (all other files are link
   rotate  : 15 degrees, sign random per image, white fill (training sketches rotate up to 6 degrees)
   occlude : a white rectangle over 15 % of the image at a random place (may hide part of the aircraft)
   jpeg    : JPEG quality 10
+Extra kinds for the reading-quality gate:
+  noise15, noise40 : Gaussian pixel noise with sigma 15/255 and 40/255
+  saltpepper       : 5 % of the pixels set to black or white
 Each corrupted split goes through the same harness as the clean one (iha.baselines.run), so all methods stay
 paired with the clean run. Missing text is handled by the assistant, which abstains and says what is missing
 (iha.text.parse, iha.assistant); conflicting inputs are in iha.eval_conflict.
@@ -29,14 +32,21 @@ from PIL import Image, ImageDraw, ImageFilter
 from iha.baselines import load
 
 KINDS = ("noise", "blur", "lowres", "rotate", "occlude", "jpeg")
+GATE_KINDS = ("noise15", "noise40", "saltpepper")
 
 
 def corrupt(img: Image.Image, kind: str, rng: np.random.Generator) -> Image.Image:
     img = img.convert("RGB")
     W, H = img.size
-    if kind == "noise":
-        a = np.asarray(img, dtype=np.float32) + rng.normal(0.0, 25.0, size=(H, W, 3))
+    if kind.startswith("noise"):
+        sigma = 25.0 if kind == "noise" else float(kind[len("noise"):])
+        a = np.asarray(img, dtype=np.float32) + rng.normal(0.0, sigma, size=(H, W, 3))
         return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+    if kind == "saltpepper":
+        a = np.asarray(img).copy()
+        hit = rng.random((H, W)) < 0.05
+        a[hit] = np.where(rng.random(int(hit.sum())) < 0.5, 0, 255)[:, None]
+        return Image.fromarray(a)
     if kind == "blur":
         return img.filter(ImageFilter.GaussianBlur(2))
     if kind == "lowres":

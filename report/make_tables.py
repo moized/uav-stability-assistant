@@ -31,7 +31,7 @@ def _ci(v: list | None, scale: float = 1.0, nd: int = 1) -> str:
 def baselines_table(summary: dict) -> str:
     m = summary["methods"]
     head = (f"Split `{summary['split']}`, style `{summary['style']}`, n = {summary['n']}, seed {summary['seed']}. "
-            "Errors in % of the mean aerodynamic chord; accuracies in %; 95 % bootstrap confidence intervals.\n\n"
+            "Errors in % of the mean aerodynamic chord; accuracies in %; 95 % bootstrap confidence intervals over whole geometries (cluster bootstrap).\n\n"
             "| Method | Coverage | SM error, mean [95 % CI] | SM error, median | Stable? acc. [95 % CI] | "
             "Band acc. [95 % CI] | Latency P50 / P95 (ms) |\n|---|---|---|---|---|---|---|\n")
     rows = []

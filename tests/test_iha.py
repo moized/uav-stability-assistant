@@ -144,6 +144,10 @@ def test_assistant_end_to_end_on_a_known_design(tmp_path):
     sm_after = (x_np - centre_of_gravity(u, struct, moved)[1]) / u.wing.mac()
     assert abs(sm_after - 0.10) < 0.08
     assert r["conflicts"] == [] and "Static margin" in r["message"]
+    c = r["cg_range"]                      # the range's ends give 25 % and 5 %, the ideal point gives 10 %
+    for x, target in ((c["forward_limit_m"], 0.25), (c["aft_limit_m"], 0.05), (c["ideal_m"], 0.10)):
+        assert abs((r["x_np_m"] - x) / r["mac_m"] - target) < 1e-12
+    assert "ideal" in r["message"]
     far = dict(comps, camera=(0.1, 3.0 * u.fus_len))                    # a part placed behind the tail
     assert assess(tmp_path / "d.png", describe(u.span, struct, far), solver="analytic")["conflicts"]
 
@@ -265,3 +269,131 @@ def test_claim_reduction_known_case():
     e = np.linspace(1, 10, 200)
     r = reduction(e / 2, e, np.random.default_rng(0), n=500)
     assert abs(r["reduction"] - 0.5) < 1e-12 and r["ci95"][0] > 0.49 and r["ci95"][1] < 0.51
+
+
+def test_structural_positions_from_text_override_the_estimate():
+    """a project decision: a structural part's centre of mass written in the text replaces the shape-based estimate."""
+    from iha.baselines import _cg
+    from iha.text import parse
+    base = ("Wingspan 200 cm. Structure: wing 400 g, horizontal tail 50 g, fin 20 g, fuselage 300 g. "
+            "Equipment: motor 100 g at 2 cm from the nose; battery 300 g at 20 cm from the nose.")
+    given = base.replace("fuselage 300 g", "fuselage 300 g at 30 cm from the nose")
+    pos = {"wing": 0.40, "htail": 1.10, "vtail": 1.10, "fuselage": 0.45}
+    p0, p1 = parse(base), parse(given)
+    assert p0["struct"] == p1["struct"] and p0["struct_x"] == {} and p1["struct_x"] == {"fuselage": 0.30}
+    assert abs((_cg(p0, pos) - _cg(p1, pos)) - 0.300 * (0.45 - 0.30) / 1.17) < 1e-12      # total mass 1.17 kg
+
+
+def test_sensitivity_zero_shift_and_direction(tmp_path):
+    """The sensitivity script reproduces the labels with the labels' own assumptions, and moving the fuselage's
+    centre of mass forward raises the static margin."""
+    from iha.baselines import load
+    from iha.dataset import build
+    from iha.eval_sensitivity import margin, shifted_positions
+    from iha.geometry import UAV, structural_cg_positions
+    build(tmp_path, n=6, n_ood=0, layouts=1, seed=5, workers=2)
+    r = load(tmp_path, "train")[0]
+    u = UAV.from_dict(r["geometry"])
+    assert abs(margin(r, structural_cg_positions(u)) - r["static_margin"]) < 1e-9
+    assert margin(r, shifted_positions(u, "fuselage", 0.35)) > r["static_margin"]
+
+
+def test_cluster_bootstrap_widens_interval_for_duplicated_records():
+    """a project decision: two records per geometry are not independent. If every value appears twice, resampling whole
+    geometries gives an interval about sqrt(2) wider than resampling records, and draws whole groups."""
+    from iha.stats import boot_ci, geometry_of, resample_indices
+    rng = np.random.default_rng(1)
+    base = rng.normal(0, 1, 300)
+    v, groups = np.repeat(base, 2), np.repeat(np.arange(300), 2)
+    rec = boot_ci(v, np.random.default_rng(0), 4000)
+    clu = boot_ci(v, np.random.default_rng(0), 4000, groups)
+    ratio = (clu[1] - clu[0]) / (rec[1] - rec[0])
+    assert 1.2 < ratio < 1.7
+    for idx in resample_indices(len(v), np.random.default_rng(2), 20, groups):
+        assert len(idx) == 600 and np.all(np.bincount(groups[idx], minlength=300) % 2 == 0)
+    assert geometry_of("g00002_l1") == "g00002"
+    from iha.eval_claim import reduction
+    e = np.linspace(1, 10, 200)
+    r = reduction(e / 2, e, np.random.default_rng(0), n=300, groups=np.repeat(np.arange(100), 2))
+    assert abs(r["reduction"] - 0.5) < 1e-12 and r["ci95"][0] > 0.49 and r["ci95"][1] < 0.51
+
+
+def test_avl_label_scoring_known_case(tmp_path):
+    """a project decision: predictions are scored against (x_np_avl - x_cg) / MAC; a method that predicts exactly the AVL
+    margin has zero error and the end-to-end model's error is kept, so the claim reduction is 100 %."""
+    import csv as _csv
+    from iha.eval_avl_labels import METHODS, run
+    pred = tmp_path / "pred"
+    pred.mkdir()
+    recs = []
+    for split in ("test", "ood"):
+        rows = []
+        for i in range(40):
+            gid = f"g{i:05d}"
+            for lay in (0, 1):
+                rid, x_cg, mac, x_np, x_avl = f"{gid}_l{lay}", 0.5 + 0.01 * lay, 0.2, 0.55 + 0.001 * i, 0.54 + 0.001 * i
+                recs.append({"id": rid, "split": split, "conflict": None, "x_np_avl": x_avl})
+                sm_avl = (x_avl - x_cg) / mac
+                r = {"id": rid, "geometry_id": gid, "static_margin": (x_np - x_cg) / mac, "x_cg": x_cg, "mac": mac}
+                r.update({k: sm_avl for k in METHODS})
+                r["end2end"] = sm_avl + 0.1 * (1 + (i % 3))
+                rows.append(r)
+        with open(pred / f"predictions_{split}_sketch.csv", "w", newline="") as f:
+            w = _csv.DictWriter(f, fieldnames=list(rows[0]))
+            w.writeheader()
+            w.writerows(rows)
+    (tmp_path / "records.jsonl").write_text("\n".join(json.dumps(r) for r in recs) + "\n")
+    res = run(tmp_path, pred, tmp_path / "out", n=200)
+    s = res["splits"]["ood"]
+    assert s["methods"]["hybrid_unet_vlm"]["sm_medae_pct_mac"] < 1e-9
+    assert abs(s["methods"]["end2end"]["sm_medae_pct_mac"] - 20.0) < 1e-6
+    assert abs(s["label_difference"]["median_signed_avl_minus_vlm_pct_mac"] + 5.0) < 1e-6
+    assert abs(s["claim_I2"]["hybrid_unet_vlm"]["reduction"] - 1.0) < 1e-9 and res["claim_I2_holds_on_avl_labels"]
+
+
+def test_gate_scores_flag_noise_scatter_and_asymmetry(uavs):
+    """a project decision: the gate's scores separate a clean drawing from a noisy one, a scattered class map from a
+    whole one, and a lopsided planform from a symmetric one; failing scores give an abstention message."""
+    from PIL import Image as _Image
+    from iha.gate import check, mask_scores, message, noise_level
+    img, mask = render(uavs[0], "sketch", rng=np.random.default_rng(7))
+    clean = noise_level(img)
+    a = np.asarray(img, dtype=np.float32) + np.random.default_rng(0).normal(0, 25, np.asarray(img).shape)
+    noisy = noise_level(_Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)))
+    assert noisy > 2 * clean + 3
+    cls = np.asarray(mask).astype(np.uint8)
+    whole = mask_scores(cls)
+    assert whole["fragments"] < 0.005 and whole["asymmetry"] < 0.25
+    scat = cls.copy()
+    rr = np.random.default_rng(1)
+    for y, x in zip(rr.integers(0, 256, 300), rr.integers(0, 256, 300)):
+        scat[y, x] = 2
+    assert mask_scores(scat)["fragments"] > 0.005
+    lop = cls.copy()
+    lop[:, :128][lop[:, :128] == 2] = 0          # remove the left wing
+    assert mask_scores(lop)["asymmetry"] > whole["asymmetry"] + 0.1
+    thr = {"noise": 8.0, "fragments": 0.005, "asymmetry": 0.2}
+    assert check({"noise": 3.0, "fragments": 0.0, "asymmetry": 0.05}, thr) == []
+    failed = check({"noise": 20.0, "fragments": 0.0, "asymmetry": 0.05}, thr)
+    assert failed == ["noise"] and "could not be read reliably" in message(failed)
+
+
+def test_mapping_planform_numbers_are_scale_free(uavs):
+    """a project decision: the learned neutral-point model sees dimensionless planform numbers, so the same shape at
+    twice the size gives the same input (the neutral point in MAC does not depend on size)."""
+    from dataclasses import replace
+    from iha.eval_mapping import planform
+    u = uavs[0]
+    s = lambda t: replace(t, x_le_root=2 * t.x_le_root, chord_root=2 * t.chord_root, x_le_tip=2 * t.x_le_tip,
+                          chord_tip=2 * t.chord_tip, semi_span=2 * t.semi_span)
+    a = planform(u.wing, u.htail, u.fus_len)
+    b = planform(s(u.wing), s(u.htail), 2 * u.fus_len)
+    assert a.shape == (10,) and np.allclose(a, b)
+
+
+def test_cg_stage_with_table_positions_reproduces_the_table():
+    """a project decision: written as a team would (g, cm, rounded), a parts list with every position gives the table's
+    centre of gravity within half a percent of the MAC for each real aircraft in the CG stage."""
+    from iha.real_examples import cg_stage
+    for name, r in cg_stage().items():
+        assert abs(r["ours_positions_from_table_pct_mac_error"]) < 0.5, name

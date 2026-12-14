@@ -12,7 +12,8 @@ Methods (each returns a static-margin prediction per record; "stable" = margin >
   oracle_geom      : true geometry -> VLM neutral point, CG from the text (upper bound; equals the label up to
                      the rounding of the text)
   shuffled         : text_only trained on shuffled targets (blind control)
-Per-item predictions, metrics with bootstrap CIs (static-margin error, stability and band accuracy), P50/P95
+Per-item predictions, metrics with bootstrap CIs (static-margin error, stability and band accuracy; whole
+geometries are resampled, a project decision), P50/P95
 latencies, training times and the configuration are saved.
 
 Run (only after the user's prediction is logged):
@@ -28,7 +29,10 @@ from pathlib import Path
 
 import numpy as np
 
+from iha.stats import boot_ci
 from iha.text import parse
+
+BOOTSTRAP_NOTE = "cluster bootstrap over geometry_id (records of one geometry share the drawing), 2000 resamples"
 
 STRUCT = ("wing", "htail", "vtail", "fuselage")
 COMPS = ("motor", "battery", "avionics", "camera")
@@ -56,6 +60,8 @@ def load(data: Path, split: str, conflicts: bool = False) -> list:
 
 
 def _cg(parsed: dict, pos: dict) -> float:
+    """Centre of gravity from the text masses; structural positions from `pos` unless the text gives them."""
+    pos = {**pos, **parsed.get("struct_x", {})}
     st = parsed["struct"]
     m = sum(st.values()) + sum(c[0] for c in parsed["comps"].values())
     return (sum(st[k] * pos[k] for k in st) + sum(c[0] * c[1] for c in parsed["comps"].values())) / m
@@ -91,10 +97,30 @@ def uav_from_perceived(G: dict, z_ratio: float):
     return UAV("perceived", 2 * wing.semi_span, G["fus_len"], 0.0, wing, replace(tail, z=z_ratio * l_t), fin, {})
 
 
-def boot_ci(v: np.ndarray, rng: np.random.Generator, n: int = 2000) -> list:
-    idx = rng.integers(0, len(v), (n, len(v)))
-    s = v[idx].mean(axis=1)
-    return [float(np.percentile(s, 2.5)), float(np.percentile(s, 97.5))]
+def method_cis(p: np.ndarray, y: np.ndarray, groups: np.ndarray, rng: np.random.Generator, n: int = 2000) -> dict:
+    """95 % intervals of the three metrics, resampling whole geometries (cluster bootstrap, a project decision)."""
+    ok = ~np.isnan(p)
+    err = np.abs(p[ok] - y[ok]) * 100
+    acc = ((p[ok] > 0) == (y[ok] > 0)).astype(float)
+    in_band = lambda v: (v >= 0.05) & (v <= 0.25)
+    band = (in_band(p[ok]) == in_band(y[ok])).astype(float)
+    g = np.asarray(groups)[ok]
+    return {"sm_mae_95ci": boot_ci(err, rng, n, g), "stable_acc_95ci": boot_ci(acc, rng, n, g),
+            "band_acc_95ci": boot_ci(band, rng, n, g)}
+
+
+def recompute_cis(summary_path: Path, csv_path: Path) -> dict:
+    """Recompute the intervals of a saved summary from its per-item CSV (same order and seed as run())."""
+    res = json.loads(Path(summary_path).read_text(encoding="utf-8"))
+    rows = list(csv.DictReader(open(csv_path, encoding="utf-8")))
+    y = np.array([float(r["static_margin"]) for r in rows])
+    groups = np.array([r["geometry_id"] for r in rows])
+    rng = np.random.default_rng(res["seed"])
+    for k, m in res["methods"].items():
+        m.update(method_cis(np.array([float(r[k]) for r in rows]), y, groups, rng))
+    res["config"]["bootstrap"] = BOOTSTRAP_NOTE
+    Path(summary_path).write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+    return res
 
 
 def _sha256(path: Path | None) -> str | None:
@@ -223,6 +249,9 @@ def run(data: Path, unet_path: Path | None, split: str, out: Path, style: str = 
                                                          "numpy": np.__version__}},
            "methods": {}}
     in_band = lambda v: (v >= 0.05) & (v <= 0.25)
+    groups = np.array([r["geometry_id"] for r in test])
+    ci_rng = np.random.default_rng(seed)
+    res["config"]["bootstrap"] = BOOTSTRAP_NOTE
     for k, p in preds.items():
         ok = ~np.isnan(p)
         err = np.abs(p[ok] - y[ok]) * 100
@@ -230,10 +259,10 @@ def run(data: Path, unet_path: Path | None, split: str, out: Path, style: str = 
         band = (in_band(p[ok]) == in_band(y[ok])).astype(float)
         lt = np.array([t for t, o in zip(lat.get(k, [np.nan] * len(p)), ok) if o], dtype=float)
         res["methods"][k] = {
-            "coverage": float(ok.mean()), "sm_mae_pct_mac": float(err.mean()), "sm_mae_95ci": boot_ci(err, rng),
+            "coverage": float(ok.mean()), "sm_mae_pct_mac": float(err.mean()),
             "sm_medae_pct_mac": float(np.median(err)),
-            "stable_acc": float(acc.mean()), "stable_acc_95ci": boot_ci(acc, rng),
-            "band_acc": float(band.mean()), "band_acc_95ci": boot_ci(band, rng),
+            "stable_acc": float(acc.mean()), "band_acc": float(band.mean()),
+            **method_cis(p, y, groups, ci_rng),
             "latency_ms_p50": float(np.nanpercentile(lt, 50) * 1000) if len(lt) else None,
             "latency_ms_p95": float(np.nanpercentile(lt, 95) * 1000) if len(lt) else None,
             **info.get(k, {})}
@@ -257,7 +286,14 @@ def main():
     ap.add_argument("--style", default="sketch")
     ap.add_argument("--out", default="results/baselines_v1")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--recompute-cis", action="store_true",
+                    help="only recompute the intervals of a saved summary from its CSV (in --out, for --split/--style)")
     a = ap.parse_args()
+    if a.recompute_cis:
+        out = Path(a.out)
+        r = recompute_cis(out / f"summary_{a.split}_{a.style}.json", out / f"predictions_{a.split}_{a.style}.csv")
+        print(json.dumps({k: {q: v[q] for q in ("sm_mae_95ci", "stable_acc_95ci")} for k, v in r["methods"].items()}))
+        return
     print(json.dumps(run(Path(a.data), Path(a.unet) if a.unet else None, a.split, Path(a.out), a.style, a.seed), indent=2))
 
 

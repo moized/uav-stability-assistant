@@ -26,5 +26,13 @@
       "np_pct_mac": 39.05376981986844,
       "static_margin_pct_at_reported_cg": 13.026372559594433
     }
+  },
+  "cg_check": {
+    "reported_x_cg_in": 23.3,
+    "ours_all_positions_from_table_in": 23.195370039311836,
+    "ours_shape_based_structural_positions_in": 23.722111214338128,
+    "error_all_positions_pct_mac": -0.7166435663572923,
+    "error_shape_based_pct_mac": 2.8911727009460755,
+    "note": "Table masses and positions rounded to g and cm, as a team would write them."
   }
 }

@@ -20,7 +20,7 @@ def describe(span_m: float, struct_m: dict, comps: dict) -> str:
 
 
 _SPAN = re.compile(r"Wingspan (\d+(?:\.\d+)?) cm")
-_STRUCT = re.compile(r"(wing|horizontal tail|fin|fuselage) (\d+(?:\.\d+)?) g")
+_STRUCT = re.compile(r"(wing|horizontal tail|fin|fuselage) (\d+(?:\.\d+)?) g(?: at (\d+(?:\.\d+)?) cm from the nose)?")
 _EQUIP = re.compile(r"(motor|battery|flight controller and receiver|camera) (\d+(?:\.\d+)?) g at (\d+(?:\.\d+)?) cm")
 
 
@@ -33,13 +33,18 @@ def parse(text: str) -> dict:
     Equipment lines with other part names ("main landing gear 254 g at 67 cm from the nose") are kept too, so a
     real parts list can be used; the end-to-end model's 21 fixed features ignore them, the physics does not.
 
+    A structural part may carry its own centre of mass ("fuselage 1052 g at 56 cm from the nose", a project decision);
+    "struct_x" holds those positions, and the physics uses them instead of the shape-based estimate.
+
     "missing" lists what the text leaves out that the physics needs: the wingspan (the scale), a structural mass,
     or the position of a payload part whose mass is given. A part without a position is not silently dropped."""
     m = _SPAN.search(text)
     span = float(m.group(1)) / 100 if m else None
     struct_section = text.split("Equipment:")[0]
     inv_s = {v: k for k, v in STRUCT_NAMES.items()}
-    struct = {inv_s[n]: float(g) / 1000 for n, g in _STRUCT.findall(struct_section)}
+    found = _STRUCT.findall(struct_section)
+    struct = {inv_s[n]: float(g) / 1000 for n, g, _ in found}
+    struct_x = {inv_s[n]: float(x) / 100 for n, _, x in found if x}
     inv_c = {v: k for k, v in NAMES.items()}
     comps = {}
     equipment = text.split("Equipment:", 1)[1] if "Equipment:" in text else ""
@@ -52,4 +57,4 @@ def parse(text: str) -> dict:
     missing = ([] if span else ["the wingspan"]) + \
         [f"the mass of the {STRUCT_NAMES[k]}" for k in STRUCT_NAMES if k not in struct] + \
         [f"the position of the {NAMES[k]}" for k in sorted(mentioned - set(comps))]
-    return {"span": span, "struct": struct, "comps": comps, "missing": missing}
+    return {"span": span, "struct": struct, "struct_x": struct_x, "comps": comps, "missing": missing}

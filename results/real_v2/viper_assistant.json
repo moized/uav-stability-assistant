@@ -20,6 +20,14 @@
       "fuselage_length_in": 74.80650025129837,
       "message": "Static margin 5 % of the mean chord (stable, below the 5-25 % band). For a 10 % margin, move the battery 123 cm forward (to -90 cm from the nose; NOT inside the fuselage: change another mass)."
     },
+    "unet/vlm+struct_x": {
+      "static_margin_pct": 7.726833864019655,
+      "x_np_in": 26.068052402432123,
+      "x_cg_in": 23.195370039311836,
+      "mac_in": 37.17800089499867,
+      "fuselage_length_in": 74.80650025129837,
+      "message": "Static margin 8 % of the mean chord (stable, inside the 5-25 % band). For a 10 % margin, move the battery 53 cm forward (to -20 cm from the nose; NOT inside the fuselage: change another mass)."
+    },
     "unet/analytic": {
       "static_margin_pct": 8.799073829415608,
       "x_np_in": 27.572296380716487,
@@ -27,6 +35,14 @@
       "mac_in": 37.17800089499867,
       "fuselage_length_in": 74.80650025129837,
       "message": "Static margin 9 % of the mean chord (stable, inside the 5-25 % band). For a 10 % margin, move the battery 28 cm forward (to 5 cm from the nose; NOT inside the fuselage: change another mass)."
+    },
+    "unet/analytic+struct_x": {
+      "static_margin_pct": 11.772893205759893,
+      "x_np_in": 27.572296380716487,
+      "x_cg_in": 23.195370039311836,
+      "mac_in": 37.17800089499867,
+      "fuselage_length_in": 74.80650025129837,
+      "message": "Static margin 12 % of the mean chord (stable, inside the 5-25 % band). For a 10 % margin, move the battery 42 cm aft (to 75 cm from the nose; inside the fuselage)."
     },
     "classical/vlm": {
       "static_margin_pct": 32.34850842052503,
@@ -36,6 +52,14 @@
       "fuselage_length_in": 71.44433828616611,
       "message": "Static margin 32 % of the mean chord (stable, above the 5-25 % band). For a 10 % margin, move the battery 235 cm aft (to 268 cm from the nose; NOT inside the fuselage: change another mass)."
     },
+    "classical/vlm+struct_x": {
+      "static_margin_pct": 37.790309634692775,
+      "x_np_in": 29.486120417098903,
+      "x_cg_in": 23.195370039311836,
+      "mac_in": 16.646464235402682,
+      "fuselage_length_in": 71.44433828616611,
+      "message": "Static margin 38 % of the mean chord (stable, above the 5-25 % band). For a 10 % margin, move the battery 292 cm aft (to 325 cm from the nose; NOT inside the fuselage: change another mass)."
+    },
     "classical/analytic": {
       "static_margin_pct": 28.923983081296882,
       "x_np_in": 28.916058031271987,
@@ -43,6 +67,14 @@
       "mac_in": 16.646464235402682,
       "fuselage_length_in": 71.44433828616611,
       "message": "Static margin 29 % of the mean chord (stable, above the 5-25 % band). For a 10 % margin, move the battery 199 cm aft (to 232 cm from the nose; NOT inside the fuselage: change another mass)."
+    },
+    "classical/analytic+struct_x": {
+      "static_margin_pct": 34.36578429546463,
+      "x_np_in": 28.916058031271987,
+      "x_cg_in": 23.195370039311836,
+      "mac_in": 16.646464235402682,
+      "fuselage_length_in": 71.44433828616611,
+      "message": "Static margin 34 % of the mean chord (stable, above the 5-25 % band). For a 10 % margin, move the battery 256 cm aft (to 289 cm from the nose; NOT inside the fuselage: change another mass)."
     }
   },
   "image_sha256": "ce1af7e9bb58fadfb5ea1d29d254809a2f35035b303587ee41e2267264510a99"

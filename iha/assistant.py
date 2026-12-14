@@ -1,9 +1,11 @@
 """The stability assistant (hybrid path): one top-view drawing + one short text ->
-centre of gravity, neutral point, static margin, stable?, inside the 5-25 % band?, the battery position for a
-10 % margin (and whether it fits in the fuselage), and conflicts between the text and the drawing.
+centre of gravity, neutral point, static margin, stable?, inside the 5-25 % band?, the allowed centre-of-gravity
+range for the band with its ideal point (10 % margin), the battery position for that margin (and whether it fits
+in the fuselage), and conflicts between the text and the drawing.
 
-Perception: the U-Net (if given) or the classical silhouette method. Physics: VLM (default) or the analytic
-formula. The tail height is not visible from above; the VLM uses the median of the training geometries.
+Perception: the U-Net (if given) or the classical silhouette method. With the U-Net, a reading-quality gate
+(iha.gate, a project decision) makes the assistant abstain when the drawing cannot be read reliably (noise, scattered
+parts, asymmetric planform). Physics: VLM (default) or the analytic formula. The tail height is not visible from above; the VLM uses the median of the training geometries.
 
 Run: python -m iha.assistant --image drawing.png --text "Wingspan 180 cm. Structure: ..." [--unet unet.pt]
 """
@@ -23,9 +25,12 @@ from iha.physics import BATTERY_X_LIMITS, neutral_point
 from iha.text import parse
 
 Z_RATIO = 0.157   # median tail height / tail arm of the v1 training geometries (iha.baselines.tail_height_ratio)
+GATE_FILE = Path(__file__).resolve().parent.parent / "results" / "gate_v1" / "thresholds.json"
 
 
-def assess(image: Path, text: str, unet=None, solver: str = "vlm", z_ratio: float = Z_RATIO) -> dict:
+def assess(image: Path, text: str, unet=None, solver: str = "vlm", z_ratio: float = Z_RATIO,
+           gate: dict | None = None) -> dict:
+    """gate: thresholds from iha.gate (None: no reading-quality check)."""
     t0 = time.perf_counter()
     parsed = parse(text)
     if parsed["missing"]:
@@ -33,7 +38,15 @@ def assess(image: Path, text: str, unet=None, solver: str = "vlm", z_ratio: floa
                 "message": "Cannot assess the stability: the text does not give " + ", ".join(parsed["missing"]) + "."}
     if unet is not None:
         from iha.segment import geometry_from_classes, predict_classes
-        g = geometry_from_classes(predict_classes(unet, Path(image)))
+        cls = predict_classes(unet, Path(image))
+        if gate is not None:
+            from iha.gate import check, message, scores
+            s = scores(Path(image), cls)
+            failed = check(s, gate)
+            if failed:
+                return {"ok": False, "abstained": True, "gate_scores": s, "gate_failed": failed,
+                        "message": message(failed), "seconds": time.perf_counter() - t0}
+        g = geometry_from_classes(cls)
     else:
         g = extract_geometry(Image.open(image))
     if g is None:
@@ -51,7 +64,10 @@ def assess(image: Path, text: str, unet=None, solver: str = "vlm", z_ratio: floa
     sm = (x_np - x_cg) / mac
     out = {"ok": True, "solver": solver, "perception": "unet" if unet is not None else "classical",
            "mass_kg": m_tot, "x_cg_m": x_cg, "x_np_m": x_np, "mac_m": mac, "static_margin": sm,
-           "stable": sm > 0, "in_band": SM_BAND[0] <= sm <= SM_BAND[1], "fuselage_length_m": L}
+           "stable": sm > 0, "in_band": SM_BAND[0] <= sm <= SM_BAND[1], "fuselage_length_m": L,
+           # where the centre of gravity may sit for a 5-25 % margin, and the ideal point for the 10 % target
+           "cg_range": {"forward_limit_m": x_np - SM_BAND[1] * mac, "aft_limit_m": x_np - SM_BAND[0] * mac,
+                        "ideal_m": x_np - TARGET_SM * mac, "now_m": x_cg}}
     if "battery" in comps:
         m_b, x_b = comps["battery"]
         x_new = (m_tot * (x_np - TARGET_SM * mac) - (m_tot * x_cg - m_b * x_b)) / m_b
@@ -71,6 +87,10 @@ def summary(r: dict) -> str:
     state = "unstable" if sm <= 0 else ("stable, inside the 5-25 % band" if r["in_band"] else
                                          "stable, below the 5-25 % band" if sm < 5 else "stable, above the 5-25 % band")
     s = f"Static margin {sm:.0f} % of the mean chord ({state})."
+    c = r.get("cg_range")
+    if c is not None:
+        s += (f" Keep the centre of gravity between {100 * c['forward_limit_m']:.0f} and {100 * c['aft_limit_m']:.0f} cm "
+              f"from the nose.")
     b = r.get("battery")
     if b is not None:
         d = 100 * b["move_m"]
@@ -89,12 +109,16 @@ def main():
     ap.add_argument("--text", required=True)
     ap.add_argument("--unet", default=None)
     ap.add_argument("--solver", default="vlm", choices=("vlm", "analytic"))
+    ap.add_argument("--gate", default=str(GATE_FILE), help="gate thresholds (iha.gate); 'none' to switch it off")
     a = ap.parse_args()
-    unet = None
+    unet, gate = None, None
     if a.unet:
         from iha.segment import load_unet
         unet = load_unet(Path(a.unet))
-    r = assess(Path(a.image), a.text, unet, a.solver)
+        if a.gate != "none" and Path(a.gate).exists():
+            from iha.gate import load_thresholds
+            gate = load_thresholds(Path(a.gate))
+    r = assess(Path(a.image), a.text, unet, a.solver, gate=gate)
     print(r["message"])
     print(json.dumps(r, indent=2))
 
