@@ -136,7 +136,7 @@ def run(data: Path, unet_path: Path | None, split: str, out: Path, style: str = 
     from sklearn.linear_model import Ridge
 
     from iha.classical import analytic_neutral_point, extract_geometry, scale_geometry
-    from iha.end2end import CLIP_NAME, CLIP_WEIGHTS, EndToEnd, embed
+    from iha.end2end import CLIP_NAME, CLIP_WEIGHTS, QUICK_GELU, EndToEnd, embed
     from iha.geometry import UAV, structural_cg_positions
     from iha.physics import VLM_RES, neutral_point
     torch.set_num_threads(4)
@@ -243,7 +243,7 @@ def run(data: Path, unet_path: Path | None, split: str, out: Path, style: str = 
 
     res = {"split": split, "style": style, "n": len(test), "seed": seed,
            "config": {"data": str(data), "n_train": len(train), "unet": str(unet_path) if unet_path else None,
-                      "unet_sha256": _sha256(unet_path), "clip": f"{CLIP_NAME}/{CLIP_WEIGHTS}",
+                      "unet_sha256": _sha256(unet_path), "clip": f"{CLIP_NAME}/{CLIP_WEIGHTS}", "clip_quick_gelu": QUICK_GELU,
                       "tail_height_ratio_assumed": z_ratio, "vlm_resolution": VLM_RES, "stable": "static margin > 0",
                       "band": [0.05, 0.25], "versions": {"torch": torch.__version__, "sklearn": sklearn.__version__,
                                                          "numpy": np.__version__}},

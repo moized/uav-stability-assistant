@@ -29,9 +29,12 @@ METHOD = "hybrid_unet_vlm"
 
 
 def _summ(err: np.ndarray, acc: np.ndarray) -> dict:
-    if len(err) == 0:
-        return {"n": 0, "sm_medae_pct_mac": None, "stable_acc": None}
-    return {"n": int(len(err)), "sm_medae_pct_mac": float(np.median(err)), "stable_acc": float(acc.mean())}
+    """Records whose hybrid prediction failed (NaN: perception gave no planform) are counted, not scored."""
+    ok = ~np.isnan(err)
+    if ok.sum() == 0:
+        return {"n": int(len(err)), "n_no_answer": int((~ok).sum()), "sm_medae_pct_mac": None, "stable_acc": None}
+    return {"n": int(len(err)), "n_no_answer": int((~ok).sum()), "sm_medae_pct_mac": float(np.median(err[ok])),
+            "stable_acc": float(acc[ok].mean())}
 
 
 def run(data: Path, corrupt_root: Path, unet_path: Path, gate_path: Path, pred: Path, pred_corrupt: Path,

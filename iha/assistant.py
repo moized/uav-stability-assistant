@@ -26,6 +26,14 @@ from iha.text import parse
 
 Z_RATIO = 0.157   # median tail height / tail arm of the v1 training geometries (iha.baselines.tail_height_ratio)
 GATE_FILE = Path(__file__).resolve().parent.parent / "results" / "gate_v1" / "thresholds.json"
+WL_FILE = Path(__file__).resolve().parent.parent / "results" / "conflict_v2" / "wing_loading_band.json"
+
+
+def _wing_loading_band() -> list | None:
+    try:
+        return json.loads(WL_FILE.read_text(encoding="utf-8"))["wing_loading_band_kg_m2"]
+    except (OSError, ValueError, KeyError):
+        return None
 
 
 def assess(image: Path, text: str, unet=None, solver: str = "vlm", z_ratio: float = Z_RATIO,
@@ -75,6 +83,19 @@ def assess(image: Path, text: str, unet=None, solver: str = "vlm", z_ratio: floa
                           "fits_in_fuselage": BATTERY_X_LIMITS[0] * L <= x_new <= BATTERY_X_LIMITS[1] * L}
     out["conflicts"] = [f"{k} at {100 * x:.0f} cm from the nose is outside the fuselage read from the drawing "
                         f"({100 * L:.0f} cm)" for k, (_, x) in comps.items() if x > 1.02 * L or x < -0.02 * L]
+    band = _wing_loading_band()
+    if band is not None:
+        wl = m_tot / wing.area()
+        if not band[0] <= wl <= band[1]:
+            out["conflicts"].append(f"the wing loading {wl:.1f} kg/m2 (total mass / wing area from the drawing and "
+                                    f"the wingspan) is outside the training range {band[0]:.1f}-{band[1]:.1f}; "
+                                    "check the wingspan")
+    # a project decision: on real pod-and-boom aircraft the shape-based fuselage position was 10-46 % MAC off.
+    out["notes"] = []
+    if st.get("fuselage", 0.0) > 0 and "fuselage" not in parsed.get("struct_x", {}):
+        out["notes"].append(f"the fuselage's centre of mass was taken at 45 % of its length ({100 * 0.45 * L:.0f} cm "
+                            "from the nose); for a short pod with a tail boom, write its position, e.g. 'fuselage "
+                            "950 g at 43 cm from the nose'")
     out["seconds"] = time.perf_counter() - t0
     out["message"] = summary(out)
     return out
@@ -100,6 +121,8 @@ def summary(r: dict) -> str:
               f"(to {100 * b['x_for_target_m']:.0f} cm from the nose; {fit}).")
     if r["conflicts"]:
         s += " Check the input: " + "; ".join(r["conflicts"]) + "."
+    if r.get("notes"):
+        s += " Note: " + "; ".join(r["notes"]) + "."
     return s
 
 

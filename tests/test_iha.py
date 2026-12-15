@@ -150,6 +150,13 @@ def test_assistant_end_to_end_on_a_known_design(tmp_path):
     assert "ideal" in r["message"]
     far = dict(comps, camera=(0.1, 3.0 * u.fus_len))                    # a part placed behind the tail
     assert assess(tmp_path / "d.png", describe(u.span, struct, far), solver="analytic")["conflicts"]
+    # a project decision: without the fuselage's own position the assistant says what it assumed, and stops saying it
+    # once the text gives the position.
+    assert r["notes"] and "45 % of its length" in r["message"]
+    text_x = describe(u.span, struct, comps).replace(
+        f"fuselage {round(1000 * struct['fuselage'])} g", f"fuselage {round(1000 * struct['fuselage'])} g at 30 cm from the nose")
+    r2 = assess(tmp_path / "d.png", text_x, solver="analytic")
+    assert r2["ok"] and r2["notes"] == [] and "Note:" not in r2["message"]
 
 
 def test_system_evaluation_known_case(tmp_path):
@@ -397,3 +404,154 @@ def test_cg_stage_with_table_positions_reproduces_the_table():
     from iha.real_examples import cg_stage
     for name, r in cg_stage().items():
         assert abs(r["ours_positions_from_table_pct_mac_error"]) < 0.5, name
+
+
+def test_wing_loading_rule_flags_a_wrong_wingspan(uavs):
+    """A wingspan written 0.6x too small shrinks the wing area 0.36x, so the wing loading leaves a range that
+    holds the true value; the correct text stays inside, and the 'outside the fuselage' rule is not affected."""
+    from iha.eval_conflict import detect
+    u, rng = uavs[0], np.random.default_rng(4)
+    struct, comps = structural_masses(u, rng), payload(u, rng)
+    m = sum(struct.values()) + sum(c[0] for c in comps.values())
+    wl = m / u.wing.area()
+    band = [wl / 2, wl * 2]
+    rec = {"text": describe(u.span, struct, comps), "geometry": u.to_dict(), "span": u.span}
+    ok = detect(rec, Path("."), "oracle", "sketch", band)
+    bad = detect({**rec, "text": describe(0.6 * u.span, struct, comps)}, Path("."), "oracle", "sketch", band)
+    assert ok == {"outside": False, "wing_loading": False}
+    assert bad["wing_loading"] is True
+
+
+def test_seed_spread_and_the_seed_free_check(tmp_path):
+    from iha.eval_seeds import run, spread
+    s = spread([1.0, 2.0, 3.0])
+    assert s["mean"] == 2.0 and abs(s["std"] - 1.0) < 1e-12 and (s["min"], s["max"]) == (1.0, 3.0)
+
+    def make(d, seed, red, classical):
+        d.mkdir()
+        for sp in ("test", "ood"):
+            meth = {m: {"sm_medae_pct_mac": v, "sm_mae_pct_mac": v, "stable_acc": 1.0, "band_acc": 1.0}
+                    for m, v in (("classical", classical), ("oracle_geom", 0.2), ("end2end", 8.0 + seed))}
+            (d / f"summary_{sp}_sketch.json").write_text(json.dumps(
+                {"split": sp, "n": 10, "seed": seed, "config": {"data": "x", "n_train": 5, "unet_sha256": f"h{seed}"},
+                 "methods": meth}))
+        (d / "claim_I2.json").write_text(json.dumps(
+            {"threshold": 0.3, "holds": red - 0.05 > 0.3, "results": {"ood:hybrid_unet_vlm": {
+                "reduction": red, "ci95": [red - 0.05, red + 0.05], "median_hybrid": 1.0, "median_end2end": 2.0}}}))
+        return d
+
+    dirs = [make(tmp_path / f"s{i}", i, r, 3.0) for i, r in enumerate((0.50, 0.45, 0.55))]
+    r = run(dirs)
+    assert r["checks"]["seed_free_unchanged"] and r["checks"]["ood_distinct_unets"] and r["checks"]["distinct_seeds"]
+    red = r["claim"]["results"]["ood:hybrid_unet_vlm"]["reduction"]
+    assert abs(red["mean"] - 0.50) < 1e-12 and abs(red["std"] - 0.05) < 1e-12
+    assert r["claim"]["holds_in_every_seed"] and r["claim"]["point_above_threshold_in_every_seed"]
+    assert r["methods"]["ood"]["end2end"]["sm_medae_pct_mac"]["values"] == [8.0, 9.0, 10.0]
+    # A method without a seed that moves between runs means the runs are not comparable.
+    bad = make(tmp_path / "s3", 3, 0.50, 3.5)
+    assert not run(dirs[:2] + [bad])["checks"]["seed_free_unchanged"]
+
+
+def test_peak_memory_sees_a_known_allocation():
+    import subprocess
+    import sys
+    code = ("from iha.eval_resources import peak_mib, rss_mib; import numpy as np; r0 = rss_mib(); "
+            "x = np.ones(25_000_000); print(r0, rss_mib(), peak_mib())")
+    r0, r1, peak = map(float, subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
+                                             check=True).stdout.split())
+    assert 180 < r1 - r0 < 230        # 25e6 float64 values = 190.7 MiB
+    assert peak >= r1 - 1             # the peak is never below the memory held now
+
+
+def test_error_example_rules_pick_the_expected_records():
+    from iha.error_examples import right, select
+
+    def row(i, sm, h, e):
+        return {"id": i, "static_margin": sm, "hybrid_unet_vlm": h, "end2end": e, "oracle_geom": sm}
+    ood = [row("a", 0.10, 0.09, 0.08), row("b", 0.20, 0.05, 0.10), row("c", 0.30, 0.25, -0.10),
+           row("d", 0.10, 0.10, 0.10)]
+    test = [row("e", 0.01, -0.10, 0.02), row("f", -0.001, 0.001, 0.05), row("g", 0.10, 0.10, 0.10)]
+    s = select(test, ood)
+    assert s["perception_ood"] == "b"        # nearest the 95th percentile of the hybrid's error
+    assert s["hybrid_wins_ood"] == "c"       # end-to-end calls it unstable, the hybrid stable, truth stable
+    assert s["e2e_wins_test"] == "e"         # the reverse
+    assert s["small_error_wrong"] == "f"     # 0.2 % MAC off, but on the other side of zero
+    assert not right({"static_margin": 0.1, "x": "nan"}, "x")
+
+
+def test_clip_hybrid_planform_round_trip_and_a_learnable_map(uavs):
+    """a project decision: the planform vector loses nothing, and the planform MLP recovers a known linear map."""
+    from iha.classical import scale_geometry
+    from iha.clip_hybrid import PlanformMLP, from_vector, to_vector
+    from iha.segment import geometry_from_classes
+    _, mask = render(uavs[0], "sketch", rng=np.random.default_rng(4))
+    g = geometry_from_classes(np.array(mask))
+    a, b = scale_geometry(g, 2.0), scale_geometry(from_vector(to_vector(g)), 2.0)
+    for k in ("wing", "htail"):
+        assert abs(a[k].mac() - b[k].mac()) < 1e-12 and abs(a[k].x_le_root - b[k].x_le_root) < 1e-12
+    assert abs(a["fus_len"] - b["fus_len"]) < 1e-12
+    rng = np.random.default_rng(0)
+    E = rng.normal(size=(400, 16))
+    Y = E @ rng.normal(size=(16, 11))
+    m = PlanformMLP(seed=0, epochs=300, patience=30, grid=[dict(hidden=64, dropout=0.0, wd=1e-4, pca=None)])
+    m.fit(E[:300], Y[:300], [f"g{i // 2}" for i in range(300)])
+    assert np.abs(m.predict(E[300:]) - Y[300:]).mean() / np.abs(Y[300:]).mean() < 0.2
+
+
+def test_band_shares_count_the_stated_target_ranges(tmp_path):
+    from iha.eval_system import band_shares
+    f = tmp_path / "s.csv"
+    f.write_text("ok,sm_true_after,sm_true_before\nTrue,0.10,0.30\nTrue,0.18,0.01\nTrue,0.22,0.12\nTrue,0.30,0.10\n"
+                 "False,0.10,0.10\n")
+    b = band_shares(f)["bands"]
+    assert b["5-25 %"]["after"] == 0.75 and b["5-20 %"]["after"] == 0.5 and b["5-15 %"]["after"] == 0.25
+    assert b["5-15 %"]["before"] == 0.5
+
+
+def test_technical_style_is_seeded_and_leaves_the_mask_to_the_parts(uavs):
+    """a project decision: the randomised technical drawing is reproducible, differs from the clean drawing, and its mask
+    holds only the part classes (propeller, dimensions and labels are background)."""
+    a, ma = render(uavs[0], "technical", rng=np.random.default_rng(3))
+    b, mb = render(uavs[0], "technical", rng=np.random.default_rng(3))
+    assert np.array_equal(np.asarray(a), np.asarray(b)) and np.array_equal(np.asarray(ma), np.asarray(mb))
+    assert set(np.unique(np.asarray(ma))) <= {0, 1, 2, 3, 4}
+    d, _ = render(uavs[0], "drawing", rng=np.random.default_rng(3))
+    assert not np.array_equal(np.asarray(a), np.asarray(d))
+    outside = 0                                               # dimensions, labels, propeller: ink outside the parts
+    for s in range(10):
+        img, m = render(uavs[0], "technical", rng=np.random.default_rng(s))
+        outside += int(((np.asarray(img.convert("L")) < 128) & (np.asarray(m) == 0)).sum() > 20)
+    assert outside >= 5
+
+
+def test_clip_finetune_trains_only_the_tail_of_the_image_tower():
+    """a project decision: only the last blocks, the final norm and the projection of the image tower are trainable."""
+    import torch
+    from torch import nn
+
+    from iha.clip_finetune import FineTunedCLIP, trainable_tail
+
+    class Tower(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.stem = nn.Linear(4, 8)
+            self.transformer = nn.Module()
+            self.transformer.resblocks = nn.ModuleList([nn.Linear(8, 8) for _ in range(6)])
+            self.ln_post = nn.LayerNorm(8)
+            self.proj = nn.Parameter(torch.randn(8, 512))
+
+        def forward(self, x):
+            h = self.stem(x)
+            for b in self.transformer.resblocks:
+                h = b(h)
+            return self.ln_post(h) @ self.proj
+
+    t = Tower()
+    params = trainable_tail(t, 2)
+    trainable = {n for n, p in t.named_parameters() if p.requires_grad}
+    assert trainable == {"transformer.resblocks.4.weight", "transformer.resblocks.4.bias",
+                         "transformer.resblocks.5.weight", "transformer.resblocks.5.bias",
+                         "ln_post.weight", "ln_post.bias", "proj"}
+    assert len(params) == len(trainable)
+    m = FineTunedCLIP(t, n_text=21)
+    assert m(torch.randn(3, 4), torch.randn(3, 21)).shape == (3,)

@@ -1,0 +1,464 @@
+{
+  "_about": {
+    "unets": {
+      "unet_old": "results/seg_v3/unet.pt",
+      "unet_new": "results/seg_tech_v1/unet.pt"
+    },
+    "gates": {
+      "unet_old": "results/gate_v1/thresholds.json",
+      "unet_new": "results/gate_tech_v1/thresholds.json"
+    },
+    "good_reading": "|MAC error| < 15.0 %"
+  },
+  "heldout": {
+    "XE-23": {
+      "image_sha256": "3a59ef5f22b71679912b010127a238c64a6c1a9e14f2dfb5ebeb93799c132096",
+      "source": "Cornell DBF 2022-23 report p. 44",
+      "unet_old": {
+        "unet": {
+          "mac_in": 8.712561689478449,
+          "mac_error_pct": -10.914502152572092,
+          "tail_arm_over_mac": 1.298924429276723,
+          "np_pct_mac": 70.73113000372142,
+          "np_error_pct_mac": 13.5215809514579,
+          "tail_area_over_wing_area": 2.2664960356195136
+        },
+        "gate_failed": [
+          "asymmetry"
+        ]
+      },
+      "classical": {
+        "mac_in": 10.512673390128057,
+        "mac_error_pct": 7.491547956319611,
+        "tail_arm_over_mac": 3.6053771924346956,
+        "np_pct_mac": 49.27782650819078,
+        "np_error_pct_mac": -7.931722544072741,
+        "tail_area_over_wing_area": 0.1676327616534266
+      },
+      "truth": {
+        "mac_in": 9.78,
+        "tail_arm_over_mac": 4.090235173824132,
+        "np_pct_mac": 57.20954905226352,
+        "tail_area_over_wing_area": 0.18294478527607363
+      },
+      "unet_new": {
+        "unet": {
+          "mac_in": 19.346327157138056,
+          "mac_error_pct": 97.81520610570608,
+          "tail_arm_over_mac": 0.5923427594562748,
+          "np_pct_mac": 25.21955349997719,
+          "np_error_pct_mac": -31.989995552286327,
+          "tail_area_over_wing_area": 0.7720840587229337
+        },
+        "gate_failed": [
+          "fragments"
+        ]
+      }
+    },
+    "AirHERCULES": {
+      "image_sha256": "c6af2f4b7542f625c12521e3fe508ace7d011816edf5ba44a4cd74fe1a506211",
+      "source": "FAMU-FSU DBF 2010-11 report p. 46",
+      "unet_old": {
+        "unet": {
+          "mac_in": 9.0053196945436,
+          "mac_error_pct": 29.386777220454018,
+          "tail_arm_over_mac": 0.420793948090892,
+          "np_pct_mac": 52.42722414126529,
+          "np_error_pct_mac": -0.05950900345535359,
+          "tail_area_over_wing_area": 0.8398620419555494
+        },
+        "gate_failed": [
+          "fragments",
+          "asymmetry"
+        ]
+      },
+      "classical": {
+        "mac_in": 7.455445986614039,
+        "mac_error_pct": 7.118476819167219,
+        "tail_arm_over_mac": 1.6731378953255942,
+        "np_pct_mac": 36.33668360777904,
+        "np_error_pct_mac": -16.15004953694161,
+        "tail_area_over_wing_area": 0.1945068494843805
+      },
+      "truth": {
+        "mac_in": 6.96,
+        "tail_arm_over_mac": 3.236459137957671,
+        "np_pct_mac": 52.486733144720645,
+        "tail_area_over_wing_area": 0.1937670617816092
+      },
+      "unet_new": {
+        "unet": {
+          "mac_in": 4.124292553087964,
+          "mac_error_pct": -40.74292308781661,
+          "tail_arm_over_mac": 0.9789904735509535,
+          "np_pct_mac": 43.571352274859606,
+          "np_error_pct_mac": -8.915380869861039,
+          "tail_area_over_wing_area": 0.5507029843947046
+        },
+        "gate_failed": [
+          "fragments",
+          "asymmetry"
+        ]
+      }
+    },
+    "Cornell 2021-22": {
+      "image_sha256": "29d6cad420a65862a2c5a7191712ff4e7c41b6778b87b96112394552b97d4f30",
+      "source": "Cornell DBF 2021-22 report p. 40",
+      "unet_old": {
+        "unet": {
+          "mac_in": 14.132512820769195,
+          "mac_error_pct": 14.088841510867734,
+          "tail_arm_over_mac": 1.0252311542374617,
+          "np_pct_mac": 68.36667617447492,
+          "np_error_pct_mac": 4.215350145618501,
+          "tail_area_over_wing_area": 2.7348967784906826
+        },
+        "gate_failed": [
+          "fragments",
+          "asymmetry"
+        ]
+      },
+      "classical": {
+        "mac_in": 18.797045686118505,
+        "mac_error_pct": 51.744646783868475,
+        "tail_arm_over_mac": 2.7565770223225217,
+        "np_pct_mac": 45.75963725070618,
+        "np_error_pct_mac": -18.39168877815024,
+        "tail_area_over_wing_area": 0.17548843282720478
+      },
+      "truth": {
+        "mac_in": 12.387287515250103,
+        "tail_arm_over_mac": 4.306042627889249,
+        "np_pct_mac": 64.15132602885642,
+        "tail_area_over_wing_area": 0.2071087811707662
+      },
+      "unet_new": {
+        "unet": {
+          "mac_in": 21.504999867107642,
+          "mac_error_pct": 73.60539860427589,
+          "tail_arm_over_mac": 1.2806463076942574,
+          "np_pct_mac": 37.088431600456715,
+          "np_error_pct_mac": -27.0628944283997,
+          "tail_area_over_wing_area": 0.7986332348727111
+        },
+        "gate_failed": [
+          "fragments"
+        ]
+      }
+    },
+    "_summary": {
+      "unet_old": {
+        "good": 2,
+        "read": 3,
+        "of": 3,
+        "mac_error_abs_median": 14.088841510867734,
+        "np_error_abs_median": 4.215350145618501,
+        "gate_accepted": 0
+      },
+      "unet_new": {
+        "good": 0,
+        "read": 3,
+        "of": 3,
+        "mac_error_abs_median": 73.60539860427589,
+        "np_error_abs_median": 27.0628944283997,
+        "gate_accepted": 0
+      },
+      "classical": {
+        "good": 2,
+        "read": 3,
+        "of": 3,
+        "mac_error_abs_median": 7.491547956319611,
+        "np_error_abs_median": 16.15004953694161
+      }
+    }
+  },
+  "earlier": {
+    "UCSD Prototype 1": {
+      "image_sha256": "b277244269ca580f7d0f37da775148224ef499d2c8d0e7d48a97662fefa22db8",
+      "source": null,
+      "unet_old": {
+        "unet": {
+          "mac_in": 12.302574235951615,
+          "mac_error_pct": 105.04290393252695,
+          "tail_arm_over_mac": 0.6647409637549279,
+          "np_pct_mac": 24.962567675259677,
+          "np_error_pct_mac": -17.37335939516465,
+          "tail_area_over_wing_area": 0.4516830354596078
+        },
+        "gate_failed": [
+          "asymmetry"
+        ]
+      },
+      "classical": {
+        "mac_in": 4.731773184997227,
+        "mac_error_pct": -21.137113583379552,
+        "tail_arm_over_mac": 0.946225795049341,
+        "np_pct_mac": 25.957182936749394,
+        "np_error_pct_mac": -16.37874413367493,
+        "tail_area_over_wing_area": 0.040409653818270115
+      },
+      "truth": {
+        "mac_in": 5.999999999999999,
+        "tail_arm_over_mac": 3.630000000000001,
+        "np_pct_mac": 42.335927070424326,
+        "tail_area_over_wing_area": 0.21666666666666667
+      },
+      "unet_new": {
+        "unet": {
+          "mac_in": 16.334589346178,
+          "mac_error_pct": 172.24315576963338,
+          "tail_arm_over_mac": 0.665160601745644,
+          "np_pct_mac": 28.704822905999205,
+          "np_error_pct_mac": -13.631104164425121,
+          "tail_area_over_wing_area": 0.585363974642634
+        },
+        "gate_failed": [
+          "fragments"
+        ]
+      }
+    },
+    "Tritonado": {
+      "image_sha256": "0c210e403c4ec0ccbbc14ee167799d102426fdc4701ad7494f6bbd2131de24de",
+      "source": null,
+      "unet_old": {
+        "unet": {
+          "mac_in": 4.524718716612897,
+          "mac_error_pct": -35.797910102114294,
+          "tail_arm_over_mac": 1.0841561882043662,
+          "np_pct_mac": 47.468934582428965,
+          "np_error_pct_mac": -2.661638144030114,
+          "tail_area_over_wing_area": 1.2791362959130568
+        },
+        "gate_failed": [
+          "fragments",
+          "asymmetry"
+        ]
+      },
+      "classical": {
+        "mac_in": 6.47369225290829,
+        "mac_error_pct": -8.14355587089588,
+        "tail_arm_over_mac": 2.6477919541384267,
+        "np_pct_mac": 51.286809826203836,
+        "np_error_pct_mac": 1.1562370997447573,
+        "tail_area_over_wing_area": 0.2686466762042253
+      },
+      "truth": {
+        "mac_in": 7.047619047619047,
+        "tail_arm_over_mac": 2.7891554054054053,
+        "np_pct_mac": 50.13057272645908,
+        "tail_area_over_wing_area": 0.25007142857142856
+      },
+      "unet_new": {
+        "unet": {
+          "mac_in": 5.813349158789169,
+          "mac_error_pct": -17.513288963126648,
+          "tail_arm_over_mac": 1.74088638155388,
+          "np_pct_mac": 84.15289223527157,
+          "np_error_pct_mac": 34.02231950881249,
+          "tail_area_over_wing_area": 2.2126626172060897
+        },
+        "gate_failed": [
+          "fragments"
+        ]
+      }
+    },
+    "TLAR": {
+      "image_sha256": "3b415843bc03515a5593d426e4bd4ca8514d8e35a61747b34d685668b80d3e38",
+      "source": null,
+      "unet_old": {
+        "unet": {
+          "mac_in": 35.85863324414888,
+          "mac_error_pct": 139.2170329829812,
+          "tail_arm_over_mac": 0.1323590945021911,
+          "np_pct_mac": 57.538660499135396,
+          "np_error_pct_mac": 13.058300686515999,
+          "tail_area_over_wing_area": 0.4805137415794256
+        },
+        "gate_failed": [
+          "fragments",
+          "asymmetry"
+        ]
+      },
+      "classical": {
+        "mac_in": 0.8591296406931377,
+        "mac_error_pct": -94.26864816081962,
+        "tail_arm_over_mac": 15.829957513479968,
+        "np_pct_mac": 1233.3045722228537,
+        "np_error_pct_mac": 1188.8242124102344,
+        "tail_area_over_wing_area": 3.810210253831698
+      },
+      "truth": {
+        "mac_in": 14.99,
+        "tail_arm_over_mac": 2.3350567044696464,
+        "np_pct_mac": 44.4803598126194,
+        "tail_area_over_wing_area": 0.21347565043362238
+      },
+      "unet_new": {
+        "unet": {
+          "mac_in": 33.296278537114965,
+          "mac_error_pct": 122.12327242905249,
+          "tail_arm_over_mac": 0.29851645124910475,
+          "np_pct_mac": 18.97193605135608,
+          "np_error_pct_mac": -25.508423761263316,
+          "tail_area_over_wing_area": 0.24937986753873978
+        },
+        "gate_failed": [
+          "fragments",
+          "asymmetry"
+        ]
+      }
+    },
+    "Duck Force One": {
+      "image_sha256": "10640ebd9d5f73883742a366275ef0ce57831599dd3c0cd14ad1da3eb8c5a7ef",
+      "source": null,
+      "unet_old": {
+        "unet": {
+          "mac_in": 19.92929411689459,
+          "mac_error_pct": 64.84114240607602,
+          "tail_arm_over_mac": 0.6259435920040879,
+          "np_pct_mac": 38.64244423717551,
+          "np_error_pct_mac": -5.164743485131318,
+          "tail_area_over_wing_area": 1.4420644734345467
+        },
+        "gate_failed": [
+          "asymmetry"
+        ]
+      },
+      "classical": {
+        "mac_in": 11.614036298402148,
+        "mac_error_pct": -3.936837895763856,
+        "tail_arm_over_mac": 2.5970983784417387,
+        "np_pct_mac": 42.49059378838316,
+        "np_error_pct_mac": -1.31659393392367,
+        "tail_area_over_wing_area": 0.18304609226404003
+      },
+      "truth": {
+        "mac_in": 12.09,
+        "tail_arm_over_mac": 2.6207609594706374,
+        "np_pct_mac": 43.80718772230683,
+        "tail_area_over_wing_area": 0.17557614102928676
+      },
+      "unet_new": {
+        "unet": {
+          "mac_in": 8.32083803638454,
+          "mac_error_pct": -31.175864049755663,
+          "tail_arm_over_mac": 0.9878744895058595,
+          "np_pct_mac": 63.690440254321985,
+          "np_error_pct_mac": 19.883252532015156,
+          "tail_area_over_wing_area": 2.3771704246127365
+        },
+        "gate_failed": [
+          "fragments"
+        ]
+      }
+    },
+    "Ursa Major": {
+      "image_sha256": "af328c41f881409220c3bc5cc213d4e5e725fac5191ac86dc55f356b85e7daa1",
+      "source": null,
+      "unet_old": {
+        "unet": {
+          "mac_in": 28.866283825130537,
+          "mac_error_pct": 117.393455466775,
+          "tail_arm_over_mac": 0.3785405755589296,
+          "np_pct_mac": 27.750988807992528,
+          "np_error_pct_mac": -18.548241961802667,
+          "tail_area_over_wing_area": 0.8077994957487761
+        },
+        "gate_failed": [
+          "fragments",
+          "asymmetry"
+        ]
+      },
+      "classical": null,
+      "truth": {
+        "mac_in": 13.278359168241968,
+        "tail_arm_over_mac": 2.5157784771958633,
+        "np_pct_mac": 46.299230769795194,
+        "tail_area_over_wing_area": 0.24453686200378077
+      },
+      "unet_new": {
+        "unet": {
+          "mac_in": 21.005169492243546,
+          "mac_error_pct": 58.19100256364429,
+          "tail_arm_over_mac": 0.836708913386149,
+          "np_pct_mac": 28.30832041262987,
+          "np_error_pct_mac": -17.990910357165323,
+          "tail_area_over_wing_area": 0.5020310774961958
+        },
+        "gate_failed": [
+          "asymmetry"
+        ]
+      }
+    },
+    "VIPER": {
+      "image_sha256": "ce1af7e9bb58fadfb5ea1d29d254809a2f35035b303587ee41e2267264510a99",
+      "source": null,
+      "unet_old": {
+        "unet": {
+          "mac_in": 37.15362187801834,
+          "mac_error_pct": 154.47686217820782,
+          "tail_arm_over_mac": 0.3746042903586903,
+          "np_pct_mac": 24.362096698785624,
+          "np_error_pct_mac": -20.961686146089445,
+          "tail_area_over_wing_area": 0.7139727155233777
+        },
+        "gate_failed": [
+          "fragments",
+          "asymmetry"
+        ]
+      },
+      "classical": {
+        "mac_in": 16.635548521149957,
+        "mac_error_pct": 13.942113158561353,
+        "tail_arm_over_mac": 2.272159908130311,
+        "np_pct_mac": 48.88833847565427,
+        "np_error_pct_mac": 3.5645556307792035,
+        "tail_area_over_wing_area": 0.2696967047494701
+      },
+      "truth": {
+        "mac_in": 14.599999999999998,
+        "tail_arm_over_mac": 2.64041095890411,
+        "np_pct_mac": 45.32378284487507,
+        "tail_area_over_wing_area": 0.2306805074971165
+      },
+      "unet_new": {
+        "unet": {
+          "mac_in": 17.712777334107052,
+          "mac_error_pct": 21.32039269936339,
+          "tail_arm_over_mac": 1.024355009973727,
+          "np_pct_mac": 31.88802780202076,
+          "np_error_pct_mac": -13.43575504285431,
+          "tail_area_over_wing_area": 0.5823156821899833
+        },
+        "gate_failed": [
+          "fragments"
+        ]
+      }
+    },
+    "_summary": {
+      "unet_old": {
+        "good": 0,
+        "read": 6,
+        "of": 6,
+        "mac_error_abs_median": 111.21817969965097,
+        "np_error_abs_median": 15.215830040840324,
+        "gate_accepted": 0
+      },
+      "unet_new": {
+        "good": 0,
+        "read": 6,
+        "of": 6,
+        "mac_error_abs_median": 44.683433306699975,
+        "np_error_abs_median": 18.93708144459024,
+        "gate_accepted": 0
+      },
+      "classical": {
+        "good": 3,
+        "read": 5,
+        "of": 6,
+        "mac_error_abs_median": 13.942113158561353,
+        "np_error_abs_median": 3.5645556307792035
+      }
+    }
+  }
+}

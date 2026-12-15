@@ -137,6 +137,26 @@ def build(out: Path, n: int, n_ood: int, layouts: int, seed: int, workers: int =
     return summary
 
 
+def add_style(out: Path, style: str, seed: int) -> dict:
+    """Render one more image style for every geometry of an existing dataset and add
+    its image and mask to each record. The other styles, the labels and the splits do not change."""
+    recs = [json.loads(line) for line in open(out / "records.jsonl", encoding="utf-8")]
+    done = set()
+    for r in recs:
+        gid = r["geometry_id"]
+        if gid not in done:
+            img, mask = render(UAV.from_dict(r["geometry"]), style, rng=np.random.default_rng(_seed(seed, gid, style)))
+            img.save(out / "img" / f"{gid}_{style}.png")
+            mask.save(out / "img" / f"{gid}_{style}_mask.png")
+            done.add(gid)
+        r["images"][style] = f"img/{gid}_{style}.png"
+        r["masks"][style] = f"img/{gid}_{style}_mask.png"
+    with open(out / "records.jsonl", "w", encoding="utf-8") as f:
+        for r in recs:
+            f.write(json.dumps(r) + "\n")
+    return {"style": style, "geometries": len(done), "records": len(recs)}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="data/iha_v0")
@@ -145,7 +165,11 @@ def main():
     ap.add_argument("--layouts", type=int, default=2)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--add-style", default=None, help="only render this style for an existing dataset in --out")
     a = ap.parse_args()
+    if a.add_style:
+        print(json.dumps(add_style(Path(a.out), a.add_style, a.seed), indent=2))
+        return
     print(json.dumps(build(Path(a.out), a.n, a.n_ood, a.layouts, a.seed, a.workers), indent=2))
 
 

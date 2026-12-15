@@ -1,10 +1,15 @@
 """Conflict detection: does the text contradict the image?
 
-Rule (no learning): a component placed outside the fuselage seen in the image (x > 1.02 L or x < -0.02 L,
-with L read from the image and scaled by the text's wingspan) is a conflict. Evaluated on the conflict variants
-(battery outside the fuselage, or a wrong wingspan in the text) and on the same number of clean records.
+Rules (no learning):
+  outside      : a component placed outside the fuselage seen in the image (x > 1.02 L or x < -0.02 L, with L read
+                 from the image and scaled by the text's wingspan)
+  wing loading : total mass from the text / wing area (read from the image, scaled by the text's wingspan) outside
+                 the 0.5-99.5 % range of the TRAINING aircraft (a wrong wingspan scales the area by its square).
+                 The range reflects our generator, not every real aircraft: it is a warning, not a refusal.
+Evaluated on the conflict variants (battery outside the fuselage, or a wrong wingspan in the text) and on the same
+number of clean records; perception from the classical method, the U-Net, or the true shape (oracle).
 
-Run: python -m iha.eval_conflict --data data/iha_v1 --split test --out results/conflict_v1
+Run: python -m iha.eval_conflict --data data/iha_v1 --split test --unet results/seg_v3/unet.pt --out results/conflict_v2
 """
 from __future__ import annotations
 
@@ -21,35 +26,76 @@ from iha.geometry import UAV
 from iha.text import parse
 
 
-def detect(rec: dict, data: Path, source: str, style: str) -> bool | None:
+def wing_loading_band(data: Path, lo: float = 0.5, hi: float = 99.5) -> list:
+    """Range of total mass / true wing area (kg/m2) over the training split."""
+    wl = []
+    for r in load(data, "train"):
+        p = parse(r["text"])
+        m = sum(p["struct"].values()) + sum(c[0] for c in p["comps"].values())
+        wl.append(m / UAV.from_dict(r["geometry"]).wing.area())
+    return [float(np.percentile(wl, lo)), float(np.percentile(wl, hi))]
+
+
+def _planform(rec: dict, data: Path, source: str, style: str, unet=None):
+    """(fuselage length, wing area) in metres, scaled by the text's wingspan; None if perception fails."""
     p = parse(rec["text"])
     if source == "oracle":
-        L = UAV.from_dict(rec["geometry"]).fus_len * p["span"] / rec["span"]   # true shape, scale from the text
+        u, k = UAV.from_dict(rec["geometry"]), p["span"] / rec["span"]
+        return u.fus_len * k, u.wing.area() * k * k
+    if source == "unet":
+        from iha.segment import geometry_from_classes, predict_classes
+        g = geometry_from_classes(predict_classes(unet, data / rec["images"][style]))
     else:
         g = extract_geometry(Image.open(data / rec["images"][style]))
-        if g is None:
-            return None
-        L = scale_geometry(g, p["span"])["fus_len"]
-    return any(x > 1.02 * L or x < -0.02 * L for _, x in p["comps"].values())
+    if g is None:
+        return None
+    G = scale_geometry(g, p["span"])
+    return G["fus_len"], G["wing"].area()
 
 
-def run(data: Path, split: str, out: Path, style: str = "sketch") -> dict:
+def detect(rec: dict, data: Path, source: str, style: str, band: list | None = None, unet=None) -> dict | None:
+    """Which rules fire for one record (None if perception fails)."""
+    pf = _planform(rec, data, source, style, unet)
+    if pf is None:
+        return None
+    L, S = pf
+    p = parse(rec["text"])
+    out = {"outside": any(x > 1.02 * L or x < -0.02 * L for _, x in p["comps"].values())}
+    if band is not None:
+        m = sum(p["struct"].values()) + sum(c[0] for c in p["comps"].values())
+        out["wing_loading"] = not (band[0] <= m / S <= band[1])
+    return out
+
+
+def run(data: Path, split: str, out: Path, style: str = "sketch", unet_path: Path | None = None) -> dict:
     conf, clean = load(data, split, conflicts=True), load(data, split)
     clean = [r for r in clean if r["id"].endswith("_l0")][: len(conf)]
-    res = {"split": split, "style": style, "n_conflict": len(conf), "n_clean": len(clean), "sources": {}}
-    for source in ("classical", "oracle"):
+    band = wing_loading_band(data)
+    unet = None
+    sources = ["classical", "oracle"]
+    if unet_path is not None:
+        from iha.segment import load_unet
+        unet, sources = load_unet(unet_path), ["classical", "unet", "oracle"]
+    res = {"split": split, "style": style, "n_conflict": len(conf), "n_clean": len(clean),
+           "wing_loading_band_kg_m2": band, "sources": {}}
+    for source in sources:
         d = {}
+        rows = {"clean": [detect(r, data, source, style, band, unet) for r in clean]}
         for kind in ("battery_outside", "span_mismatch"):
-            v = [detect(r, data, source, style) for r in conf if r["conflict"] == kind]
-            v = [x for x in v if x is not None]
-            d[f"recall_{kind}"] = float(np.mean(v)) if v else None
-            d[f"n_{kind}"] = len(v)
-        f = [detect(r, data, source, style) for r in clean]
-        f = [x for x in f if x is not None]
-        d["false_alarm_rate"] = float(np.mean(f)) if f else None
+            rows[kind] = [detect(r, data, source, style, band, unet) for r in conf if r["conflict"] == kind]
+        for rule in ("outside", "wing_loading", "either"):
+            fire = lambda v: (v["outside"] or v["wing_loading"]) if rule == "either" else v[rule]
+            for kind, vs in rows.items():
+                v = [fire(x) for x in vs if x is not None]
+                key = "false_alarm_rate" if kind == "clean" else f"recall_{kind}"
+                d.setdefault(rule, {})[key] = float(np.mean(v)) if v else None
+                d[rule][f"n_{kind}"] = len(v)
         res["sources"][source] = d
     out.mkdir(parents=True, exist_ok=True)
     (out / f"conflict_{split}_{style}.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+    (out / "wing_loading_band.json").write_text(json.dumps(
+        {"wing_loading_band_kg_m2": band, "from": "0.5-99.5 percentiles of the training split"}) + "\n",
+        encoding="utf-8")
     return res
 
 
@@ -58,6 +104,7 @@ if __name__ == "__main__":
     ap.add_argument("--data", default="data/iha_v1")
     ap.add_argument("--split", default="test")
     ap.add_argument("--style", default="sketch")
-    ap.add_argument("--out", default="results/conflict_v1")
+    ap.add_argument("--out", default="results/conflict_v2")
+    ap.add_argument("--unet", default=None)
     a = ap.parse_args()
-    print(json.dumps(run(Path(a.data), a.split, Path(a.out), a.style), indent=2))
+    print(json.dumps(run(Path(a.data), a.split, Path(a.out), a.style, Path(a.unet) if a.unet else None), indent=2))

@@ -82,17 +82,17 @@ def load_thresholds(path: Path) -> dict:
     return json.loads(Path(path).read_text(encoding="utf-8"))["thresholds"]
 
 
-def calibrate(data: Path, unet_path: Path, out: Path, split: str = "val") -> dict:
+def calibrate(data: Path, unet_path: Path, out: Path, split: str = "val", styles=("sketch", "drawing")) -> dict:
     from iha.baselines import load
     from iha.segment import load_unet, predict_classes
     unet = load_unet(unet_path)
-    paths = sorted({r["images"][s] for r in load(data, split) for s in ("sketch", "drawing")})
+    paths = sorted({r["images"][s] for r in load(data, split) for s in styles})
     rows = []
     for rel in paths:
         s = scores(data / rel, predict_classes(unet, data / rel))
         rows.append({"image": rel, **s})
     thr = {k: max(float(np.percentile([r[k] for r in rows], PERCENTILE)), FLOORS.get(k, 0.0)) for k in SCORES}
-    res = {"calibration": f"{PERCENTILE}th percentile of each score on clean {split} drawings (both styles), "
+    res = {"calibration": f"{PERCENTILE}th percentile of each score on clean {split} drawings ({', '.join(styles)}), "
                           f"with floors {FLOORS}",
            "n_images": len(rows), "unet": str(unet_path), "thresholds": thr,
            "clean_score_quantiles": {k: {q: float(np.percentile([r[k] for r in rows], q)) for q in (50, 90, 99, 100)}
@@ -108,8 +108,9 @@ def main():
     ap.add_argument("--data", default="data/iha_v1")
     ap.add_argument("--unet", default="results/seg_v3/unet.pt")
     ap.add_argument("--out", default="results/gate_v1")
+    ap.add_argument("--styles", default="sketch,drawing", help="clean styles to calibrate on")
     a = ap.parse_args()
-    print(json.dumps(calibrate(Path(a.data), Path(a.unet), Path(a.out)), indent=2))
+    print(json.dumps(calibrate(Path(a.data), Path(a.unet), Path(a.out), styles=tuple(a.styles.split(","))), indent=2))
 
 
 if __name__ == "__main__":

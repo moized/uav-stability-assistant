@@ -101,6 +101,22 @@ def recompute_ci(json_path: Path, csv_path: Path, seed: int = 0) -> dict:
     return res
 
 
+# Target ranges stated in the design reports we use (report Section 3): the widest is our band.
+BANDS = {"5-25 %": (0.05, 0.25), "5-20 %": (0.05, 0.20), "5-15 %": (0.05, 0.15)}
+
+
+def band_shares(csv_path: Path) -> dict:
+    """Share of the answered aircraft whose true margin lies in each stated target range, before and after
+    following the battery advice (from the saved per-aircraft results; the advice itself still targets 10 %)."""
+    import csv
+    rows = [r for r in csv.DictReader(open(csv_path, encoding="utf-8")) if r["ok"] == "True"]
+    after = np.array([float(r["sm_true_after"]) for r in rows])
+    before = np.array([float(r["sm_true_before"]) for r in rows])
+    inside = lambda v, lo, hi: float(np.mean((v >= lo) & (v <= hi)))
+    return {"source": str(csv_path), "n": len(rows),
+            "bands": {k: {"after": inside(after, *b), "before": inside(before, *b)} for k, b in BANDS.items()}}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="data/iha_v1")
@@ -110,7 +126,14 @@ def main():
     ap.add_argument("--solver", default="vlm", choices=("vlm", "analytic"))
     ap.add_argument("--out", default="results/system_v1")
     ap.add_argument("--recompute-ci", action="store_true", help="only recompute the interval of a saved run in --out")
+    ap.add_argument("--band-shares", action="store_true", help="only the shares inside each stated target range")
     a = ap.parse_args()
+    if a.band_shares:
+        stem = Path(a.out) / f"system_{a.split}_{a.style}_{'unet' if a.unet else 'classical'}_{a.solver}"
+        r = band_shares(stem.with_suffix(".csv"))
+        (Path(a.out) / "band_shares.json").write_text(json.dumps(r, indent=1))
+        print(json.dumps(r, indent=1))
+        return
     if a.recompute_ci:
         stem = Path(a.out) / f"system_{a.split}_{a.style}_{'unet' if a.unet else 'classical'}_{a.solver}"
         print(json.dumps(recompute_ci(stem.with_suffix(".json"), stem.with_suffix(".csv")), indent=2))

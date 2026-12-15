@@ -15,11 +15,17 @@ import torch
 from torch import nn
 
 CLIP_NAME, CLIP_WEIGHTS = "ViT-B-32", "openai"
+# OpenAI's weights were trained with QuickGELU, but open_clip's "ViT-B-32" config uses GELU unless told otherwise.
+# Results saved up to 15 December 2026 used GELU by mistake (the warning was missed); fixed on 15 December. On the
+# sketch drawings the two embeddings have a median cosine similarity of 0.965, and the frozen end-to-end model
+# (seed 0) moves from 7.98 to 8.03 % MAC on the test split and from 12.49 to 11.99 out of distribution.
+QUICK_GELU = True
 
 
 def clip_model():
     import open_clip
-    model, _, prep = open_clip.create_model_and_transforms(CLIP_NAME, pretrained=CLIP_WEIGHTS)
+    model, _, prep = open_clip.create_model_and_transforms(CLIP_NAME, pretrained=CLIP_WEIGHTS,
+                                                           force_quick_gelu=QUICK_GELU)
     model.eval()
     return model, prep
 
@@ -32,7 +38,7 @@ def embed(data: Path, records: list, style: str, cache_dir: Path | None = None, 
     data = Path(data)
     cache_dir = Path(cache_dir) if cache_dir is not None else data / "cache"
     cache_dir.mkdir(parents=True, exist_ok=True)
-    f = cache_dir / "clip_vitb32.npz"
+    f = cache_dir / ("clip_vitb32_quickgelu.npz" if QUICK_GELU else "clip_vitb32.npz")
     store = {}
     if f.exists():
         z = np.load(f, allow_pickle=False)
@@ -111,7 +117,7 @@ class EndToEnd:
         return {"model": "MLP (2 hidden layers, GELU)", "grid": self.grid, "chosen": self.best.cfg,
                 "epochs_max": self.epochs, "patience": self.patience, "lr": self.lr, "batch": self.batch,
                 "use_image": self.use_image, "use_text": self.use_text,
-                "image_encoder": f"{CLIP_NAME}/{CLIP_WEIGHTS} (frozen)", "seed": self.seed}
+                "image_encoder": f"{CLIP_NAME}/{CLIP_WEIGHTS} (frozen, quick_gelu={QUICK_GELU})", "seed": self.seed}
 
     def _train(self, c: _Candidate, Xt, yt, Xv, yv):
         torch.manual_seed(self.seed)

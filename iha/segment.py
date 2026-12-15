@@ -160,14 +160,14 @@ def geometry_from_classes(cls: np.ndarray) -> dict | None:
 
 
 def train(data: Path, out: Path, epochs: int, seed: int, batch: int = 16, lr: float = 2e-3, size: int = 128,
-          base: int = 16) -> dict:
+          base: int = 16, styles=("drawing", "sketch")) -> dict:
     set_size(size)
     torch.manual_seed(seed)
     np.random.seed(seed)
     torch.set_num_threads(4)
     out.mkdir(parents=True, exist_ok=True)
-    Xtr, Ytr = tensors(data, geometry_records(data, "train"))
-    Xva, Yva = tensors(data, geometry_records(data, "val"))
+    Xtr, Ytr = tensors(data, geometry_records(data, "train"), styles)
+    Xva, Yva = tensors(data, geometry_records(data, "val"), styles)
     model = UNet(base=base)
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=lr, total_steps=epochs * ((len(Xtr) + batch - 1) // batch))
@@ -196,7 +196,8 @@ def train(data: Path, out: Path, epochs: int, seed: int, batch: int = 16, lr: fl
         torch.save(model.state_dict(), out / "unet.pt")   # saved every epoch, so a cut-off run keeps its weights
         (out / "unet.json").write_text(json.dumps({"size": SIZE, "base": base, "epochs_done": ep + 1}) + "\n",
                                        encoding="utf-8")
-    res = {"seed": seed, "epochs": epochs, "batch": batch, "lr": lr, "size": SIZE, "base": base, "n_train_images": len(Xtr),
+    res = {"seed": seed, "epochs": epochs, "batch": batch, "lr": lr, "size": SIZE, "base": base, "styles": list(styles),
+           "n_train_images": len(Xtr),
            "n_val_images": len(Xva), "params": sum(p.numel() for p in model.parameters()), "log": log,
            "val_miou": m}
     (out / "train_log.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
@@ -211,8 +212,9 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--size", type=int, default=128)
     ap.add_argument("--base", type=int, default=16)
+    ap.add_argument("--styles", default="drawing,sketch", help="image styles to train on")
     a = ap.parse_args()
-    train(Path(a.data), Path(a.out), a.epochs, a.seed, size=a.size, base=a.base)
+    train(Path(a.data), Path(a.out), a.epochs, a.seed, size=a.size, base=a.base, styles=tuple(a.styles.split(",")))
 
 
 if __name__ == "__main__":

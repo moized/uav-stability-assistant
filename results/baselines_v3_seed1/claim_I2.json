@@ -1,0 +1,46 @@
+{
+  "claim": "I2: on the OOD split the hybrid path's median static-margin error is at least 30 % lower than the end-to-end model's",
+  "threshold": 0.3,
+  "paired_bootstrap_resamples": 5000,
+  "bootstrap": "paired, clustered by geometry_id",
+  "seed": 0,
+  "holds": true,
+  "results": {
+    "test:hybrid_unet_vlm": {
+      "reduction": 0.6682256795010428,
+      "ci95": [
+        0.5969045153056781,
+        0.7234878522727356
+      ],
+      "median_hybrid": 2.761592307847688,
+      "median_end2end": 8.32370722271246
+    },
+    "test:hybrid_unet": {
+      "reduction": 0.6664922052798554,
+      "ci95": [
+        0.5950211880251337,
+        0.7137257933657442
+      ],
+      "median_hybrid": 2.776021239742972,
+      "median_end2end": 8.32370722271246
+    },
+    "ood:hybrid_unet_vlm": {
+      "reduction": 0.6425668394213347,
+      "ci95": [
+        0.5784320011286971,
+        0.6918656534309355
+      ],
+      "median_hybrid": 5.305856205995882,
+      "median_end2end": 14.84433116783564
+    },
+    "ood:hybrid_unet": {
+      "reduction": 0.6987972454423297,
+      "ci95": [
+        0.6505600115203052,
+        0.7420375189817413
+      ],
+      "median_hybrid": 4.471153437318375,
+      "median_end2end": 14.84433116783564
+    }
+  }
+}

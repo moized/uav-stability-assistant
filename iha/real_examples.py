@@ -531,6 +531,64 @@ def cg_stage(specs=CG_SPECS) -> dict:
     return res
 
 
+# --- Perception on real drawings after domain randomisation. The three drawings below were cut from
+# their reports (same steps as the six earlier ones) before the retrained U-Net was evaluated, and none of them was
+# looked at while the technical style was designed; their geometry was extracted earlier for the physics and CG
+# stages. The six earlier drawings (Section 6 of the report) are a secondary set: they were seen during the design.
+# PDF file names are local names for the downloaded reports, which are not redistributed.
+HELDOUT_DRAWINGS = {
+    "XE-23": {"spec": "CORNELL_XE23", "pdf": "cornell_2022_23.pdf", "page": 44, "crop": (0.035, 0.42, 0.49, 0.935),
+              "source": "Cornell DBF 2022-23 report p. 44"},
+    "AirHERCULES": {"spec": "FAMU_FSU_2011", "pdf": "famu_fsu_2010_11.pdf", "page": 46,
+                    "crop": (0.03, 0.225, 0.57, 0.465), "source": "FAMU-FSU DBF 2010-11 report p. 46"},
+    "Cornell 2021-22": {"spec": "CORNELL_2122", "pdf": "cornell_2021_22.pdf", "page": 40,
+                        "crop": (0.03, 0.09, 0.485, 0.56), "source": "Cornell DBF 2021-22 report p. 40"},
+}
+EARLIER_DRAWINGS = {"UCSD Prototype 1": ("UCSD_2017", "ucsd2017.png"), "Tritonado": ("TRITONADO", "tritonado.png"),
+                    "TLAR": ("TLAR", "tlar.png"), "Duck Force One": ("DUCK_FORCE_ONE", "duck.png"),
+                    "Ursa Major": ("URSA_MAJOR", "ursa.png"), "VIPER": ("VIPER", "viper.png")}
+GOOD_MAC = 15.0       # a reading counts as right when the MAC is within 15 % (the prediction question's criterion)
+
+
+def perception_dr(pdf_dir: Path, drawings_dir: Path, earlier_dir: Path, unets: dict, gates: dict) -> dict:
+    """Old and retrained U-Net (each with its own gate) and the classical reader on the held-out and earlier
+    drawings: MAC and NP errors against each drawing's published geometry."""
+    import hashlib
+
+    import numpy as np
+
+    from iha.gate import load_thresholds
+    from iha.segment import load_unet
+    models = {k: (load_unet(Path(p)), load_thresholds(Path(gates[k]))) for k, p in unets.items()}
+    out = {"_about": {"unets": {k: str(v) for k, v in unets.items()}, "gates": {k: str(v) for k, v in gates.items()},
+                      "good_reading": f"|MAC error| < {GOOD_MAC} %"}, "heldout": {}, "earlier": {}}
+    sets = {"heldout": [(k, v["spec"], drawings_dir / f"{k.lower().replace(' ', '_')}.png", v) for k, v in
+                        HELDOUT_DRAWINGS.items()],
+            "earlier": [(k, spec, earlier_dir / f, None) for k, (spec, f) in EARLIER_DRAWINGS.items()]}
+    for name, items in sets.items():
+        for key, spec_name, img, v in items:
+            if v is not None and not img.exists():
+                prepare_top_view(pdf_dir / v["pdf"], v["page"], v["crop"], img, rotate=180.0, dpi=200)
+            d = globals()[spec_name]
+            rec = {"image_sha256": hashlib.sha256(img.read_bytes()).hexdigest(), "source": v["source"] if v else None}
+            for k, (unet, gate) in models.items():
+                r = perception_check(img, d, unet, gate)
+                rec[k] = {"unet": r["read"]["unet"], "gate_failed": r.get("gate", {}).get("failed")}
+                rec["classical"], rec["truth"] = r["read"]["classical"], r["truth"]
+            out[name][key] = rec
+        summ = {}
+        for k in list(models) + ["classical"]:
+            reads = [(r[k]["unet"] if k in models else r["classical"]) for r in out[name].values()]
+            ok = [x for x in reads if x is not None]
+            summ[k] = {"good": sum(abs(x["mac_error_pct"]) < GOOD_MAC for x in ok), "read": len(ok), "of": len(reads),
+                       "mac_error_abs_median": float(np.median([abs(x["mac_error_pct"]) for x in ok])) if ok else None,
+                       "np_error_abs_median": float(np.median([abs(x["np_error_pct_mac"]) for x in ok])) if ok else None}
+            if k in models:
+                summ[k]["gate_accepted"] = sum(not r[k]["gate_failed"] for r in out[name].values())
+        out[name]["_summary"] = summ
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="results/real_v1")
@@ -538,9 +596,21 @@ def main():
     ap.add_argument("--unet", default=None)
     ap.add_argument("--stage-a", action="store_true", help="only the physics stage on the newer aircraft")
     ap.add_argument("--stage-b", action="store_true", help="only the centre-of-gravity stage on the newer aircraft")
+    ap.add_argument("--stage-c-dr", nargs=3, metavar=("PDF_DIR", "DRAWINGS_DIR", "EARLIER_DIR"),
+                    help="only perception on real drawings with the old and the retrained U-Net")
+    ap.add_argument("--unet-new", default=None)
+    ap.add_argument("--gate-old", default="results/gate_v1/thresholds.json")
+    ap.add_argument("--gate-new", default=None)
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    if a.stage_c_dr:
+        pdf_dir, drawings_dir, earlier_dir = (Path(x) for x in a.stage_c_dr)
+        r = perception_dr(pdf_dir, drawings_dir, earlier_dir, {"unet_old": a.unet, "unet_new": a.unet_new},
+                          {"unet_old": a.gate_old, "unet_new": a.gate_new})
+        (out / "perception_dr.json").write_text(json.dumps(r, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps({s: r[s]["_summary"] for s in ("heldout", "earlier")}, indent=1))
+        return
     if a.stage_b:
         r = cg_stage()
         (out / "cg_stage.json").write_text(json.dumps(r, indent=2) + "\n", encoding="utf-8")
