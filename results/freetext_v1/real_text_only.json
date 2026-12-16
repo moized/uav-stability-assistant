@@ -1,0 +1,68 @@
+{
+  "VIPER M2": {
+    "text": "Wingspan 72.00 in. Wing: root chord 17.00 in, tip chord 11.90 in, leading edge 18.90 in from the nose. Horizontal tail: span 24.00 in, root chord 10.00 in, tip chord 10.00 in, leading edge 59.20 in from the nose, 2.82 in above the wing. Fuselage length 69.20 in. Structure: wing 1869 g at 66 cm from the nose, horizontal tail 136 g at 160 cm from the nose, fin 163 g at 156 cm from the nose, fuselage 1052 g at 56 cm from the nose. Equipment: motor 871 g at 5 cm from the nose; flight controller and receiver 844 g at 18 cm from the nose; battery 708 g at 33 cm from the nose; main landing gear 254 g at 67 cm from the nose; nose landing gear 64 g at 13 cm from the nose; tail boom 200 g at 118 cm from the nose; internal fuel tank 6804 g at 60 cm from the nose; external fuel tanks 4536 g at 68 cm from the nose; X-1 vehicle 73 g at 67 cm from the nose.",
+    "ours_sm_pct": 18.45781190126188,
+    "team_sm_pct": [
+      17.8,
+      18.4
+    ],
+    "difference_pct_points": 0.05781190126188207,
+    "cg_source": "parts list",
+    "message": "Static margin 18 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 56 and 64 cm from the nose. For a 10 % margin, move the battery 78 cm aft (to 111 cm from the nose; inside the fuselage). Check the input: the wing loading 26.2 kg/m2 (total mass / wing area from the drawing and the wingspan) is outside the training range 2.5-13.5; check the wingspan."
+  },
+  "Duck Force One M1": {
+    "text": "Wingspan 46.51 in. Wing: root chord 12.09 in, tip chord 12.09 in, leading edge 9.74 in from the nose. Horizontal tail: span 17.17 in, root chord 5.75 in, tip chord 5.75 in, leading edge 43.01 in from the nose, 0.50 in above the wing. Fuselage length 48.79 in. Structure: wing 735 g at 36 cm from the nose, horizontal tail 91 g at 108 cm from the nose, fin 50 g at 108 cm from the nose, fuselage 386 g at 37 cm from the nose. Equipment: motor and propeller 390 g at 3 cm from the nose; nose cone 154 g at 9 cm from the nose; front gear 104 g at 14 cm from the nose; battery 689 g at 19 cm from the nose; receiver 23 g at 24 cm from the nose; servo battery 45 g at 24 cm from the nose; gyroscope 23 g at 24 cm from the nose; main gear 127 g at 37 cm from the nose; tail boom 163 g at 66 cm from the nose.",
+    "ours_sm_pct": 22.55576973937615,
+    "team_sm_pct": [
+      21.8,
+      21.8
+    ],
+    "difference_pct_points": 0.7557697393761487,
+    "cg_source": "parts list",
+    "message": "Static margin 23 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 30 and 36 cm from the nose. For a 10 % margin, move the battery 17 cm aft (to 36 cm from the nose; inside the fuselage)."
+  },
+  "Duck Force One M2": {
+    "text": "Wingspan 46.51 in. Wing: root chord 12.09 in, tip chord 12.09 in, leading edge 9.74 in from the nose. Horizontal tail: span 17.17 in, root chord 5.75 in, tip chord 5.75 in, leading edge 43.01 in from the nose, 0.50 in above the wing. Fuselage length 48.79 in. Structure: wing 735 g at 36 cm from the nose, horizontal tail 91 g at 108 cm from the nose, fin 50 g at 108 cm from the nose, fuselage 386 g at 37 cm from the nose. Equipment: motor and propeller 390 g at 3 cm from the nose; nose cone 154 g at 9 cm from the nose; front gear 104 g at 14 cm from the nose; battery 689 g at 16 cm from the nose; receiver 23 g at 24 cm from the nose; servo battery 45 g at 24 cm from the nose; gyroscope 23 g at 24 cm from the nose; main gear 127 g at 37 cm from the nose; tail boom 163 g at 66 cm from the nose; passenger 118 g at 44 cm from the nose; cargo 191 g at 33 cm from the nose.",
+    "ours_sm_pct": 22.534235542971857,
+    "team_sm_pct": [
+      20.0,
+      20.0
+    ],
+    "difference_pct_points": 2.5342355429718566,
+    "cg_source": "parts list",
+    "message": "Static margin 23 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 30 and 36 cm from the nose. For a 10 % margin, move the battery 18 cm aft (to 34 cm from the nose; inside the fuselage)."
+  },
+  "Cornell XE-23": {
+    "text": "Wingspan 63.50 in. Wing: root chord 9.78 in, tip chord 9.78 in, leading edge 13.00 in from the nose. Horizontal tail: span 17.78 in, root chord 6.39 in, tip chord 6.39 in, leading edge 53.85 in from the nose, 2.00 in above the wing. Fuselage length 60.49 in. Centre of gravity 16.57 in from the nose.",
+    "ours_sm_pct": 19.165781558704982,
+    "team_sm_pct": [
+      15.6,
+      16.4
+    ],
+    "difference_pct_points": 2.765781558704983,
+    "cg_source": "stated in the text",
+    "message": "Static margin 19 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 41 and 46 cm from the nose. Note: the centre of gravity stated in the text was used."
+  },
+  "Ursa Major": {
+    "text": "Wingspan 58.00 in. Wing: root chord 14.68 in, tip chord 11.77 in, leading edge 9.80 in from the nose, sweep 0.00 degrees. Horizontal tail: span 21.56 in, root chord 8.70 in, tip chord 8.70 in, leading edge 44.35 in from the nose, 10.00 in above the wing. Fuselage length 53.16 in. Centre of gravity 15.31 in from the nose.",
+    "ours_sm_pct": 7.790645930000382,
+    "team_sm_pct": [
+      15.0,
+      15.0
+    ],
+    "difference_pct_points": -7.209354069999618,
+    "cg_source": "stated in the text",
+    "message": "Static margin 8 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 33 and 40 cm from the nose. Note: the centre of gravity stated in the text was used."
+  },
+  "FAMU-FSU AirHERCULES": {
+    "text": "Wingspan 48.00 in. Wing: root chord 6.96 in, tip chord 6.96 in, leading edge 4.00 in from the nose. Horizontal tail: span 14.29 in, root chord 4.53 in, tip chord 4.53 in, leading edge 27.13 in from the nose, 0.50 in above the wing. Fuselage length 23.83 in. Centre of gravity 6.30 in from the nose.",
+    "ours_sm_pct": 18.249361418580932,
+    "team_sm_pct": [
+      18.0,
+      18.0
+    ],
+    "difference_pct_points": 0.24936141858093208,
+    "cg_source": "stated in the text",
+    "message": "Static margin 18 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 15 and 18 cm from the nose. Note: the centre of gravity stated in the text was used."
+  }
+}

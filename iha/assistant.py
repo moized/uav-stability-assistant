@@ -7,7 +7,13 @@ Perception: the U-Net (if given) or the classical silhouette method. With the U-
 (iha.gate, a project decision) makes the assistant abstain when the drawing cannot be read reliably (noise, scattered
 parts, asymmetric planform). Physics: VLM (default) or the analytic formula. The tail height is not visible from above; the VLM uses the median of the training geometries.
 
+Inputs: drawing and text; drawing only (the balance range, as a
+share of the mean chord and of the fuselage length); text only, when it gives the planform (iha.freetext). The text may
+be the generated template or ordinary English or Turkish sentences.
+
 Run: python -m iha.assistant --image drawing.png --text "Wingspan 180 cm. Structure: ..." [--unet unet.pt]
+     python -m iha.assistant --image drawing.png --unet unet.pt                  (drawing only)
+     python -m iha.assistant --text "Wingspan 183 cm. Wing: root chord 43 cm, ..."  (text only)
 """
 from __future__ import annotations
 
@@ -22,6 +28,7 @@ from iha.baselines import _cg, perceived_positions, uav_from_perceived
 from iha.classical import analytic_neutral_point, extract_geometry, scale_geometry
 from iha.dataset import SM_BAND, TARGET_SM
 from iha.physics import BATTERY_X_LIMITS, neutral_point
+from iha.freetext import PLANFORM_EXAMPLE, parse_free, planform_missing, planform_trapezoids
 from iha.text import parse
 
 Z_RATIO = 0.157   # median tail height / tail arm of the v1 training geometries (iha.baselines.tail_height_ratio)
@@ -36,47 +43,110 @@ def _wing_loading_band() -> list | None:
         return None
 
 
-def assess(image: Path, text: str, unet=None, solver: str = "vlm", z_ratio: float = Z_RATIO,
+ASK_PLANFORM = ("Or write the planform in the text instead of sending a drawing, for example: " + PLANFORM_EXAMPLE)
+
+
+def _read_text(text: str | None) -> dict | None:
+    """The generated template keeps its exact parser; any other text goes to the free-text parser."""
+    if text is None or not text.strip():
+        return None
+    if "Structure:" in text and "Equipment:" in text:
+        p = parse(text)
+        extra = parse_free(text)
+        p["planform"], p["cg_x"] = extra["planform"], extra["cg_x"]
+        if p["span"] is None and extra["span"] is not None:     # e.g. "Wingspan 72 in." before the template
+            p["span"] = extra["span"]
+            p["missing"] = [m for m in p["missing"] if m != "the wingspan"]
+        return p
+    return parse_free(text)
+
+
+def _uav(G: dict, z_ratio: float):
+    u = uav_from_perceived(G, z_ratio)
+    if G.get("tail_height_given"):            # the text gave the tail height: keep it instead of the assumed one
+        from dataclasses import replace
+        u = replace(u, htail=replace(u.htail, z=G["htail"].z))
+    return u
+
+
+def assess(image: Path | None, text: str | None, unet=None, solver: str = "vlm", z_ratio: float = Z_RATIO,
            gate: dict | None = None) -> dict:
-    """gate: thresholds from iha.gate (None: no reading-quality check)."""
+    """Image and text, image only, or text only.
+
+    The planform comes from the text when the text gives it, else from the drawing (U-Net with the reading-quality
+    gate, or the classical method). With a planform but without the wingspan or the parts list, the answer is partial:
+    where the centre of gravity should be (the balance range), and what is missing for the full check.
+    gate: thresholds from iha.gate (None: no reading-quality check)."""
     t0 = time.perf_counter()
-    parsed = parse(text)
-    if parsed["missing"]:
-        return {"ok": False, "missing": parsed["missing"],
-                "message": "Cannot assess the stability: the text does not give " + ", ".join(parsed["missing"]) + "."}
-    if unet is not None:
-        from iha.segment import geometry_from_classes, predict_classes
-        cls = predict_classes(unet, Path(image))
-        if gate is not None:
-            from iha.gate import check, message, scores
-            s = scores(Path(image), cls)
-            failed = check(s, gate)
-            if failed:
-                return {"ok": False, "abstained": True, "gate_scores": s, "gate_failed": failed,
-                        "message": message(failed), "seconds": time.perf_counter() - t0}
-        g = geometry_from_classes(cls)
+    parsed = _read_text(text)
+    span = parsed["span"] if parsed else None
+    notes = []
+    pf = parsed.get("planform") if parsed else None
+    if pf is not None and not planform_missing(pf, span):
+        G, source = planform_trapezoids(pf, span), "text"
+        if image is not None:
+            notes.append("the planform written in the text was used, not the drawing")
+    elif image is None:
+        need = planform_missing(pf, span)
+        return {"ok": False, "missing": need, "seconds": time.perf_counter() - t0,
+                "message": "Cannot assess the stability without a drawing: send a top view (nose up), or write the "
+                           "planform in the text (missing: " + ", ".join(need) + "). For example: " + PLANFORM_EXAMPLE}
     else:
-        g = extract_geometry(Image.open(image))
-    if g is None:
-        return {"ok": False, "message": "Could not read the wing and tail from the drawing."}
-    G = scale_geometry(g, parsed["span"])
+        if unet is not None:
+            from iha.segment import geometry_from_classes, predict_classes
+            cls = predict_classes(unet, Path(image))
+            if gate is not None:
+                from iha.gate import check, message, scores
+                s = scores(Path(image), cls)
+                failed = check(s, gate)
+                if failed:
+                    return {"ok": False, "abstained": True, "gate_scores": s, "gate_failed": failed,
+                            "message": message(failed) + " " + ASK_PLANFORM, "seconds": time.perf_counter() - t0}
+            g = geometry_from_classes(cls)
+        else:
+            g = extract_geometry(Image.open(image))
+        if g is None:
+            return {"ok": False, "message": "Could not read the wing and tail from the drawing. " + ASK_PLANFORM}
+        G, source = scale_geometry(g, span if span else 1.0), "drawing"
+    scaled = span is not None
     wing, L = G["wing"], G["fus_len"]
     if solver == "vlm":
-        x_np = neutral_point(uav_from_perceived(G, z_ratio))
+        x_np = neutral_point(_uav(G, z_ratio))
     else:
         x_np = analytic_neutral_point(wing, G["htail"])
+    mac = wing.mac()
+    np_frac = (x_np - wing.x_le_mac()) / mac
+    balance = {"np_pct_mac": 100 * np_frac, "forward_pct_mac": 100 * (np_frac - SM_BAND[1]),
+               "aft_pct_mac": 100 * (np_frac - SM_BAND[0]), "ideal_pct_mac": 100 * (np_frac - TARGET_SM)}
+    lim = {"forward": x_np - SM_BAND[1] * mac, "aft": x_np - SM_BAND[0] * mac, "ideal": x_np - TARGET_SM * mac}
+    if scaled:
+        balance.update({f"{k}_m": v for k, v in lim.items()})
+    else:
+        balance.update({f"{k}_frac_length": v / L for k, v in lim.items()})
+    missing = [] if scaled else ["the wingspan"]
+    if parsed is None:
+        missing.append("the parts list (each part's mass and distance from the nose)")
+    elif parsed.get("cg_x") is None:
+        missing += [m for m in parsed["missing"] if m != "the wingspan"]
+    if missing:
+        return {"ok": False, "partial": True, "geometry_source": source, "missing": missing, "balance": balance,
+                "message": balance_summary(balance, missing, scaled, source, no_text=parsed is None),
+                "seconds": time.perf_counter() - t0}
     st, comps = parsed["struct"], parsed["comps"]
     m_tot = sum(st.values()) + sum(c[0] for c in comps.values())
-    x_cg = _cg(parsed, perceived_positions(G))
-    mac = wing.mac()
+    if parsed.get("cg_x") is not None:
+        x_cg = parsed["cg_x"]
+        notes.append("the centre of gravity stated in the text was used")
+    else:
+        x_cg = _cg(parsed, perceived_positions(G))
     sm = (x_np - x_cg) / mac
     out = {"ok": True, "solver": solver, "perception": "unet" if unet is not None else "classical",
-           "mass_kg": m_tot, "x_cg_m": x_cg, "x_np_m": x_np, "mac_m": mac, "static_margin": sm,
-           "stable": sm > 0, "in_band": SM_BAND[0] <= sm <= SM_BAND[1], "fuselage_length_m": L,
+           "geometry_source": source, "mass_kg": m_tot, "x_cg_m": x_cg, "x_np_m": x_np, "mac_m": mac,
+           "static_margin": sm, "stable": sm > 0, "in_band": SM_BAND[0] <= sm <= SM_BAND[1], "fuselage_length_m": L,
            # where the centre of gravity may sit for a 5-25 % margin, and the ideal point for the 10 % target
-           "cg_range": {"forward_limit_m": x_np - SM_BAND[1] * mac, "aft_limit_m": x_np - SM_BAND[0] * mac,
-                        "ideal_m": x_np - TARGET_SM * mac, "now_m": x_cg}}
-    if "battery" in comps:
+           "cg_range": {"forward_limit_m": lim["forward"], "aft_limit_m": lim["aft"], "ideal_m": lim["ideal"],
+                        "now_m": x_cg}}
+    if "battery" in comps and parsed.get("cg_x") is None:
         m_b, x_b = comps["battery"]
         x_new = (m_tot * (x_np - TARGET_SM * mac) - (m_tot * x_cg - m_b * x_b)) / m_b
         out["battery"] = {"x_now_m": x_b, "x_for_target_m": x_new, "move_m": x_new - x_b,
@@ -84,21 +154,40 @@ def assess(image: Path, text: str, unet=None, solver: str = "vlm", z_ratio: floa
     out["conflicts"] = [f"{k} at {100 * x:.0f} cm from the nose is outside the fuselage read from the drawing "
                         f"({100 * L:.0f} cm)" for k, (_, x) in comps.items() if x > 1.02 * L or x < -0.02 * L]
     band = _wing_loading_band()
-    if band is not None:
+    if band is not None and m_tot > 0:
         wl = m_tot / wing.area()
         if not band[0] <= wl <= band[1]:
             out["conflicts"].append(f"the wing loading {wl:.1f} kg/m2 (total mass / wing area from the drawing and "
                                     f"the wingspan) is outside the training range {band[0]:.1f}-{band[1]:.1f}; "
                                     "check the wingspan")
     # a project decision: on real pod-and-boom aircraft the shape-based fuselage position was 10-46 % MAC off.
-    out["notes"] = []
-    if st.get("fuselage", 0.0) > 0 and "fuselage" not in parsed.get("struct_x", {}):
+    out["notes"] = notes
+    if parsed.get("cg_x") is None and st.get("fuselage", 0.0) > 0 and "fuselage" not in parsed.get("struct_x", {}):
         out["notes"].append(f"the fuselage's centre of mass was taken at 45 % of its length ({100 * 0.45 * L:.0f} cm "
                             "from the nose); for a short pod with a tail boom, write its position, e.g. 'fuselage "
                             "950 g at 43 cm from the nose'")
     out["seconds"] = time.perf_counter() - t0
     out["message"] = summary(out)
     return out
+
+
+def balance_summary(b: dict, missing: list, scaled: bool, source: str, no_text: bool = False) -> str:
+    """The partial answer: where the centre of gravity should be, from the planform alone."""
+    s = ("Cannot check the stability: no text was given (needed: " + ", ".join(missing) + ")." if no_text else
+         "Cannot check the stability: the text does not give " + ", ".join(missing) + ".")
+    s += (f" From the {source}: the neutral point is at {b['np_pct_mac']:.0f} % of the mean chord behind its "
+          f"leading edge.")
+    if scaled:
+        s += (f" Balance the aircraft at {100 * b['ideal_m']:.0f} cm from the nose for a 10 % margin; keep the centre "
+              f"of gravity between {100 * b['forward_m']:.0f} and {100 * b['aft_m']:.0f} cm (5-25 % margin).")
+    else:
+        s += (f" Balance it at {100 * b['ideal_frac_length']:.0f} % of the fuselage length from the nose for a 10 % "
+              f"margin; keep the centre of gravity between {100 * b['forward_frac_length']:.0f} and "
+              f"{100 * b['aft_frac_length']:.0f} % of the length (5-25 % margin). Give the wingspan to get "
+              "centimetres.")
+    if any("mass" in m or "position" in m or "parts list" in m for m in missing):
+        s += " Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    return s
 
 
 def summary(r: dict) -> str:
@@ -117,8 +206,11 @@ def summary(r: dict) -> str:
         d = 100 * b["move_m"]
         where = "forward" if d < 0 else "aft"
         fit = "inside the fuselage" if b["fits_in_fuselage"] else "NOT inside the fuselage: change another mass"
-        s += (f" For a {100 * TARGET_SM:.0f} % margin, move the battery {abs(d):.0f} cm {where} "
-              f"(to {100 * b['x_for_target_m']:.0f} cm from the nose; {fit}).")
+        if abs(d) < 0.5:  # would print as "move the battery 0 cm"
+            s += f" The battery is already where a {100 * TARGET_SM:.0f} % margin needs it."
+        else:
+            s += (f" For a {100 * TARGET_SM:.0f} % margin, move the battery {abs(d):.0f} cm {where} "
+                  f"(to {100 * b['x_for_target_m']:.0f} cm from the nose; {fit}).")
     if r["conflicts"]:
         s += " Check the input: " + "; ".join(r["conflicts"]) + "."
     if r.get("notes"):
@@ -128,20 +220,22 @@ def summary(r: dict) -> str:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--image", required=True)
-    ap.add_argument("--text", required=True)
+    ap.add_argument("--image", default=None)
+    ap.add_argument("--text", default=None)
     ap.add_argument("--unet", default=None)
     ap.add_argument("--solver", default="vlm", choices=("vlm", "analytic"))
     ap.add_argument("--gate", default=str(GATE_FILE), help="gate thresholds (iha.gate); 'none' to switch it off")
     a = ap.parse_args()
+    if not a.image and not a.text:
+        ap.error("give --image, --text or both")
     unet, gate = None, None
-    if a.unet:
+    if a.unet and a.image:
         from iha.segment import load_unet
         unet = load_unet(Path(a.unet))
         if a.gate != "none" and Path(a.gate).exists():
             from iha.gate import load_thresholds
             gate = load_thresholds(Path(a.gate))
-    r = assess(Path(a.image), a.text, unet, a.solver, gate=gate)
+    r = assess(Path(a.image) if a.image else None, a.text, unet, a.solver, gate=gate)
     print(r["message"])
     print(json.dumps(r, indent=2))
 

@@ -555,3 +555,74 @@ def test_clip_finetune_trains_only_the_tail_of_the_image_tower():
     assert len(params) == len(trainable)
     m = FineTunedCLIP(t, n_text=21)
     assert m(torch.randn(3, 4), torch.randn(3, 21)).shape == (3,)
+
+
+def test_demo_text_edits():
+    from iha.demo import drop_wingspan, move_battery
+    t = "Wingspan 288 cm. Structure: wing 942 g. Equipment: battery 470 g at 90 cm from the nose; camera 533 g at 34 cm from the nose."
+    assert "battery 470 g at 57 cm" in move_battery(t, 57) and "camera 533 g at 34 cm" in move_battery(t, 57)
+    assert drop_wingspan(t).startswith("Structure:")
+
+
+def test_demo_scenes(tmp_path):
+    """The five demo scenes on the example aircraft; scene 5 is a documented failure, only run."""
+    from iha.assistant import GATE_FILE
+    from iha.demo import scenes
+    from iha.gate import load_thresholds
+    from iha.segment import load_unet
+    rows = scenes(load_unet(Path("results/seg_v3/unet.pt")), load_thresholds(Path(GATE_FILE)), tmp_path)
+    r = {row["scene"]: row["result"] for row in rows}
+    assert r[1]["ok"] and not r[1]["stable"]              # unstable as given
+    assert r[2]["ok"] and r[2]["in_band"] and abs(r[2]["static_margin"] - 0.10) < 0.01   # advice followed
+    assert "already where" in r[2]["message"]
+    assert not r[3]["ok"] and "wingspan" in r[3]["message"]
+    assert r[4].get("abstained") and "noise" in r[4]["gate_failed"]
+    assert "message" in r[5]
+    assert r[6].get("partial") and "ideal_frac_length" in r[6]["balance"]        # drawing only: balance range
+    assert r[7]["ok"] and r[7]["geometry_source"] == "text" and not r[7]["stable"]   # text only: unstable, as the truth
+    assert abs(r[7]["static_margin"] - (-0.0789)) < 0.03
+
+
+def test_freetext_frozen_cases():
+    """The frozen free-text test set (written before the parser): at least 99 % of the fields read correctly."""
+    from iha.eval_freetext import CASES, score_case
+    from iha.freetext import parse_free
+    cases = json.loads(CASES.read_text(encoding="utf-8"))["cases"]
+    rows = [r for c in cases for r in score_case(parse_free(c["text"]), c["expected"])]
+    assert sum(r["correct"] for r in rows) / len(rows) >= 0.99
+
+
+def test_freetext_turkish_and_units():
+    from iha.freetext import parse_free
+    r = parse_free("Kanat açıklığı 2,4 m. Kanat 1,2 kg, yatay kuyruk 150 gr, dikey kuyruk 60 g, gövde 900 g. "
+                   "Pil 650 gram ve burundan 35 cm'de duruyor; motor 200 g, burundan 50 mm.")
+    assert abs(r["span"] - 2.4) < 1e-9 and abs(r["struct"]["wing"] - 1.2) < 1e-9
+    assert abs(r["comps"]["battery"][0] - 0.65) < 1e-9 and abs(r["comps"]["battery"][1] - 0.35) < 1e-9
+    assert abs(r["comps"]["motor"][1] - 0.05) < 1e-9 and r["missing"] == []
+
+
+def test_text_only_known_aircraft():
+    """VIPER from text only (its published planform and mission-2 parts list): the team reports 17.8-18.4 %."""
+    from iha.real_examples import text_only_stage
+    r = text_only_stage()["VIPER M2"]
+    assert r["ours_sm_pct"] is not None and abs(r["ours_sm_pct"] - 18.1) < 1.5
+
+
+def test_assistant_asks_for_planform_without_drawing():
+    from iha.assistant import assess
+    r = assess(None, "Battery 470 g at 90 cm from the nose.")
+    assert not r["ok"] and "wing root chord" in " ".join(r["missing"]) and "For example" in r["message"]
+
+
+def test_typed_planform_matches_direct_geometry():
+    """The planform typed in the text gives the same neutral point as the same trapezoids built directly."""
+    from iha.baselines import uav_from_perceived
+    from iha.freetext import parse_free, planform_trapezoids
+    from iha.physics import neutral_point
+    p = parse_free("Wingspan 200 cm. Wing: root chord 30 cm, tip chord 20 cm, leading edge 40 cm from the nose. "
+                   "Horizontal tail: span 60 cm, chord 15 cm, leading edge 140 cm from the nose.")
+    G = planform_trapezoids(p["planform"], p["span"])
+    assert abs(G["wing"].mac() - 2 / 3 * 0.30 * (1 + 2 / 3 + 4 / 9) / (1 + 2 / 3)) < 1e-9
+    assert abs(G["wing"].x_le_tip - (0.40 + 0.25 * 0.10)) < 1e-9          # unswept quarter-chord line
+    x_np = neutral_point(uav_from_perceived(G, 0.157))
+    assert G["wing"].x_le_root < x_np < G["htail"].x_le_root

@@ -3,3 +3,4 @@ __pycache__/
 .pytest_cache/
 data/
 *.pt
+examples/demo_out/

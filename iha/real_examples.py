@@ -531,6 +531,59 @@ def cg_stage(specs=CG_SPECS) -> dict:
     return res
 
 
+# --- Text only: the assistant with no drawing, from the planform as
+# the team would type it from its own report (inches) and, where the report has one, its parts list (g, cm, as in the
+# CG stage). Reported static margins: VIPER Table/text as above; Duck Force One XFLR5 Table 4.4.2 p. 23 (21.8 % M1,
+# 20.0 % M2); XE-23 15.6-16.4 % (M1-M3); Ursa Major about 15 %; AirHERCULES 18 % (Tornado), as recorded above.
+TEXT_ONLY_REPORTED_SM = {"VIPER M2": (17.8, 18.4), "Duck Force One M1": (21.8, 21.8), "Duck Force One M2": (20.0, 20.0),
+                         "Cornell XE-23": (15.6, 16.4), "Ursa Major": (15.0, 15.0), "FAMU-FSU AirHERCULES": (18.0, 18.0)}
+
+
+def planform_sentence(d: dict) -> str:
+    """The planform as a team would type it from its report, in inches (iha.freetext reads it)."""
+    import math
+    w, h = d["wing"], d["htail"]
+    c_t = w["root_chord_in"] * w["taper"]
+    s = (f"Wingspan {2 * w['semi_span_in']:.2f} in. Wing: root chord {w['root_chord_in']:.2f} in, tip chord "
+         f"{c_t:.2f} in, leading edge {w['x_le_root_in']:.2f} in from the nose")
+    if "x_le_tip_offset_in" in w:
+        s += f", sweep {math.degrees(math.atan2(w['x_le_tip_offset_in'], w['semi_span_in'])):.2f} degrees"
+    s += (f". Horizontal tail: span {2 * h['semi_span_in']:.2f} in, root chord {h['chord_in']:.2f} in, tip chord "
+          f"{h.get('tip_chord_in', h['chord_in']):.2f} in, leading edge {h['x_le_in']:.2f} in from the nose, "
+          f"{h['z_above_wing_in']:.2f} in above the wing. Fuselage length {d['length_in']:.2f} in.")
+    return s
+
+
+def text_only_stage() -> dict:
+    """Our static margin from text alone against the team's: parts lists for VIPER (mission 2) and Duck Force One
+    (missions 1 and 2); the centre of gravity stated directly for XE-23, Ursa Major and AirHERCULES (there the check
+    reduces to the neutral point)."""
+    from iha.assistant import assess
+    runs = {"VIPER M2": planform_sentence(VIPER) + " " + VIPER_TEXT_M2_STRUCT_X.split(". ", 1)[1]}
+    stage = cg_stage([sp for sp in CG_SPECS if sp["aircraft"] is DUCK_FORCE_ONE])
+    for sp in CG_SPECS:
+        if sp["aircraft"] is not DUCK_FORCE_ONE:
+            continue
+        g = {"lbf": LBF_G, "oz": OZ_G, "g": 1.0}[sp["mass_unit"]]
+        rows = [(k, m, x) for k, lst in sp["structure"].items() for m, x in lst] + list(sp["items"])
+        shift = max(0.0, 1.0 - min(sp["datum_in"] + x for _, _, x in rows))
+        key = f"Duck Force One {sp['mission']}"
+        text_x = stage[key]["text_with_positions"]
+        runs[key] = planform_sentence(_shifted(sp["aircraft"], shift)) + " " + text_x.split(". ", 1)[1]
+    for d in (CORNELL_XE23, URSA_MAJOR, FAMU_FSU_2011):
+        runs[d["name"]] = planform_sentence(d) + f" Centre of gravity {d['reported']['x_cg_m2_in']:.2f} in from the nose."
+    res = {}
+    for name, text in runs.items():
+        a = assess(None, text)
+        lo, hi = TEXT_ONLY_REPORTED_SM[name]
+        sm = 100 * a["static_margin"] if a.get("ok") else None
+        res[name] = {"text": text, "ours_sm_pct": sm, "team_sm_pct": [lo, hi],
+                     "difference_pct_points": None if sm is None else (sm - hi if sm > hi else sm - lo if sm < lo else 0.0),
+                     "cg_source": "stated in the text" if "Centre of gravity" in text else "parts list",
+                     "message": a["message"]}
+    return res
+
+
 # --- Perception on real drawings after domain randomisation. The three drawings below were cut from
 # their reports (same steps as the six earlier ones) before the retrained U-Net was evaluated, and none of them was
 # looked at while the technical style was designed; their geometry was extracted earlier for the physics and CG
