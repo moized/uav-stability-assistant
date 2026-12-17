@@ -24,7 +24,13 @@ _STRUCT = re.compile(r"(wing|horizontal tail|fin|fuselage) (\d+(?:\.\d+)?) g(?: 
 _EQUIP = re.compile(r"(motor|battery|flight controller and receiver|camera) (\d+(?:\.\d+)?) g at (\d+(?:\.\d+)?) cm")
 
 
-_ITEM = re.compile(r"([A-Za-z][A-Za-z0-9 \-]*?) (\d+(?:\.\d+)?) g at (\d+(?:\.\d+)?) cm from the nose")
+# A part name may use any letters (Turkish ç, ğ, ı, ö, ş, ü). With ASCII-only names, "akü 470 g at 90 cm from the
+# nose" was dropped without a word and the margin came out wrong (found on 17 December).
+_ITEM = re.compile(r"([^\W\d_][\w \-]*?) (\d+(?:\.\d+)?) g at (\d+(?:\.\d+)?) cm from the nose")
+_MASS = re.compile(r"\d+(?:\.\d+)? g\b")
+# battery names a team may use instead of the template's "battery" (as in iha/freetext.py)
+_BATTERY = re.compile(r"(?<![^\W\d_])(?:batter(?:y|ies)|li-?po|batarya\w*|pil(?:imiz|lerin|leri|ler|in|im|i)?|"
+                      r"akü(?:nün|sü|ler)?)(?![^\W\d_])")
 _MENTION = re.compile(r"(motor|battery|flight controller and receiver|camera) (\d+(?:\.\d+)?) g")
 
 
@@ -46,15 +52,20 @@ def parse(text: str) -> dict:
     struct = {inv_s[n]: float(g) / 1000 for n, g, _ in found}
     struct_x = {inv_s[n]: float(x) / 100 for n, _, x in found if x}
     inv_c = {v: k for k, v in NAMES.items()}
-    comps = {}
+    comps, unread = {}, []
     equipment = text.split("Equipment:", 1)[1] if "Equipment:" in text else ""
     for item in equipment.split(";"):
         m = _ITEM.search(item)
         if m:      # any named part with mass and position; the template's names map to their keys
             name = m.group(1).strip().lower()
-            comps[inv_c.get(name, name)] = (float(m.group(2)) / 1000, float(m.group(3)) / 100)
+            key = inv_c.get(name) or ("battery" if _BATTERY.search(name) and "battery" not in comps else name)
+            comps[key] = (float(m.group(2)) / 1000, float(m.group(3)) / 100)
+        elif _MASS.search(item) and not _MENTION.search(item):   # a mass whose part or position is unreadable
+            unread.append(item.strip().rstrip("."))
     mentioned = {inv_c[n] for n, _ in _MENTION.findall(text)}
     missing = ([] if span else ["the wingspan"]) + \
         [f"the mass of the {STRUCT_NAMES[k]}" for k in STRUCT_NAMES if k not in struct] + \
-        [f"the position of the {NAMES[k]}" for k in sorted(mentioned - set(comps))]
+        [f"the position of the {NAMES[k]}" for k in sorted(mentioned - set(comps))] + \
+        [f"a readable position for \"{u}\" (write: part, mass in g, \"at\", distance in cm \"from the nose\")"
+         for u in unread]
     return {"span": span, "struct": struct, "struct_x": struct_x, "comps": comps, "missing": missing}

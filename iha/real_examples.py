@@ -564,7 +564,6 @@ def text_only_stage() -> dict:
     for sp in CG_SPECS:
         if sp["aircraft"] is not DUCK_FORCE_ONE:
             continue
-        g = {"lbf": LBF_G, "oz": OZ_G, "g": 1.0}[sp["mass_unit"]]
         rows = [(k, m, x) for k, lst in sp["structure"].items() for m, x in lst] + list(sp["items"])
         shift = max(0.0, 1.0 - min(sp["datum_in"] + x for _, _, x in rows))
         key = f"Duck Force One {sp['mission']}"
@@ -577,7 +576,13 @@ def text_only_stage() -> dict:
         a = assess(None, text)
         lo, hi = TEXT_ONLY_REPORTED_SM[name]
         sm = 100 * a["static_margin"] if a.get("ok") else None
-        res[name] = {"text": text, "ours_sm_pct": sm, "team_sm_pct": [lo, hi],
+        own = None
+        if name.startswith("Duck Force One"):      # the team's own neutral point and CG of that mission, same MAC
+            mission = name.split()[-1]
+            sp = next(s for s in CG_SPECS if s["aircraft"] is DUCK_FORCE_ONE and s["mission"] == mission)
+            np_in = DUCK_FORCE_ONE["reported"]["np_in_behind_wing_le"][f"XFLR5 {mission}"]
+            own = 100 * (np_in - sp["reported_total"][1]) / DUCK_FORCE_ONE["wing"]["root_chord_in"]
+        res[name] = {"text": text, "ours_sm_pct": sm, "team_sm_pct": [lo, hi], "team_sm_from_own_np_and_cg_pct": own,
                      "difference_pct_points": None if sm is None else (sm - hi if sm > hi else sm - lo if sm < lo else 0.0),
                      "cg_source": "stated in the text" if "Centre of gravity" in text else "parts list",
                      "message": a["message"]}

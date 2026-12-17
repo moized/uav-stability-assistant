@@ -9,6 +9,7 @@
           margin (VIPER mission 2, Duck Force One missions 1 and 2): our margin against the team's.
 
 Run: python -m iha.eval_freetext --part parse --label first_run
+     python -m iha.eval_freetext --part parse --cases tests/freetext_cases_gemini.json --label gemini_first_run
      python -m iha.eval_freetext --part typed --data data/iha_v1
      python -m iha.eval_freetext --part real
 """
@@ -69,9 +70,9 @@ def score_case(parsed: dict, exp: dict) -> list[dict]:
     return rows
 
 
-def run_parse(label: str, out: Path = OUT) -> dict:
+def run_parse(label: str, out: Path = OUT, cases_file: Path = CASES) -> dict:
     from iha.freetext import parse_free
-    cases = json.loads(CASES.read_text(encoding="utf-8"))["cases"]
+    cases = json.loads(cases_file.read_text(encoding="utf-8"))["cases"]
     per_case, n_ok, n_all = [], 0, 0
     for c in cases:
         rows = score_case(parse_free(c["text"]), c["expected"])
@@ -84,7 +85,7 @@ def run_parse(label: str, out: Path = OUT) -> dict:
            "by_language": {lang: {"cases": sum(1 for c in per_case if c["lang"] == lang),
                                   "all_correct": sum(1 for c in per_case if c["lang"] == lang and c["all_correct"])}
                            for lang in ("en", "tr")},
-           "per_case": per_case, "test_set": str(CASES.relative_to(CASES.parent.parent))}
+           "per_case": per_case, "test_set": str(cases_file.resolve().relative_to(CASES.parent.parent))}
     out.mkdir(parents=True, exist_ok=True)
     (out / f"parse_{label}.json").write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
     return res
@@ -138,9 +139,10 @@ def main():
     ap.add_argument("--label", default="final")
     ap.add_argument("--data", default="data/iha_v1")
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--cases", default=str(CASES), help="free-text test set (default: the frozen set written by Claude)")
     a = ap.parse_args()
     if a.part == "parse":
-        r = run_parse(a.label)
+        r = run_parse(a.label, cases_file=Path(a.cases))
         print(json.dumps({k: v for k, v in r.items() if k != "per_case"}, indent=2))
         for c in r["per_case"]:
             if not c["all_correct"]:

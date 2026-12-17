@@ -1,6 +1,6 @@
 """Physics labels for the stability assistant: neutral point (AeroSandbox VLM), centre of gravity, static margin.
 
-The VLM was verified against analytic results (aero/verify.py; the project's notes). It models the
+The VLM was verified against analytic results (aero/verify.py; results/aero_verification.json). It models the
 lifting surfaces only; the fuselage's (destabilising) contribution is not included - a stated limitation.
 """
 from __future__ import annotations

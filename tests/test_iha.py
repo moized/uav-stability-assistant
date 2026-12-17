@@ -186,6 +186,97 @@ def test_report_tables_from_saved_results():
     assert t.count("\n| ") == 3 and "| 90.0 [85.0, 95.0] |" in t
 
 
+def test_template_text_keeps_non_ascii_and_battery_names():
+    """A part named with Turkish letters is kept, battery synonyms map to the battery, an unreadable part is reported
+    (before 17 December "akü 470 g at 90 cm from the nose" was dropped without a word)."""
+    txt = (Path(__file__).parents[1] / "examples" / "uav_text.txt").read_text(encoding="utf-8")
+    for name in ("akü", "LiPo", "Li-Po pack"):
+        p = parse(txt.replace("battery", name))
+        assert p["comps"]["battery"] == pytest.approx((0.47, 0.9)) and p["missing"] == []
+    p = parse(txt.replace("camera", "kamera kontrol ünitesi"))
+    assert p["comps"]["kamera kontrol ünitesi"] == pytest.approx((0.533, 0.34))
+    p = parse(txt.replace("battery 470 g at 90 cm from the nose", "gyro 30 g at ninety cm"))
+    assert any("gyro 30 g at ninety cm" in m for m in p["missing"])
+
+
+def test_answer_picture(tmp_path):
+    """A full answer can be drawn (planform, CG, neutral point, allowed range, battery); a partial one cannot."""
+    from PIL import Image
+    from iha.assistant import assess, draw_answer
+    ex = Path(__file__).parents[1] / "examples"
+    text = (ex / "uav_text.txt").read_text(encoding="utf-8").strip()
+    r = assess(None, text + " " + (ex / "uav_planform.txt").read_text(encoding="utf-8").strip())
+    assert set(r["planform_m"]) == {"wing", "htail", "fuselage_length"}
+    assert Image.open(draw_answer(r, tmp_path / "a.png")).size[0] > 600
+    with pytest.raises(ValueError):
+        draw_answer(assess(None, text), tmp_path / "b.png")      # no planform and no drawing: no full answer
+
+
+def test_clip_ft_hybrid_head_and_columns(tmp_path):
+    """a project decision: the planform head maps a 512-d embedding to the 11 planform numbers; saved predictions are
+    read by split and seed."""
+    import torch
+    from torch import nn
+    from iha.clip_ft_hybrid import PlanformCLIP, _column
+    from iha.clip_hybrid import FIELDS
+
+    class Fake(nn.Module):
+        def forward(self, x):
+            return x.flatten(1)[:, :512]
+    assert PlanformCLIP(Fake(), len(FIELDS))(torch.rand(3, 3, 16, 16)).shape == (3, len(FIELDS))
+    f = tmp_path / "p.csv"
+    f.write_text("split,seed,id,x\ntest,0,a,1.5\nood,0,a,2.5\ntest,1,a,3.5\n", encoding="utf-8")
+    assert _column(str(f), "x", "test", 0) == {"a": 1.5}
+    assert _column(str(tmp_path / "missing.csv"), "x", "test") == {}
+
+
+def test_leakage_check_finds_a_planted_leak(tmp_path):
+    """a project decision: a clean dataset shares nothing between splits; a training record copied into test is caught."""
+    from iha.dataset import build
+    from iha.eval_leakage import check
+    build(tmp_path, n=12, n_ood=2, layouts=2, seed=4, workers=2)
+    r = check(tmp_path)
+    assert r["no_shared_data"] and r["checks"]["ood_outside_training_ranges"]["ood_within_both_training_maxima"] == 0
+    assert r["checks"]["ood_outside_training_ranges"]["ood_not_beyond_on_some_axis"] == 0
+    lines = (tmp_path / "records.jsonl").read_text(encoding="utf-8").splitlines()
+    leaked = json.loads(next(line for line in lines if json.loads(line)["split"] == "train"))
+    leaked["split"] = "test"
+    (tmp_path / "records.jsonl").write_text("\n".join(lines + [json.dumps(leaked)]) + "\n", encoding="utf-8")
+    r = check(tmp_path)
+    assert not r["no_shared_data"] and r["checks"]["geometries_shared"]["train-test"] == 1
+    assert r["checks"]["texts_shared"]["train-test"] == 1
+
+
+def test_range_split_shape_numbers_and_parts(tmp_path):
+    """a project decision: the shape numbers match the generator's, and the split puts the highest aspect ratios outside."""
+    from dataclasses import asdict
+    from iha.dataset import build
+    from iha.eval_range_split import shape_numbers, split
+    rng = np.random.default_rng(7)
+    for fam in ("classic", "t_tail") * 5:
+        u = sample_uav(rng, fam)
+        ar, sweep, vh = shape_numbers({"span": u.span, "wing": asdict(u.wing), "htail": asdict(u.htail)})
+        assert ar == pytest.approx(u.params["aspect_ratio"], rel=1e-9)
+        assert sweep == pytest.approx(u.params["sweep_deg"], abs=1e-6)
+        assert vh == pytest.approx(u.params["vh"], rel=0.02)     # the generator's tail arm is a two-pass estimate
+    build(tmp_path, n=20, n_ood=0, layouts=2, seed=5, workers=2)
+    sp = split(tmp_path)
+    assert not set(sp["inner"]) & set(sp["outer"]) and sp["n_outer"] > 0 and sp["n_inner"] > sp["n_outer"]
+    r = sp["ranges_min_median_max"]["aspect_ratio"]
+    assert r["inner"][2] <= r["outer"][0]
+
+
+def test_report_numeric_tables_match_saved_results():
+    """Every numeric table of report/report.md is rebuilt from the saved result files and matches cell by cell."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("make_tables", Path(__file__).parents[1] / "report" / "make_tables.py")
+    mt = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mt)
+    assert len(mt.REPORT_TABLES) == 8
+    problems = mt.check(Path(__file__).parents[1] / "report" / "report.md")
+    assert problems == [], "\n".join(problems)
+
+
 def test_assistant_abstains_on_missing_text(tmp_path):
     """Missing scale or a part without a position: the assistant says what is missing instead of guessing."""
     from iha.assistant import assess
@@ -626,3 +717,16 @@ def test_typed_planform_matches_direct_geometry():
     assert abs(G["wing"].x_le_tip - (0.40 + 0.25 * 0.10)) < 1e-9          # unswept quarter-chord line
     x_np = neutral_point(uav_from_perceived(G, 0.157))
     assert G["wing"].x_le_root < x_np < G["htail"].x_le_root
+
+
+def test_assistant_explains_a_wrong_drawing_file(tmp_path):
+    """A student's typo in the file name gives one clear line, not a traceback (self-critique E3)."""
+    import subprocess
+    import sys
+    bad = tmp_path / "notes.png"
+    bad.write_text("not an image", encoding="utf-8")
+    for path, words in ((tmp_path / "missing.png", "drawing not found"), (bad, "cannot read")):
+        r = subprocess.run([sys.executable, "-m", "iha.assistant", "--image", str(path), "--text", "Wingspan 2 m."],
+                           capture_output=True, text=True, timeout=120)
+        assert r.returncode == 2 and words in r.stderr and "Traceback" not in r.stderr
+

@@ -1,4 +1,4 @@
-"""Demo for the presentation: one aircraft, five scenes.
+"""Demo for the presentation: one aircraft, seven scenes.
 
 The example aircraft in examples/ (synthetic test record g00058_l0, never used in training) with the pinned U-Net:
   1. As given: unstable; the assistant says where to move the battery.
@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-from iha.assistant import GATE_FILE, assess
+from iha.assistant import draw_answer, GATE_FILE, assess
 from iha.eval_robustness import corrupt
 
 EXAMPLE = Path("examples")
@@ -98,6 +98,7 @@ def main():
     ap.add_argument("--unet", default=str(UNET))
     ap.add_argument("--out", default=str(EXAMPLE / "demo_out"))
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--save", default=None, help="write the scenes' answers to this JSON file")
     a = ap.parse_args()
     from iha.gate import load_thresholds
     from iha.segment import load_unet
@@ -107,6 +108,8 @@ def main():
     for row in rows:
         r = row["result"]
         print(f"\nScene {row['scene']}: {row['what']}\n  {r['message']}")
+        if r.get("ok"):                     # a picture of the answer for the video
+            print(f"  Picture: {draw_answer(r, Path(a.out) / f'scene{row['scene']}.png')}")
         if row["scene"] == 1:
             print(f"  Truth: static margin {100 * truth['true_static_margin']:.1f} % "
                   f"(examples/uav_truth.json); a 10 % margin needs the battery at "
@@ -120,6 +123,12 @@ def main():
                   "wrong (a known failure, report Section 6).")
         if a.json:
             print(json.dumps(r, indent=2))
+    if a.save:
+        Path(a.save).parent.mkdir(parents=True, exist_ok=True)
+        keep = ("ok", "partial", "abstained", "static_margin", "geometry_source", "balance", "missing", "message")
+        Path(a.save).write_text(json.dumps([{"scene": row["scene"], "what": row["what"],
+                                             **{k: row["result"][k] for k in keep if k in row["result"]}}
+                                            for row in rows], indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,15 @@
+{
+ "what": "analytic wing-tail formula on the true planform minus the VLM label's neutral point, % MAC",
+ "test": {
+  "n": 600,
+  "median": 0.0010322018402839645,
+  "median_abs": 1.495087862590727,
+  "p90_abs": 4.249917405515022
+ },
+ "ood": {
+  "n": 600,
+  "median": 0.825040734462931,
+  "median_abs": 1.0591307725250627,
+  "p90_abs": 3.03898124187295
+ }
+}

@@ -19,8 +19,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from PIL import Image
 
-from iha.classical import _fit_trapezoid, analytic_neutral_point
-from iha.geometry import Trapezoid
+from iha.classical import _fit_trapezoid
 
 N_CLASSES = 5
 SIZE = 128   # network input size in pixels; set by train() and load_unet()
@@ -139,7 +138,6 @@ def geometry_from_classes(cls: np.ndarray) -> dict | None:
         return None
     r0, r1 = int(rows.min()), int(rows.max())
     fus = cls == 1
-    fcols = np.nonzero(fus.any(axis=0))[0]
     center = float(np.median(np.nonzero(fus)[1])) if fus.any() else float(np.nonzero(body.any(axis=0))[0].mean())
     fus_w = float(np.median(fus.sum(axis=1)[fus.sum(axis=1) > 0])) if fus.any() else 2.0
     out = {"fus_len": float(r1 - r0 + 1)}
@@ -160,13 +158,15 @@ def geometry_from_classes(cls: np.ndarray) -> dict | None:
 
 
 def train(data: Path, out: Path, epochs: int, seed: int, batch: int = 16, lr: float = 2e-3, size: int = 128,
-          base: int = 16, styles=("drawing", "sketch")) -> dict:
+          base: int = 16, styles=("drawing", "sketch"), only: set | None = None) -> dict:
+    """only: train on these training geometries alone (iha.eval_range_split); validation is unchanged."""
     set_size(size)
     torch.manual_seed(seed)
     np.random.seed(seed)
     torch.set_num_threads(4)
     out.mkdir(parents=True, exist_ok=True)
-    Xtr, Ytr = tensors(data, geometry_records(data, "train"), styles)
+    tr = [r for r in geometry_records(data, "train") if only is None or r["geometry_id"] in only]
+    Xtr, Ytr = tensors(data, tr, styles)
     Xva, Yva = tensors(data, geometry_records(data, "val"), styles)
     model = UNet(base=base)
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)

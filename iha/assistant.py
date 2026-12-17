@@ -33,6 +33,7 @@ from iha.text import parse
 
 Z_RATIO = 0.157   # median tail height / tail arm of the v1 training geometries (iha.baselines.tail_height_ratio)
 GATE_FILE = Path(__file__).resolve().parent.parent / "results" / "gate_v1" / "thresholds.json"
+UNET_FILE = Path(__file__).resolve().parent.parent / "results" / "seg_v3" / "unet.pt"   # pinned U-Net weights
 WL_FILE = Path(__file__).resolve().parent.parent / "results" / "conflict_v2" / "wing_loading_band.json"
 
 
@@ -145,7 +146,9 @@ def assess(image: Path | None, text: str | None, unet=None, solver: str = "vlm",
            "static_margin": sm, "stable": sm > 0, "in_band": SM_BAND[0] <= sm <= SM_BAND[1], "fuselage_length_m": L,
            # where the centre of gravity may sit for a 5-25 % margin, and the ideal point for the 10 % target
            "cg_range": {"forward_limit_m": lim["forward"], "aft_limit_m": lim["aft"], "ideal_m": lim["ideal"],
-                        "now_m": x_cg}}
+                        "now_m": x_cg},
+           # the planform the answer used (from the text or read from the drawing), in metres from the nose
+           "planform_m": {"wing": _trap(wing), "htail": _trap(G["htail"]), "fuselage_length": L}}
     if "battery" in comps and parsed.get("cg_x") is None:
         m_b, x_b = comps["battery"]
         x_new = (m_tot * (x_np - TARGET_SM * mac) - (m_tot * x_cg - m_b * x_b)) / m_b
@@ -161,6 +164,8 @@ def assess(image: Path | None, text: str | None, unet=None, solver: str = "vlm",
                                     f"the wingspan) is outside the training range {band[0]:.1f}-{band[1]:.1f}; "
                                     "check the wingspan")
     # a project decision: on real pod-and-boom aircraft the shape-based fuselage position was 10-46 % MAC off.
+    if "battery" not in comps and parsed.get("cg_x") is None:
+        notes.append("no part named battery (or LiPo, batarya, pil) in the text, so no battery advice")
     out["notes"] = notes
     if parsed.get("cg_x") is None and st.get("fuselage", 0.0) > 0 and "fuselage" not in parsed.get("struct_x", {}):
         out["notes"].append(f"the fuselage's centre of mass was taken at 45 % of its length ({100 * 0.45 * L:.0f} cm "
@@ -188,6 +193,76 @@ def balance_summary(b: dict, missing: list, scaled: bool, source: str, no_text: 
     if any("mass" in m or "position" in m or "parts list" in m for m in missing):
         s += " Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
     return s
+
+
+def _trap(t) -> dict:
+    return {"x_le_root": t.x_le_root, "chord_root": t.chord_root, "x_le_tip": t.x_le_tip, "chord_tip": t.chord_tip,
+            "semi_span": t.semi_span}
+
+
+def draw_answer(r: dict, path: Path) -> Path:
+    """A picture of a full answer. Left: the planform the answer used, nose up, with the centre of
+    gravity and the neutral point. Right: a balance ruler along the fuselage, zoomed in, with the allowed
+    centre-of-gravity range (5-25 % margin), its ideal point (10 %), the CG now, the neutral point and the battery
+    advice, each with its distance from the nose. The fuselage is drawn with a nominal width, for orientation only."""
+    if not r.get("ok") or "planform_m" not in r:
+        raise ValueError("only a full answer (planform, wingspan and parts list) can be drawn")
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    cm, pf, c, b = 100.0, r["planform_m"], r["cg_range"], r.get("battery")
+    L, x_cg, x_np = cm * pf["fuselage_length"], cm * r["x_cg_m"], cm * r["x_np_m"]
+    lo, hi, ideal = cm * c["forward_limit_m"], cm * c["aft_limit_m"], cm * c["ideal_m"]
+    fig, (ax, ar) = plt.subplots(1, 2, figsize=(9, 6), dpi=150, gridspec_kw={"width_ratios": [2.2, 1]})
+    for name, colour in (("wing", "#9ecae1"), ("htail", "#c6dbef")):
+        t = {k: cm * v for k, v in pf[name].items()}
+        xs = [t["x_le_root"], t["x_le_tip"], t["x_le_tip"] + t["chord_tip"], t["x_le_root"] + t["chord_root"]]
+        for side in (1, -1):
+            ax.fill([0, side * t["semi_span"], side * t["semi_span"], 0], xs, color=colour, ec="#3b6e95", lw=1)
+    w = 0.07 * L
+    ax.add_patch(plt.Rectangle((-w / 2, 0), w, L, color="#d9d9d9", ec="#636363", lw=1, zorder=2))
+    ax.plot([0, 0], [lo, hi], color="#31a354", lw=6, zorder=3, solid_capstyle="butt")
+    ax.plot(0, x_cg, "o", ms=8, mfc="white", mec="black", mew=2, zorder=5)
+    ax.plot(0, x_np, "^", ms=8, color="#de2d26", zorder=5)
+    ax.set_aspect("equal")
+    ax.invert_yaxis()                          # the nose at the top, as in the drawings
+    ax.set_xlabel("spanwise position (cm)")
+    ax.set_ylabel("distance from the nose (cm)")
+    # the balance ruler: the same distances, zoomed in on where the decision is made
+    marks = [lo, hi, x_cg, x_np] + ([cm * b["x_now_m"], cm * b["x_for_target_m"]] if b else [])
+    pad = 0.15 * (max(marks) - min(marks)) + 2
+    ar.set_ylim(max(marks) + pad, min(marks) - pad)
+    ar.set_xlim(-0.6, 2.6)
+    ar.axvline(0, color="#bdbdbd", lw=1, zorder=1)
+    ar.plot([0, 0], [lo, hi], color="#31a354", lw=10, zorder=2, solid_capstyle="butt")
+    ar.plot([-0.25, 0.25], [ideal] * 2, color="#006d2c", lw=2, zorder=3)
+    ar.plot(0, x_cg, "o", ms=10, mfc="white", mec="black", mew=2, zorder=4)
+    ar.plot(0, x_np, "^", ms=10, color="#de2d26", zorder=4)
+    labels = [(lo + hi) / 2, f"allowed CG {lo:.0f}-{hi:.0f} cm\n(5-25 % margin; ideal {ideal:.0f})", "#31a354"], \
+        [x_cg, f"CG now {x_cg:.0f} cm", "black"], [x_np, f"neutral point {x_np:.0f} cm", "#de2d26"]
+    if b:
+        xb, xt = cm * b["x_now_m"], cm * b["x_for_target_m"]
+        ar.plot(-0.35, xb, "s", ms=8, color="#756bb1", zorder=4)
+        if abs(xt - xb) >= 0.5:
+            ar.annotate("", xy=(-0.35, xt), xytext=(-0.35, xb), zorder=4,
+                        arrowprops={"arrowstyle": "->", "color": "#756bb1", "lw": 2})
+        labels += ([xb, f"battery {xb:.0f} -> {xt:.0f} cm", "#756bb1"],)
+    labels = sorted(labels, key=lambda l: l[0])
+    gap = 0.07 * (ar.get_ylim()[0] - ar.get_ylim()[1])
+    for i in range(1, len(labels)):            # keep the labels apart where the marks are close together
+        labels[i][0] = max(labels[i][0], labels[i - 1][0] + gap)
+    for y, text, colour in labels:
+        ar.text(0.45, y, text, va="center", fontsize=8, color=colour)
+    ar.set_xticks([])
+    ar.set_ylabel("distance from the nose (cm)")
+    ar.set_title("balance", fontsize=9)
+    fig.suptitle(r["message"].split(". ")[0] + ".", fontsize=11)
+    fig.tight_layout()
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path)
+    plt.close(fig)
+    return path
 
 
 def summary(r: dict) -> str:
@@ -219,17 +294,36 @@ def summary(r: dict) -> str:
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--image", default=None)
-    ap.add_argument("--text", default=None)
-    ap.add_argument("--unet", default=None)
-    ap.add_argument("--solver", default="vlm", choices=("vlm", "analytic"))
+    ap = argparse.ArgumentParser(description="Static stability of a small fixed-wing UAV from a top-view drawing, "
+                                 "a text, or both.")
+    ap.add_argument("--image", default=None, help="top view of the aircraft, nose up (PNG or JPG)")
+    ap.add_argument("--text", default=None,
+                    help="the wingspan and the parts list (mass and distance from the nose of each part), as the "
+                         "template or as English or Turkish sentences; may give the planform instead of a drawing")
+    ap.add_argument("--unet", default=str(UNET_FILE),
+                    help="segmentation weights (default: the pinned U-Net); 'none' for the classical silhouette "
+                         "reader, which has no reading-quality gate")
+    ap.add_argument("--solver", default="vlm", choices=("vlm", "analytic"),
+                    help="neutral point from the vortex-lattice solver (default) or the analytic formula")
     ap.add_argument("--gate", default=str(GATE_FILE), help="gate thresholds (iha.gate); 'none' to switch it off")
+    ap.add_argument("--plot", default=None, metavar="PNG",
+                    help="also draw the planform with the CG, the neutral point and the allowed CG range")
     a = ap.parse_args()
     if not a.image and not a.text:
         ap.error("give --image, --text or both")
+    if a.image:                                 # a clear message instead of a traceback for a wrong file
+        from PIL import Image, UnidentifiedImageError
+        if not Path(a.image).is_file():
+            ap.error(f"drawing not found: {a.image}")
+        try:
+            with Image.open(a.image) as im:
+                im.verify()
+        except (UnidentifiedImageError, OSError):
+            ap.error(f"cannot read {a.image} as an image; give a PNG or JPG top view, nose up")
     unet, gate = None, None
-    if a.unet and a.image:
+    if a.unet != "none" and not Path(a.unet).exists():
+        ap.error(f"U-Net weights not found: {a.unet}; give --unet none for the classical reader")
+    if a.unet != "none" and a.image:
         from iha.segment import load_unet
         unet = load_unet(Path(a.unet))
         if a.gate != "none" and Path(a.gate).exists():
@@ -237,6 +331,9 @@ def main():
             gate = load_thresholds(Path(a.gate))
     r = assess(Path(a.image) if a.image else None, a.text, unet, a.solver, gate=gate)
     print(r["message"])
+    if a.plot:
+        print(f"Drawing: {draw_answer(r, Path(a.plot))}" if r.get("ok") else
+              "No drawing: only a full answer (planform, wingspan and parts list) can be drawn.")
     print(json.dumps(r, indent=2))
 
 

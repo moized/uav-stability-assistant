@@ -4,3 +4,4 @@ __pycache__/
 data/
 *.pt
 examples/demo_out/
+build/

@@ -129,13 +129,36 @@ def run(data: Path, unet_path: Path, pred: Path, out: Path, style: str = "sketch
     return res
 
 
+def formula_bias(data: Path, out: Path) -> dict:
+    """Signed neutral-point error of the analytic formula on the TRUE planform, % MAC (positive: aft of the VLM
+    label). Explains the formula's out-of-distribution score with the U-Net planform (error cancellation)."""
+    from iha.classical import analytic_neutral_point
+    res = {"what": "analytic wing-tail formula on the true planform minus the VLM label's neutral point, % MAC"}
+    for split in ("test", "ood"):
+        b = []
+        for r in load(data, split):
+            w, t, _ = _true(r)
+            b.append(100 * (analytic_neutral_point(w, t) - r["x_np"]) / r["mac"])
+        b = np.array(b)
+        res[split] = {"n": len(b), "median": float(np.median(b)), "median_abs": float(np.median(np.abs(b))),
+                      "p90_abs": float(np.percentile(np.abs(b), 90))}
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "formula_np_bias.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+    return res
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="data/iha_v1")
     ap.add_argument("--unet", default="results/seg_v3/unet.pt")
     ap.add_argument("--pred", default="results/baselines_v2")
     ap.add_argument("--out", default="results/mapping_v1")
+    ap.add_argument("--formula-bias", action="store_true",
+                    help="only the formula's neutral-point bias on the true planform (no networks, seconds)")
     a = ap.parse_args()
+    if a.formula_bias:
+        print(json.dumps(formula_bias(Path(a.data), Path(a.out)), indent=1))
+        return
     r = run(Path(a.data), Path(a.unet), Path(a.pred), Path(a.out))
     for split, s in r["splits"].items():
         print("==", split)

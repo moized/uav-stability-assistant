@@ -6,6 +6,7 @@
       17.8,
       18.4
     ],
+    "team_sm_from_own_np_and_cg_pct": null,
     "difference_pct_points": 0.05781190126188207,
     "cg_source": "parts list",
     "message": "Static margin 18 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 56 and 64 cm from the nose. For a 10 % margin, move the battery 78 cm aft (to 111 cm from the nose; inside the fuselage). Check the input: the wing loading 26.2 kg/m2 (total mass / wing area from the drawing and the wingspan) is outside the training range 2.5-13.5; check the wingspan."
@@ -17,6 +18,7 @@
       21.8,
       21.8
     ],
+    "team_sm_from_own_np_and_cg_pct": 21.50537634408602,
     "difference_pct_points": 0.7557697393761487,
     "cg_source": "parts list",
     "message": "Static margin 23 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 30 and 36 cm from the nose. For a 10 % margin, move the battery 17 cm aft (to 36 cm from the nose; inside the fuselage)."
@@ -28,6 +30,7 @@
       20.0,
       20.0
     ],
+    "team_sm_from_own_np_and_cg_pct": 20.926385442514473,
     "difference_pct_points": 2.5342355429718566,
     "cg_source": "parts list",
     "message": "Static margin 23 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 30 and 36 cm from the nose. For a 10 % margin, move the battery 18 cm aft (to 34 cm from the nose; inside the fuselage)."
@@ -39,6 +42,7 @@
       15.6,
       16.4
     ],
+    "team_sm_from_own_np_and_cg_pct": null,
     "difference_pct_points": 2.765781558704983,
     "cg_source": "stated in the text",
     "message": "Static margin 19 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 41 and 46 cm from the nose. Note: the centre of gravity stated in the text was used."
@@ -50,6 +54,7 @@
       15.0,
       15.0
     ],
+    "team_sm_from_own_np_and_cg_pct": null,
     "difference_pct_points": -7.209354069999618,
     "cg_source": "stated in the text",
     "message": "Static margin 8 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 33 and 40 cm from the nose. Note: the centre of gravity stated in the text was used."
@@ -61,6 +66,7 @@
       18.0,
       18.0
     ],
+    "team_sm_from_own_np_and_cg_pct": null,
     "difference_pct_points": 0.24936141858093208,
     "cg_source": "stated in the text",
     "message": "Static margin 18 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 15 and 18 cm from the nose. Note: the centre of gravity stated in the text was used."

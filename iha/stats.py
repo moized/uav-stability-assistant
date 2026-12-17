@@ -30,6 +30,20 @@ def resample_indices(n_items: int, rng: np.random.Generator, n: int, groups: np.
     return [np.concatenate([members[j] for j in d]) for d in draws]
 
 
+def boot_ci_median(v: np.ndarray, rng: np.random.Generator, n: int = 2000, groups: np.ndarray | None = None) -> list:
+    """95 % bootstrap interval of the median of v (record or cluster bootstrap). boot_ci gives the mean's."""
+    v = np.asarray(v, dtype=float)
+    if len(v) == 0:
+        return [float("nan"), float("nan")]
+    if groups is None:
+        s = np.median(v[rng.integers(0, len(v), (n, len(v)))], axis=1)
+    else:
+        members = _members(groups)
+        s = np.array([np.median(np.concatenate([v[members[k]] for k in rng.integers(0, len(members), len(members))]))
+                      for _ in range(n)])
+    return [float(np.percentile(s, 2.5)), float(np.percentile(s, 97.5))]
+
+
 def boot_ci(v: np.ndarray, rng: np.random.Generator, n: int = 2000, groups: np.ndarray | None = None) -> list:
     """95 % bootstrap interval of the mean of v (record or cluster bootstrap)."""
     v = np.asarray(v, dtype=float)

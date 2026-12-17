@@ -52,7 +52,7 @@ PARTS = [
     ("fuselage", r"fuselage|gövde(?:sinin|si|nin|miz|m)?"),
     ("wing", r"wings?|kanad(?:ımızın|ımız|ının|ın|ı)|kanat(?:ların|ları|lar|ın)?"),
     ("motor", r"motors?|engines?|motor(?:un|u)"),
-    ("battery", r"batter(?:y|ies)|lipo|batarya(?:nın|sı|m)?|pil(?:imiz|lerin|leri|ler|in|im|i)?"),
+    ("battery", r"batter(?:y|ies)|li-?po|batarya(?:nın|sı|m)?|pil(?:imiz|lerin|leri|ler|in|im|i)?|akü(?:nün|sü|ler)?"),
     ("avionics", r"flight controller and receiver|flight controller|autopilot|avionics|receiver|"
                  r"uçuş kontrol(?:cüsü| kartı)|uçuş kartı|aviyonik|alıcı(?:sı|nın)?"),
     ("camera", r"cameras?|kamera(?:nın|sı|m)?"),
@@ -61,15 +61,15 @@ _PART = re.compile("|".join(f"(?P<p{i}>(?<![{_L}])(?:{rx})(?![{_L}]))" for i, (_
 
 # Planform qualifiers, checked in this order inside a chunk
 QUALS = [
-    ("root", rf"root chord|kök veter(?:i)?"),
-    ("tip", rf"tip chord|uç veter(?:i)?"),
-    ("le", rf"leading edge|hücum kenar(?:ı)?"),
-    ("height", rf"above the wing|over the wing|kanad(?:ın|ı) üst(?:ünde)?|kanattan (?:yukarıda|yüksekte)|"
-               rf"height|yüksekli(?:ği|k)"),
+    ("root", r"root chord|kök veter(?:i)?"),
+    ("tip", r"tip chord|uç veter(?:i)?"),
+    ("le", r"leading edge|hücum kenar(?:ı)?"),
+    ("height", r"above the wing|over the wing|kanad(?:ın|ı) üst(?:ünde)?|kanattan (?:yukarıda|yüksekte)|"
+               r"height|yüksekli(?:ği|k)"),
     ("chord", rf"(?<![{_L}])(?:chord|veter(?:i)?)(?![{_L}])"),
     ("span", rf"(?<![{_L}])(?:span|açıklı(?:ğı|k))(?![{_L}])"),
     ("length", rf"(?<![{_L}])(?:length|long|boy(?:u)?|uzunlu(?:ğu|k))(?![{_L}])"),
-    ("sweep", rf"sweep|ok açı(?:sı)?"),
+    ("sweep", r"sweep|ok açı(?:sı)?"),
 ]
 _QUALS = [(k, re.compile(rx)) for k, rx in QUALS]
 _SPLIT_SENT = re.compile(r"(?<!\d)\.(?=\s|$)|\.\s|;|\n")
