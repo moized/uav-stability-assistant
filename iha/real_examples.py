@@ -229,6 +229,22 @@ TLAR = {
 NEW_PHYSICS = (URSA_MAJOR, UCSD_2017, DUCK_FORCE_ONE, TRITONADO, IJSRED_GLIDER, TLAR)
 
 
+def mesh_refinement(out: Path, fine: tuple[int, int] = (40, 14)) -> dict:
+    """The VLM neutral point of each real aircraft with the labels' 12 x 6 panels and with finer ones, % MAC."""
+    from iha.physics import VLM_RES
+    fine_res = {"spanwise_resolution": fine[0], "chordwise_resolution": fine[1]}
+    res = {"coarse": VLM_RES, "fine": fine_res, "aircraft": {}}
+    for d in (VIPER, CORNELL_XE23, FAMU_FSU_2011) + NEW_PHYSICS:
+        u = uav_from_report(d)
+        mac, xle = u.wing.mac(), u.wing.x_le_mac()
+        c, f = [100 * (neutral_point(u, res=r) - xle) / mac for r in (VLM_RES, fine_res)]
+        res["aircraft"][d["name"]] = {"np_pct_mac_coarse": c, "np_pct_mac_fine": f, "change": f - c}
+    res["max_abs_change"] = max(abs(v["change"]) for v in res["aircraft"].values())
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "mesh_refinement.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+    return res
+
+
 def _with(d: dict, change: dict) -> dict:
     return {**d, **{k: {**d[k], **v} for k, v in change.items()}}
 
@@ -653,6 +669,8 @@ def main():
     ap.add_argument("--pdf", default=None)
     ap.add_argument("--unet", default=None)
     ap.add_argument("--stage-a", action="store_true", help="only the physics stage on the newer aircraft")
+    ap.add_argument("--mesh-refinement", action="store_true",
+                    help="only the neutral point with 12x6 and 40x14 panels on every real aircraft")
     ap.add_argument("--stage-b", action="store_true", help="only the centre-of-gravity stage on the newer aircraft")
     ap.add_argument("--stage-c-dr", nargs=3, metavar=("PDF_DIR", "DRAWINGS_DIR", "EARLIER_DIR"),
                     help="only perception on real drawings with the old and the retrained U-Net")
@@ -662,6 +680,9 @@ def main():
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    if a.mesh_refinement:
+        print(json.dumps(mesh_refinement(Path(a.out)), indent=1))
+        return
     if a.stage_c_dr:
         pdf_dir, drawings_dir, earlier_dir = (Path(x) for x in a.stage_c_dr)
         r = perception_dr(pdf_dir, drawings_dir, earlier_dir, {"unet_old": a.unet, "unet_new": a.unet_new},

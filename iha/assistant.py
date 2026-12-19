@@ -58,6 +58,10 @@ def _read_text(text: str | None) -> dict | None:
         if p["span"] is None and extra["span"] is not None:     # e.g. "Wingspan 72 in." before the template
             p["span"] = extra["span"]
             p["missing"] = [m for m in p["missing"] if m != "the wingspan"]
+        # The template parser reads only its own units (g, cm): a template edited by hand ("battery 470 g at 0.9 m")
+        # would lose that part, so the free-text reading is used when it leaves less missing (review R3, 18 December)
+        if p["missing"] and len(extra["missing"]) < len(p["missing"]):
+            return extra
         return p
     return parse_free(text)
 
@@ -71,13 +75,16 @@ def _uav(G: dict, z_ratio: float):
 
 
 def assess(image: Path | None, text: str | None, unet=None, solver: str = "vlm", z_ratio: float = Z_RATIO,
-           gate: dict | None = None) -> dict:
+           gate: dict | None = None, reader=None) -> dict:
     """Image and text, image only, or text only.
 
     The planform comes from the text when the text gives it, else from the drawing (U-Net with the reading-quality
-    gate, or the classical method). With a planform but without the wingspan or the parts list, the answer is partial:
-    where the centre of gravity should be (the balance range), and what is missing for the full check.
-    gate: thresholds from iha.gate (None: no reading-quality check)."""
+    gate, the fine-tuned CLIP reader, or the classical method). With a planform but without the wingspan or the parts
+    list, the answer is partial: where the centre of gravity should be (the balance range), and what is missing for
+    the full check.
+    gate: thresholds from iha.gate (None: no reading-quality check; the gate needs the U-Net's segmentation).
+    reader: an object whose read(path) gives the planform with the wingspan set to 1 (iha.clip_ft_hybrid.ClipReader);
+    it reads the drawing instead of the U-Net, without a reading-quality gate."""
     t0 = time.perf_counter()
     parsed = _read_text(text)
     span = parsed["span"] if parsed else None
@@ -93,7 +100,10 @@ def assess(image: Path | None, text: str | None, unet=None, solver: str = "vlm",
                 "message": "Cannot assess the stability without a drawing: send a top view (nose up), or write the "
                            "planform in the text (missing: " + ", ".join(need) + "). For example: " + PLANFORM_EXAMPLE}
     else:
-        if unet is not None:
+        if reader is not None:                  # the fine-tuned CLIP reads the planform; no gate
+            g = reader.read(Path(image))
+            notes.append("the drawing was read by the fine-tuned CLIP, which has no reading-quality gate")
+        elif unet is not None:
             from iha.segment import geometry_from_classes, predict_classes
             cls = predict_classes(unet, Path(image))
             if gate is not None:
@@ -109,6 +119,9 @@ def assess(image: Path | None, text: str | None, unet=None, solver: str = "vlm",
         if g is None:
             return {"ok": False, "message": "Could not read the wing and tail from the drawing. " + ASK_PLANFORM}
         G, source = scale_geometry(g, span if span else 1.0), "drawing"
+    # who read the planform: "none" when the text gave it
+    perception = "none" if source == "text" else ("clip" if reader is not None else "unet" if unet is not None
+                                                  else "classical")
     scaled = span is not None
     wing, L = G["wing"], G["fus_len"]
     if solver == "vlm":
@@ -130,7 +143,8 @@ def assess(image: Path | None, text: str | None, unet=None, solver: str = "vlm",
     elif parsed.get("cg_x") is None:
         missing += [m for m in parsed["missing"] if m != "the wingspan"]
     if missing:
-        return {"ok": False, "partial": True, "geometry_source": source, "missing": missing, "balance": balance,
+        return {"ok": False, "partial": True, "geometry_source": source, "perception": perception, "missing": missing,
+                "balance": balance,
                 "message": balance_summary(balance, missing, scaled, source, no_text=parsed is None),
                 "seconds": time.perf_counter() - t0}
     st, comps = parsed["struct"], parsed["comps"]
@@ -141,8 +155,13 @@ def assess(image: Path | None, text: str | None, unet=None, solver: str = "vlm",
     else:
         x_cg = _cg(parsed, perceived_positions(G))
     sm = (x_np - x_cg) / mac
-    out = {"ok": True, "solver": solver, "perception": "unet" if unet is not None else "classical",
-           "geometry_source": source, "mass_kg": m_tot, "x_cg_m": x_cg, "x_np_m": x_np, "mac_m": mac,
+    if source == "text" and not (parsed.get("planform") or {}).get("fus_len"):
+        notes.append("the fuselage length was not given; the horizontal tail's trailing edge was taken as its end")
+    # perception "none": the planform came from the text; mass None: the text gave the CG and no masses
+    out = {"ok": True, "solver": solver,
+           "perception": perception,
+           "geometry_source": source, "mass_kg": m_tot if (st or comps) else None, "x_cg_m": x_cg, "x_np_m": x_np,
+           "mac_m": mac,
            "static_margin": sm, "stable": sm > 0, "in_band": SM_BAND[0] <= sm <= SM_BAND[1], "fuselage_length_m": L,
            # where the centre of gravity may sit for a 5-25 % margin, and the ideal point for the 10 % target
            "cg_range": {"forward_limit_m": lim["forward"], "aft_limit_m": lim["aft"], "ideal_m": lim["ideal"],
@@ -306,6 +325,9 @@ def main():
     ap.add_argument("--solver", default="vlm", choices=("vlm", "analytic"),
                     help="neutral point from the vortex-lattice solver (default) or the analytic formula")
     ap.add_argument("--gate", default=str(GATE_FILE), help="gate thresholds (iha.gate); 'none' to switch it off")
+    ap.add_argument("--clip-reader", default=None, metavar="WEIGHTS",
+                    help="read the drawing with the fine-tuned CLIP instead of the U-Net (the weights written by "
+                         "iha.clip_ft_hybrid --select-only --model-out; this reader has no reading-quality gate)")
     ap.add_argument("--plot", default=None, metavar="PNG",
                     help="also draw the planform with the CG, the neutral point and the allowed CG range")
     a = ap.parse_args()
@@ -315,21 +337,26 @@ def main():
         from PIL import Image, UnidentifiedImageError
         if not Path(a.image).is_file():
             ap.error(f"drawing not found: {a.image}")
-        try:
+        try:                                    # load(), not verify(): verify() passes a truncated JPEG (review R4)
             with Image.open(a.image) as im:
-                im.verify()
+                im.load()
         except (UnidentifiedImageError, OSError):
             ap.error(f"cannot read {a.image} as an image; give a PNG or JPG top view, nose up")
-    unet, gate = None, None
-    if a.unet != "none" and not Path(a.unet).exists():
+    unet, gate, reader = None, None, None
+    if a.image and a.clip_reader:               # the CLIP reader replaces the U-Net (and its gate)
+        if not Path(a.clip_reader).is_file():
+            ap.error(f"CLIP reader weights not found: {a.clip_reader} (README: the demo with the CLIP reader)")
+        from iha.clip_ft_hybrid import ClipReader
+        reader = ClipReader(Path(a.clip_reader))
+    elif a.image and a.unet != "none" and not Path(a.unet).exists():   # text only needs no U-Net
         ap.error(f"U-Net weights not found: {a.unet}; give --unet none for the classical reader")
-    if a.unet != "none" and a.image:
+    elif a.unet != "none" and a.image:
         from iha.segment import load_unet
         unet = load_unet(Path(a.unet))
         if a.gate != "none" and Path(a.gate).exists():
             from iha.gate import load_thresholds
             gate = load_thresholds(Path(a.gate))
-    r = assess(Path(a.image) if a.image else None, a.text, unet, a.solver, gate=gate)
+    r = assess(Path(a.image) if a.image else None, a.text, unet, a.solver, gate=gate, reader=reader)
     print(r["message"])
     if a.plot:
         print(f"Drawing: {draw_answer(r, Path(a.plot))}" if r.get("ok") else

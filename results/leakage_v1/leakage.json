@@ -108,8 +108,23 @@
  "fitted_on": [
   {
    "what": "U-Net weights",
-   "data": "train drawings; a fixed 10 epochs, the last one kept; val drawings only monitored",
+   "data": "train drawings; a fixed 10 epochs, the last one kept; val drawings monitored",
    "code": "iha/segment.py"
+  },
+  {
+   "what": "U-Net design and mask clean-up",
+   "data": "chosen on val drawings after the first U-Net's val errors: 128 to 256 px, 6 to 10 epochs, masks upsampled and deskewed (results/perception_v1-v3)",
+   "code": "iha/segment.py"
+  },
+  {
+   "what": "Technical-style U-Net",
+   "data": "train drawings of three styles, the same settings; val drawings monitored",
+   "code": "iha/segment.py, results/seg_tech_v1"
+  },
+  {
+   "what": "Technical drawing style",
+   "data": "designed after looking at six real drawings; three other real drawings held out from the design",
+   "code": "iha/render.py, iha/real_examples.py"
   },
   {
    "what": "Text-only, image-only and end-to-end models; their hyperparameters",
@@ -118,7 +133,7 @@
   },
   {
    "what": "Fine-tuned CLIP (end-to-end and planform reader)",
-   "data": "train records; early stopping on 10 % of the training geometries held out; the end-to-end model's text numbers standardised on all train records (the held-out 10 % included); its epoch cap raised from 12 to 30 when the held-out error was still falling, before any test result",
+   "data": "train records; early stopping on 10 % of the training geometries held out; the end-to-end model's text numbers standardised on all train records (the held-out 10 % included); its epoch cap raised from 12 to 30 because its best held-out epoch was the last one, after the 12-epoch run had computed its test and OOD errors (seed 0: 4.59 and 10.53, results/clip_ft_v1, reported)",
    "code": "iha/clip_finetune.py, iha/clip_ft_hybrid.py"
   },
   {
@@ -128,8 +143,28 @@
   },
   {
    "what": "Range-held-out validation",
-   "data": "training geometries split by aspect ratio (top 30 % outer); everything fitted on the inner part, scored on the outer part; val, test and ood not read",
+   "data": "training geometries split by aspect ratio (top 30 % outer); everything fitted on the inner part, scored on the outer part; test and ood not read; val not read by the CLIP readers, monitored each epoch by the U-Net reference (no early stopping, no selection)",
    "code": "iha/eval_range_split.py"
+  },
+  {
+   "what": "Data-amount curve",
+   "data": "nested subsets of the inner training geometries of a project decision, then training geometries of a second dataset (another seed, the same ranges) inside the inner aspect-ratio range; scored on the outer part; val, test and ood of both datasets not read",
+   "code": "iha/eval_range_split.py"
+  },
+  {
+   "what": "Assumed tail height alone",
+   "data": "nothing fitted: the true planform scored with the physics on the outer part and on test and ood",
+   "code": "iha/eval_range_split.py"
+  },
+  {
+   "what": "CLIP planform reader with twice the training data",
+   "data": "train records of both datasets (the second generated in the training ranges); early stopping on 10 % of their geometries held out; the assumed tail height taken over both; the second dataset's val, test and ood records not read",
+   "code": "iha/clip_ft_hybrid.py on the combined folder"
+  },
+  {
+   "what": "CLIP-reader techniques from the literature",
+   "data": "the inner training geometries of a project decision; the LP head and the fine-tuning early-stopped on 10 % of them; the WiSE-FT alpha fixed before any result; scored on the outer part; val, test and ood not read; afterwards, at the student's request, trained on all train records and measured once on test and ood as a description (nothing chosen on them)",
+   "code": "iha/eval_range_split.py, iha/clip_ft_hybrid.py"
   },
   {
    "what": "CLIP-perception MLP, learned NP and margin surrogates",
@@ -138,12 +173,12 @@
   },
   {
    "what": "Reading-quality gate thresholds",
-   "data": "clean val drawings (99.5th percentile, a fixed floor of 0.005 for the fragment score; the technical-style gate on clean val drawings of three styles)",
+   "data": "clean val drawings (99.5th percentile, a fixed floor of 0.005 for the fragment score; the noise score's form refined on them; the technical-style gate on clean val drawings of three styles)",
    "code": "iha/gate.py"
   },
   {
    "what": "Reading-quality gate design (which scores)",
-   "data": "added after the noise failure on corrupted test drawings was seen; salt-and-pepper noise kept out of the design as an unseen check",
+   "data": "made after the six corruptions of the robustness check on test drawings were seen (Gaussian noise broke the U-Net); noise at sigma 15 and 40 and salt-and-pepper noise scored only after the design",
    "code": "iha/gate.py, report Section 6"
   },
   {

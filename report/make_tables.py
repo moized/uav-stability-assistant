@@ -261,7 +261,111 @@ def t_gate():
     return "| Drawing | Refused | Error, answered | Error, refused |", rows
 
 
-REPORT_TABLES = (t_test_split, t_ood_split, t_mapping, t_physics, t_cg, t_perception, t_robustness, t_gate)
+def t_clip_reader():
+    """CLIP as the hybrid path's planform reader, every design tried and the chosen one with
+    twice the training aircraft, against the U-Net."""
+    import statistics as st
+    ft = "results/clip_ft_hybrid_v1/summary_sketch_seed{s}{tag}.json"
+
+    def cells(values: dict) -> list[str]:
+        out = []
+        for split in ("test", "ood"):
+            v = values[split]
+            txt = f"{st.mean(v):.2f} ± {st.stdev(v):.2f}"
+            out.append(txt if split == "test" else txt + " (" + " / ".join(f"{x:.2f}" for x in v) + ")")
+        return out
+
+    def outer(name: str) -> str:
+        return f"{_load(f'results/range_split_v1/{name}_seed0.json')['outer']['sm_medae_pct_mac_vlm']:.2f}"
+
+    fz = _load("results/clip_hybrid_v2/summary_sketch.json")["splits"]
+    frozen = {sp: [fz[sp]["per_seed"][s]["clip_hybrid_vlm"]["sm_medae_pct_mac"] for s in ("0", "1", "2")]
+              for sp in ("test", "ood")}
+    runs = {tag: {sp: [_load(ft.format(s=s, tag=tag))["splits"][sp][col]["sm_medae_pct_mac"] for s in range(3)]
+                  for sp in ("test", "ood")}
+            for tag, col in (("", "clip_ft_hybrid_vlm"), ("_pooled_blocks8_epochs30", "clip_ft_hybrid_vlm"))}
+    unet = {sp: [_load(ft.format(s=s, tag=""))["splits"][sp]["hybrid_unet_vlm"]["sm_medae_pct_mac"] for s in range(3)]
+            for sp in ("test", "ood")}
+    # a project decision, final step: the same reader trained on the training records of both datasets (2800 aircraft; the
+    # U-Net is not retrained). Its range check is the data-amount curve's run with twice the aircraft (1960).
+    x2 = "results/clip_ft_hybrid_x2_v1/summary_sketch_seed{s}_pooled_blocks8_epochs30.json"
+    twice = {sp: [_load(x2.format(s=s))["splits"][sp]["clip_ft_hybrid_vlm"]["sm_medae_pct_mac"] for s in range(3)]
+             for sp in ("test", "ood")}
+    curve = _load("results/data_curve_v1/clip_pooled_blocks8_n1960_seed0.json")
+    assert curve["n_inner"] == 1960
+    # a project decision: three techniques from the literature, measured on the real splits after the selection at the
+    # student's request (a description, not a selection); the last column is their range check, seed 0
+    m51 = "results/clip_methods_v1/summary_sketch_seed{s}_{tag}.json"
+    lit = {tag: {sp: [_load(m51.format(s=s, tag=tag))["splits"][sp]["clip_ft_hybrid_vlm"]["sm_medae_pct_mac"]
+                      for s in range(3)] for sp in ("test", "ood")}
+           for tag in ("pooled_blocks8_epochs30_lpft", "pooled_blocks8_epochs30_lpft_wise0.5", "attn_blocks8_epochs30")}
+    rs0 = {"lpft": _load("results/clip_methods_v1/clip_pooled_blocks8_lpft_seed0.json"),
+           "attn": _load("results/clip_methods_v1/clip_attn_blocks8_seed0.json")}
+    rows = [["Frozen CLIP and an MLP", *cells(frozen), "-"],
+            ["CLIP, last 4 blocks fine-tuned", *cells(runs[""]), outer("clip_pooled_blocks4")],
+            ["CLIP, head on the patch tokens", "-", "-", outer("clip_tokens_blocks4")],
+            ["CLIP, last 8 blocks fine-tuned", *cells(runs["_pooled_blocks8_epochs30"]),
+             outer("clip_pooled_blocks8")],
+            ["The same, twice the training aircraft", *cells(twice),
+             f"{curve['outer']['sm_medae_pct_mac_vlm']:.2f}"],
+            ["LP-FT", *cells(lit["pooled_blocks8_epochs30_lpft"]),
+             f"{rs0['lpft']['outer']['sm_medae_pct_mac_vlm']:.2f}"],
+            ["WiSE-FT, alpha 0.5",
+             *cells(lit["pooled_blocks8_epochs30_lpft_wise0.5"]),
+             f"{rs0['lpft']['wise']['0.5']['sm_medae_pct_mac_vlm']:.2f}"],
+            ["Attention pooling head", *cells(lit["attn_blocks8_epochs30"]),
+             f"{rs0['attn']['outer']['sm_medae_pct_mac_vlm']:.2f}"],
+            ["U-Net (the assistant's reader)", *cells(unet), outer("unet")]]
+    return ("| Planform reader of the hybrid path | Familiar shapes (test), 3 seeds | Unseen shapes, 3 seeds (by seed) | "
+            "Aspect ratio 10-12, seed 0 |"), rows
+
+
+def t_data_curve():
+    """a project decision: the 8-block CLIP reader trained on more aircraft, the range fixed (aspect ratio up to 10); the
+    exam is always the 420 held-out training geometries with aspect ratio 10-12."""
+    import statistics as st
+    rows = []
+    for n in (245, 490, 980, 1960):
+        rs = [_load(f"results/data_curve_v1/clip_pooled_blocks8_n{n}_seed{s}.json") for s in range(3)]
+        assert all(r["n_inner"] == n for r in rs), n
+        err = [r["outer"]["sm_medae_pct_mac_vlm"] for r in rs]
+        mac = [r["outer"]["mac_rel_error_median_pct"] for r in rs]
+        extra = rs[0]["n_extra_used"]
+        assert all(r["n_extra_used"] == extra for r in rs), n      # the same nested set for every seed
+        label = f"{n}" + (f" ({extra} of them new, same range)" if extra else "")
+        rows.append([label, " / ".join(f"{x:.2f}" for x in err), f"{st.mean(err):.2f} ± {st.stdev(err):.2f}",
+                     f"{st.mean(mac):.1f} %"])
+    return ("| Training aircraft, aspect ratio up to 10 | Error on aspect ratio 10-12, by seed | Mean ± SD | "
+            "Chord (MAC) error, mean of seeds |"), rows
+
+
+def t_methods():
+    """a project decision: techniques from the literature on the CLIP reader, chosen on the range split of a project decision only
+    (trained on aspect ratio up to 10, scored on 10-12); a final test only for one lower in every seed."""
+    import statistics as st
+    base = [_load(f"results/data_curve_v1/clip_pooled_blocks8_n980_seed{s}.json")["outer"]["sm_medae_pct_mac_vlm"]
+            for s in range(3)]
+    lpft = [_load(f"results/clip_methods_v1/clip_pooled_blocks8_lpft_seed{s}.json") for s in range(3)]
+    attn = [_load(f"results/clip_methods_v1/clip_attn_blocks8_seed{s}.json") for s in range(3)]
+    rows = []
+    for label, v, compare in (
+            ("CLIP, last 8 blocks fine-tuned", base, False),
+            ("LP-FT: the head trained on the frozen tower first", [r["outer"]["sm_medae_pct_mac_vlm"] for r in lpft], True),
+            ("WiSE-FT: halfway between that start and the end (alpha 0.5)",
+             [r["wise"]["0.5"]["sm_medae_pct_mac_vlm"] for r in lpft], True),
+            ("Attention pooling over the patch tokens (as in AstroCLIP)",
+             [r["outer"]["sm_medae_pct_mac_vlm"] for r in attn], True),
+            ("For reference: the head alone on the frozen tower (alpha 0)",
+             [r["wise"]["0.0"]["sm_medae_pct_mac_vlm"] for r in lpft], False)):
+        better = ("yes" if all(x < b for x, b in zip(v, base)) else
+                  f"no ({sum(x < b for x, b in zip(v, base))} of 3)") if compare else "-"
+        rows.append([label, " / ".join(f"{x:.2f}" for x in v), f"{st.mean(v):.2f} ± {st.stdev(v):.2f}", better])
+    return ("| CLIP reader, trained on aspect ratio up to 10 | Error on aspect ratio 10-12, by seed | Mean ± SD | "
+            "Lower than the chosen reader in every seed? |"), rows
+
+
+REPORT_TABLES = (t_test_split, t_ood_split, t_mapping, t_physics, t_cg, t_perception, t_robustness, t_gate,
+                 t_clip_reader, t_data_curve, t_methods)
 
 
 def report_tables() -> list[tuple[str, list[list[str]]]]:

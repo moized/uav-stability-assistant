@@ -31,6 +31,9 @@ def run(data: Path, pred_dir: Path, out: Path, style: str = "sketch", seed: int 
         avl = {r["id"]: r["x_np_avl"] for r in load(data, split)}
         rows = [r for r in csv.DictReader(open(pred_dir / f"predictions_{split}_{style}.csv", encoding="utf-8"))
                 if avl.get(r["id"]) is not None]
+        if not rows:       # the dataset was made without AVL_BIN: say so instead of writing NaN (review R3)
+            raise SystemExit(f"no AVL labels in {data} ({split}): build AVL 3.52 (aero/build_avl.sh), set AVL_BIN "
+                             "and generate the dataset again")
         x_cg = np.array([float(r["x_cg"]) for r in rows])
         mac = np.array([float(r["mac"]) for r in rows])
         y_vlm = np.array([float(r["static_margin"]) for r in rows])

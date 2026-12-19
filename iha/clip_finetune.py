@@ -7,8 +7,9 @@ the last `blocks` transformer blocks, the final layer norm and projection of the
 earlier blocks stay frozen (a fixed choice, made before any result, to fit the CPU budget). Training: sketch-style
 training drawings with small random affine changes, AdamW (encoder 1e-5, head 1e-3), MSE, up to 30 epochs with early
 stopping (patience 5) on 10 % of the training geometries held out (grouped, as iha.end2end). A first run capped at
-12 epochs was still improving on those held-out geometries at its last epoch, so the cap was raised before any test
-result was looked at. Evaluation on the test and out-of-distribution splits,
+12 epochs was still improving on those held-out geometries at its last epoch, so the cap was raised; that run had
+already computed its test and out-of-distribution errors (results/clip_ft_v1, seed 0: 4.59 and 10.53), which the
+report states. Evaluation on the test and out-of-distribution splits,
 paired with the hybrid path and the frozen end-to-end model of the same seed (results/baselines_v2*), and the
 main-claim reduction against this stronger baseline (paired cluster bootstrap).
 

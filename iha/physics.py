@@ -42,10 +42,11 @@ def build_airplane(uav: UAV, x_ref: float = 0.0, with_fin: bool = False) -> asb.
     return asb.Airplane(name=uav.family, xyz_ref=[x_ref, 0, 0], wings=wings)
 
 
-def neutral_point(uav: UAV, with_fin: bool = False) -> float:
+def neutral_point(uav: UAV, with_fin: bool = False, res: dict | None = None) -> float:
+    """res: panel resolution (default VLM_RES, the labels' 12 x 6; a finer one only for convergence checks)."""
     ap = build_airplane(uav, with_fin=with_fin)
     r = asb.VortexLatticeMethod(airplane=ap, op_point=asb.OperatingPoint(velocity=V_REF, alpha=ALPHA_REF),
-                                **VLM_RES).run_with_stability_derivatives()
+                                **(res or VLM_RES)).run_with_stability_derivatives()
     return float(np.ravel(r["x_np"])[0])
 
 

@@ -23,27 +23,50 @@ from pathlib import Path
 import numpy as np
 
 SPLITS = ("train", "val", "test", "ood")
-# What is fitted, on which data, and where (read from the code on 17 December 2026).
+# What is fitted, on which data, and where (read from the code on 17-18 December 2026).
 FITTED = [
-    ("U-Net weights", "train drawings; a fixed 10 epochs, the last one kept; val drawings only monitored",
-     "iha/segment.py"),
+    ("U-Net weights", "train drawings; a fixed 10 epochs, the last one kept; val drawings monitored", "iha/segment.py"),
+    ("U-Net design and mask clean-up", "chosen on val drawings after the first U-Net's val errors: 128 to 256 px, "
+     "6 to 10 epochs, masks upsampled and deskewed (results/perception_v1-v3)", "iha/segment.py"),
+    ("Technical-style U-Net", "train drawings of three styles, the same settings; val drawings monitored",
+     "iha/segment.py, results/seg_tech_v1"),
+    ("Technical drawing style", "designed after looking at six real drawings; three other real drawings "
+     "held out from the design", "iha/render.py, iha/real_examples.py"),
     ("Text-only, image-only and end-to-end models; their hyperparameters",
      "train records; choices on 10 % of the training geometries held out", "iha/baselines.py, iha/end2end.py"),
     ("Fine-tuned CLIP (end-to-end and planform reader)", "train records; early stopping on 10 % of the training "
      "geometries held out; the end-to-end model's text numbers standardised on all train records (the held-out 10 % "
-     "included); its epoch cap raised from 12 to 30 when the held-out error was still falling, before any test result",
+     "included); its epoch cap raised from 12 to 30 because its best held-out epoch was the last one, after the 12-epoch "
+     "run had computed its test and OOD errors (seed 0: 4.59 and 10.53, results/clip_ft_v1, reported)",
      "iha/clip_finetune.py, iha/clip_ft_hybrid.py"),
     ("CLIP planform-reader variants", "chosen by the planform error on the 10 % of training geometries "
      "held out (--select-only reads no other split)", "iha/clip_ft_hybrid.py"),
     ("Range-held-out validation", "training geometries split by aspect ratio (top 30 % outer); "
-     "everything fitted on the inner part, scored on the outer part; val, test and ood not read",
+     "everything fitted on the inner part, scored on the outer part; test and ood not read; val not read by the CLIP "
+     "readers, monitored each epoch by the U-Net reference (no early stopping, no selection)",
      "iha/eval_range_split.py"),
+    ("Data-amount curve", "nested subsets of the inner training geometries of a project decision, then "
+     "training geometries of a second dataset (another seed, the same ranges) inside the inner aspect-ratio range; "
+     "scored on the outer part; val, test and ood of both datasets not read", "iha/eval_range_split.py"),
+    ("Assumed tail height alone", "nothing fitted: the true planform scored with the "
+     "physics on the outer part and on test and ood", "iha/eval_range_split.py"),
+    ("CLIP planform reader with twice the training data", "train records of both datasets "
+     "(the second generated in the training ranges); early stopping on 10 % of their geometries held out; the assumed "
+     "tail height taken over both; the second dataset's val, test and ood records not read",
+     "iha/clip_ft_hybrid.py on the combined folder"),
+    ("CLIP-reader techniques from the literature", "the inner training geometries of a project decision; "
+     "the LP head and the fine-tuning early-stopped on 10 % of them; the WiSE-FT alpha fixed before any result; "
+     "scored on the outer part; val, test and ood not read; afterwards, at the student's request, trained on all train "
+     "records and measured once on test and ood as a description (nothing chosen on them)",
+     "iha/eval_range_split.py, iha/clip_ft_hybrid.py"),
     ("CLIP-perception MLP, learned NP and margin surrogates", "train records (true planforms or masks)",
      "iha/clip_hybrid.py, iha/eval_mapping.py"),
     ("Reading-quality gate thresholds", "clean val drawings (99.5th percentile, a fixed floor of 0.005 for the "
-     "fragment score; the technical-style gate on clean val drawings of three styles)", "iha/gate.py"),
-    ("Reading-quality gate design (which scores)", "added after the noise failure on corrupted test drawings was seen; "
-     "salt-and-pepper noise kept out of the design as an unseen check", "iha/gate.py, report Section 6"),
+     "fragment score; the noise score's form refined on them; the technical-style gate on clean val drawings of three "
+     "styles)", "iha/gate.py"),
+    ("Reading-quality gate design (which scores)", "made after the six corruptions of the robustness check on test "
+     "drawings were seen (Gaussian noise broke the U-Net); noise at sigma 15 and 40 and salt-and-pepper noise "
+     "scored only after the design", "iha/gate.py, report Section 6"),
     ("Assumed tail height (0.157 x tail arm)", "median over the train records", "iha/baselines.py"),
     ("Wing-loading range of the conflict check", "train aircraft (0.5-99.5 %)", "iha/eval_conflict.py"),
     ("Free-text reader rules", "written after its 20 test texts were frozen; not changed for them",

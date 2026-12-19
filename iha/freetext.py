@@ -80,6 +80,11 @@ _FILLER = re.compile(rf"(?<![{_L}])(?:the|a|an|my|our|its|is|are|has|have|weighs
 
 def _normalise(text: str) -> str:
     t = text.lower().replace("’", "'").replace("´", "'").replace("i̇", "i")
+    # A comma before three digits is ambiguous: English thousands (1,830 mm) or a Turkish decimal comma (1,830 m).
+    # It is a decimal comma after a lone 0 (0,470 kg) and before metres or kilograms, since 1830 m or 1470 kg are
+    # not small-UAV values; before mm, cm, g and the imperial units it groups thousands (review R3, 18 December).
+    t = re.sub(r"(?<![\d.,])0,(\d{3})(?!\d)", r"0.\1", t)                                        # 0,470 kg
+    t = re.sub(rf"(\d),(\d{{3}})(?=\s*(?:kg|kilograms?|kilo|m|metres?|meters?)(?![{_L}]))", r"\1.\2", t)  # 1,830 m
     t = re.sub(r"(\d),(\d{3})(?!\d)", r"\1\2", t)        # 1,234 g (thousands)
     return re.sub(r"(\d),(\d{1,2})(?!\d)", r"\1.\2", t)  # 2,88 m (decimal comma)
 

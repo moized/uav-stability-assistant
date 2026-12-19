@@ -5,3 +5,4 @@ data/
 *.pt
 examples/demo_out/
 build/
+examples/demo_out_clip/
