@@ -1,0 +1,133 @@
+{
+ "variant": "tokens_blocks4_epochs30",
+ "seed": 0,
+ "holdout_planform_mae_standardised": 0.2348961578641601,
+ "best_epoch": 9,
+ "config": {
+  "data": "/tmp/claude-0/s/620866569126/scratchpad/iha_v1",
+  "targets": [
+   "fus_len",
+   "wing.x_le_root",
+   "wing.chord_root",
+   "wing.x_le_tip",
+   "wing.chord_tip",
+   "wing.semi_span",
+   "htail.x_le_root",
+   "htail.chord_root",
+   "htail.x_le_tip",
+   "htail.chord_tip",
+   "htail.semi_span"
+  ],
+  "trainable_blocks": 4,
+  "epochs_max": 30,
+  "patience": 5,
+  "batch": 32,
+  "lr_encoder": 1e-05,
+  "lr_head": 0.001,
+  "augmentation": "affine: 5 deg, 3 %, 0.9-1.05",
+  "n_fit_drawings": 1260,
+  "n_holdout_drawings": 140,
+  "n_unreadable_true_masks": 0,
+  "best_epoch": 9,
+  "holdout_planform_mae_standardised": 0.2348961578641601,
+  "train_seconds": 865.1141998880003,
+  "tail_height_ratio_assumed": 0.1571570964809308,
+  "bootstrap": "paired, clustered by geometry_id",
+  "bootstrap_resamples": 5000,
+  "trainable_params": 29337899,
+  "head": "tokens",
+  "variant": "tokens_blocks4_epochs30"
+ },
+ "log": [
+  {
+   "epoch": 0,
+   "train_mse": 0.5888728000814952,
+   "holdout_planform_mae_standardised": 0.41481410441695926,
+   "seconds": 61.55842924700028
+  },
+  {
+   "epoch": 1,
+   "train_mse": 0.26042802773770835,
+   "holdout_planform_mae_standardised": 0.3388514839117703,
+   "seconds": 120.8677895210003
+  },
+  {
+   "epoch": 2,
+   "train_mse": 0.19226090808709462,
+   "holdout_planform_mae_standardised": 0.36578438799543567,
+   "seconds": 179.76361936800004
+  },
+  {
+   "epoch": 3,
+   "train_mse": 0.15773949906939552,
+   "holdout_planform_mae_standardised": 0.28186910781559577,
+   "seconds": 236.2016199869995
+  },
+  {
+   "epoch": 4,
+   "train_mse": 0.1350521855884128,
+   "holdout_planform_mae_standardised": 0.287373629605558,
+   "seconds": 287.2974949769996
+  },
+  {
+   "epoch": 5,
+   "train_mse": 0.11434849382392943,
+   "holdout_planform_mae_standardised": 0.2840123542904255,
+   "seconds": 343.96207807500014
+  },
+  {
+   "epoch": 6,
+   "train_mse": 0.1069895417680816,
+   "holdout_planform_mae_standardised": 0.2526176073960043,
+   "seconds": 401.6374411659999
+  },
+  {
+   "epoch": 7,
+   "train_mse": 0.0943968519331917,
+   "holdout_planform_mae_standardised": 0.27050764743092276,
+   "seconds": 463.60102768900015
+  },
+  {
+   "epoch": 8,
+   "train_mse": 0.09291899561408966,
+   "holdout_planform_mae_standardised": 0.2600293635342263,
+   "seconds": 521.8427256079995
+  },
+  {
+   "epoch": 9,
+   "train_mse": 0.08804979986614651,
+   "holdout_planform_mae_standardised": 0.2348961578641601,
+   "seconds": 579.4184008869997
+  },
+  {
+   "epoch": 10,
+   "train_mse": 0.08321074554844508,
+   "holdout_planform_mae_standardised": 0.260103635592428,
+   "seconds": 637.3340841439995
+  },
+  {
+   "epoch": 11,
+   "train_mse": 0.08350320702034329,
+   "holdout_planform_mae_standardised": 0.2577496397639396,
+   "seconds": 693.0637571380003
+  },
+  {
+   "epoch": 12,
+   "train_mse": 0.08340183035248802,
+   "holdout_planform_mae_standardised": 0.2429605369510842,
+   "seconds": 749.0661372200002
+  },
+  {
+   "epoch": 13,
+   "train_mse": 0.07487203502465808,
+   "holdout_planform_mae_standardised": 0.2382470405313765,
+   "seconds": 805.7893282979994
+  },
+  {
+   "epoch": 14,
+   "train_mse": 0.07254823019343709,
+   "holdout_planform_mae_standardised": 0.24392606029277136,
+   "seconds": 865.0855088090002
+  }
+ ]
+}

@@ -1,0 +1,935 @@
+{
+  "split": "ood",
+  "style": "sketch",
+  "n": 600,
+  "seed": 2,
+  "config": {
+    "data": "/tmp/claude-0/s/620866569126/scratchpad/iha_v1",
+    "n_train": 2800,
+    "unet": "results/seg_v3_seed2/unet.pt",
+    "unet_sha256": "f3a0a8c2323922e148f5d052792673a618275a5096c96d9d79481887c1076640",
+    "clip": "ViT-B-32/openai",
+    "clip_quick_gelu": true,
+    "tail_height_ratio_assumed": 0.1571570964809308,
+    "vlm_resolution": {
+      "spanwise_resolution": 12,
+      "chordwise_resolution": 6
+    },
+    "stable": "static margin > 0",
+    "band": [
+      0.05,
+      0.25
+    ],
+    "versions": {
+      "torch": "2.15.0+cpu",
+      "sklearn": "1.10.0",
+      "numpy": "2.5.3"
+    },
+    "bootstrap": "cluster bootstrap over geometry_id (records of one geometry share the drawing), 2000 resamples"
+  },
+  "methods": {
+    "text_only": {
+      "coverage": 1.0,
+      "sm_mae_pct_mac": 20.99625928094159,
+      "sm_medae_pct_mac": 19.87438696514223,
+      "stable_acc": 0.4866666666666667,
+      "band_acc": 0.5366666666666666,
+      "sm_mae_95ci": [
+        19.719646962579038,
+        22.354591176791622
+      ],
+      "stable_acc_95ci": [
+        0.44166666666666665,
+        0.5316666666666666
+      ],
+      "band_acc_95ci": [
+        0.495,
+        0.5766666666666667
+      ],
+      "latency_ms_p50": 0.016009365002294846,
+      "latency_ms_p95": 0.016009365002294846,
+      "train_seconds": 0.19218659500074864
+    },
+    "shuffled": {
+      "coverage": 1.0,
+      "sm_mae_pct_mac": 17.041210457082702,
+      "sm_medae_pct_mac": 15.227617368072055,
+      "stable_acc": 0.67,
+      "band_acc": 0.5016666666666667,
+      "sm_mae_95ci": [
+        16.032490577181868,
+        18.139934830180007
+      ],
+      "stable_acc_95ci": [
+        0.6333333333333333,
+        0.7066666666666667
+      ],
+      "band_acc_95ci": [
+        0.46329166666666666,
+        0.5416666666666666
+      ],
+      "latency_ms_p50": 0.015602335003374417,
+      "latency_ms_p95": 0.015602335003374417,
+      "train_seconds": 0.15557529800025804
+    },
+    "image_only": {
+      "coverage": 1.0,
+      "sm_mae_pct_mac": 15.226820041340455,
+      "sm_medae_pct_mac": 13.08627670370171,
+      "stable_acc": 0.79,
+      "band_acc": 0.48333333333333334,
+      "sm_mae_95ci": [
+        14.30948235999202,
+        16.17763799615377
+      ],
+      "stable_acc_95ci": [
+        0.7583333333333333,
+        0.8216666666666667
+      ],
+      "band_acc_95ci": [
+        0.445,
+        0.5233333333333333
+      ],
+      "latency_ms_p50": 54.64540150023822,
+      "latency_ms_p95": 67.4067177494635,
+      "train_seconds": 0.013513591000446468
+    },
+    "end2end": {
+      "coverage": 1.0,
+      "sm_mae_pct_mac": 14.146809261179218,
+      "sm_medae_pct_mac": 12.381548126066082,
+      "stable_acc": 0.7416666666666667,
+      "band_acc": 0.5166666666666667,
+      "sm_mae_95ci": [
+        13.031009328336214,
+        15.298637127211032
+      ],
+      "stable_acc_95ci": [
+        0.7032916666666666,
+        0.78
+      ],
+      "band_acc_95ci": [
+        0.475,
+        0.5566666666666666
+      ],
+      "latency_ms_p50": 54.66480920524191,
+      "latency_ms_p95": 67.42612545446717,
+      "train_seconds": 48.00768413199876,
+      "fit": {
+        "holdout_mae": 0.08526735752820969,
+        "best_epoch": 125,
+        "epochs_run": 166,
+        "n_fit": 2520,
+        "n_holdout": 280,
+        "grid_holdout_mae": [
+          [
+            {
+              "hidden": 64,
+              "dropout": 0.1,
+              "wd": 0.0001,
+              "pca": null
+            },
+            0.08610036224126816
+          ],
+          [
+            {
+              "hidden": 64,
+              "dropout": 0.1,
+              "wd": 0.0001,
+              "pca": 64
+            },
+            0.09877675026655197
+          ],
+          [
+            {
+              "hidden": 64,
+              "dropout": 0.1,
+              "wd": 0.01,
+              "pca": null
+            },
+            0.08913010358810425
+          ],
+          [
+            {
+              "hidden": 64,
+              "dropout": 0.1,
+              "wd": 0.01,
+              "pca": 64
+            },
+            0.09875986725091934
+          ],
+          [
+            {
+              "hidden": 64,
+              "dropout": 0.3,
+              "wd": 0.0001,
+              "pca": null
+            },
+            0.08539203554391861
+          ],
+          [
+            {
+              "hidden": 64,
+              "dropout": 0.3,
+              "wd": 0.0001,
+              "pca": 64
+            },
+            0.09644542634487152
+          ],
+          [
+            {
+              "hidden": 64,
+              "dropout": 0.3,
+              "wd": 0.01,
+              "pca": null
+            },
+            0.08531764149665833
+          ],
+          [
+            {
+              "hidden": 64,
+              "dropout": 0.3,
+              "wd": 0.01,
+              "pca": 64
+            },
+            0.09643419831991196
+          ],
+          [
+            {
+              "hidden": 256,
+              "dropout": 0.1,
+              "wd": 0.0001,
+              "pca": null
+            },
+            0.09233181178569794
+          ],
+          [
+            {
+              "hidden": 256,
+              "dropout": 0.1,
+              "wd": 0.0001,
+              "pca": 64
+            },
+            0.09685533493757248
+          ],
+          [
+            {
+              "hidden": 256,
+              "dropout": 0.1,
+              "wd": 0.01,
+              "pca": null
+            },
+            0.09232975542545319
+          ],
+          [
+            {
+              "hidden": 256,
+              "dropout": 0.1,
+              "wd": 0.01,
+              "pca": 64
+            },
+            0.0968402698636055
+          ],
+          [
+            {
+              "hidden": 256,
+              "dropout": 0.3,
+              "wd": 0.0001,
+              "pca": null
+            },
+            0.08526735752820969
+          ],
+          [
+            {
+              "hidden": 256,
+              "dropout": 0.3,
+              "wd": 0.0001,
+              "pca": 64
+            },
+            0.0940602719783783
+          ],
+          [
+            {
+              "hidden": 256,
+              "dropout": 0.3,
+              "wd": 0.01,
+              "pca": null
+            },
+            0.0852973461151123
+          ],
+          [
+            {
+              "hidden": 256,
+              "dropout": 0.3,
+              "wd": 0.01,
+              "pca": 64
+            },
+            0.09406150132417679
+          ]
+        ],
+        "seconds": 48.00618805999875
+      },
+      "config": {
+        "model": "MLP (2 hidden layers, GELU)",
+        "grid": [
+          {
+            "hidden": 64,
+            "dropout": 0.1,
+            "wd": 0.0001,
+            "pca": null
+          },
+          {
+            "hidden": 64,
+            "dropout": 0.1,
+            "wd": 0.0001,
+            "pca": 64
+          },
+          {
+            "hidden": 64,
+            "dropout": 0.1,
+            "wd": 0.01,
+            "pca": null
+          },
+          {
+            "hidden": 64,
+            "dropout": 0.1,
+            "wd": 0.01,
+            "pca": 64
+          },
+          {
+            "hidden": 64,
+            "dropout": 0.3,
+            "wd": 0.0001,
+            "pca": null
+          },
+          {
+            "hidden": 64,
+            "dropout": 0.3,
+            "wd": 0.0001,
+            "pca": 64
+          },
+          {
+            "hidden": 64,
+            "dropout": 0.3,
+            "wd": 0.01,
+            "pca": null
+          },
+          {
+            "hidden": 64,
+            "dropout": 0.3,
+            "wd": 0.01,
+            "pca": 64
+          },
+          {
+            "hidden": 256,
+            "dropout": 0.1,
+            "wd": 0.0001,
+            "pca": null
+          },
+          {
+            "hidden": 256,
+            "dropout": 0.1,
+            "wd": 0.0001,
+            "pca": 64
+          },
+          {
+            "hidden": 256,
+            "dropout": 0.1,
+            "wd": 0.01,
+            "pca": null
+          },
+          {
+            "hidden": 256,
+            "dropout": 0.1,
+            "wd": 0.01,
+            "pca": 64
+          },
+          {
+            "hidden": 256,
+            "dropout": 0.3,
+            "wd": 0.0001,
+            "pca": null
+          },
+          {
+            "hidden": 256,
+            "dropout": 0.3,
+            "wd": 0.0001,
+            "pca": 64
+          },
+          {
+            "hidden": 256,
+            "dropout": 0.3,
+            "wd": 0.01,
+            "pca": null
+          },
+          {
+            "hidden": 256,
+            "dropout": 0.3,
+            "wd": 0.01,
+            "pca": 64
+          }
+        ],
+        "chosen": {
+          "hidden": 256,
+          "dropout": 0.3,
+          "wd": 0.0001,
+          "pca": null
+        },
+        "epochs_max": 400,
+        "patience": 40,
+        "lr": 0.001,
+        "batch": 128,
+        "use_image": true,
+        "use_text": true,
+        "image_encoder": "ViT-B-32/openai (frozen, quick_gelu=True)",
+        "seed": 2
+      }
+    },
+    "end2end_no_text": {
+      "coverage": 1.0,
+      "sm_mae_pct_mac": 15.177508904223554,
+      "sm_medae_pct_mac": 13.206611613675953,
+      "stable_acc": 0.7833333333333333,
+      "band_acc": 0.5033333333333333,
+      "sm_mae_95ci": [
+        14.195047422374142,
+        16.13119418937103
+      ],
+      "stable_acc_95ci": [
+        0.7483333333333333,
+        0.8166666666666667
+      ],
+      "band_acc_95ci": [
+        0.465,
+        0.5416666666666666
+      ],
+      "latency_ms_p50": 54.654248260236876,
+      "latency_ms_p95": 67.41556450946214,
+      "train_seconds": 25.958692841999436,
+      "fit": {
+        "holdout_mae": 0.1324326992034912,
+        "best_epoch": 0,
+        "epochs_run": 41,
+        "n_fit": 2520,
+        "n_holdout": 280,
+        "grid_holdout_mae": [
+          [
+            {
+              "hidden": 64,
+              "dropout": 0.1,
+              "wd": 0.0001,
+              "pca": null
+            },
+            0.13811354339122772
+          ],
+          [
+            {
+              "hidden": 64,
+              "dropout": 0.1,
+              "wd": 0.0001,
+              "pca": 64
+            },
+            0.13243424892425537
+          ],
+          [
+            {
+              "hidden": 64,
+              "dropout": 0.1,
+              "wd": 0.01,
+              "pca": null
+            },
+            0.13810749351978302
+          ],
+          [
+            {
+              "hidden": 64,
+              "dropout": 0.1,
+              "wd": 0.01,
+              "pca": 64
+            },
+            0.1324326992034912
+          ],
+          [
+            {
+              "hidden": 64,
+              "dropout": 0.3,
+              "wd": 0.0001,
+              "pca": null
+            },
+            0.13410894572734833
+          ],
+          [
+            {
+              "hidden": 64,
+              "dropout": 0.3,
+              "wd": 0.0001,
+              "pca": 64
+            },
+            0.13244864344596863
+          ],
+          [
+            {
+              "hidden": 64,
+              "dropout": 0.3,
+              "wd": 0.01,
+              "pca": null
+            },
+            0.13411366939544678
+          ],
+          [
+            {
+              "hidden": 64,
+              "dropout": 0.3,
+              "wd": 0.01,
+              "pca": 64
+            },
+            0.13244494795799255
+          ],
+          [
+            {
+              "hidden": 256,
+              "dropout": 0.1,
+              "wd": 0.0001,
+              "pca": null
+            },
+            0.13403435051441193
+          ],
+          [
+            {
+              "hidden": 256,
+              "dropout": 0.1,
+              "wd": 0.0001,
+              "pca": 64
+            },
+            0.13805526494979858
+          ],
+          [
+            {
+              "hidden": 256,
+              "dropout": 0.1,
+              "wd": 0.01,
+              "pca": null
+            },
+            0.13403165340423584
+          ],
+          [
+            {
+              "hidden": 256,
+              "dropout": 0.1,
+              "wd": 0.01,
+              "pca": 64
+            },
+            0.13804221153259277
+          ],
+          [
+            {
+              "hidden": 256,
+              "dropout": 0.3,
+              "wd": 0.0001,
+              "pca": null
+            },
+            0.13422003388404846
+          ],
+          [
+            {
+              "hidden": 256,
+              "dropout": 0.3,
+              "wd": 0.0001,
+              "pca": 64
+            },
+            0.13534758985042572
+          ],
+          [
+            {
+              "hidden": 256,
+              "dropout": 0.3,
+              "wd": 0.01,
+              "pca": null
+            },
+            0.13421688973903656
+          ],
+          [
+            {
+              "hidden": 256,
+              "dropout": 0.3,
+              "wd": 0.01,
+              "pca": 64
+            },
+            0.1353396773338318
+          ]
+        ],
+        "seconds": 25.95721719500034
+      },
+      "config": {
+        "model": "MLP (2 hidden layers, GELU)",
+        "grid": [
+          {
+            "hidden": 64,
+            "dropout": 0.1,
+            "wd": 0.0001,
+            "pca": null
+          },
+          {
+            "hidden": 64,
+            "dropout": 0.1,
+            "wd": 0.0001,
+            "pca": 64
+          },
+          {
+            "hidden": 64,
+            "dropout": 0.1,
+            "wd": 0.01,
+            "pca": null
+          },
+          {
+            "hidden": 64,
+            "dropout": 0.1,
+            "wd": 0.01,
+            "pca": 64
+          },
+          {
+            "hidden": 64,
+            "dropout": 0.3,
+            "wd": 0.0001,
+            "pca": null
+          },
+          {
+            "hidden": 64,
+            "dropout": 0.3,
+            "wd": 0.0001,
+            "pca": 64
+          },
+          {
+            "hidden": 64,
+            "dropout": 0.3,
+            "wd": 0.01,
+            "pca": null
+          },
+          {
+            "hidden": 64,
+            "dropout": 0.3,
+            "wd": 0.01,
+            "pca": 64
+          },
+          {
+            "hidden": 256,
+            "dropout": 0.1,
+            "wd": 0.0001,
+            "pca": null
+          },
+          {
+            "hidden": 256,
+            "dropout": 0.1,
+            "wd": 0.0001,
+            "pca": 64
+          },
+          {
+            "hidden": 256,
+            "dropout": 0.1,
+            "wd": 0.01,
+            "pca": null
+          },
+          {
+            "hidden": 256,
+            "dropout": 0.1,
+            "wd": 0.01,
+            "pca": 64
+          },
+          {
+            "hidden": 256,
+            "dropout": 0.3,
+            "wd": 0.0001,
+            "pca": null
+          },
+          {
+            "hidden": 256,
+            "dropout": 0.3,
+            "wd": 0.0001,
+            "pca": 64
+          },
+          {
+            "hidden": 256,
+            "dropout": 0.3,
+            "wd": 0.01,
+            "pca": null
+          },
+          {
+            "hidden": 256,
+            "dropout": 0.3,
+            "wd": 0.01,
+            "pca": 64
+          }
+        ],
+        "chosen": {
+          "hidden": 64,
+          "dropout": 0.1,
+          "wd": 0.01,
+          "pca": 64
+        },
+        "epochs_max": 400,
+        "patience": 40,
+        "lr": 0.001,
+        "batch": 128,
+        "use_image": true,
+        "use_text": false,
+        "image_encoder": "ViT-B-32/openai (frozen, quick_gelu=True)",
+        "seed": 2
+      }
+    },
+    "end2end_no_image": {
+      "coverage": 1.0,
+      "sm_mae_pct_mac": 19.42271507732629,
+      "sm_medae_pct_mac": 17.504050858802366,
+      "stable_acc": 0.5066666666666667,
+      "band_acc": 0.5416666666666666,
+      "sm_mae_95ci": [
+        18.235692012613605,
+        20.620735184233983
+      ],
+      "stable_acc_95ci": [
+        0.4633333333333333,
+        0.5500416666666664
+      ],
+      "band_acc_95ci": [
+        0.5016666666666667,
+        0.58
+      ],
+      "latency_ms_p50": 0.013880220000525393,
+      "latency_ms_p95": 0.013880220000525393,
+      "train_seconds": 13.300979507999728,
+      "fit": {
+        "holdout_mae": 0.11703594774007797,
+        "best_epoch": 7,
+        "epochs_run": 48,
+        "n_fit": 2520,
+        "n_holdout": 280,
+        "grid_holdout_mae": [
+          [
+            {
+              "hidden": 64,
+              "dropout": 0.1,
+              "wd": 0.0001,
+              "pca": null
+            },
+            0.11752863973379135
+          ],
+          [
+            {
+              "hidden": 64,
+              "dropout": 0.1,
+              "wd": 0.01,
+              "pca": null
+            },
+            0.11752305924892426
+          ],
+          [
+            {
+              "hidden": 64,
+              "dropout": 0.3,
+              "wd": 0.0001,
+              "pca": null
+            },
+            0.11782387644052505
+          ],
+          [
+            {
+              "hidden": 64,
+              "dropout": 0.3,
+              "wd": 0.01,
+              "pca": null
+            },
+            0.11780640482902527
+          ],
+          [
+            {
+              "hidden": 256,
+              "dropout": 0.1,
+              "wd": 0.0001,
+              "pca": null
+            },
+            0.11796808242797852
+          ],
+          [
+            {
+              "hidden": 256,
+              "dropout": 0.1,
+              "wd": 0.01,
+              "pca": null
+            },
+            0.11797719448804855
+          ],
+          [
+            {
+              "hidden": 256,
+              "dropout": 0.3,
+              "wd": 0.0001,
+              "pca": null
+            },
+            0.11704033613204956
+          ],
+          [
+            {
+              "hidden": 256,
+              "dropout": 0.3,
+              "wd": 0.01,
+              "pca": null
+            },
+            0.11703594774007797
+          ]
+        ],
+        "seconds": 13.299772767999457
+      },
+      "config": {
+        "model": "MLP (2 hidden layers, GELU)",
+        "grid": [
+          {
+            "hidden": 64,
+            "dropout": 0.1,
+            "wd": 0.0001,
+            "pca": null
+          },
+          {
+            "hidden": 64,
+            "dropout": 0.1,
+            "wd": 0.01,
+            "pca": null
+          },
+          {
+            "hidden": 64,
+            "dropout": 0.3,
+            "wd": 0.0001,
+            "pca": null
+          },
+          {
+            "hidden": 64,
+            "dropout": 0.3,
+            "wd": 0.01,
+            "pca": null
+          },
+          {
+            "hidden": 256,
+            "dropout": 0.1,
+            "wd": 0.0001,
+            "pca": null
+          },
+          {
+            "hidden": 256,
+            "dropout": 0.1,
+            "wd": 0.01,
+            "pca": null
+          },
+          {
+            "hidden": 256,
+            "dropout": 0.3,
+            "wd": 0.0001,
+            "pca": null
+          },
+          {
+            "hidden": 256,
+            "dropout": 0.3,
+            "wd": 0.01,
+            "pca": null
+          }
+        ],
+        "chosen": {
+          "hidden": 256,
+          "dropout": 0.3,
+          "wd": 0.01,
+          "pca": null
+        },
+        "epochs_max": 400,
+        "patience": 40,
+        "lr": 0.001,
+        "batch": 128,
+        "use_image": false,
+        "use_text": true,
+        "image_encoder": "ViT-B-32/openai (frozen, quick_gelu=True)",
+        "seed": 2
+      }
+    },
+    "classical": {
+      "coverage": 0.9266666666666666,
+      "sm_mae_pct_mac": 9.274828679618482,
+      "sm_medae_pct_mac": 7.21705954541914,
+      "stable_acc": 0.8723021582733813,
+      "band_acc": 0.6726618705035972,
+      "sm_mae_95ci": [
+        8.221068902461239,
+        10.43051265529657
+      ],
+      "stable_acc_95ci": [
+        0.841726618705036,
+        0.9010791366906474
+      ],
+      "band_acc_95ci": [
+        0.6312949640287769,
+        0.7140287769784173
+      ],
+      "latency_ms_p50": 14.203755499693216,
+      "latency_ms_p95": 16.148067250469467
+    },
+    "hybrid_unet": {
+      "coverage": 1.0,
+      "sm_mae_pct_mac": 5.482333501578196,
+      "sm_medae_pct_mac": 4.2968789775075376,
+      "stable_acc": 0.9266666666666666,
+      "band_acc": 0.79,
+      "sm_mae_95ci": [
+        5.0000731882512355,
+        5.971546479643952
+      ],
+      "stable_acc_95ci": [
+        0.9066249999999999,
+        0.9483333333333334
+      ],
+      "band_acc_95ci": [
+        0.755,
+        0.8233333333333334
+      ],
+      "latency_ms_p50": 52.63113450109813,
+      "latency_ms_p95": 62.45644330037975
+    },
+    "hybrid_unet_vlm": {
+      "coverage": 1.0,
+      "sm_mae_pct_mac": 6.569025349672093,
+      "sm_medae_pct_mac": 5.569237237593471,
+      "stable_acc": 0.905,
+      "band_acc": 0.725,
+      "sm_mae_95ci": [
+        6.056976172098097,
+        7.0936114121589275
+      ],
+      "stable_acc_95ci": [
+        0.88,
+        0.9283333333333333
+      ],
+      "band_acc_95ci": [
+        0.685,
+        0.7616666666666667
+      ],
+      "latency_ms_p50": 256.61230300011084,
+      "latency_ms_p95": 318.5343699496116
+    },
+    "oracle_geom": {
+      "coverage": 1.0,
+      "sm_mae_pct_mac": 0.5038790557802656,
+      "sm_medae_pct_mac": 0.39254359178180553,
+      "stable_acc": 0.9916666666666667,
+      "band_acc": 0.9866666666666667,
+      "sm_mae_95ci": [
+        0.4649001875498091,
+        0.5453240139142113
+      ],
+      "stable_acc_95ci": [
+        0.985,
+        0.9983333333333333
+      ],
+      "band_acc_95ci": [
+        0.9766666666666667,
+        0.995
+      ],
+      "latency_ms_p50": 206.80043549964466,
+      "latency_ms_p95": 263.0134388986334
+    }
+  }
+}

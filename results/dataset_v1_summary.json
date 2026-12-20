@@ -1,0 +1,52 @@
+{
+  "seed": 1,
+  "n_geometries": 2000,
+  "n_ood_geometries": 300,
+  "layouts_per_geometry": 2,
+  "n_records": 5500,
+  "n_conflict_records": 900,
+  "splits": {
+    "train": 2800,
+    "val": 600,
+    "test": 600,
+    "ood": 600
+  },
+  "stable_fraction": 0.6741304347826087,
+  "in_band_fraction": 0.42043478260869566,
+  "static_margin_pct": {
+    "5": -25.74017848750875,
+    "50": 8.331579856737942,
+    "95": 35.54002863747798
+  },
+  "avl_minus_vlm_pct_mac": {
+    "n": 4600,
+    "median": -1.893604043354702,
+    "abs_median": 1.9221971450377904,
+    "abs_p95": 8.070226177215439
+  },
+  "vlm_seconds_per_geometry": {
+    "p50": 0.1698576349999712,
+    "p95": 0.20348299744994164
+  },
+  "wall_seconds_geometry_stage": 125.689517443,
+  "workers": 4,
+  "target_static_margin": 0.1,
+  "band": [
+    0.05,
+    0.25
+  ],
+  "ood_ranges": {
+    "aspect_ratio": [
+      12.0,
+      15.0
+    ],
+    "sweep_deg": [
+      10.0,
+      20.0
+    ],
+    "vh": [
+      0.75,
+      0.95
+    ]
+  }
+}

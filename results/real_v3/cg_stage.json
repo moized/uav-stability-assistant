@@ -1,0 +1,114 @@
+{
+  "Duck Force One M1": {
+    "source": "Table 5.3.1 p. 40, datum: wing leading edge",
+    "mac_in": 12.09,
+    "cg_from_table_rows_in": 11.954322678843226,
+    "team_total_cg_in": 12.059999999999999,
+    "team_total_minus_rows_pct_mac": 0.8740886778889355,
+    "ours_positions_from_table_pct_mac_error": 0.2506138119407673,
+    "ours_shape_based_pct_mac_error": 10.683873110683958,
+    "structural_positions_in": {
+      "wing": {
+        "table": 14.288395061728396,
+        "ours_shape_based": 14.8178
+      },
+      "htail": {
+        "table": 42.42,
+        "ours_shape_based": 45.425000000000004
+      },
+      "vtail": {
+        "table": 42.42,
+        "ours_shape_based": 45.89535195071869
+      },
+      "fuselage": {
+        "table": 14.740000000000002,
+        "ours_shape_based": 21.955500000000008
+      }
+    },
+    "text_with_positions": "Wingspan 118 cm. Structure: wing 735 g at 36 cm from the nose, horizontal tail 91 g at 108 cm from the nose, fin 50 g at 108 cm from the nose, fuselage 386 g at 37 cm from the nose. Equipment: motor and propeller 390 g at 3 cm from the nose; nose cone 154 g at 9 cm from the nose; front gear 104 g at 14 cm from the nose; battery 689 g at 19 cm from the nose; receiver 23 g at 24 cm from the nose; servo battery 45 g at 24 cm from the nose; gyroscope 23 g at 24 cm from the nose; main gear 127 g at 37 cm from the nose; tail boom 163 g at 66 cm from the nose."
+  },
+  "Duck Force One M2": {
+    "source": "Table 5.3.1 p. 40, datum: wing leading edge",
+    "mac_in": 12.09,
+    "cg_from_table_rows_in": 11.969062068965517,
+    "team_total_cg_in": 12.170000000000002,
+    "team_total_minus_rows_pct_mac": 1.6620176264225373,
+    "ours_positions_from_table_pct_mac_error": 0.15023411155192196,
+    "ours_shape_based_pct_mac_error": 9.603293616037988,
+    "structural_positions_in": {
+      "wing": {
+        "table": 14.288395061728396,
+        "ours_shape_based": 14.8178
+      },
+      "htail": {
+        "table": 42.42,
+        "ours_shape_based": 45.425000000000004
+      },
+      "vtail": {
+        "table": 42.42,
+        "ours_shape_based": 45.89535195071869
+      },
+      "fuselage": {
+        "table": 14.740000000000002,
+        "ours_shape_based": 21.955500000000008
+      }
+    },
+    "text_with_positions": "Wingspan 118 cm. Structure: wing 735 g at 36 cm from the nose, horizontal tail 91 g at 108 cm from the nose, fin 50 g at 108 cm from the nose, fuselage 386 g at 37 cm from the nose. Equipment: motor and propeller 390 g at 3 cm from the nose; nose cone 154 g at 9 cm from the nose; front gear 104 g at 14 cm from the nose; battery 689 g at 16 cm from the nose; receiver 23 g at 24 cm from the nose; servo battery 45 g at 24 cm from the nose; gyroscope 23 g at 24 cm from the nose; main gear 127 g at 37 cm from the nose; tail boom 163 g at 66 cm from the nose; passenger 118 g at 44 cm from the nose; cargo 191 g at 33 cm from the nose."
+  },
+  "Cornell 2021-22 M1": {
+    "source": "Table 5.2.1 p. 37, datum: nose-cone rib",
+    "mac_in": 12.387287515250103,
+    "cg_from_table_rows_in": 16.976049066574788,
+    "team_total_cg_in": 16.92913385826772,
+    "team_total_minus_rows_pct_mac": -0.37873673513520933,
+    "ours_positions_from_table_pct_mac_error": -0.04454335789026711,
+    "ours_shape_based_pct_mac_error": 45.67413687576368,
+    "structural_positions_in": {
+      "wing": {
+        "table": 18.503937007874015,
+        "ours_shape_based": 21.468150793005286
+      },
+      "htail": {
+        "table": 72.83464566929135,
+        "ours_shape_based": 74.173
+      },
+      "vtail": {
+        "table": 74.01574803149605,
+        "ours_shape_based": 75.6528493980905
+      },
+      "fuselage": {
+        "table": 16.92913385826772,
+        "ours_shape_based": 36.396
+      }
+    },
+    "text_with_positions": "Wingspan 243 cm. Structure: wing 766 g at 47 cm from the nose, horizontal tail 96 g at 185 cm from the nose, fin 45 g at 188 cm from the nose, fuselage 952 g at 43 cm from the nose. Equipment: batteries 634 g at 5 cm from the nose; receiver 9 g at 33 cm from the nose; speed controllers 36 g at 26 cm from the nose; motors 280 g at 26 cm from the nose; propellers 139 g at 25 cm from the nose; nose gear 106 g at 24 cm from the nose; rear gear 423 g at 60 cm from the nose; control servos 38 g at 100 cm from the nose; gear servos 15 g at 63 cm from the nose; front gear servo 9 g at 22 cm from the nose; dropping mechanism 161 g at 54 cm from the nose."
+  },
+  "Cornell 2021-22 M2": {
+    "source": "Table 5.2.1 p. 37, datum: nose-cone rib",
+    "mac_in": 12.387287515250103,
+    "cg_from_table_rows_in": 17.365099085807753,
+    "team_total_cg_in": 17.322834645669293,
+    "team_total_minus_rows_pct_mac": -0.34119204940087217,
+    "ours_positions_from_table_pct_mac_error": -0.0374816937039058,
+    "ours_shape_based_pct_mac_error": 37.99988595695166,
+    "structural_positions_in": {
+      "wing": {
+        "table": 18.503937007874015,
+        "ours_shape_based": 21.468150793005286
+      },
+      "htail": {
+        "table": 72.83464566929135,
+        "ours_shape_based": 74.173
+      },
+      "vtail": {
+        "table": 74.01574803149605,
+        "ours_shape_based": 75.6528493980905
+      },
+      "fuselage": {
+        "table": 16.92913385826772,
+        "ours_shape_based": 36.396
+      }
+    },
+    "text_with_positions": "Wingspan 243 cm. Structure: wing 766 g at 47 cm from the nose, horizontal tail 96 g at 185 cm from the nose, fin 45 g at 188 cm from the nose, fuselage 952 g at 43 cm from the nose. Equipment: batteries 634 g at 5 cm from the nose; receiver 9 g at 33 cm from the nose; speed controllers 36 g at 26 cm from the nose; motors 280 g at 26 cm from the nose; propellers 139 g at 25 cm from the nose; nose gear 106 g at 24 cm from the nose; rear gear 423 g at 60 cm from the nose; control servos 38 g at 100 cm from the nose; gear servos 15 g at 63 cm from the nose; front gear servo 9 g at 22 cm from the nose; dropping mechanism 161 g at 54 cm from the nose; racks and syringes 749 g at 49 cm from the nose."
+  }
+}

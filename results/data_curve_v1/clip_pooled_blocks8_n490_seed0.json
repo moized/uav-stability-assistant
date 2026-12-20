@@ -1,0 +1,173 @@
+{
+ "design": "clip_pooled_blocks8",
+ "seed": 0,
+ "best_epoch": 27,
+ "inner_holdout_planform_mae_standardised": 0.31980094646107576,
+ "train_seconds": 753.717279124,
+ "tail_height_ratio_inner": 0.19692251807285122,
+ "outer": {
+  "n": 840,
+  "sm_medae_pct_mac_vlm": 6.796029566889024,
+  "sm_medae_pct_mac_formula": 6.458249300383873,
+  "sm_mae_pct_mac_vlm": 7.7017827096119635,
+  "stable_acc_vlm": 0.825,
+  "mac_rel_error_median_pct": 13.10761980656241,
+  "planform_mae_standardised": 0.31699097719150676
+ },
+ "log": [
+  {
+   "epoch": 0,
+   "holdout_planform_mae_standardised": 0.7433621142483555,
+   "seconds": 26.15546801499977
+  },
+  {
+   "epoch": 1,
+   "holdout_planform_mae_standardised": 0.6380239699387743,
+   "seconds": 51.266175737999674
+  },
+  {
+   "epoch": 2,
+   "holdout_planform_mae_standardised": 0.5911136148440138,
+   "seconds": 75.91464494399997
+  },
+  {
+   "epoch": 3,
+   "holdout_planform_mae_standardised": 0.5001795083197031,
+   "seconds": 102.60853532100009
+  },
+  {
+   "epoch": 4,
+   "holdout_planform_mae_standardised": 0.46979124080998114,
+   "seconds": 128.711606588
+  },
+  {
+   "epoch": 5,
+   "holdout_planform_mae_standardised": 0.4582745647407573,
+   "seconds": 153.60850741900003
+  },
+  {
+   "epoch": 6,
+   "holdout_planform_mae_standardised": 0.5304506896034518,
+   "seconds": 179.4046996449997
+  },
+  {
+   "epoch": 7,
+   "holdout_planform_mae_standardised": 0.46051764734731737,
+   "seconds": 204.7076291129997
+  },
+  {
+   "epoch": 8,
+   "holdout_planform_mae_standardised": 0.43047063593053736,
+   "seconds": 230.2226911509997
+  },
+  {
+   "epoch": 9,
+   "holdout_planform_mae_standardised": 0.4309468213213382,
+   "seconds": 254.43925471400007
+  },
+  {
+   "epoch": 10,
+   "holdout_planform_mae_standardised": 0.43273703062585994,
+   "seconds": 278.318495472
+  },
+  {
+   "epoch": 11,
+   "holdout_planform_mae_standardised": 0.41360996960427737,
+   "seconds": 303.7089413059998
+  },
+  {
+   "epoch": 12,
+   "holdout_planform_mae_standardised": 0.40304736397440005,
+   "seconds": 330.9733161199997
+  },
+  {
+   "epoch": 13,
+   "holdout_planform_mae_standardised": 0.38844859043268076,
+   "seconds": 356.24491301199987
+  },
+  {
+   "epoch": 14,
+   "holdout_planform_mae_standardised": 0.39670046673720594,
+   "seconds": 379.4163047510001
+  },
+  {
+   "epoch": 15,
+   "holdout_planform_mae_standardised": 0.3634851522177523,
+   "seconds": 405.3330248019997
+  },
+  {
+   "epoch": 16,
+   "holdout_planform_mae_standardised": 0.37137562828241455,
+   "seconds": 430.5158098869997
+  },
+  {
+   "epoch": 17,
+   "holdout_planform_mae_standardised": 0.357768467077553,
+   "seconds": 453.35123823899994
+  },
+  {
+   "epoch": 18,
+   "holdout_planform_mae_standardised": 0.35278553667201124,
+   "seconds": 476.96620079099966
+  },
+  {
+   "epoch": 19,
+   "holdout_planform_mae_standardised": 0.3528181512247977,
+   "seconds": 500.90559463
+  },
+  {
+   "epoch": 20,
+   "holdout_planform_mae_standardised": 0.3583406887207507,
+   "seconds": 524.1760792069999
+  },
+  {
+   "epoch": 21,
+   "holdout_planform_mae_standardised": 0.3558709579410862,
+   "seconds": 548.4088197279998
+  },
+  {
+   "epoch": 22,
+   "holdout_planform_mae_standardised": 0.347917050440216,
+   "seconds": 572.278420821
+  },
+  {
+   "epoch": 23,
+   "holdout_planform_mae_standardised": 0.3588437172322137,
+   "seconds": 596.9661412289997
+  },
+  {
+   "epoch": 24,
+   "holdout_planform_mae_standardised": 0.3360873219955716,
+   "seconds": 622.1359589959998
+  },
+  {
+   "epoch": 25,
+   "holdout_planform_mae_standardised": 0.35059697541318685,
+   "seconds": 644.753244127
+  },
+  {
+   "epoch": 26,
+   "holdout_planform_mae_standardised": 0.3346721247248767,
+   "seconds": 668.8154307729997
+  },
+  {
+   "epoch": 27,
+   "holdout_planform_mae_standardised": 0.31980094646107576,
+   "seconds": 692.0774948029998
+  },
+  {
+   "epoch": 28,
+   "holdout_planform_mae_standardised": 0.3611063108855138,
+   "seconds": 716.3912439830001
+  },
+  {
+   "epoch": 29,
+   "holdout_planform_mae_standardised": 0.3278357270376116,
+   "seconds": 739.5035261529997
+  }
+ ],
+ "n_requested": 490,
+ "n_inner": 490,
+ "n_extra_used": 0,
+ "n_extra_available": 0
+}

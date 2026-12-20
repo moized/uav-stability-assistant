@@ -1,0 +1,11 @@
+{
+  "source": "synthetic test split, dataset v1 (seed 1), record g00058_l0, sketch style",
+  "true_static_margin": -0.07890015361658885,
+  "true_x_np_m": 0.7249552800302445,
+  "true_x_cg_m": 0.7519864510798385,
+  "true_mac_m": 0.3425997264967395,
+  "family": "classic",
+  "span_m": 2.884806630453995,
+  "true_battery_x_for_10pct_margin_m": 0.5036650136596003,
+  "battery_x_now_m": 0.8983900129218733
+}

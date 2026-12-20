@@ -1,0 +1,69 @@
+[
+  {
+    "scene": 1,
+    "what": "as given, read by the fine-tuned CLIP",
+    "ok": true,
+    "static_margin": -0.0619530953797212,
+    "geometry_source": "drawing",
+    "message": "Static margin -6 % of the mean chord (unstable). Keep the centre of gravity between 66 and 72 cm from the nose (ideal 71 cm; now 76 cm). For a 10 % margin, move the battery 36 cm forward (to 54 cm from the nose; inside the fuselage). Note: the drawing was read by the fine-tuned CLIP, which has no reading-quality gate; the fuselage's centre of mass was taken at 45 % of its length (79 cm from the nose); for a short pod with a tail boom, write its position, e.g. 'fuselage 950 g at 43 cm from the nose'."
+  },
+  {
+    "scene": 2,
+    "what": "battery moved to 54 cm from the nose, as CLIP's answer advised",
+    "ok": true,
+    "static_margin": 0.10021250622463575,
+    "geometry_source": "drawing",
+    "message": "Static margin 10 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 66 and 72 cm from the nose (ideal 71 cm; now 71 cm). The battery is already where a 10 % margin needs it. Note: the drawing was read by the fine-tuned CLIP, which has no reading-quality gate; the fuselage's centre of mass was taken at 45 % of its length (79 cm from the nose); for a short pod with a tail boom, write its position, e.g. 'fuselage 950 g at 43 cm from the nose'."
+  },
+  {
+    "scene": 3,
+    "what": "text without the wingspan, read by the fine-tuned CLIP",
+    "ok": false,
+    "partial": true,
+    "geometry_source": "drawing",
+    "balance": {
+      "np_pct_mac": 47.91292602477153,
+      "forward_pct_mac": 22.91292602477153,
+      "aft_pct_mac": 42.91292602477153,
+      "ideal_pct_mac": 37.91292602477153,
+      "forward_frac_length": 0.3755981967184029,
+      "aft_frac_length": 0.4150681655873873,
+      "ideal_frac_length": 0.4052006733701412
+    },
+    "missing": [
+      "the wingspan"
+    ],
+    "message": "Cannot check the stability: the text does not give the wingspan. From the drawing: the neutral point is at 48 % of the mean chord behind its leading edge. Balance it at 41 % of the fuselage length from the nose for a 10 % margin; keep the centre of gravity between 38 and 42 % of the length (5-25 % margin). Give the wingspan to get centimetres."
+  },
+  {
+    "scene": 4,
+    "what": "a new shape, never seen in training (examples/ood/uav_sketch.png), read by the fine-tuned CLIP",
+    "ok": true,
+    "static_margin": 0.0751876081412742,
+    "geometry_source": "drawing",
+    "message": "Static margin 8 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 51 and 54 cm from the nose (ideal 54 cm; now 54 cm). For a 10 % margin, move the battery 4 cm forward (to 7 cm from the nose; inside the fuselage). Note: the drawing was read by the fine-tuned CLIP, which has no reading-quality gate; the fuselage's centre of mass was taken at 45 % of its length (69 cm from the nose); for a short pod with a tail boom, write its position, e.g. 'fuselage 950 g at 43 cm from the nose'."
+  },
+  {
+    "scene": 5,
+    "what": "the same new shape read by the U-Net",
+    "ok": true,
+    "static_margin": 0.1460443331452079,
+    "geometry_source": "drawing",
+    "message": "Static margin 15 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 52 and 56 cm from the nose (ideal 55 cm; now 54 cm). For a 10 % margin, move the battery 7 cm aft (to 18 cm from the nose; inside the fuselage). Note: the fuselage's centre of mass was taken at 45 % of its length (69 cm from the nose); for a short pod with a tail boom, write its position, e.g. 'fuselage 950 g at 43 cm from the nose'."
+  },
+  {
+    "scene": 6,
+    "what": "pixel noise, sigma 25/255 (examples/demo_out_clip/noise.png), read by the fine-tuned CLIP",
+    "ok": true,
+    "static_margin": -0.07326666248924216,
+    "geometry_source": "drawing",
+    "message": "Static margin -7 % of the mean chord (unstable). Keep the centre of gravity between 65 and 72 cm from the nose (ideal 70 cm; now 76 cm). For a 10 % margin, move the battery 38 cm forward (to 52 cm from the nose; inside the fuselage). Note: the drawing was read by the fine-tuned CLIP, which has no reading-quality gate; the fuselage's centre of mass was taken at 45 % of its length (78 cm from the nose); for a short pod with a tail boom, write its position, e.g. 'fuselage 950 g at 43 cm from the nose'."
+  },
+  {
+    "scene": 7,
+    "what": "the same noisy drawing with the U-Net and its reading-quality gate",
+    "ok": false,
+    "abstained": true,
+    "message": "The drawing could not be read reliably (the image is noisy), so no stability answer is given. Please send a cleaner top view, nose up. Or write the planform in the text instead of sending a drawing, for example: Wing: root chord 30 cm, tip chord 20 cm, leading edge 40 cm from the nose. Horizontal tail: span 60 cm, chord 15 cm, leading edge 140 cm from the nose. Fuselage length 160 cm."
+  }
+]

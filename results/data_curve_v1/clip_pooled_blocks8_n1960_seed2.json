@@ -1,0 +1,173 @@
+{
+ "design": "clip_pooled_blocks8",
+ "seed": 2,
+ "best_epoch": 27,
+ "inner_holdout_planform_mae_standardised": 0.16578871820376548,
+ "train_seconds": 2621.607742571,
+ "tail_height_ratio_inner": 0.18365801946651833,
+ "outer": {
+  "n": 840,
+  "sm_medae_pct_mac_vlm": 4.06117740880693,
+  "sm_medae_pct_mac_formula": 4.182519552657089,
+  "sm_mae_pct_mac_vlm": 5.035994837457794,
+  "stable_acc_vlm": 0.9166666666666666,
+  "mac_rel_error_median_pct": 6.0860921802442185,
+  "planform_mae_standardised": 0.18882782036003604
+ },
+ "log": [
+  {
+   "epoch": 0,
+   "holdout_planform_mae_standardised": 0.6221755295696101,
+   "seconds": 92.945858119
+  },
+  {
+   "epoch": 1,
+   "holdout_planform_mae_standardised": 0.4761690121613055,
+   "seconds": 178.231376114
+  },
+  {
+   "epoch": 2,
+   "holdout_planform_mae_standardised": 0.3758667205989959,
+   "seconds": 264.571778323
+  },
+  {
+   "epoch": 3,
+   "holdout_planform_mae_standardised": 0.3438272500770567,
+   "seconds": 353.63226492999996
+  },
+  {
+   "epoch": 4,
+   "holdout_planform_mae_standardised": 0.33874585454210476,
+   "seconds": 439.56351353799994
+  },
+  {
+   "epoch": 5,
+   "holdout_planform_mae_standardised": 0.3267968683152886,
+   "seconds": 524.3019072989999
+  },
+  {
+   "epoch": 6,
+   "holdout_planform_mae_standardised": 0.32527894993252765,
+   "seconds": 608.240111602
+  },
+  {
+   "epoch": 7,
+   "holdout_planform_mae_standardised": 0.31805778288565567,
+   "seconds": 696.075430432
+  },
+  {
+   "epoch": 8,
+   "holdout_planform_mae_standardised": 0.32154874373278175,
+   "seconds": 781.554852805
+  },
+  {
+   "epoch": 9,
+   "holdout_planform_mae_standardised": 0.32990107828157267,
+   "seconds": 871.416503671
+  },
+  {
+   "epoch": 10,
+   "holdout_planform_mae_standardised": 0.29163436581046487,
+   "seconds": 957.8558856120001
+  },
+  {
+   "epoch": 11,
+   "holdout_planform_mae_standardised": 0.2733731937561622,
+   "seconds": 1045.029784653
+  },
+  {
+   "epoch": 12,
+   "holdout_planform_mae_standardised": 0.2503447470283866,
+   "seconds": 1130.60227709
+  },
+  {
+   "epoch": 13,
+   "holdout_planform_mae_standardised": 0.2895219072068356,
+   "seconds": 1216.039606481
+  },
+  {
+   "epoch": 14,
+   "holdout_planform_mae_standardised": 0.28145707198903486,
+   "seconds": 1303.706056259
+  },
+  {
+   "epoch": 15,
+   "holdout_planform_mae_standardised": 0.21882153543107324,
+   "seconds": 1390.125853207
+  },
+  {
+   "epoch": 16,
+   "holdout_planform_mae_standardised": 0.24190640429641005,
+   "seconds": 1479.105499145
+  },
+  {
+   "epoch": 17,
+   "holdout_planform_mae_standardised": 0.24521675015777647,
+   "seconds": 1565.825368898
+  },
+  {
+   "epoch": 18,
+   "holdout_planform_mae_standardised": 0.22933420213146383,
+   "seconds": 1649.558033309
+  },
+  {
+   "epoch": 19,
+   "holdout_planform_mae_standardised": 0.2618962650321619,
+   "seconds": 1736.00488574
+  },
+  {
+   "epoch": 20,
+   "holdout_planform_mae_standardised": 0.20147157777432412,
+   "seconds": 1822.609551605
+  },
+  {
+   "epoch": 21,
+   "holdout_planform_mae_standardised": 0.21023792795016616,
+   "seconds": 1912.749998083
+  },
+  {
+   "epoch": 22,
+   "holdout_planform_mae_standardised": 0.18472792164967586,
+   "seconds": 2000.223441557
+  },
+  {
+   "epoch": 23,
+   "holdout_planform_mae_standardised": 0.21366525931835958,
+   "seconds": 2090.3192913410003
+  },
+  {
+   "epoch": 24,
+   "holdout_planform_mae_standardised": 0.2275401724646407,
+   "seconds": 2176.4552643750003
+  },
+  {
+   "epoch": 25,
+   "holdout_planform_mae_standardised": 0.20940479361873582,
+   "seconds": 2264.5249239900004
+  },
+  {
+   "epoch": 26,
+   "holdout_planform_mae_standardised": 0.2038409823400033,
+   "seconds": 2354.0075613440004
+  },
+  {
+   "epoch": 27,
+   "holdout_planform_mae_standardised": 0.16578871820376548,
+   "seconds": 2438.2442686020004
+  },
+  {
+   "epoch": 28,
+   "holdout_planform_mae_standardised": 0.2054991394004291,
+   "seconds": 2521.570809528
+  },
+  {
+   "epoch": 29,
+   "holdout_planform_mae_standardised": 0.20011542916809755,
+   "seconds": 2610.2192418840004
+  }
+ ],
+ "n_requested": 1960,
+ "n_inner": 1960,
+ "n_extra_used": 980,
+ "n_extra_available": 983
+}

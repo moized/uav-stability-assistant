@@ -1,0 +1,205 @@
+{
+ "n_records": {
+  "train": 5600,
+  "val": 900,
+  "test": 900,
+  "ood": 900
+ },
+ "checks": {
+  "geometries_shared": {
+   "train-val": 0,
+   "train-test": 0,
+   "train-ood": 0,
+   "val-test": 0,
+   "val-ood": 0,
+   "test-ood": 0
+  },
+  "image_files_shared": {
+   "sketch:train-val": 0,
+   "sketch:train-test": 0,
+   "sketch:train-ood": 0,
+   "sketch:val-test": 0,
+   "sketch:val-ood": 0,
+   "sketch:test-ood": 0,
+   "drawing:train-val": 0,
+   "drawing:train-test": 0,
+   "drawing:train-ood": 0,
+   "drawing:val-test": 0,
+   "drawing:val-ood": 0,
+   "drawing:test-ood": 0,
+   "technical:train-val": 0,
+   "technical:train-test": 0,
+   "technical:train-ood": 0,
+   "technical:val-test": 0,
+   "technical:val-ood": 0,
+   "technical:test-ood": 0
+  },
+  "identical_image_content_shared": {
+   "sketch:train-val": 0,
+   "sketch:train-test": 0,
+   "sketch:train-ood": 0,
+   "sketch:val-test": 0,
+   "sketch:val-ood": 0,
+   "sketch:test-ood": 0,
+   "drawing:train-val": 0,
+   "drawing:train-test": 0,
+   "drawing:train-ood": 0,
+   "drawing:val-test": 0,
+   "drawing:val-ood": 0,
+   "drawing:test-ood": 0,
+   "technical:train-val": 0,
+   "technical:train-test": 0,
+   "technical:train-ood": 0,
+   "technical:val-test": 0,
+   "technical:val-ood": 0,
+   "technical:test-ood": 0
+  },
+  "texts_shared": {
+   "train-val": 0,
+   "train-test": 0,
+   "train-ood": 0,
+   "val-test": 0,
+   "val-ood": 0,
+   "test-ood": 0
+  },
+  "nearest_training_geometry": {
+   "train-train (leave one out)": {
+    "min": 0.5616134885755225,
+    "p1": 0.7443431516596871,
+    "median": 1.1930611619362523
+   },
+   "val-train": {
+    "min": 0.5781544092358746,
+    "p1": 0.6668035141654356,
+    "median": 1.2141412178691842,
+    "share_closer_than_train_p1": 0.02666666666666667
+   },
+   "test-train": {
+    "min": 0.656005851046023,
+    "p1": 0.7237579789781747,
+    "median": 1.2087159085061854,
+    "share_closer_than_train_p1": 0.016666666666666666
+   },
+   "ood-train": {
+    "min": 0.8838535368095491,
+    "p1": 1.0754378597922611,
+    "median": 1.5966141445710416,
+    "share_closer_than_train_p1": 0.0
+   }
+  },
+  "ood_outside_training_ranges": {
+   "train_max_aspect_ratio": 11.993954596574081,
+   "train_max_le_sweep_deg": 9.999268711288396,
+   "train_max_tail_volume": 0.7499957031469375,
+   "ood_min_aspect_ratio": 12.004834478639289,
+   "ood_min_le_sweep_deg": 10.02867873000628,
+   "ood_min_tail_volume": 0.7503329737679462,
+   "ood_geometries": 300,
+   "ood_within_both_training_maxima": 0,
+   "ood_not_beyond_on_each_axis": {
+    "aspect_ratio": 0,
+    "le_sweep_deg": 0,
+    "tail_volume": 0
+   },
+   "ood_not_beyond_on_some_axis": 0
+  }
+ },
+ "no_shared_data": true,
+ "fitted_on": [
+  {
+   "what": "U-Net weights",
+   "data": "train drawings; a fixed 10 epochs, the last one kept; val drawings monitored",
+   "code": "iha/segment.py"
+  },
+  {
+   "what": "U-Net design and mask clean-up",
+   "data": "chosen on val drawings after the first U-Net's val errors: 128 to 256 px, 6 to 10 epochs, masks upsampled and deskewed (results/perception_v1-v3)",
+   "code": "iha/segment.py"
+  },
+  {
+   "what": "Technical-style U-Net (decision 36)",
+   "data": "train drawings of three styles, the same settings; val drawings monitored",
+   "code": "iha/segment.py, results/seg_tech_v1"
+  },
+  {
+   "what": "Technical drawing style (decision 36)",
+   "data": "designed after looking at six real drawings; three other real drawings held out from the design",
+   "code": "iha/render.py, iha/real_examples.py"
+  },
+  {
+   "what": "Text-only, image-only and end-to-end models; their hyperparameters",
+   "data": "train records; choices on 10 % of the training geometries held out",
+   "code": "iha/baselines.py, iha/end2end.py"
+  },
+  {
+   "what": "Fine-tuned CLIP (end-to-end and planform reader)",
+   "data": "train records; early stopping on 10 % of the training geometries held out; the end-to-end model's text numbers standardised on all train records (the held-out 10 % included); its epoch cap raised from 12 to 30 because its best held-out epoch was the last one, after the 12-epoch run had computed its test and OOD errors (seed 0: 4.59 and 10.53, results/clip_ft_v1, reported)",
+   "code": "iha/clip_finetune.py, iha/clip_ft_hybrid.py"
+  },
+  {
+   "what": "CLIP planform-reader variants (decision 48)",
+   "data": "chosen by the planform error on the 10 % of training geometries held out (--select-only reads no other split)",
+   "code": "iha/clip_ft_hybrid.py"
+  },
+  {
+   "what": "Range-held-out validation (decision 49)",
+   "data": "training geometries split by aspect ratio (top 30 % outer); everything fitted on the inner part, scored on the outer part; test and ood not read; val not read by the CLIP readers, monitored each epoch by the U-Net reference (no early stopping, no selection)",
+   "code": "iha/eval_range_split.py"
+  },
+  {
+   "what": "Data-amount curve (decision 50, --design curve)",
+   "data": "nested subsets of the inner training geometries of decision 49, then training geometries of a second dataset (another seed, the same ranges) inside the inner aspect-ratio range; scored on the outer part; val, test and ood of both datasets not read",
+   "code": "iha/eval_range_split.py"
+  },
+  {
+   "what": "Assumed tail height alone (decision 50, --design oracle)",
+   "data": "nothing fitted: the true planform scored with the physics on the outer part and on test and ood",
+   "code": "iha/eval_range_split.py"
+  },
+  {
+   "what": "CLIP planform reader with twice the training data (decision 50, final test)",
+   "data": "train records of both datasets (the second generated in the training ranges); early stopping on 10 % of their geometries held out; the assumed tail height taken over both; the second dataset's val, test and ood records not read",
+   "code": "iha/clip_ft_hybrid.py on the combined folder"
+  },
+  {
+   "what": "CLIP-reader techniques from the literature (decision 51)",
+   "data": "the inner training geometries of decision 49; the LP head and the fine-tuning early-stopped on 10 % of them; the WiSE-FT alpha fixed before any result; scored on the outer part; val, test and ood not read; afterwards, at the student's request, trained on all train records and measured once on test and ood as a description (nothing chosen on them)",
+   "code": "iha/eval_range_split.py, iha/clip_ft_hybrid.py"
+  },
+  {
+   "what": "CLIP-perception MLP, learned NP and margin surrogates",
+   "data": "train records (true planforms or masks)",
+   "code": "iha/clip_hybrid.py, iha/eval_mapping.py"
+  },
+  {
+   "what": "Reading-quality gate thresholds",
+   "data": "clean val drawings (99.5th percentile, a fixed floor of 0.005 for the fragment score; the noise score's form refined on them; the technical-style gate on clean val drawings of three styles)",
+   "code": "iha/gate.py"
+  },
+  {
+   "what": "Reading-quality gate design (which scores)",
+   "data": "made after the six corruptions of the robustness check on test drawings were seen (Gaussian noise broke the U-Net); noise at sigma 15 and 40 and salt-and-pepper noise scored only after the design",
+   "code": "iha/gate.py, report Section 6"
+  },
+  {
+   "what": "Assumed tail height (0.157 x tail arm)",
+   "data": "median over the train records",
+   "code": "iha/baselines.py"
+  },
+  {
+   "what": "Wing-loading range of the conflict check",
+   "data": "train aircraft (0.5-99.5 %)",
+   "code": "iha/eval_conflict.py"
+  },
+  {
+   "what": "Free-text reader rules",
+   "data": "written after its 20 test texts were frozen; not changed for them",
+   "code": "iha/freetext.py, tests/freetext_cases.json"
+  },
+  {
+   "what": "Main-claim threshold (30 %)",
+   "data": "fixed before any result",
+   "code": "report Section 2"
+  }
+ ]
+}

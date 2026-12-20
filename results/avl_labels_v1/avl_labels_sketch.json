@@ -1,0 +1,211 @@
+{
+  "labels": "static margin from the AVL 3.52 neutral point of the true geometry (no method used AVL)",
+  "bootstrap": "paired, clustered by geometry_id",
+  "resamples": 5000,
+  "seed": 0,
+  "splits": {
+    "test": {
+      "n": 600,
+      "label_difference": {
+        "median_abs_pct_mac": 1.5496422642265484,
+        "median_signed_avl_minus_vlm_pct_mac": -1.5306388426139614,
+        "stable_label_flips": 0.056666666666666664,
+        "base_rate_stable_avl": 0.595
+      },
+      "methods": {
+        "text_only": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 12.381700417323705,
+          "sm_medae_vs_vlm_labels_pct_mac": 11.95571233237411,
+          "stable_acc": 0.6283333333333333,
+          "stable_acc_95ci": [
+            0.5883333333333334,
+            0.6683333333333333
+          ]
+        },
+        "image_only": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 11.988140858451784,
+          "sm_medae_vs_vlm_labels_pct_mac": 11.784652766202369,
+          "stable_acc": 0.6183333333333333,
+          "stable_acc_95ci": [
+            0.5783333333333334,
+            0.6566666666666666
+          ]
+        },
+        "end2end": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 8.516919317597436,
+          "sm_medae_vs_vlm_labels_pct_mac": 7.97777617425268,
+          "stable_acc": 0.775,
+          "stable_acc_95ci": [
+            0.7383333333333333,
+            0.8083749999999998
+          ]
+        },
+        "classical": {
+          "coverage": 0.9366666666666666,
+          "sm_medae_pct_mac": 4.813372828036231,
+          "sm_medae_vs_vlm_labels_pct_mac": 4.66471739593193,
+          "stable_acc": 0.8594306049822064,
+          "stable_acc_95ci": [
+            0.8274021352313167,
+            0.8896797153024911
+          ]
+        },
+        "hybrid_unet": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 3.9817913833950715,
+          "sm_medae_vs_vlm_labels_pct_mac": 2.927026603466546,
+          "stable_acc": 0.8866666666666667,
+          "stable_acc_95ci": [
+            0.8583333333333333,
+            0.9116666666666666
+          ]
+        },
+        "hybrid_unet_vlm": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 3.842639937140942,
+          "sm_medae_vs_vlm_labels_pct_mac": 2.8036680258188786,
+          "stable_acc": 0.9,
+          "stable_acc_95ci": [
+            0.875,
+            0.925
+          ]
+        },
+        "oracle_geom": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 1.590455003190225,
+          "sm_medae_vs_vlm_labels_pct_mac": 0.20504501092671323,
+          "stable_acc": 0.9383333333333334,
+          "stable_acc_95ci": [
+            0.915,
+            0.9583333333333334
+          ]
+        }
+      },
+      "claim_I2": {
+        "hybrid_unet_vlm": {
+          "reduction": 0.5488227851118209,
+          "ci95": [
+            0.44900010873352775,
+            0.6319330392013002
+          ],
+          "median_hybrid": 3.842639937140942,
+          "median_end2end": 8.516919317597436
+        },
+        "hybrid_unet": {
+          "reduction": 0.5324845481196472,
+          "ci95": [
+            0.45457770325188424,
+            0.594362205415399
+          ],
+          "median_hybrid": 3.9817913833950715,
+          "median_end2end": 8.516919317597436
+        }
+      }
+    },
+    "ood": {
+      "n": 600,
+      "label_difference": {
+        "median_abs_pct_mac": 3.2980089217104136,
+        "median_signed_avl_minus_vlm_pct_mac": -3.2980089217104136,
+        "stable_label_flips": 0.09666666666666666,
+        "base_rate_stable_avl": 0.7
+      },
+      "methods": {
+        "text_only": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 16.27644000896104,
+          "sm_medae_vs_vlm_labels_pct_mac": 19.87438696514223,
+          "stable_acc": 0.5,
+          "stable_acc_95ci": [
+            0.45666666666666667,
+            0.5433333333333333
+          ]
+        },
+        "image_only": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 11.640693384191728,
+          "sm_medae_vs_vlm_labels_pct_mac": 13.01664789211549,
+          "stable_acc": 0.7033333333333334,
+          "stable_acc_95ci": [
+            0.665,
+            0.7416666666666667
+          ]
+        },
+        "end2end": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 11.436797887162438,
+          "sm_medae_vs_vlm_labels_pct_mac": 12.492852790066523,
+          "stable_acc": 0.7116666666666667,
+          "stable_acc_95ci": [
+            0.6716666666666666,
+            0.75
+          ]
+        },
+        "classical": {
+          "coverage": 0.9266666666666666,
+          "sm_medae_pct_mac": 6.062601066398809,
+          "sm_medae_vs_vlm_labels_pct_mac": 7.21705954541914,
+          "stable_acc": 0.8633093525179856,
+          "stable_acc_95ci": [
+            0.8309352517985612,
+            0.8938848920863309
+          ]
+        },
+        "hybrid_unet": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 4.989825399638665,
+          "sm_medae_vs_vlm_labels_pct_mac": 4.888560649035578,
+          "stable_acc": 0.8933333333333333,
+          "stable_acc_95ci": [
+            0.865,
+            0.9183333333333333
+          ]
+        },
+        "hybrid_unet_vlm": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 5.193018823668467,
+          "sm_medae_vs_vlm_labels_pct_mac": 6.1153104504176525,
+          "stable_acc": 0.895,
+          "stable_acc_95ci": [
+            0.8683333333333333,
+            0.92
+          ]
+        },
+        "oracle_geom": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 3.6382033548280344,
+          "sm_medae_vs_vlm_labels_pct_mac": 0.39254359178180553,
+          "stable_acc": 0.905,
+          "stable_acc_95ci": [
+            0.8783333333333333,
+            0.93
+          ]
+        }
+      },
+      "claim_I2": {
+        "hybrid_unet_vlm": {
+          "reduction": 0.5459376938454494,
+          "ci95": [
+            0.4794481335347474,
+            0.6073940195970092
+          ],
+          "median_hybrid": 5.193018823668467,
+          "median_end2end": 11.436797887162438
+        },
+        "hybrid_unet": {
+          "reduction": 0.5637043297547788,
+          "ci95": [
+            0.483175516500384,
+            0.63210750744234
+          ],
+          "median_hybrid": 4.989825399638665,
+          "median_end2end": 11.436797887162438
+        }
+      }
+    }
+  },
+  "claim_I2_holds_on_avl_labels": true
+}

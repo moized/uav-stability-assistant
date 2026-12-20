@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+*.pt
+examples/demo_out/
+examples/demo_out_clip/
+build/
+examples/demo_out_clip/
+examples/demo_out_dense/

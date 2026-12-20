@@ -1,0 +1,168 @@
+{
+ "design": "clip_pooled_blocks8",
+ "seed": 1,
+ "best_epoch": 23,
+ "inner_holdout_planform_mae_standardised": 0.18406710553187872,
+ "train_seconds": 2713.5993543780005,
+ "tail_height_ratio_inner": 0.18365801946651833,
+ "outer": {
+  "n": 840,
+  "sm_medae_pct_mac_vlm": 4.2777070192745175,
+  "sm_medae_pct_mac_formula": 4.000231129664596,
+  "sm_mae_pct_mac_vlm": 5.030456201601217,
+  "stable_acc_vlm": 0.9178571428571428,
+  "mac_rel_error_median_pct": 8.705800706453493,
+  "planform_mae_standardised": 0.19739172201193966
+ },
+ "log": [
+  {
+   "epoch": 0,
+   "holdout_planform_mae_standardised": 0.5227400541698859,
+   "seconds": 102.41683863700018
+  },
+  {
+   "epoch": 1,
+   "holdout_planform_mae_standardised": 0.4374326693667323,
+   "seconds": 207.87881995099997
+  },
+  {
+   "epoch": 2,
+   "holdout_planform_mae_standardised": 0.36125150136578527,
+   "seconds": 307.6911405989995
+  },
+  {
+   "epoch": 3,
+   "holdout_planform_mae_standardised": 0.3410700095349081,
+   "seconds": 409.29744030999973
+  },
+  {
+   "epoch": 4,
+   "holdout_planform_mae_standardised": 0.3316610528303426,
+   "seconds": 505.01289132499915
+  },
+  {
+   "epoch": 5,
+   "holdout_planform_mae_standardised": 0.3147165667717436,
+   "seconds": 600.9924051010003
+  },
+  {
+   "epoch": 6,
+   "holdout_planform_mae_standardised": 0.3236462222367645,
+   "seconds": 699.1737215800003
+  },
+  {
+   "epoch": 7,
+   "holdout_planform_mae_standardised": 0.3559440426855829,
+   "seconds": 796.0880896079998
+  },
+  {
+   "epoch": 8,
+   "holdout_planform_mae_standardised": 0.3187909661637199,
+   "seconds": 898.758069517
+  },
+  {
+   "epoch": 9,
+   "holdout_planform_mae_standardised": 0.27655850710570096,
+   "seconds": 997.2434179499996
+  },
+  {
+   "epoch": 10,
+   "holdout_planform_mae_standardised": 0.2971002957237624,
+   "seconds": 1090.9268676949996
+  },
+  {
+   "epoch": 11,
+   "holdout_planform_mae_standardised": 0.27924908958845746,
+   "seconds": 1184.0373322800006
+  },
+  {
+   "epoch": 12,
+   "holdout_planform_mae_standardised": 0.26928341908099757,
+   "seconds": 1283.2075018070009
+  },
+  {
+   "epoch": 13,
+   "holdout_planform_mae_standardised": 0.2780202689813102,
+   "seconds": 1378.6387413770008
+  },
+  {
+   "epoch": 14,
+   "holdout_planform_mae_standardised": 0.24899010694208756,
+   "seconds": 1470.2899764470003
+  },
+  {
+   "epoch": 15,
+   "holdout_planform_mae_standardised": 0.24381915828885548,
+   "seconds": 1558.9146127679996
+  },
+  {
+   "epoch": 16,
+   "holdout_planform_mae_standardised": 0.23402680118850702,
+   "seconds": 1655.1485960219998
+  },
+  {
+   "epoch": 17,
+   "holdout_planform_mae_standardised": 0.22086917232304434,
+   "seconds": 1743.8525286250006
+  },
+  {
+   "epoch": 18,
+   "holdout_planform_mae_standardised": 0.23957208832785937,
+   "seconds": 1833.3456165610005
+  },
+  {
+   "epoch": 19,
+   "holdout_planform_mae_standardised": 0.21184753424722294,
+   "seconds": 1923.2133316210002
+  },
+  {
+   "epoch": 20,
+   "holdout_planform_mae_standardised": 0.21864729793351861,
+   "seconds": 2014.6554940269998
+  },
+  {
+   "epoch": 21,
+   "holdout_planform_mae_standardised": 0.21150643944161157,
+   "seconds": 2102.213952655
+  },
+  {
+   "epoch": 22,
+   "holdout_planform_mae_standardised": 0.19602747549330182,
+   "seconds": 2190.691986492
+  },
+  {
+   "epoch": 23,
+   "holdout_planform_mae_standardised": 0.18406710553187872,
+   "seconds": 2279.0664356180005
+  },
+  {
+   "epoch": 24,
+   "holdout_planform_mae_standardised": 0.20346221213061708,
+   "seconds": 2366.7956963430006
+  },
+  {
+   "epoch": 25,
+   "holdout_planform_mae_standardised": 0.2105776733833766,
+   "seconds": 2450.7445104529997
+  },
+  {
+   "epoch": 26,
+   "holdout_planform_mae_standardised": 0.1934632497057566,
+   "seconds": 2535.264414362
+  },
+  {
+   "epoch": 27,
+   "holdout_planform_mae_standardised": 0.21680749034858582,
+   "seconds": 2617.4261440770006
+  },
+  {
+   "epoch": 28,
+   "holdout_planform_mae_standardised": 0.23547530248473936,
+   "seconds": 2702.7527371409997
+  }
+ ],
+ "n_requested": 1960,
+ "n_inner": 1960,
+ "n_extra_used": 980,
+ "n_extra_available": 983
+}

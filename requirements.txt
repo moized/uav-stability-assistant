@@ -1,0 +1,12 @@
+numpy==2.5.3
+scipy==1.18.1
+matplotlib==3.11.2
+pytest==9.1.1
+neuralfoil==0.3.3
+aerosandbox==4.2.10
+# CLIP (CPU build: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu)
+torch==2.15.0
+torchvision==0.29.2
+open_clip_torch==4.3.0
+scikit-learn==1.10.0
+pillow==13.0.0

@@ -1,0 +1,169 @@
+{
+ "design": "clip_pooled_blocks4",
+ "seed": 0,
+ "best_epoch": 29,
+ "inner_holdout_planform_mae_standardised": 0.2505027623767783,
+ "train_seconds": 1171.786227527,
+ "tail_height_ratio_inner": 0.18700080497002658,
+ "outer": {
+  "n": 840,
+  "sm_medae_pct_mac_vlm": 5.6083554207469035,
+  "sm_medae_pct_mac_formula": 5.522961520408709,
+  "sm_mae_pct_mac_vlm": 6.785470542145008,
+  "stable_acc_vlm": 0.8785714285714286,
+  "mac_rel_error_median_pct": 10.64270827404088,
+  "planform_mae_standardised": 0.2620274526539678
+ },
+ "log": [
+  {
+   "epoch": 0,
+   "holdout_planform_mae_standardised": 0.6664103320752418,
+   "seconds": 36.210176247
+  },
+  {
+   "epoch": 1,
+   "holdout_planform_mae_standardised": 0.6485900362580337,
+   "seconds": 142.800212142
+  },
+  {
+   "epoch": 2,
+   "holdout_planform_mae_standardised": 0.5096694432210213,
+   "seconds": 178.24646120100002
+  },
+  {
+   "epoch": 3,
+   "holdout_planform_mae_standardised": 0.475461589187478,
+   "seconds": 213.457439588
+  },
+  {
+   "epoch": 4,
+   "holdout_planform_mae_standardised": 0.4713178810357248,
+   "seconds": 247.319028598
+  },
+  {
+   "epoch": 5,
+   "holdout_planform_mae_standardised": 0.46391901428627497,
+   "seconds": 280.56107728300003
+  },
+  {
+   "epoch": 6,
+   "holdout_planform_mae_standardised": 0.45543487787455955,
+   "seconds": 314.31543404900003
+  },
+  {
+   "epoch": 7,
+   "holdout_planform_mae_standardised": 0.42285681151302235,
+   "seconds": 349.435641902
+  },
+  {
+   "epoch": 8,
+   "holdout_planform_mae_standardised": 0.40028033645097666,
+   "seconds": 385.181552241
+  },
+  {
+   "epoch": 9,
+   "holdout_planform_mae_standardised": 0.39325397150099695,
+   "seconds": 420.210845654
+  },
+  {
+   "epoch": 10,
+   "holdout_planform_mae_standardised": 0.40689983536638374,
+   "seconds": 455.660968954
+  },
+  {
+   "epoch": 11,
+   "holdout_planform_mae_standardised": 0.38636838916540195,
+   "seconds": 492.210722981
+  },
+  {
+   "epoch": 12,
+   "holdout_planform_mae_standardised": 0.3898040570046294,
+   "seconds": 529.987254794
+  },
+  {
+   "epoch": 13,
+   "holdout_planform_mae_standardised": 0.36181956033176754,
+   "seconds": 564.984881828
+  },
+  {
+   "epoch": 14,
+   "holdout_planform_mae_standardised": 0.3594705087156742,
+   "seconds": 601.539973359
+  },
+  {
+   "epoch": 15,
+   "holdout_planform_mae_standardised": 0.34160211825039966,
+   "seconds": 640.8885528120001
+  },
+  {
+   "epoch": 16,
+   "holdout_planform_mae_standardised": 0.33667087011090785,
+   "seconds": 681.986504388
+  },
+  {
+   "epoch": 17,
+   "holdout_planform_mae_standardised": 0.3217606743776134,
+   "seconds": 720.292487026
+  },
+  {
+   "epoch": 18,
+   "holdout_planform_mae_standardised": 0.31860724754732883,
+   "seconds": 759.295610471
+  },
+  {
+   "epoch": 19,
+   "holdout_planform_mae_standardised": 0.3159471612895664,
+   "seconds": 793.873290452
+  },
+  {
+   "epoch": 20,
+   "holdout_planform_mae_standardised": 0.31545780023636605,
+   "seconds": 834.605850502
+  },
+  {
+   "epoch": 21,
+   "holdout_planform_mae_standardised": 0.27796269075693253,
+   "seconds": 869.438106366
+  },
+  {
+   "epoch": 22,
+   "holdout_planform_mae_standardised": 0.2910487323554941,
+   "seconds": 904.691092929
+  },
+  {
+   "epoch": 23,
+   "holdout_planform_mae_standardised": 0.30091641856954465,
+   "seconds": 941.268363278
+  },
+  {
+   "epoch": 24,
+   "holdout_planform_mae_standardised": 0.29652699637573,
+   "seconds": 973.533500933
+  },
+  {
+   "epoch": 25,
+   "holdout_planform_mae_standardised": 0.27539754815963796,
+   "seconds": 1006.629844491
+  },
+  {
+   "epoch": 26,
+   "holdout_planform_mae_standardised": 0.2889444037973886,
+   "seconds": 1043.7356893509998
+  },
+  {
+   "epoch": 27,
+   "holdout_planform_mae_standardised": 0.2627755960404431,
+   "seconds": 1077.1126804229998
+  },
+  {
+   "epoch": 28,
+   "holdout_planform_mae_standardised": 0.27597629368505205,
+   "seconds": 1112.366718117
+  },
+  {
+   "epoch": 29,
+   "holdout_planform_mae_standardised": 0.2505027623767783,
+   "seconds": 1157.5225708219998
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "what": "target scaling of the CLIP planform reader saved by iha.clip_ft_hybrid (variant pooled_blocks8_epochs30, seed 0, sketch style, data/iha_v1 train split); predictions = network output * y_sd + y_mu",
+ "fields": [
+  "fus_len",
+  "wing/x_le_root",
+  "wing/chord_root",
+  "wing/x_le_tip",
+  "wing/chord_tip",
+  "wing/semi_span",
+  "htail/x_le_root",
+  "htail/chord_root",
+  "htail/x_le_tip",
+  "htail/chord_tip",
+  "htail/semi_span"
+ ],
+ "n_fit_drawings": 1260,
+ "y_mu": [
+  0.7051549178553341,
+  0.20210697160396462,
+  0.14286380884253108,
+  0.24577176937846487,
+  0.10687544779366755,
+  0.49768929457048455,
+  0.6146800104771485,
+  0.08708121277544563,
+  0.6190550302931382,
+  0.06589042687597028,
+  0.1572488143066863
+ ],
+ "y_sd": [
+  0.08598365160285952,
+  0.0447192486556686,
+  0.037450275635292254,
+  0.050721502105664236,
+  0.029417867770491622,
+  0.00010654425091481516,
+  0.09544488180597469,
+  0.029072502249220384,
+  0.09505287101183196,
+  0.023003149230729887,
+  0.05347446676412963
+ ]
+}

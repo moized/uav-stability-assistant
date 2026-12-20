@@ -1,0 +1,146 @@
+{
+  "Ursa Major": {
+    "source": "Cornell University DBF, AIAA DBF 2023-24 design report (team site)",
+    "mac_in": 13.278359168241968,
+    "tail_arm_in": 33.405410207939504,
+    "reported_np_pct_mac": {
+      "XFLR5": 57.83847162658742
+    },
+    "ours_np_pct_mac": {
+      "VLM (AeroSandbox)": 49.286736901679646,
+      "AVL 3.52": 48.834121720768906
+    },
+    "variants": {
+      "tail arm from Table 5.1.2 (38.0 in)": {
+        "VLM (AeroSandbox)": 53.0622749945389,
+        "AVL 3.52": 52.5608059700439
+      },
+      "tail 9 in above the wing": {
+        "VLM (AeroSandbox)": 48.67662515577201,
+        "AVL 3.52": 48.14268822014756
+      },
+      "tail 11 in above the wing": {
+        "VLM (AeroSandbox)": 49.88393047806254,
+        "AVL 3.52": 49.48641747607201
+      }
+    },
+    "vlm_minus_reported_pct_mac": -8.551734724907774
+  },
+  "UCSD Prototype 1": {
+    "source": "UC San Diego DBF, AIAA DBF 2016-17 design report (team site)",
+    "mac_in": 5.999999999999999,
+    "tail_arm_in": 21.78,
+    "reported_np_pct_mac": {
+      "XFLR5": 39.75
+    },
+    "ours_np_pct_mac": {
+      "VLM (AeroSandbox)": 40.675025761470124,
+      "AVL 3.52": 28.78608923884514
+    },
+    "variants": {
+      "tail 1.5 in below the wing": {
+        "VLM (AeroSandbox)": 41.204435354977456,
+        "AVL 3.52": 34.85892388451445
+      },
+      "tail 0.5 in above the wing": {
+        "VLM (AeroSandbox)": 40.620830299676705,
+        "AVL 3.52": 28.814304461942267
+      }
+    },
+    "vlm_minus_reported_pct_mac": 0.925025761470124
+  },
+  "Duck Force One": {
+    "source": "Cornell University DBF, AIAA DBF 2025-26 design report (team site)",
+    "mac_in": 12.09,
+    "tail_arm_in": 31.685000000000002,
+    "reported_np_pct_mac": {
+      "XFLR5 M1": 40.69478908188586,
+      "XFLR5 M2": 41.02564102564103,
+      "XFLR5 M3": 45.57485525227461
+    },
+    "ours_np_pct_mac": {
+      "VLM (AeroSandbox)": 41.12521986951688,
+      "AVL 3.52": 35.81667676155866
+    },
+    "variants": {
+      "tail 2 in above the wing": {
+        "VLM (AeroSandbox)": 41.7990050220677,
+        "AVL 3.52": 38.10072748350625
+      },
+      "tail level with the wing": {
+        "VLM (AeroSandbox)": 42.29791052206418,
+        "AVL 3.52": 35.50047869326509
+      }
+    },
+    "vlm_minus_reported_pct_mac": -1.3065419170836137
+  },
+  "Tritonado": {
+    "source": "UC San Diego DBF, AIAA DBF 2017-18 design report (team site)",
+    "mac_in": 7.047619047619047,
+    "tail_arm_in": 19.65690476190476,
+    "reported_np_pct_mac": {
+      "XFLR5": 54.25675675675675
+    },
+    "ours_np_pct_mac": {
+      "VLM (AeroSandbox)": 47.448216043356254,
+      "AVL 3.52": 41.19264737178124
+    },
+    "variants": {
+      "tail 0.5 in below the wing": {
+        "VLM (AeroSandbox)": 46.564349907777384,
+        "AVL 3.52": 41.02729304107257
+      },
+      "tail 1 in above the wing": {
+        "VLM (AeroSandbox)": 47.08251670766106,
+        "AVL 3.52": 42.537268567780394
+      },
+      "tail span 12.00 in (three-view)": {
+        "VLM (AeroSandbox)": 46.479245899353096,
+        "AVL 3.52": 42.88250159608428
+      }
+    },
+    "vlm_minus_reported_pct_mac": -6.808540713400497
+  },
+  "IJSRED glider": {
+    "source": "IJSRED 9(6) 2026, paper V9I6P35, 2.0 m foamboard glider UAV",
+    "mac_in": 5.819531179292244,
+    "tail_arm_in": 23.62087066702869,
+    "reported_np_pct_mac": {
+      "XFLR5": 59.34681181959565
+    },
+    "ours_np_pct_mac": {
+      "VLM (AeroSandbox)": 51.20199151536228,
+      "AVL 3.52": 46.94491446345257
+    },
+    "variants": {
+      "tail 3 cm above the wing": {
+        "VLM (AeroSandbox)": 52.86155415376929,
+        "AVL 3.52": 47.892037325038885
+      },
+      "tail 3 cm below the wing": {
+        "VLM (AeroSandbox)": 52.81426786495189,
+        "AVL 3.52": 47.804766718507004
+      }
+    },
+    "vlm_minus_reported_pct_mac": -8.14482030423337
+  },
+  "TLAR": {
+    "source": "UC San Diego DBF, AIAA DBF 2020-21 design report (team site), as drawn",
+    "mac_in": 14.99,
+    "tail_arm_in": 35.002500000000005,
+    "reported_np_pct_mac": {
+      "XFLR5": 70.04669779853235
+    },
+    "ours_np_pct_mac": {
+      "VLM (AeroSandbox)": 48.51896201516023,
+      "AVL 3.52": 48.330120342695686
+    },
+    "variants": {
+      "wing chord 12.00 in (Table 5.1.1)": {
+        "VLM (AeroSandbox)": 62.295101635336636,
+        "AVL 3.52": 61.96292650918636
+      }
+    },
+    "vlm_minus_reported_pct_mac": -21.527735783372123
+  }
+}

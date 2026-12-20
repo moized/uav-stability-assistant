@@ -1,0 +1,180 @@
+{
+  "label": "gemini_first_run",
+  "cases": 20,
+  "fields": 228,
+  "field_accuracy": 1.0,
+  "cases_all_correct": 20,
+  "by_language": {
+    "en": {
+      "cases": 10,
+      "all_correct": 10
+    },
+    "tr": {
+      "cases": 10,
+      "all_correct": 10
+    }
+  },
+  "per_case": [
+    {
+      "id": "G01_en_standard",
+      "lang": "en",
+      "fields": 13,
+      "correct": 13,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "G02_tr_notebook",
+      "lang": "tr",
+      "fields": 13,
+      "correct": 13,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "G03_en_kg_mm_shuffled",
+      "lang": "en",
+      "fields": 13,
+      "correct": 13,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "G04_tr_position_first_synonyms",
+      "lang": "tr",
+      "fields": 13,
+      "correct": 13,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "G05_en_conversational",
+      "lang": "en",
+      "fields": 11,
+      "correct": 11,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "G06_tr_parentheses_list",
+      "lang": "tr",
+      "fields": 11,
+      "correct": 11,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "G07_en_imperial_in_oz",
+      "lang": "en",
+      "fields": 11,
+      "correct": 11,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "G08_tr_mixed_metric",
+      "lang": "tr",
+      "fields": 11,
+      "correct": 11,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "G09_en_heavy_ft_lb",
+      "lang": "en",
+      "fields": 13,
+      "correct": 13,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "G10_tr_heavy_shuffled",
+      "lang": "tr",
+      "fields": 13,
+      "correct": 13,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "G11_en_pod_boom_struct_x",
+      "lang": "en",
+      "fields": 12,
+      "correct": 12,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "G12_tr_pod_boom_struct_x",
+      "lang": "tr",
+      "fields": 12,
+      "correct": 12,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "G13_en_extra_payload_gear",
+      "lang": "en",
+      "fields": 13,
+      "correct": 13,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "G14_en_cg_only_us_spelling",
+      "lang": "en",
+      "fields": 2,
+      "correct": 2,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "G15_tr_cg_only",
+      "lang": "tr",
+      "fields": 2,
+      "correct": 2,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "G16_en_missing_wingspan",
+      "lang": "en",
+      "fields": 12,
+      "correct": 12,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "G17_tr_missing_battery_position",
+      "lang": "tr",
+      "fields": 10,
+      "correct": 10,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "G18_en_planform_tapered",
+      "lang": "en",
+      "fields": 12,
+      "correct": 12,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "G19_tr_planform",
+      "lang": "tr",
+      "fields": 10,
+      "correct": 10,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "G20_tr_planform_with_parts",
+      "lang": "tr",
+      "fields": 21,
+      "correct": 21,
+      "all_correct": true,
+      "errors": []
+    }
+  ],
+  "test_set": "tests/freetext_cases_gemini.json"
+}

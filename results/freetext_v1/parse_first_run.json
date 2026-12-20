@@ -1,0 +1,187 @@
+{
+  "label": "first_run",
+  "cases": 20,
+  "fields": 240,
+  "field_accuracy": 0.9958333333333333,
+  "cases_all_correct": 19,
+  "by_language": {
+    "en": {
+      "cases": 14,
+      "all_correct": 13
+    },
+    "tr": {
+      "cases": 6,
+      "all_correct": 6
+    }
+  },
+  "per_case": [
+    {
+      "id": "A1_template",
+      "lang": "en",
+      "fields": 13,
+      "correct": 13,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "A2_parentheses",
+      "lang": "en",
+      "fields": 13,
+      "correct": 13,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "A3_kg_mm",
+      "lang": "en",
+      "fields": 13,
+      "correct": 13,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "A4_shuffled",
+      "lang": "en",
+      "fields": 13,
+      "correct": 13,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "A5_inch_oz",
+      "lang": "en",
+      "fields": 13,
+      "correct": 13,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "A6_weighs_sits",
+      "lang": "en",
+      "fields": 13,
+      "correct": 13,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "A7_tr_list",
+      "lang": "tr",
+      "fields": 13,
+      "correct": 13,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "A8_tr_sentences",
+      "lang": "tr",
+      "fields": 13,
+      "correct": 13,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "A9_tr_position_first",
+      "lang": "tr",
+      "fields": 13,
+      "correct": 13,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "A10_tr_missing_span",
+      "lang": "tr",
+      "fields": 12,
+      "correct": 12,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "A11_missing_battery_position",
+      "lang": "en",
+      "fields": 10,
+      "correct": 10,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "B1_synonyms",
+      "lang": "en",
+      "fields": 13,
+      "correct": 13,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "B2_tr_parentheses",
+      "lang": "tr",
+      "fields": 13,
+      "correct": 13,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "B3_extra_part",
+      "lang": "en",
+      "fields": 13,
+      "correct": 13,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "B4_struct_position",
+      "lang": "en",
+      "fields": 10,
+      "correct": 10,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "B5_cg_only",
+      "lang": "en",
+      "fields": 2,
+      "correct": 2,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "C1_planform_en",
+      "lang": "en",
+      "fields": 12,
+      "correct": 11,
+      "all_correct": false,
+      "errors": [
+        {
+          "field": "planform.wing.sweep_deg",
+          "expected": 0.0,
+          "parsed": null,
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "C2_planform_tr",
+      "lang": "tr",
+      "fields": 10,
+      "correct": 10,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "C3_planform_inch",
+      "lang": "en",
+      "fields": 10,
+      "correct": 10,
+      "all_correct": true,
+      "errors": []
+    },
+    {
+      "id": "C4_planform_sweep_parts",
+      "lang": "en",
+      "fields": 18,
+      "correct": 18,
+      "all_correct": true,
+      "errors": []
+    }
+  ],
+  "test_set": "tests/freetext_cases.json"
+}

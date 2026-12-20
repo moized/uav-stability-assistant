@@ -1,0 +1,54 @@
+{
+  "name": "FAMU-FSU AirHERCULES",
+  "source": "FAMU-FSU College of Engineering, AIAA DBF 2010-11 design report",
+  "mac_in": 6.96,
+  "x_le_mac_in": 4.0,
+  "tail_arm_in": 22.525755600185388,
+  "reported": {
+    "np_pct_mac": {
+      "Tornado (CG 33 % + SM 18 %)": 51.0
+    },
+    "static_margin_pct": {
+      "Tornado": 18.0
+    },
+    "x_cg_m2_in": 6.2968
+  },
+  "ours": {
+    "VLM (AeroSandbox)": {
+      "x_np_in": 7.570460221917891,
+      "np_pct_mac": 51.29971583215361,
+      "static_margin_pct_at_reported_cg": 18.299715832153602
+    },
+    "AVL 3.52": {
+      "x_np_in": 7.089606299212599,
+      "np_pct_mac": 44.390895103629305,
+      "static_margin_pct_at_reported_cg": 11.390895103629301
+    }
+  },
+  "variants": {
+    "span 43 in": {
+      "VLM (AeroSandbox)": {
+        "x_np_in": 7.743538380542034,
+        "np_pct_mac": 53.786470984799344,
+        "static_margin_pct_at_reported_cg": 20.786470984799344
+      },
+      "AVL 3.52": {
+        "x_np_in": 7.292952755905512,
+        "np_pct_mac": 47.31253959634357,
+        "static_margin_pct_at_reported_cg": 14.312539596343562
+      }
+    },
+    "tail 2 in above the wing": {
+      "VLM (AeroSandbox)": {
+        "x_np_in": 7.6089406528384576,
+        "np_pct_mac": 51.85259558675945,
+        "static_margin_pct_at_reported_cg": 18.852595586759445
+      },
+      "AVL 3.52": {
+        "x_np_in": 7.273149606299214,
+        "np_pct_mac": 47.028011584758815,
+        "static_margin_pct_at_reported_cg": 14.028011584758813
+      }
+    }
+  }
+}

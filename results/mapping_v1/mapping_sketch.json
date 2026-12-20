@@ -1,0 +1,293 @@
+{
+  "style": "sketch",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "unet": "results/seg_v3/unet.pt",
+  "splits": {
+    "test": {
+      "true": {
+        "vlm": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 0.20504501092671323,
+          "stable_acc": 0.995
+        },
+        "formula": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 1.5263226208363903,
+          "stable_acc": 0.9566666666666667
+        },
+        "learned_np_s0": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 1.3611968488264488,
+          "stable_acc": 0.9566666666666667
+        },
+        "learned_sm_s0": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 1.4327914978269214,
+          "stable_acc": 0.95
+        },
+        "learned_np_s1": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 1.5488825353715447,
+          "stable_acc": 0.96
+        },
+        "learned_sm_s1": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 1.5536740764536963,
+          "stable_acc": 0.9533333333333334
+        },
+        "learned_np_s2": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 1.2675865288306576,
+          "stable_acc": 0.9616666666666667
+        },
+        "learned_sm_s2": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 1.5853792061092484,
+          "stable_acc": 0.9516666666666667
+        },
+        "learned_np": {
+          "sm_medae_pct_mac": 1.3925553043428838,
+          "sm_medae_sd": 0.11695975197546912,
+          "stable_acc": 0.9594444444444443
+        },
+        "learned_sm": {
+          "sm_medae_pct_mac": 1.5239482601299554,
+          "sm_medae_sd": 0.06574430417304969,
+          "stable_acc": 0.9516666666666667
+        }
+      },
+      "unet": {
+        "vlm": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 2.8036680258188786,
+          "stable_acc": 0.92
+        },
+        "formula": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 2.927026603466546,
+          "stable_acc": 0.92
+        },
+        "learned_np_s0": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 4.8193465207627995,
+          "stable_acc": 0.855
+        },
+        "learned_sm_s0": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 3.347598640171319,
+          "stable_acc": 0.9066666666666666
+        },
+        "learned_np_s1": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 5.12702642039466,
+          "stable_acc": 0.8716666666666667
+        },
+        "learned_sm_s1": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 3.469963281055966,
+          "stable_acc": 0.915
+        },
+        "learned_np_s2": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 4.175143471476451,
+          "stable_acc": 0.8816666666666667
+        },
+        "learned_sm_s2": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 4.074746669798108,
+          "stable_acc": 0.8916666666666667
+        },
+        "learned_np": {
+          "sm_medae_pct_mac": 4.707172137544637,
+          "sm_medae_sd": 0.39661703299958256,
+          "stable_acc": 0.8694444444444445
+        },
+        "learned_sm": {
+          "sm_medae_pct_mac": 3.630769530341798,
+          "sm_medae_sd": 0.31788892358239756,
+          "stable_acc": 0.9044444444444445
+        }
+      },
+      "end2end_clip": {
+        "sm_medae_pct_mac": 7.97777617425268,
+        "stable_acc": 0.795
+      }
+    },
+    "ood": {
+      "true": {
+        "vlm": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 0.39254359178180553,
+          "stable_acc": 0.9916666666666667
+        },
+        "formula": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 1.2144409670167444,
+          "stable_acc": 0.9833333333333333
+        },
+        "learned_np_s0": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 4.920246022518672,
+          "stable_acc": 0.9233333333333333
+        },
+        "learned_sm_s0": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 3.491396454076728,
+          "stable_acc": 0.9466666666666667
+        },
+        "learned_np_s1": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 6.058963841813808,
+          "stable_acc": 0.9033333333333333
+        },
+        "learned_sm_s1": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 2.815898496493256,
+          "stable_acc": 0.9666666666666667
+        },
+        "learned_np_s2": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 5.760115709937642,
+          "stable_acc": 0.8983333333333333
+        },
+        "learned_sm_s2": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 3.0136434723875034,
+          "stable_acc": 0.9616666666666667
+        },
+        "learned_np": {
+          "sm_medae_pct_mac": 5.579775191423374,
+          "sm_medae_sd": 0.48205227583638954,
+          "stable_acc": 0.9083333333333333
+        },
+        "learned_sm": {
+          "sm_medae_pct_mac": 3.1069794743191625,
+          "sm_medae_sd": 0.28355843562047967,
+          "stable_acc": 0.9583333333333334
+        }
+      },
+      "unet": {
+        "vlm": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 6.1153104504176525,
+          "stable_acc": 0.9083333333333333
+        },
+        "formula": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 4.888560649035578,
+          "stable_acc": 0.9233333333333333
+        },
+        "learned_np_s0": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 13.130072554265485,
+          "stable_acc": 0.7333333333333333
+        },
+        "learned_sm_s0": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 7.759897519380047,
+          "stable_acc": 0.8866666666666667
+        },
+        "learned_np_s1": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 13.123179799655468,
+          "stable_acc": 0.715
+        },
+        "learned_sm_s1": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 7.421716289312447,
+          "stable_acc": 0.86
+        },
+        "learned_np_s2": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 12.461319569303539,
+          "stable_acc": 0.755
+        },
+        "learned_sm_s2": {
+          "coverage": 1.0,
+          "sm_medae_pct_mac": 9.397098558897156,
+          "stable_acc": 0.8066666666666666
+        },
+        "learned_np": {
+          "sm_medae_pct_mac": 12.904857307741496,
+          "sm_medae_sd": 0.3136411660698921,
+          "stable_acc": 0.7344444444444443
+        },
+        "learned_sm": {
+          "sm_medae_pct_mac": 8.192904122529884,
+          "sm_medae_sd": 0.8626141727431134,
+          "stable_acc": 0.851111111111111
+        }
+      },
+      "end2end_clip": {
+        "sm_medae_pct_mac": 12.492852790066523,
+        "stable_acc": 0.7316666666666667
+      }
+    }
+  },
+  "fits": {
+    "0": {
+      "np": {
+        "holdout_mae": 0.017123328521847725,
+        "chosen": {
+          "hidden": 256,
+          "dropout": 0.3,
+          "wd": 0.01,
+          "pca": null
+        }
+      },
+      "sm": {
+        "holdout_mae": 0.019837964326143265,
+        "chosen": {
+          "hidden": 256,
+          "dropout": 0.1,
+          "wd": 0.01,
+          "pca": null
+        }
+      }
+    },
+    "1": {
+      "np": {
+        "holdout_mae": 0.016667963936924934,
+        "chosen": {
+          "hidden": 64,
+          "dropout": 0.1,
+          "wd": 0.01,
+          "pca": null
+        }
+      },
+      "sm": {
+        "holdout_mae": 0.020330684259533882,
+        "chosen": {
+          "hidden": 256,
+          "dropout": 0.1,
+          "wd": 0.01,
+          "pca": null
+        }
+      }
+    },
+    "2": {
+      "np": {
+        "holdout_mae": 0.015302479267120361,
+        "chosen": {
+          "hidden": 256,
+          "dropout": 0.1,
+          "wd": 0.01,
+          "pca": null
+        }
+      },
+      "sm": {
+        "holdout_mae": 0.019197683781385422,
+        "chosen": {
+          "hidden": 64,
+          "dropout": 0.1,
+          "wd": 0.0001,
+          "pca": null
+        }
+      }
+    }
+  }
+}

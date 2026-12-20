@@ -1,0 +1,327 @@
+{
+  "style": "sketch",
+  "fractions": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "note": "train_mae is measured on the records the model was fitted on, including its early-stopping holdout (10 % of those geometries)",
+  "runs": [
+    {
+      "fraction": 0.25,
+      "seed": 0,
+      "n_train_records": 700,
+      "holdout_mae_pct_mac": 9.567446261644363,
+      "chosen": {
+        "hidden": 64,
+        "dropout": 0.3,
+        "wd": 0.0001,
+        "pca": null
+      },
+      "train_mae_pct_mac": 3.906908799867543,
+      "test_mae_pct_mac": 11.489414897342813,
+      "test_medae_pct_mac": 9.879484302389386,
+      "ood_mae_pct_mac": 15.47740640344508,
+      "ood_medae_pct_mac": 12.399583728331832
+    },
+    {
+      "fraction": 0.25,
+      "seed": 1,
+      "n_train_records": 700,
+      "holdout_mae_pct_mac": 10.066542774438858,
+      "chosen": {
+        "hidden": 256,
+        "dropout": 0.3,
+        "wd": 0.0001,
+        "pca": null
+      },
+      "train_mae_pct_mac": 3.259769264590477,
+      "test_mae_pct_mac": 11.532796201981137,
+      "test_medae_pct_mac": 9.432566056365186,
+      "ood_mae_pct_mac": 14.679320842641694,
+      "ood_medae_pct_mac": 11.850806239698567
+    },
+    {
+      "fraction": 0.25,
+      "seed": 2,
+      "n_train_records": 700,
+      "holdout_mae_pct_mac": 7.61214941740036,
+      "chosen": {
+        "hidden": 256,
+        "dropout": 0.3,
+        "wd": 0.0001,
+        "pca": null
+      },
+      "train_mae_pct_mac": 5.0300430346373926,
+      "test_mae_pct_mac": 11.427193296697991,
+      "test_medae_pct_mac": 9.713445728756295,
+      "ood_mae_pct_mac": 17.034961176000262,
+      "ood_medae_pct_mac": 14.458845958821232
+    },
+    {
+      "fraction": 0.5,
+      "seed": 0,
+      "n_train_records": 1400,
+      "holdout_mae_pct_mac": 8.959365636110306,
+      "chosen": {
+        "hidden": 64,
+        "dropout": 0.3,
+        "wd": 0.0001,
+        "pca": null
+      },
+      "train_mae_pct_mac": 4.827638861996432,
+      "test_mae_pct_mac": 10.35579079271098,
+      "test_medae_pct_mac": 8.48646739252572,
+      "ood_mae_pct_mac": 15.783485460006741,
+      "ood_medae_pct_mac": 13.070830684052357
+    },
+    {
+      "fraction": 0.5,
+      "seed": 1,
+      "n_train_records": 1400,
+      "holdout_mae_pct_mac": 9.729871153831482,
+      "chosen": {
+        "hidden": 64,
+        "dropout": 0.3,
+        "wd": 0.01,
+        "pca": null
+      },
+      "train_mae_pct_mac": 3.8798319329477033,
+      "test_mae_pct_mac": 10.817599708885217,
+      "test_medae_pct_mac": 8.752751936279264,
+      "ood_mae_pct_mac": 17.0889917916827,
+      "ood_medae_pct_mac": 14.332932339173745
+    },
+    {
+      "fraction": 0.5,
+      "seed": 2,
+      "n_train_records": 1400,
+      "holdout_mae_pct_mac": 9.383129328489304,
+      "chosen": {
+        "hidden": 64,
+        "dropout": 0.3,
+        "wd": 0.01,
+        "pca": null
+      },
+      "train_mae_pct_mac": 5.936232172309178,
+      "test_mae_pct_mac": 10.52641663861989,
+      "test_medae_pct_mac": 8.64101922403493,
+      "ood_mae_pct_mac": 16.279201583019397,
+      "ood_medae_pct_mac": 13.89772188775758
+    },
+    {
+      "fraction": 0.75,
+      "seed": 0,
+      "n_train_records": 2100,
+      "holdout_mae_pct_mac": 8.226519078016281,
+      "chosen": {
+        "hidden": 256,
+        "dropout": 0.3,
+        "wd": 0.01,
+        "pca": null
+      },
+      "train_mae_pct_mac": 3.957564114326274,
+      "test_mae_pct_mac": 10.370187893446538,
+      "test_medae_pct_mac": 8.702488427209003,
+      "ood_mae_pct_mac": 13.857813761998433,
+      "ood_medae_pct_mac": 11.590946716443288
+    },
+    {
+      "fraction": 0.75,
+      "seed": 1,
+      "n_train_records": 2100,
+      "holdout_mae_pct_mac": 8.831485360860825,
+      "chosen": {
+        "hidden": 256,
+        "dropout": 0.3,
+        "wd": 0.01,
+        "pca": null
+      },
+      "train_mae_pct_mac": 2.8161977306267882,
+      "test_mae_pct_mac": 9.710200887571727,
+      "test_medae_pct_mac": 7.877904070922371,
+      "ood_mae_pct_mac": 13.285001773986606,
+      "ood_medae_pct_mac": 11.906824739490979
+    },
+    {
+      "fraction": 0.75,
+      "seed": 2,
+      "n_train_records": 2100,
+      "holdout_mae_pct_mac": 9.133107215166092,
+      "chosen": {
+        "hidden": 64,
+        "dropout": 0.3,
+        "wd": 0.0001,
+        "pca": null
+      },
+      "train_mae_pct_mac": 3.2065306224026218,
+      "test_mae_pct_mac": 9.782984068174493,
+      "test_medae_pct_mac": 8.331180766836837,
+      "ood_mae_pct_mac": 14.806443785359036,
+      "ood_medae_pct_mac": 12.298729804341516
+    },
+    {
+      "fraction": 1.0,
+      "seed": 0,
+      "n_train_records": 2800,
+      "holdout_mae_pct_mac": 9.325334429740906,
+      "chosen": {
+        "hidden": 64,
+        "dropout": 0.3,
+        "wd": 0.01,
+        "pca": null
+      },
+      "train_mae_pct_mac": 4.276360002505759,
+      "test_mae_pct_mac": 9.520692207306704,
+      "test_medae_pct_mac": 8.02893927943266,
+      "ood_mae_pct_mac": 14.261349704061686,
+      "ood_medae_pct_mac": 11.993413009877855
+    },
+    {
+      "fraction": 1.0,
+      "seed": 1,
+      "n_train_records": 2800,
+      "holdout_mae_pct_mac": 8.178479224443436,
+      "chosen": {
+        "hidden": 64,
+        "dropout": 0.3,
+        "wd": 0.0001,
+        "pca": null
+      },
+      "train_mae_pct_mac": 3.918972658006544,
+      "test_mae_pct_mac": 9.599334604307113,
+      "test_medae_pct_mac": 8.32370722271246,
+      "ood_mae_pct_mac": 16.62157404742297,
+      "ood_medae_pct_mac": 14.84433116783564
+    },
+    {
+      "fraction": 1.0,
+      "seed": 2,
+      "n_train_records": 2800,
+      "holdout_mae_pct_mac": 8.526735752820969,
+      "chosen": {
+        "hidden": 256,
+        "dropout": 0.3,
+        "wd": 0.0001,
+        "pca": null
+      },
+      "train_mae_pct_mac": 2.6479523133371177,
+      "test_mae_pct_mac": 9.32514322378667,
+      "test_medae_pct_mac": 7.933843798469575,
+      "ood_mae_pct_mac": 14.146809261179218,
+      "ood_medae_pct_mac": 12.381548126066082
+    }
+  ],
+  "summary": {
+    "0.25": {
+      "train_mae_pct_mac": {
+        "mean": 4.065573699698471,
+        "sd": 0.7313677679789645
+      },
+      "holdout_mae_pct_mac": {
+        "mean": 9.082046151161194,
+        "sd": 1.0591574129818104
+      },
+      "test_mae_pct_mac": {
+        "mean": 11.48313479867398,
+        "sd": 0.043340305571357464
+      },
+      "test_medae_pct_mac": {
+        "mean": 9.675165362503622,
+        "sd": 0.18445057059217057
+      },
+      "ood_mae_pct_mac": {
+        "mean": 15.730562807362347,
+        "sd": 0.978204637305732
+      },
+      "ood_medae_pct_mac": {
+        "mean": 12.903078642283878,
+        "sd": 1.1226748239248503
+      }
+    },
+    "0.5": {
+      "train_mae_pct_mac": {
+        "mean": 4.881234322417772,
+        "sd": 0.8403768365619533
+      },
+      "holdout_mae_pct_mac": {
+        "mean": 9.357455372810364,
+        "sd": 0.3150809972158985
+      },
+      "test_mae_pct_mac": {
+        "mean": 10.566602380072029,
+        "sd": 0.19066207300972635
+      },
+      "test_medae_pct_mac": {
+        "mean": 8.626746184279972,
+        "sd": 0.10917769707650386
+      },
+      "ood_mae_pct_mac": {
+        "mean": 16.38389294490295,
+        "sd": 0.5380872955517411
+      },
+      "ood_medae_pct_mac": {
+        "mean": 13.76716163699456,
+        "sd": 0.5234562262975536
+      }
+    },
+    "0.75": {
+      "train_mae_pct_mac": {
+        "mean": 3.3267641557852285,
+        "sd": 0.47365344741492177
+      },
+      "holdout_mae_pct_mac": {
+        "mean": 8.730370551347733,
+        "sd": 0.3769559356497279
+      },
+      "test_mae_pct_mac": {
+        "mean": 9.954457616397585,
+        "sd": 0.2954635852194113
+      },
+      "test_medae_pct_mac": {
+        "mean": 8.303857754989403,
+        "sd": 0.33718911646183664
+      },
+      "ood_mae_pct_mac": {
+        "mean": 13.983086440448025,
+        "sd": 0.6274107540607923
+      },
+      "ood_medae_pct_mac": {
+        "mean": 11.932167086758595,
+        "sd": 0.2895063623969395
+      }
+    },
+    "1.0": {
+      "train_mae_pct_mac": {
+        "mean": 3.614428324616474,
+        "sd": 0.6988029473253483
+      },
+      "holdout_mae_pct_mac": {
+        "mean": 8.676849802335104,
+        "sd": 0.4800832472086653
+      },
+      "test_mae_pct_mac": {
+        "mean": 9.481723345133496,
+        "sd": 0.11527982608196616
+      },
+      "test_medae_pct_mac": {
+        "mean": 8.095496766871564,
+        "sd": 0.16597348531463704
+      },
+      "ood_mae_pct_mac": {
+        "mean": 15.009911004221292,
+        "sd": 1.1405768136869758
+      },
+      "ood_medae_pct_mac": {
+        "mean": 13.073097434593194,
+        "sd": 1.2624351918512087
+      }
+    }
+  }
+}

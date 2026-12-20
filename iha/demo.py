@@ -1,0 +1,319 @@
+"""Demo for the presentation (decision 29): one aircraft, seven scenes.
+
+The example aircraft in examples/ (synthetic test record g00058_l0, never used in training) with the pinned U-Net:
+  1. As given: unstable; the assistant says where to move the battery.
+  2. The battery moved where the assistant said: the assistant now reads a margin near the 10 % target. On the true
+     aircraft the same move gives the margin saved by iha.eval_system (results/system_v2), printed next to it.
+  3. The text without the wingspan: refused, with the reason.
+  4. The drawing with pixel noise (sigma 25/255, as in the corruption test): the reading-quality gate refuses it.
+  5. The nose hidden under a white square (15 % of the image, the size used in the corruption test): the gate lets
+     it through and the margin is wrong, because every position measured from the nose shifts (a known failure,
+     report Section 6, reading-quality gate).
+  6. The drawing only, no text: where to balance the aircraft, as a share of the fuselage length (decision 40).
+  7. The text only, no drawing: the planform typed as the team would measure it (examples/uav_planform.txt) plus the
+     parts list: the full answer without an image (decision 40).
+The two altered drawings are written to examples/demo_out/ so they can be shown.
+
+With --reader clip (the student's model, decision 47) the fine-tuned CLIP reads the drawings instead, and the U-Net
+appears only next to CLIP's failures:
+  1. As given, read by CLIP.  2. The battery moved where CLIP said; the true margin after the move is printed.
+  3. The text without the wingspan.  4. A new shape (out of distribution, examples/ood/) read by CLIP;
+  5. the same drawing read by the U-Net.  6. The noisy drawing read by CLIP, which has no reading-quality gate;
+  7. the same noisy drawing with the U-Net and its gate.
+The new shape was chosen by a rule written before looking at the results (--pick-ood): among the out-of-distribution
+records, the one whose CLIP and U-Net errors (seed 0, saved predictions) are together nearest their own medians, and
+that the gate passes. The CLIP weights (352 MB) are not in the repository: see the README.
+
+Run: python -m iha.demo            (CPU, a few seconds; --json prints the full answers)
+     python -m iha.demo --reader clip --out examples/demo_out_clip
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import re
+import shutil
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+from iha.assistant import draw_answer, GATE_FILE, assess
+from iha.dataset import TARGET_SM
+from iha.eval_robustness import corrupt
+
+EXAMPLE = Path("examples")
+OOD_EXAMPLE = EXAMPLE / "ood"
+UNET = Path("results/seg_v3/unet.pt")
+SYSTEM_CSV = Path("results/system_v2/system_test_sketch_unet_vlm.csv")
+CLIP_PRED = Path("results/clip_ft_hybrid_v1/predictions_sketch_seed0_pooled_blocks8_epochs30.csv")
+UNET_PRED_OOD = Path("results/baselines_v3/predictions_ood_sketch.csv")
+
+
+def move_battery(text: str, x_cm: int) -> str:
+    """The same text with the battery at x_cm from the nose."""
+    return re.sub(r"(battery \d+ g at )\d+( cm)", rf"\g<1>{x_cm}\g<2>", text)
+
+
+def drop_wingspan(text: str) -> str:
+    return re.sub(r"Wingspan \d+ cm\.\s*", "", text)
+
+
+def hide_nose(img: Image.Image) -> Image.Image:
+    """A white square of 15 % of the image area at the top of the drawing, centred on the nose (nose up)."""
+    W, _ = img.size
+    side = int(W * 0.15 ** 0.5)
+    dark = np.asarray(img.convert("L")) < 128
+    top = int(np.where(dark.any(axis=1))[0][0])
+    cx = int(np.median(np.where(dark[top:top + 10].any(axis=0))[0]))
+    out = img.convert("RGB").copy()
+    ImageDraw.Draw(out).rectangle([cx - side // 2, 0, cx + side // 2, side], fill=(255, 255, 255))
+    return out
+
+
+def scenes(unet, gate, out_dir: Path, example: Path = EXAMPLE, reader=None) -> list[dict]:
+    """The seven scenes of the U-Net demo; reader: a reader with classes() (iha.clip_dense.DenseReader) in the U-Net's
+    place, with the same measurement and reading-quality gate (decision 54)."""
+    img = example / "uav_sketch.png"
+    text = (example / "uav_text.txt").read_text().strip()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rows = []
+
+    def run(image, txt, unet=None, gate=None):    # the chosen reader in every scene
+        return assess(image, txt, unet, gate=gate, reader=reader)
+
+    r1 = run(img, text, unet, gate=gate)
+    rows.append({"scene": 1, "what": "as given", "result": r1})
+    x_new = round(100 * r1["battery"]["x_for_target_m"])
+    rows.append({"scene": 2, "what": f"battery moved to {x_new} cm from the nose, as advised",
+                 "result": run(img, move_battery(text, x_new), unet, gate=gate), "x_battery_m": x_new / 100})
+    rows.append({"scene": 3, "what": "text without the wingspan",
+                 "result": run(img, drop_wingspan(text), unet, gate=gate)})
+    noisy = out_dir / "noise.png"
+    corrupt(Image.open(img), "noise", np.random.default_rng(0)).save(noisy)
+    rows.append({"scene": 4, "what": f"pixel noise, sigma 25/255 ({noisy})", "result": run(noisy, text, unet, gate=gate)})
+    hidden = out_dir / "nose_hidden.png"
+    hide_nose(Image.open(img)).save(hidden)
+    rows.append({"scene": 5, "what": f"nose hidden under a white square ({hidden})",
+                 "result": run(hidden, text, unet, gate=gate)})
+    rows.append({"scene": 6, "what": "the drawing only, no text", "result": run(img, None, unet, gate=gate)})
+    planform = (example / "uav_planform.txt").read_text().strip()
+    rows.append({"scene": 7, "what": "the text only: the planform typed in centimetres and the parts list, no drawing",
+                 "result": run(None, text + " " + planform)})
+    return rows
+
+
+def dense_scenes(reader, gate, out_dir: Path, example: Path = EXAMPLE, ood: Path = OOD_EXAMPLE,
+                 scalar=None) -> list[dict]:
+    """The demo with the dense CLIP reader (decision 54): the U-Net demo's seven scenes read by it, with its
+    reading-quality gate; 8, the new shape of the CLIP demo (examples/ood/) read by it; 9 (with scalar), the same new
+    shape read by the earlier scalar CLIP reader, for comparison."""
+    rows = scenes(None, gate, out_dir, example, reader=reader)
+    ood_img, ood_text = ood / "uav_sketch.png", (ood / "uav_text.txt").read_text().strip()
+    rows.append({"scene": 8, "what": f"a new shape, never seen in training ({ood_img}), read by the dense CLIP reader",
+                 "result": assess(ood_img, ood_text, gate=gate, reader=reader)})
+    if scalar is not None:
+        rows.append({"scene": 9, "what": "the same new shape read by the earlier scalar CLIP reader",
+                     "result": assess(ood_img, ood_text, reader=scalar)})
+    return rows
+
+
+def clip_scenes(reader, unet, gate, out_dir: Path, example: Path = EXAMPLE, ood: Path = OOD_EXAMPLE) -> list[dict]:
+    """The seven scenes of the CLIP demo (see the module docstring); reader: iha.clip_ft_hybrid.ClipReader."""
+    img = example / "uav_sketch.png"
+    text = (example / "uav_text.txt").read_text().strip()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rows = []
+    r1 = assess(img, text, reader=reader)
+    rows.append({"scene": 1, "what": "as given, read by the fine-tuned CLIP", "result": r1})
+    x_new = round(100 * r1["battery"]["x_for_target_m"])
+    rows.append({"scene": 2, "what": f"battery moved to {x_new} cm from the nose, as CLIP's answer advised",
+                 "result": assess(img, move_battery(text, x_new), reader=reader), "x_battery_m": x_new / 100})
+    rows.append({"scene": 3, "what": "text without the wingspan, read by the fine-tuned CLIP",
+                 "result": assess(img, drop_wingspan(text), reader=reader)})
+    ood_img, ood_text = ood / "uav_sketch.png", (ood / "uav_text.txt").read_text().strip()
+    rows.append({"scene": 4, "what": f"a new shape, never seen in training ({ood_img}), read by the fine-tuned CLIP",
+                 "result": assess(ood_img, ood_text, reader=reader)})
+    rows.append({"scene": 5, "what": "the same new shape read by the U-Net",
+                 "result": assess(ood_img, ood_text, unet, gate=gate)})
+    noisy = out_dir / "noise.png"
+    corrupt(Image.open(img), "noise", np.random.default_rng(0)).save(noisy)
+    rows.append({"scene": 6, "what": f"pixel noise, sigma 25/255 ({noisy}), read by the fine-tuned CLIP",
+                 "result": assess(noisy, text, reader=reader)})
+    rows.append({"scene": 7, "what": "the same noisy drawing with the U-Net and its reading-quality gate",
+                 "result": assess(noisy, text, unet, gate=gate)})
+    return rows
+
+
+def true_margin_after_advice(record: str, path: Path = SYSTEM_CSV) -> float | None:
+    """True margin after following the advice, as saved by iha.eval_system for this record."""
+    if not path.exists():
+        return None
+    with path.open() as f:
+        for row in csv.DictReader(f):
+            if row["id"] == record:
+                return float(row["sm_true_after"])
+    return None
+
+
+def true_margin_after_move(truth: dict, x_battery: float) -> float:
+    """True margin with the battery at x_battery (m from the nose). The margin is linear in the battery position, and
+    the truth file gives two points of that line: the margin now and the position that gives the 10 % target."""
+    sm0, x0 = truth["true_static_margin"], truth["battery_x_now_m"]
+    x_target = truth["true_battery_x_for_10pct_margin_m"]
+    return sm0 + (TARGET_SM - sm0) * (x_battery - x0) / (x_target - x0)
+
+
+def saved_errors(clip_csv: Path = CLIP_PRED, unet_csv: Path = UNET_PRED_OOD) -> tuple[dict, dict]:
+    """Seed-0 static-margin errors (% MAC) on the out-of-distribution split: the CLIP reader's and the U-Net path's."""
+    with clip_csv.open() as f:
+        e_c = {r["id"]: 100 * abs(float(r["clip_ft_hybrid_vlm"]) - float(r["static_margin"]))
+               for r in csv.DictReader(f) if r["split"] == "ood"}
+    with unet_csv.open() as f:
+        e_u = {r["id"]: 100 * abs(float(r["hybrid_unet_vlm"]) - float(r["static_margin"])) for r in csv.DictReader(f)}
+    return e_c, e_u
+
+
+def typical_order(e_c: dict, e_u: dict) -> tuple[list, float, float]:
+    """The ids in both, ordered by |e_c - median(e_c)| + |e_u - median(e_u)| (ties by id), and the two medians."""
+    ids = sorted(set(e_c) & set(e_u))
+    med_c, med_u = float(np.median([e_c[i] for i in ids])), float(np.median([e_u[i] for i in ids]))
+    return sorted(ids, key=lambda i: (abs(e_c[i] - med_c) + abs(e_u[i] - med_u), i)), med_c, med_u
+
+
+def pick_ood_example(data: Path, unet, gate, out: Path = OOD_EXAMPLE) -> dict:
+    """Choose the new shape of the CLIP demo by the rule written before looking at the results (plan, 19 Dec): the
+    out-of-distribution records ordered by |e_CLIP - median_CLIP| + |e_U-Net - median_U-Net| (saved seed-0 errors, %
+    MAC); the first one the reading-quality gate passes. Writes its drawing, text and truth to out."""
+    from iha.baselines import load
+    from iha.gate import check, scores
+    from iha.segment import predict_classes
+    e_c, e_u = saved_errors()
+    order, med_c, med_u = typical_order(e_c, e_u)
+    recs = {r["id"]: r for r in load(data, "ood")}
+    passed, skipped = None, []
+    for i in order:
+        drawing = data / recs[i]["images"]["sketch"]
+        if not check(scores(drawing, predict_classes(unet, drawing)), gate):
+            passed = i
+            break
+        skipped.append(i)
+    if passed is None:
+        raise ValueError("no out-of-distribution drawing passed the reading-quality gate")
+    rec = recs[passed]
+    out.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(data / rec["images"]["sketch"], out / "uav_sketch.png")
+    (out / "uav_text.txt").write_text(rec["text"].strip() + "\n", encoding="utf-8")
+    truth = {"source": f"synthetic out-of-distribution split, dataset v1 (seed 1), record {passed}, sketch style",
+             "true_static_margin": rec["static_margin"], "true_x_np_m": rec["x_np"], "true_x_cg_m": rec["x_cg"],
+             "true_mac_m": rec["mac"], "family": rec["family"], "span_m": rec["span"],
+             "true_battery_x_for_10pct_margin_m": rec["battery_x_for_target"],
+             "battery_x_now_m": rec["comps"]["battery"][1],
+             "selection": {"rule": "out-of-distribution records ordered by |e_CLIP - median_CLIP| + "
+                                   "|e_U-Net - median_U-Net| (seed-0 saved predictions, % MAC); the first one the "
+                                   "reading-quality gate passes; written before looking at the results",
+                           "clip_predictions": str(CLIP_PRED), "unet_predictions": str(UNET_PRED_OOD),
+                           "n_records": len(order), "median_error_clip_pct_mac": med_c,
+                           "median_error_unet_pct_mac": med_u, "error_clip_pct_mac": e_c[passed],
+                           "error_unet_pct_mac": e_u[passed], "skipped_by_the_gate": skipped}}
+    (out / "uav_truth.json").write_text(json.dumps(truth, indent=2) + "\n", encoding="utf-8")
+    return truth
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--unet", default=str(UNET))
+    ap.add_argument("--out", default=str(EXAMPLE / "demo_out"))
+    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--save", default=None, help="write the scenes' answers to this JSON file")
+    ap.add_argument("--reader", default="unet", choices=("unet", "clip", "clip_dense"),
+                    help="who reads the drawings: the U-Net (default), the fine-tuned CLIP (with the U-Net next to "
+                         "CLIP's failures) or the dense CLIP reader (decision 54; with the reading-quality gate)")
+    ap.add_argument("--dense-weights", default=None,
+                    help="the dense CLIP reader's weights (default: weights/clip_dense_blocks8_final_seed0.pt)")
+    ap.add_argument("--compare-scalar", action="store_true",
+                    help="with --reader clip_dense: also read the new shape with the earlier scalar CLIP reader")
+    ap.add_argument("--clip-weights", default=None, help="the CLIP reader's weights (default: weights/clip_reader_seed0.pt)")
+    ap.add_argument("--pick-ood", default=None, metavar="DATA",
+                    help="only choose the CLIP demo's new shape from this dataset (e.g. data/iha_v1) and write examples/ood/")
+    a = ap.parse_args()
+    from iha.gate import load_thresholds
+    from iha.segment import load_unet
+    unet, gate = load_unet(Path(a.unet)), load_thresholds(Path(GATE_FILE))
+    if a.pick_ood:
+        t = pick_ood_example(Path(a.pick_ood), unet, gate)
+        print(json.dumps(t["selection"], indent=1))
+        return
+    if a.reader == "clip_dense":
+        from iha.clip_dense import DENSE_WEIGHTS, DenseReader
+        weights = Path(a.dense_weights) if a.dense_weights else DENSE_WEIGHTS
+        if not weights.is_file():
+            ap.error(f"dense CLIP reader weights not found: {weights} "
+                     "(python -m iha.clip_dense --final --seed 0 trains and saves them; it needs data/iha_v1)")
+        scalar = None
+        if a.compare_scalar:
+            from iha.clip_ft_hybrid import READER_WEIGHTS, ClipReader
+            cw = Path(a.clip_weights) if a.clip_weights else READER_WEIGHTS
+            if not cw.is_file():
+                ap.error(f"CLIP reader weights not found: {cw} (README: 'Optional demonstration: the fine-tuned scalar CLIP reader')")
+            scalar = ClipReader(cw)
+        rows = dense_scenes(DenseReader(weights), gate, Path(a.out), scalar=scalar)
+    elif a.reader == "clip":
+        from iha.clip_ft_hybrid import READER_WEIGHTS, ClipReader
+        weights = Path(a.clip_weights) if a.clip_weights else READER_WEIGHTS
+        if not weights.is_file():
+            ap.error(f"CLIP reader weights not found: {weights} (README: 'Optional demonstration: the fine-tuned scalar CLIP reader')")
+        rows = clip_scenes(ClipReader(weights), unet, gate, Path(a.out))
+    else:
+        rows = scenes(unet, gate, Path(a.out))
+    truth = json.loads((EXAMPLE / "uav_truth.json").read_text())
+    record = re.search(r"record (\S+?),", truth["source"]).group(1)
+    for row in rows:
+        r = row["result"]
+        print(f"\nScene {row['scene']}: {row['what']}\n  {r['message']}")
+        if r.get("ok"):                     # a picture of the answer for the video (decision 46)
+            print(f"  Picture: {draw_answer(r, Path(a.out) / f'scene{row['scene']}.png')}")
+        if row["scene"] == 1:
+            print(f"  Truth: static margin {100 * truth['true_static_margin']:.1f} % "
+                  f"(examples/uav_truth.json); a 10 % margin needs the battery at "
+                  f"{100 * truth['true_battery_x_for_10pct_margin_m']:.0f} cm.")
+        if a.reader == "clip_dense":
+            if row["scene"] == 2:
+                print(f"  On the true aircraft this move gives a {100 * true_margin_after_move(truth, row['x_battery_m']):.1f} % "
+                      "margin (examples/uav_truth.json).")
+            if row["scene"] in (8, 9):
+                ood = json.loads((OOD_EXAMPLE / "uav_truth.json").read_text())
+                print(f"  Truth: static margin {100 * ood['true_static_margin']:.1f} % ({OOD_EXAMPLE}/uav_truth.json); "
+                      f"a 10 % margin needs the battery at {100 * ood['true_battery_x_for_10pct_margin_m']:.0f} cm.")
+        elif a.reader == "clip":
+            if row["scene"] == 2:
+                print(f"  On the true aircraft this move gives a {100 * true_margin_after_move(truth, row['x_battery_m']):.1f} % "
+                      "margin (examples/uav_truth.json).")
+            if row["scene"] in (4, 5):
+                ood = json.loads((OOD_EXAMPLE / "uav_truth.json").read_text())
+                print(f"  Truth: static margin {100 * ood['true_static_margin']:.1f} % ({OOD_EXAMPLE}/uav_truth.json); "
+                      f"a 10 % margin needs the battery at {100 * ood['true_battery_x_for_10pct_margin_m']:.0f} cm.")
+            if row["scene"] == 6 and r.get("ok"):
+                print(f"  Truth: {100 * truth['true_static_margin']:.1f} %. The CLIP reader has no reading-quality gate, "
+                      "so it answers the noisy drawing.")
+        else:
+            if row["scene"] == 2:
+                sm = true_margin_after_advice(record)
+                if sm is not None:
+                    print(f"  On the true aircraft this move gives a {100 * sm:.1f} % margin ({SYSTEM_CSV}).")
+            if row["scene"] == 5 and r.get("ok"):
+                print(f"  Truth: {100 * truth['true_static_margin']:.1f} %. The gate passed this drawing; the answer is "
+                      "wrong (a known failure, report Section 6).")
+        if a.json:
+            print(json.dumps(r, indent=2))
+    if a.save:
+        Path(a.save).parent.mkdir(parents=True, exist_ok=True)
+        keep = ("ok", "partial", "abstained", "static_margin", "geometry_source", "balance", "missing", "message")
+        Path(a.save).write_text(json.dumps([{"scene": row["scene"], "what": row["what"],
+                                             **{k: row["result"][k] for k in keep if k in row["result"]}}
+                                            for row in rows], indent=2), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

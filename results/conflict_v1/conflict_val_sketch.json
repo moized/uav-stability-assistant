@@ -1,0 +1,22 @@
+{
+  "split": "val",
+  "style": "sketch",
+  "n_conflict": 300,
+  "n_clean": 300,
+  "sources": {
+    "classical": {
+      "recall_battery_outside": 1.0,
+      "n_battery_outside": 146,
+      "recall_span_mismatch": 0.08695652173913043,
+      "n_span_mismatch": 138,
+      "false_alarm_rate": 0.0
+    },
+    "oracle": {
+      "recall_battery_outside": 1.0,
+      "n_battery_outside": 156,
+      "recall_span_mismatch": 0.09722222222222222,
+      "n_span_mismatch": 144,
+      "false_alarm_rate": 0.0
+    }
+  }
+}

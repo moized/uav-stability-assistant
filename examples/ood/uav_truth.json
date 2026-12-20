@@ -1,0 +1,22 @@
+{
+  "source": "synthetic out-of-distribution split, dataset v1 (seed 1), record o00141_l1, sketch style",
+  "true_static_margin": 0.20963642097052504,
+  "true_x_np_m": 0.5811695497038283,
+  "true_x_cg_m": 0.5493052470980253,
+  "true_mac_m": 0.1519979326983602,
+  "family": "t_tail",
+  "span_m": 2.0185768288298935,
+  "true_battery_x_for_10pct_margin_m": 0.26764143052703976,
+  "battery_x_now_m": 0.10911418643629717,
+  "selection": {
+    "rule": "out-of-distribution records ordered by |e_CLIP - median_CLIP| + |e_U-Net - median_U-Net| (seed-0 saved predictions, % MAC); the first one the reading-quality gate passes; written before looking at the results",
+    "clip_predictions": "results/clip_ft_hybrid_v1/predictions_sketch_seed0_pooled_blocks8_epochs30.csv",
+    "unet_predictions": "results/baselines_v3/predictions_ood_sketch.csv",
+    "n_records": 600,
+    "median_error_clip_pct_mac": 13.439275068232789,
+    "median_error_unet_pct_mac": 6.1153104504176525,
+    "error_clip_pct_mac": 13.443945837923977,
+    "error_unet_pct_mac": 6.3583320791329365,
+    "skipped_by_the_gate": []
+  }
+}

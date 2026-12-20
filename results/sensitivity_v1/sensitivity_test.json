@@ -1,0 +1,50 @@
+{
+  "split": "test",
+  "n": 600,
+  "baseline": "labels' assumptions (42 % MAC, fuselage 45 % length)",
+  "shifts": {
+    "fuselage_at_35pct_length": {
+      "median_abs_change_pct_mac": 16.21505229604228,
+      "p90_abs_change_pct_mac": 29.23267634810304,
+      "median_change_pct_mac": 16.21505229604228,
+      "stable_flip_rate": 0.26
+    },
+    "fuselage_at_55pct_length": {
+      "median_abs_change_pct_mac": 16.21505229604233,
+      "p90_abs_change_pct_mac": 29.232676348103176,
+      "median_change_pct_mac": -16.21505229604233,
+      "stable_flip_rate": 0.33666666666666667
+    },
+    "fuselage_at_32pct_length (VIPER)": {
+      "median_abs_change_pct_mac": 21.07956798485499,
+      "p90_abs_change_pct_mac": 38.00247925253405,
+      "median_change_pct_mac": 21.07956798485499,
+      "stable_flip_rate": 0.285
+    },
+    "wing_at_35pct_mac": {
+      "median_abs_change_pct_mac": 1.6945311736779218,
+      "p90_abs_change_pct_mac": 2.5910752001448887,
+      "median_change_pct_mac": 1.6945311736779218,
+      "stable_flip_rate": 0.03666666666666667
+    },
+    "wing_at_50pct_mac": {
+      "median_abs_change_pct_mac": 1.9366070556319912,
+      "p90_abs_change_pct_mac": 2.9612288001655895,
+      "median_change_pct_mac": -1.9366070556319912,
+      "stable_flip_rate": 0.04
+    },
+    "tails_at_30pct_mac": {
+      "median_abs_change_pct_mac": 0.3215828832343032,
+      "p90_abs_change_pct_mac": 0.7707267246153988,
+      "median_change_pct_mac": 0.3215828832343032,
+      "stable_flip_rate": 0.005
+    },
+    "tails_at_55pct_mac": {
+      "median_abs_change_pct_mac": 0.3483814568371213,
+      "p90_abs_change_pct_mac": 0.8349539516666689,
+      "median_change_pct_mac": -0.3483814568371213,
+      "stable_flip_rate": 0.008333333333333333
+    }
+  },
+  "check_max_abs_vs_label_pct": 0.0
+}

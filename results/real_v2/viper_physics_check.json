@@ -1,0 +1,38 @@
+{
+  "name": "VIPER",
+  "source": "AIAA DBF 2024-2025 top-3 design reports, Embry-Riddle Aeronautical University",
+  "mac_in": 14.599999999999998,
+  "x_le_mac_in": 19.499999999999996,
+  "tail_arm_in": 38.550000000000004,
+  "reported": {
+    "np_pct_mac": {
+      "DATCOM": 42.8,
+      "SURFACES": 43.4
+    },
+    "static_margin_pct": {
+      "DATCOM": 17.8,
+      "SURFACES": 18.4
+    },
+    "x_cg_m2_in": 23.3
+  },
+  "ours": {
+    "VLM (AeroSandbox)": {
+      "x_np_in": 25.89021057689607,
+      "np_pct_mac": 43.76856559517859,
+      "static_margin_pct_at_reported_cg": 17.74116833490459
+    },
+    "AVL 3.52": {
+      "x_np_in": 25.201850393700788,
+      "np_pct_mac": 39.05376981986844,
+      "static_margin_pct_at_reported_cg": 13.026372559594433
+    }
+  },
+  "cg_check": {
+    "reported_x_cg_in": 23.3,
+    "ours_all_positions_from_table_in": 23.195370039311836,
+    "ours_shape_based_structural_positions_in": 23.722111214338128,
+    "error_all_positions_pct_mac": -0.7166435663572923,
+    "error_shape_based_pct_mac": 2.8911727009460755,
+    "note": "Table masses and positions rounded to g and cm, as a team would write them."
+  }
+}

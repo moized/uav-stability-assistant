@@ -1,0 +1,33 @@
+{
+ "part": "inner",
+ "n": 1960,
+ "true_points": {
+  "sm_medae_pct_mac_vlm": 1.4629096394692502,
+  "coverage": 1.0
+ },
+ "true_maps_measured": {
+  "sm_medae_pct_mac_vlm": 1.9976400212013155,
+  "coverage": 1.0
+ },
+ "hybrid_true_inputs": {
+  "sm_medae_pct_mac_vlm": 1.7446079508188963,
+  "coverage": 1.0
+ },
+ "offset_along_body_px": {
+  "nose": {
+   "median": 0.010376537625513918,
+   "mean": -0.001978331140487678,
+   "p90_abs": 0.5966655444531519
+  },
+  "wing_root_le": {
+   "median": 0.33487454719893966,
+   "mean": 0.3446054297275378,
+   "p90_abs": 0.8328338960567762
+  },
+  "wing_root_te": {
+   "median": 0.6800608231834667,
+   "mean": 0.6245843987526176,
+   "p90_abs": 1.1835922496229523
+  }
+ }
+}

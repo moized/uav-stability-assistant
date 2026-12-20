@@ -1,0 +1,81 @@
+{
+ "what": "peak resident memory and time per query, each path in its own process",
+ "style": "sketch",
+ "split": "test",
+ "config": {
+  "data": "/tmp/claude-0/s/620866569126/scratchpad/iha_v1",
+  "unet": "results/seg_v3/unet.pt",
+  "torch_threads": 4,
+  "cpu_count": 4,
+  "platform": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "versions": {
+   "torch": "2.15.0+cpu",
+   "numpy": "2.5.3"
+  }
+ },
+ "paths": {
+  "classical": {
+   "path": "classical",
+   "n_queries": 30,
+   "peak_mib_after_imports": 335.5703125,
+   "rss_mib_after_imports": 332.96875,
+   "models": {},
+   "peak_mib_after_models": 335.5703125,
+   "rss_mib_after_models": 332.96875,
+   "peak_mib_after_queries": 337.12109375,
+   "rss_mib_after_queries": 337.46875,
+   "query_ms": {
+    "first": 20.286441999985527,
+    "p50": 13.215888999980052,
+    "p95": 18.702275800023926
+   }
+  },
+  "hybrid": {
+   "path": "hybrid",
+   "n_queries": 30,
+   "peak_mib_after_imports": 335.3984375,
+   "rss_mib_after_imports": 332.65625,
+   "models": {
+    "unet_params": 275429,
+    "unet_file_mib": 1.0792169570922852
+   },
+   "peak_mib_after_models": 337.79296875,
+   "rss_mib_after_models": 338.28125,
+   "peak_mib_after_queries": 396.2890625,
+   "rss_mib_after_queries": 379.34765625,
+   "query_ms": {
+    "first": 296.6293360000236,
+    "p50": 380.1873740000019,
+    "p95": 425.892925800008
+   }
+  },
+  "end2end": {
+   "path": "end2end",
+   "n_queries": 30,
+   "peak_mib_after_imports": 335.484375,
+   "rss_mib_after_imports": 332.85546875,
+   "models": {
+    "clip_visual_params": 87849216,
+    "clip_total_params": 151277313,
+    "visual_tokens": 50,
+    "mlp_params": 169729,
+    "text_numbers": 21
+   },
+   "peak_mib_after_models": 1634.2734375,
+   "rss_mib_after_models": 1057.84375,
+   "peak_mib_after_queries": 1634.2734375,
+   "rss_mib_after_queries": 1080.55078125,
+   "query_ms": {
+    "first": 42.982721000043966,
+    "p50": 36.36246799999299,
+    "p95": 45.75092579998454
+   }
+  }
+ },
+ "inputs": {
+  "retries": 0,
+  "external_services": "none (CPU only, no API calls)",
+  "text": "parsed by a template parser into numbers; no text encoder and no text tokens"
+ }
+}

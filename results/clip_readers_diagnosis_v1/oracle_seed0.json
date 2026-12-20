@@ -1,0 +1,74 @@
+{
+ "seed": 0,
+ "reported": 4.140997433569714,
+ "oracle": {
+  "nose": {
+   "vlm": 3.181,
+   "formula": 2.984
+  },
+  "hidden_roots_4": {
+   "vlm": 3.21,
+   "formula": 3.413
+  },
+  "nose_and_hidden_roots": {
+   "vlm": 1.859,
+   "formula": 2.584
+  },
+  "tips_8": {
+   "vlm": 4.414,
+   "formula": 3.835
+  }
+ },
+ "dense_minus_physical_med_abs_x1000": {
+  "fus_len": 13.24,
+  "wing.x_le_root": 9.0,
+  "wing.chord_root": 6.18,
+  "wing.x_le_tip": 7.8,
+  "wing.chord_tip": 4.58,
+  "wing.semi_span": 2.26,
+  "htail.x_le_root": 29.96,
+  "htail.chord_root": 21.38,
+  "htail.x_le_tip": 15.18,
+  "htail.chord_tip": 5.81,
+  "htail.semi_span": 11.52
+ },
+ "dense_minus_physical_bias_x1000": {
+  "fus_len": -13.75,
+  "wing.x_le_root": -8.9,
+  "wing.chord_root": 5.98,
+  "wing.x_le_tip": -7.73,
+  "wing.chord_tip": 4.74,
+  "wing.semi_span": -2.27,
+  "htail.x_le_root": -29.9,
+  "htail.chord_root": 21.5,
+  "htail.x_le_tip": -15.51,
+  "htail.chord_tip": -4.54,
+  "htail.semi_span": 11.9
+ },
+ "landmarks_minus_physical_med_abs_x1000": {
+  "fus_len": 7.53,
+  "wing.x_le_root": 7.98,
+  "wing.chord_root": 12.86,
+  "wing.x_le_tip": 4.88,
+  "wing.chord_tip": 2.57,
+  "wing.semi_span": 0.0,
+  "htail.x_le_root": 6.82,
+  "htail.chord_root": 6.02,
+  "htail.x_le_tip": 7.54,
+  "htail.chord_tip": 4.33,
+  "htail.semi_span": 2.32
+ },
+ "truemask_minus_physical_med_abs_x1000": {
+  "fus_len": 3.28,
+  "wing.x_le_root": 2.05,
+  "wing.chord_root": 1.86,
+  "wing.x_le_tip": 1.96,
+  "wing.chord_tip": 2.45,
+  "wing.semi_span": 2.3,
+  "htail.x_le_root": 6.67,
+  "htail.chord_root": 3.66,
+  "htail.x_le_tip": 5.72,
+  "htail.chord_tip": 3.49,
+  "htail.semi_span": 2.02
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "coarse": {
+  "spanwise_resolution": 12,
+  "chordwise_resolution": 6
+ },
+ "fine": {
+  "spanwise_resolution": 40,
+  "chordwise_resolution": 14
+ },
+ "aircraft": {
+  "VIPER": {
+   "np_pct_mac_coarse": 43.768565595178586,
+   "np_pct_mac_fine": 43.200756032580955,
+   "change": -0.5678095625976312
+  },
+  "Cornell XE-23": {
+   "np_pct_mac_coarse": 55.66884904336756,
+   "np_pct_mac_fine": 55.13455900916478,
+   "change": -0.5342900342027761
+  },
+  "FAMU-FSU AirHERCULES": {
+   "np_pct_mac_coarse": 51.299715832153595,
+   "np_pct_mac_fine": 50.86604423445777,
+   "change": -0.4336715976958274
+  },
+  "Ursa Major": {
+   "np_pct_mac_coarse": 49.286736901679646,
+   "np_pct_mac_fine": 48.899276716606295,
+   "change": -0.3874601850733512
+  },
+  "UCSD Prototype 1": {
+   "np_pct_mac_coarse": 40.675025761470124,
+   "np_pct_mac_fine": 40.16187162912585,
+   "change": -0.5131541323442761
+  },
+  "Duck Force One": {
+   "np_pct_mac_coarse": 41.12521986951688,
+   "np_pct_mac_fine": 40.33225817622316,
+   "change": -0.7929616932937265
+  },
+  "Tritonado": {
+   "np_pct_mac_coarse": 47.44821604335627,
+   "np_pct_mac_fine": 45.036332644797874,
+   "change": -2.4118833985583947
+  },
+  "IJSRED glider": {
+   "np_pct_mac_coarse": 51.20199151536228,
+   "np_pct_mac_fine": 52.62894253311608,
+   "change": 1.426951017753801
+  },
+  "TLAR": {
+   "np_pct_mac_coarse": 48.51896201516023,
+   "np_pct_mac_fine": 48.21659887532799,
+   "change": -0.30236313983223795
+  }
+ },
+ "max_abs_change": 2.4118833985583947
+}

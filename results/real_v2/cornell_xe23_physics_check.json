@@ -1,0 +1,54 @@
+{
+  "name": "Cornell XE-23",
+  "source": "Cornell University DBF, AIAA DBF 2022-23 design report",
+  "mac_in": 9.78,
+  "x_le_mac_in": 13.0,
+  "tail_arm_in": 40.002500000000005,
+  "reported": {
+    "np_pct_mac": {
+      "XFLR5": 52.76073619631902
+    },
+    "static_margin_pct": {
+      "XFLR5 (M1-M3)": 16.0
+    },
+    "x_cg_m2_in": 16.57
+  },
+  "ours": {
+    "VLM (AeroSandbox)": {
+      "x_np_in": 18.444413436441348,
+      "np_pct_mac": 55.66884904336757,
+      "static_margin_pct_at_reported_cg": 19.165781558704985
+    },
+    "AVL 3.52": {
+      "x_np_in": 17.684921259842522,
+      "np_pct_mac": 47.903080366487956,
+      "static_margin_pct_at_reported_cg": 11.400012881825374
+    }
+  },
+  "tail_height_sensitivity": {
+    "0.5 in": {
+      "VLM (AeroSandbox)": {
+        "x_np_in": 18.40666936127127,
+        "np_pct_mac": 55.28291780440971,
+        "static_margin_pct_at_reported_cg": 18.779850319747133
+      },
+      "AVL 3.52": {
+        "x_np_in": 17.418740157480315,
+        "np_pct_mac": 45.1813922032752,
+        "static_margin_pct_at_reported_cg": 8.678324718612622
+      }
+    },
+    "4.0 in": {
+      "VLM (AeroSandbox)": {
+        "x_np_in": 18.51111819393014,
+        "np_pct_mac": 56.3509017784268,
+        "static_margin_pct_at_reported_cg": 19.84783429376422
+      },
+      "AVL 3.52": {
+        "x_np_in": 18.09968503937008,
+        "np_pct_mac": 52.14401880746503,
+        "static_margin_pct_at_reported_cg": 15.640951322802449
+      }
+    }
+  }
+}

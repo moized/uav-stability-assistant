@@ -1,0 +1,90 @@
+{
+  "split": "test",
+  "style": "sketch",
+  "n_conflict": 300,
+  "n_clean": 300,
+  "wing_loading_band_kg_m2": [
+    2.4525860761219485,
+    13.540956780715018
+  ],
+  "sources": {
+    "classical": {
+      "outside": {
+        "false_alarm_rate": 0.0,
+        "n_clean": 281,
+        "recall_battery_outside": 1.0,
+        "n_battery_outside": 137,
+        "recall_span_mismatch": 0.08333333333333333,
+        "n_span_mismatch": 144
+      },
+      "wing_loading": {
+        "false_alarm_rate": 0.03558718861209965,
+        "n_clean": 281,
+        "recall_battery_outside": 0.0364963503649635,
+        "n_battery_outside": 137,
+        "recall_span_mismatch": 0.5486111111111112,
+        "n_span_mismatch": 144
+      },
+      "either": {
+        "false_alarm_rate": 0.03558718861209965,
+        "n_clean": 281,
+        "recall_battery_outside": 1.0,
+        "n_battery_outside": 137,
+        "recall_span_mismatch": 0.5902777777777778,
+        "n_span_mismatch": 144
+      }
+    },
+    "unet": {
+      "outside": {
+        "false_alarm_rate": 0.0,
+        "n_clean": 300,
+        "recall_battery_outside": 1.0,
+        "n_battery_outside": 142,
+        "recall_span_mismatch": 0.08860759493670886,
+        "n_span_mismatch": 158
+      },
+      "wing_loading": {
+        "false_alarm_rate": 0.01,
+        "n_clean": 300,
+        "recall_battery_outside": 0.014084507042253521,
+        "n_battery_outside": 142,
+        "recall_span_mismatch": 0.5759493670886076,
+        "n_span_mismatch": 158
+      },
+      "either": {
+        "false_alarm_rate": 0.01,
+        "n_clean": 300,
+        "recall_battery_outside": 1.0,
+        "n_battery_outside": 142,
+        "recall_span_mismatch": 0.6139240506329114,
+        "n_span_mismatch": 158
+      }
+    },
+    "oracle": {
+      "outside": {
+        "false_alarm_rate": 0.0,
+        "n_clean": 300,
+        "recall_battery_outside": 1.0,
+        "n_battery_outside": 142,
+        "recall_span_mismatch": 0.08860759493670886,
+        "n_span_mismatch": 158
+      },
+      "wing_loading": {
+        "false_alarm_rate": 0.013333333333333334,
+        "n_clean": 300,
+        "recall_battery_outside": 0.014084507042253521,
+        "n_battery_outside": 142,
+        "recall_span_mismatch": 0.569620253164557,
+        "n_span_mismatch": 158
+      },
+      "either": {
+        "false_alarm_rate": 0.013333333333333334,
+        "n_clean": 300,
+        "recall_battery_outside": 1.0,
+        "n_battery_outside": 142,
+        "recall_span_mismatch": 0.6075949367088608,
+        "n_span_mismatch": 158
+      }
+    }
+  }
+}
