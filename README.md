@@ -8,8 +8,9 @@ fixed rules. With only the drawing, the assistant says where to
 balance the aircraft; with only text that gives the planform (chords, positions, spans), it needs no drawing.
 The drawing is read by CLIP's image encoder, fine-tuned to decode it into a mask of fuselage, wing and tails (the
 dense CLIP reader); a small U-Net without CLIP is the reference reader. Both were trained on synthetic drawings: a CAD
-three-view with ribs, dimension lines and labels is often misread or refused, so for such a drawing, type the planform
-into the text instead (`examples/uav_planform.txt`).
+three-view with ribs, dimension lines and labels is often misread or refused, and the reading-quality gate does not
+catch every misreading of a real drawing (two of nine in our test), so for such a drawing, type the planform into the
+text instead (`examples/uav_planform.txt`).
 
 **Output:** centre of gravity, neutral point, static margin, stable or not, inside the 5-25 % band or not, the
 allowed centre-of-gravity range for that band with its ideal point (10 % margin), the battery position for a 10 %
@@ -339,6 +340,8 @@ python -m iha.demo --reader clip_dense --compare-scalar --out examples/demo_out_
 # then memory and time per query
 for w in gate robustness advice conflicts; do python -m iha.eval_clip_path --data data/iha_v1 --what $w; done
 python -m iha.eval_resources --data data/iha_v1 --paths clip_dense --out results/clip_path_v1
+# its gate on the nine real drawings (EARLIER_DIR and DRAWINGS_DIR as above; not redistributed)
+python -m iha.eval_clip_path --what real --real-drawings EARLIER_DIR DRAWINGS_DIR
 python -m iha.eval_mapping --data data/iha_v1 --out results/mapping_v2 --formula-bias   # the formula's bias, true planform
 python -m iha.eval_sensitivity --data data/iha_v1 --split test --out results/sensitivity_v1   # structural CG assumptions
 python -m iha.eval_sensitivity --data data/iha_v1 --split val --out results/sensitivity_v1 --tail-height  # assumed tail height

@@ -23,10 +23,11 @@ lowered the end-to-end error on unseen shapes by 49-64 %. With the dense CLIP re
 freeze, the reduction is 34-66 %. The assistant now reads drawings with that dense CLIP reader, behind a
 reading-quality gate recalibrated on its outputs. On familiar shapes, following its battery advice puts 97.5 % of
 the test aircraft in the band (98.2 % with the U-Net); it reads noisy, blurred and low-resolution drawings better
-than the U-Net, and rotated ones worse. On real technical drawings no reader we tried is reliable (the dense reader
-reads two of three held-out drawings within 15 % of the MAC); the assistant then asks for the planform numbers, and
-from those and the parts lists it came within 0.1-2.5 points of two real teams' margins, and within 0.2-7.2 points
-for three more aircraft from their stated centre of gravity. CLIP's text encoder is not used: the parts list is read
+than the U-Net, and rotated ones worse. On real technical drawings no reader we tried is reliable: the dense reader
+reads three of nine within 15 % of the MAC, and its gate refuses six but lets two misread drawings through. For real
+aircraft the supported route is to type the planform numbers: from those and the parts lists the assistant came within
+0.1-2.5 points of two real teams' margins, and within 0.2-7.2 points for three more aircraft from their stated centre
+of gravity. CLIP's text encoder is not used: the parts list is read
 by rules, because the physics needs its numbers exactly.
 
 ## 1. Problem, intended use, and measurable success criteria
@@ -608,8 +609,12 @@ all six U-Net readings, so the assistant answers "the drawing could not be read 
 margin; on clean validation drawings it rejects 1 % (`results/gate_v1/thresholds.json`). The dense CLIP reader, the
 assistant's reader, reads the same six drawings with a median MAC error of 36.1 % (one within 15 %: Tritonado, -9 %)
 and two of the three held-out drawings below within 15 % (XE-23 +7 %, AirHERCULES -13 %; Cornell 2021-22 +66 %;
-`results/clip_dense_final_v1/real_drawings_seed0.json`). Synthetic-to-real perception is the weak link of both
-readers.
+`results/clip_dense_final_v1/real_drawings_seed0.json`). Its own gate, recalibrated on synthetic drawings, refuses six
+of these nine readings and accepts three (`results/clip_path_v1/real_drawings_gate.json`; measured after the
+reader's choice, without a prediction): AirHERCULES, read well (MAC -13 %, neutral point -7.2 % MAC), but also Duck
+Force One (MAC -36 %, neutral point +30.3 % MAC) and Ursa Major (MAC -15 %, neutral point +12.2 % MAC), while it
+refuses two good readings (XE-23 and Tritonado; the asymmetry score fails on both). With the CLIP reader, then, the gate does not
+keep every misread real drawing from being answered. Synthetic-to-real perception is the weak link of both readers.
 
 *An attempt to close the gap: a technical-drawing style* (`iha/render.py`, style `technical`;
 `results/seg_tech_v1/`, `results/real_v4/perception_dr.json`). We added to the generator the features of the real
@@ -779,8 +784,9 @@ to 22 cm (27 cm on the true aircraft, `examples/ood/uav_truth.json`).*
   second AI), not on texts from real users; positions are taken from the nose.
 - Neither learned reader transfers reliably to real technical drawings. The U-Net reads none of the six earlier
   ones within 15 % of the MAC, and training it with a synthetic technical-drawing style did not help on three held-out
-  drawings; its gate turns these failures into refusals. The dense CLIP reader reads three of the nine within 15 %;
-  what its gate does with real drawings was not measured.
+  drawings; its gate turns these failures into refusals. The dense CLIP reader reads three of the nine within 15 %,
+  and its gate, calibrated on synthetic drawings, does not separate good from bad readings there: it accepts one good
+  and two misread drawings (Duck Force One, neutral point 30.3 % MAC off) and refuses two good ones.
 - The assistant's reader was chosen after the experiment freeze, for the project's subject rather than for a
   measured advantage, and its system-level items (Section 6) were measured once, with the seed-0 weights, as a
   description. Its gate is the U-Net's rule recalibrated: the noise check refuses noisy drawings that this reader
@@ -821,8 +827,9 @@ to 22 cm (27 cm on the true aircraft, `examples/ood/uav_truth.json`).*
   sigma 25), but rotation and a hidden nose hurt it more, and its gate, built on the U-Net's rule, refuses every
   noisy drawing. CLIP costs size, not speed: about three times the U-Net assistant's peak memory (1149 against 396
   MiB) for 11 % more time per query.
-- For the intended use on real aircraft: neither learned reader yet reads real technical drawings reliably; the
-  assistant then asks for a few planform numbers, and from text alone it matches the margins of two real teams
+- For the intended use on real aircraft: neither learned reader yet reads real technical drawings reliably, and with
+  the CLIP reader the gate lets two of nine misread drawings through, so a team should type a few planform numbers
+  instead. From text alone the assistant matches the margins of two real teams
   within 0.1-0.8 points (VIPER, Duck Force One mission 1) and 2.5 points (Duck Force One mission 2). Where a report
   gives only the CG, the answer is 0.2-7.2 points from the team's margin, the gap of the two neutral points.
 - On unseen shapes, in the configurations we tested, the advantage came from both parts: an accurate, explicit

@@ -1,0 +1,185 @@
+{
+  "_about": {
+    "reader": "clip_dense",
+    "gate": "results/clip_path_v1/gate_thresholds.json",
+    "good_reading": "|MAC error| < 15.0 %",
+    "compare_with": "results/real_v4/perception_dr.json (unet_old: the U-Net's readings and its gate)"
+  },
+  "heldout": {
+    "XE-23": {
+      "clip_dense": {
+        "mac_in": 10.446035031448769,
+        "mac_error_pct": 6.810174145692938,
+        "tail_arm_over_mac": 3.8915188471515214,
+        "np_pct_mac": 62.39852260185279,
+        "np_error_pct_mac": 5.188973549589271,
+        "tail_area_over_wing_area": 0.15506677878488007
+      },
+      "gate_failed": [
+        "asymmetry"
+      ],
+      "gate_scores": {
+        "noise": 2.4531567096710205,
+        "fragments": 0.0,
+        "asymmetry": 0.6188383798034673
+      }
+    },
+    "AirHERCULES": {
+      "clip_dense": {
+        "mac_in": 6.066891246584549,
+        "mac_error_pct": -12.83202231918752,
+        "tail_arm_over_mac": 2.0482238109691124,
+        "np_pct_mac": 45.29396334655586,
+        "np_error_pct_mac": -7.1927697981647825,
+        "tail_area_over_wing_area": 0.22820469123567916
+      },
+      "gate_failed": [],
+      "gate_scores": {
+        "noise": 1.6168938875198364,
+        "fragments": 0.0,
+        "asymmetry": 0.06253193011137226
+      }
+    },
+    "Cornell 2021-22": {
+      "clip_dense": {
+        "mac_in": 20.588682850193937,
+        "mac_error_pct": 66.2081615918499,
+        "tail_arm_over_mac": 1.9076067062987663,
+        "np_pct_mac": 61.710305329584386,
+        "np_error_pct_mac": -2.4410206992720305,
+        "tail_area_over_wing_area": 0.5840110816699564
+      },
+      "gate_failed": [
+        "fragments",
+        "asymmetry"
+      ],
+      "gate_scores": {
+        "noise": 2.597790241241455,
+        "fragments": 0.02006730649383026,
+        "asymmetry": 0.8723822909346451
+      }
+    },
+    "_summary": {
+      "of": 3,
+      "gate_accepted": 1,
+      "accepted_good": 1,
+      "accepted_unreadable": 0,
+      "u_net_gate_accepted": 0
+    }
+  },
+  "earlier": {
+    "UCSD Prototype 1": {
+      "clip_dense": {
+        "mac_in": 8.145162860007996,
+        "mac_error_pct": 35.75271433346663,
+        "tail_arm_over_mac": 0.7312632213494469,
+        "np_pct_mac": 25.581466637370003,
+        "np_error_pct_mac": -16.754460433054323,
+        "tail_area_over_wing_area": 0.32526148141827915
+      },
+      "gate_failed": [
+        "asymmetry"
+      ],
+      "gate_scores": {
+        "noise": 0.42735910415649414,
+        "fragments": 0.00423523717328167,
+        "asymmetry": 0.27529510961214165
+      }
+    },
+    "Tritonado": {
+      "clip_dense": {
+        "mac_in": 6.389748100850959,
+        "mac_error_pct": -9.33465532576342,
+        "tail_arm_over_mac": 1.3229736111037211,
+        "np_pct_mac": 36.45377521691595,
+        "np_error_pct_mac": -13.676797509543128,
+        "tail_area_over_wing_area": 0.3760383817758817
+      },
+      "gate_failed": [
+        "fragments",
+        "asymmetry"
+      ],
+      "gate_scores": {
+        "noise": 0.775317370891571,
+        "fragments": 0.008641548565502921,
+        "asymmetry": 0.7144126796030218
+      }
+    },
+    "TLAR": {
+      "clip_dense": {
+        "mac_in": 39.988161043976895,
+        "mac_error_pct": 166.76558401585652,
+        "tail_arm_over_mac": 0.7436121611885098,
+        "np_pct_mac": 21.499372101871707,
+        "np_error_pct_mac": -22.98098771074769,
+        "tail_area_over_wing_area": 0.09280549916335157
+      },
+      "gate_failed": [
+        "fragments",
+        "asymmetry"
+      ],
+      "gate_scores": {
+        "noise": 2.19530987739563,
+        "fragments": 0.009891388673390233,
+        "asymmetry": 0.5167925206760158
+      }
+    },
+    "Duck Force One": {
+      "clip_dense": {
+        "mac_in": 7.688331859505925,
+        "mac_error_pct": -36.40751150119168,
+        "tail_arm_over_mac": 1.6191551124108579,
+        "np_pct_mac": 74.14280754451542,
+        "np_error_pct_mac": 30.335619822208592,
+        "tail_area_over_wing_area": 2.0799609528037015
+      },
+      "gate_failed": [],
+      "gate_scores": {
+        "noise": 4.257781028747559,
+        "fragments": 0.0,
+        "asymmetry": 0.2004827849066192
+      }
+    },
+    "Ursa Major": {
+      "clip_dense": {
+        "mac_in": 11.252646808886276,
+        "mac_error_pct": -15.255743075549699,
+        "tail_arm_over_mac": 1.5747023579045063,
+        "np_pct_mac": 58.47080939926669,
+        "np_error_pct_mac": 12.171578629471497,
+        "tail_area_over_wing_area": 0.8966619355277379
+      },
+      "gate_failed": [],
+      "gate_scores": {
+        "noise": 5.285706996917725,
+        "fragments": 0.0,
+        "asymmetry": 0.18063273319997042
+      }
+    },
+    "VIPER": {
+      "clip_dense": {
+        "mac_in": 21.903171057169796,
+        "mac_error_pct": 50.021719569656156,
+        "tail_arm_over_mac": 0.9396545270821005,
+        "np_pct_mac": 48.10015587197679,
+        "np_error_pct_mac": 2.7763730271017195,
+        "tail_area_over_wing_area": 0.7163368476741612
+      },
+      "gate_failed": [
+        "asymmetry"
+      ],
+      "gate_scores": {
+        "noise": 4.451814651489258,
+        "fragments": 0.0,
+        "asymmetry": 0.8954501939839774
+      }
+    },
+    "_summary": {
+      "of": 6,
+      "gate_accepted": 2,
+      "accepted_good": 0,
+      "accepted_unreadable": 0,
+      "u_net_gate_accepted": 0
+    }
+  }
+}
