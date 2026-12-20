@@ -3,22 +3,26 @@ centre of gravity, neutral point, static margin, stable?, inside the 5-25 % band
 range for the band with its ideal point (10 % margin), the battery position for that margin (and whether it fits
 in the fuselage), and conflicts between the text and the drawing.
 
-Perception: the U-Net (if given) or the classical silhouette method. With the U-Net, a reading-quality gate
-(iha.gate, decision 25) makes the assistant abstain when the drawing cannot be read reliably (noise, scattered
-parts, asymmetric planform). Physics: VLM (default) or the analytic formula. The tail height is not visible from above; the VLM uses the median of the training geometries.
+Perception (decision 56): the dense CLIP reader (iha.clip_dense.DenseReader) when its weights are in weights/, else the
+U-Net; or the classical silhouette method. With either learned reader, a reading-quality gate (iha.gate, decision 25;
+calibrated for each reader on its own class maps of clean validation drawings) makes the assistant abstain when the
+drawing cannot be read reliably (noise, scattered parts, asymmetric planform). Physics: VLM (default) or the analytic
+formula. The tail height is not visible from above; the VLM uses the median of the training geometries.
 
 Inputs (decision 40, draft awaiting the user's approval): drawing and text; drawing only (the balance range, as a
 share of the mean chord and of the fuselage length); text only, when it gives the planform (iha.freetext). The text may
 be the generated template or ordinary English or Turkish sentences.
 
-Run: python -m iha.assistant --image drawing.png --text "Wingspan 180 cm. Structure: ..." [--unet unet.pt]
-     python -m iha.assistant --image drawing.png --unet unet.pt                  (drawing only)
+Run: python -m iha.assistant --image drawing.png --text "Wingspan 180 cm. Structure: ..."   (dense CLIP reader if present)
+     python -m iha.assistant --image drawing.png --text "..." --unet results/seg_v3/unet.pt   (the U-Net)
+     python -m iha.assistant --image drawing.png                                 (drawing only)
      python -m iha.assistant --text "Wingspan 183 cm. Wing: root chord 43 cm, ..."  (text only)
 """
 from __future__ import annotations
 
 import argparse
 import json
+import sys
 import time
 from pathlib import Path
 
@@ -34,6 +38,10 @@ from iha.text import parse
 Z_RATIO = 0.157   # median tail height / tail arm of the v1 training geometries (iha.baselines.tail_height_ratio)
 GATE_FILE = Path(__file__).resolve().parent.parent / "results" / "gate_v1" / "thresholds.json"
 UNET_FILE = Path(__file__).resolve().parent.parent / "results" / "seg_v3" / "unet.pt"   # pinned U-Net weights
+# Decision 56: the dense CLIP reader of the final test (seed 0; 353 MB, not in git: README, "The CLIP reader's
+# weights") and the gate calibrated on its class maps (iha.eval_clip_path --what gate)
+DENSE_FILE = Path(__file__).resolve().parent.parent / "weights" / "clip_dense_blocks8_final_seed0.pt"
+DENSE_GATE_FILE = Path(__file__).resolve().parent.parent / "results" / "clip_path_v1" / "gate_thresholds.json"
 WL_FILE = Path(__file__).resolve().parent.parent / "results" / "conflict_v2" / "wing_loading_band.json"
 
 
@@ -324,18 +332,21 @@ def main():
     ap.add_argument("--text", default=None,
                     help="the wingspan and the parts list (mass and distance from the nose of each part), as the "
                          "template or as English or Turkish sentences; may give the planform instead of a drawing")
-    ap.add_argument("--unet", default=str(UNET_FILE),
-                    help="segmentation weights (default: the pinned U-Net); 'none' for the classical silhouette "
-                         "reader, which has no reading-quality gate")
+    ap.add_argument("--unet", default=None,
+                    help="read the drawing with these U-Net weights (results/seg_v3/unet.pt is the pinned U-Net, "
+                         "which also reads the drawing when the dense CLIP reader's weights are absent); 'none' for "
+                         "the classical silhouette reader, which has no reading-quality gate")
     ap.add_argument("--solver", default="vlm", choices=("vlm", "analytic"),
                     help="neutral point from the vortex-lattice solver (default) or the analytic formula")
-    ap.add_argument("--gate", default=str(GATE_FILE), help="gate thresholds (iha.gate); 'none' to switch it off")
+    ap.add_argument("--gate", default=None,
+                    help="gate thresholds (iha.gate; default: the ones calibrated for the reader in use); 'none' to "
+                         "switch it off")
     ap.add_argument("--clip-reader", default=None, metavar="WEIGHTS",
                     help="read the drawing with the fine-tuned CLIP instead of the U-Net (the weights written by "
                          "iha.clip_ft_hybrid --select-only --model-out; this reader has no reading-quality gate)")
-    ap.add_argument("--dense-reader", default=None, metavar="WEIGHTS",
-                    help="read the drawing with the dense CLIP reader instead of the U-Net (the weights written by "
-                         "iha.clip_dense --final; it keeps the reading-quality gate)")
+    ap.add_argument("--dense-reader", nargs="?", const=str(DENSE_FILE), default="auto", metavar="WEIGHTS",
+                    help="the dense CLIP reader's weights (default: weights/clip_dense_blocks8_final_seed0.pt, used "
+                         "whenever that file exists; README, 'The CLIP reader's weights'); 'none' for the U-Net")
     ap.add_argument("--plot", default=None, metavar="PNG",
                     help="also draw the planform with the CG, the neutral point and the allowed CG range")
     a = ap.parse_args()
@@ -351,15 +362,29 @@ def main():
         except (UnidentifiedImageError, OSError):
             ap.error(f"cannot read {a.image} as an image; give a PNG or JPG top view, nose up")
     unet, gate, reader = None, None, None
-    if a.image and a.dense_reader:              # the dense CLIP reader replaces the U-Net; the gate stays
-        if not Path(a.dense_reader).is_file():
-            ap.error(f"dense CLIP reader weights not found: {a.dense_reader} "
-                     "(python -m iha.clip_dense --final --seed 0 trains and saves them; it needs data/iha_v1)")
+    dense = None                                # the dense CLIP reader's weights, when it reads the drawing
+    if a.image and a.dense_reader not in ("auto", "none"):
+        if a.unet is not None or a.clip_reader:
+            ap.error("give one reader: --dense-reader, --unet or --clip-reader")
+        dense = Path(a.dense_reader)
+        from iha.weights import ensure          # the repository stores the default weights in parts
+        if not (ensure(dense) if dense.resolve() == DENSE_FILE else dense.is_file()):
+            ap.error(f"dense CLIP reader weights not found: {dense} (README: 'The CLIP reader's weights')")
+    elif a.image and a.dense_reader == "auto" and a.unet is None and not a.clip_reader:
+        from iha.weights import ensure          # joins the stored parts into the weights file on first use
+        if ensure(DENSE_FILE):
+            dense = DENSE_FILE
+        else:
+            print(f"Note: the dense CLIP reader's weights are not in {DENSE_FILE.parent.name}/ (README: 'The CLIP "
+                  "reader's weights'), so the U-Net reads the drawing.", file=sys.stderr)
+    a.unet = a.unet if a.unet is not None else str(UNET_FILE)
+    if dense is not None:                       # the dense CLIP reader replaces the U-Net, with its own gate
         from iha.clip_dense import DenseReader
-        reader = DenseReader(Path(a.dense_reader))
-        if a.gate != "none" and Path(a.gate).exists():
+        reader = DenseReader(dense)
+        gate_file = Path(a.gate) if a.gate else DENSE_GATE_FILE
+        if a.gate != "none" and gate_file.exists():
             from iha.gate import load_thresholds
-            gate = load_thresholds(Path(a.gate))
+            gate = load_thresholds(gate_file)
     elif a.image and a.clip_reader:             # the CLIP reader replaces the U-Net (and its gate)
         if not Path(a.clip_reader).is_file():
             ap.error(f"CLIP reader weights not found: {a.clip_reader} (README: 'Optional demonstration: the fine-tuned scalar CLIP reader')")
@@ -370,9 +395,10 @@ def main():
     elif a.unet != "none" and a.image:
         from iha.segment import load_unet
         unet = load_unet(Path(a.unet))
-        if a.gate != "none" and Path(a.gate).exists():
+        gate_file = Path(a.gate) if a.gate else GATE_FILE
+        if a.gate != "none" and gate_file.exists():
             from iha.gate import load_thresholds
-            gate = load_thresholds(Path(a.gate))
+            gate = load_thresholds(gate_file)
     r = assess(Path(a.image) if a.image else None, a.text, unet, a.solver, gate=gate, reader=reader)
     print(r["message"])
     if a.plot:

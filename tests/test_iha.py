@@ -324,7 +324,7 @@ def test_report_numeric_tables_match_saved_results():
     spec = importlib.util.spec_from_file_location("make_tables", Path(__file__).parents[1] / "report" / "make_tables.py")
     mt = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mt)
-    assert len(mt.REPORT_TABLES) == 14
+    assert len(mt.REPORT_TABLES) == 16
     problems = mt.check(Path(__file__).parents[1] / "report" / "report.md")
     assert problems == [], "\n".join(problems)
     # report/tables.md (the full generated tables the report points to) holds the same tables (review R4)
@@ -999,3 +999,26 @@ def test_demo_dense_scenes(tmp_path):
     assert all(r[k]["perception"] == "clip_dense" for k in (1, 2, 5, 8)) and r[7]["perception"] == "none"
     assert r[3].get("partial") and r[4].get("abstained") and "noise" in r[4]["gate_failed"]
     assert "x_battery_m" in rows[1]
+
+
+def test_weight_parts_join_and_check(tmp_path):
+    """The dense CLIP reader's weights are stored in parts (iha.weights, decision 56): the parts join into the original
+    file, a damaged part is refused and nothing is written, and without file or parts the answer is False."""
+    import hashlib
+    import pytest
+    from iha import weights as w
+    f = tmp_path / "w.pt"
+    data = bytes(range(256)) * 1000
+    f.write_bytes(data)
+    sha = hashlib.sha256(data).hexdigest()
+    ps = w.split(f, 3)
+    f.unlink()
+    assert [p.name for p in w.parts(f)] == ["w.pt.part1", "w.pt.part2", "w.pt.part3"]
+    assert w.ensure(f, sha) and f.read_bytes() == data
+    f.unlink()
+    b = bytearray(ps[1].read_bytes())
+    b[0] ^= 1
+    ps[1].write_bytes(bytes(b))
+    with pytest.raises(RuntimeError):
+        w.ensure(f, sha)
+    assert not f.exists() and not w.ensure(tmp_path / "none.pt", sha)

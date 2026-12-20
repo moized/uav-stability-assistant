@@ -1,0 +1,43 @@
+{
+ "what": "peak resident memory and time per query, each path in its own process",
+ "style": "sketch",
+ "split": "test",
+ "config": {
+  "data": "/tmp/claude-0/s/620866569126/scratchpad/iha_v1",
+  "unet": "results/seg_v3/unet.pt",
+  "torch_threads": 4,
+  "cpu_count": 4,
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "versions": {
+   "torch": "2.15.0+cpu",
+   "numpy": "2.5.3"
+  }
+ },
+ "paths": {
+  "clip_dense": {
+   "path": "clip_dense",
+   "n_queries": 30,
+   "peak_mib_after_imports": 335.75390625,
+   "rss_mib_after_imports": 333.109375,
+   "models": {
+    "dense_params": 88276745,
+    "dense_file_mib": 336.82528495788574
+   },
+   "peak_mib_after_models": 1148.796875,
+   "rss_mib_after_models": 973.71484375,
+   "peak_mib_after_queries": 1148.796875,
+   "rss_mib_after_queries": 996.3203125,
+   "query_ms": {
+    "first": 376.8001540001933,
+    "p50": 422.7397220001876,
+    "p95": 507.6865261999046
+   }
+  }
+ },
+ "inputs": {
+  "retries": 0,
+  "external_services": "none (CPU only, no API calls)",
+  "text": "parsed by a template parser into numbers; no text encoder and no text tokens"
+ }
+}

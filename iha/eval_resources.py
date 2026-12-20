@@ -27,6 +27,7 @@ from pathlib import Path
 import numpy as np
 
 PATHS = ("classical", "hybrid", "end2end")
+EXTRA_PATHS = ("clip_dense",)   # decision 56: the dense CLIP reader with its own gate (iha.eval_clip_path)
 
 
 def peak_mib() -> float:
@@ -46,7 +47,8 @@ def rss_mib() -> float:
     return float("nan")
 
 
-def _child(which: str, data: Path, unet_path: Path, n: int, style: str, threads: int) -> dict:
+def _child(which: str, data: Path, unet_path: Path, n: int, style: str, threads: int,
+           dense_weights: Path | None = None, dense_gate: Path | None = None) -> dict:
     out = {"path": which, "n_queries": n}
     import torch
     torch.set_num_threads(threads)
@@ -60,6 +62,9 @@ def _child(which: str, data: Path, unet_path: Path, n: int, style: str, threads:
     elif which == "hybrid":
         from iha.gate import load_thresholds
         from iha.segment import load_unet
+    elif which == "clip_dense":
+        from iha.clip_dense import DenseReader
+        from iha.gate import load_thresholds
     out["peak_mib_after_imports"], out["rss_mib_after_imports"] = peak_mib(), rss_mib()
 
     models = {}
@@ -67,6 +72,13 @@ def _child(which: str, data: Path, unet_path: Path, n: int, style: str, threads:
         unet, gate = load_unet(unet_path), load_thresholds(GATE_FILE)
         models["unet_params"] = int(sum(p.numel() for p in unet.parameters()))
         models["unet_file_mib"] = unet_path.stat().st_size / 2**20
+    elif which == "clip_dense":
+        from iha.weights import DENSE, ensure  # the repository stores the seed-0 weights in parts
+        if Path(dense_weights).resolve() == DENSE:
+            ensure(DENSE)
+        reader, gate = DenseReader(dense_weights, threads=threads), load_thresholds(dense_gate)
+        models["dense_params"] = int(sum(p.numel() for p in reader.model.parameters()))
+        models["dense_file_mib"] = Path(dense_weights).stat().st_size / 2**20
     elif which == "end2end":
         clip, prep = clip_model()
         n_text = len(text_features(recs[0]["text"]))
@@ -86,6 +98,8 @@ def _child(which: str, data: Path, unet_path: Path, n: int, style: str, threads:
             assess(img, text, None, "analytic")
         elif which == "hybrid":
             assess(img, text, unet, "vlm", gate=gate)
+        elif which == "clip_dense":
+            assess(img, text, None, "vlm", gate=gate, reader=reader)
         else:
             with torch.no_grad():
                 e = clip.encode_image(prep(Image.open(img).convert("RGB")).unsqueeze(0))
@@ -99,16 +113,19 @@ def _child(which: str, data: Path, unet_path: Path, n: int, style: str, threads:
     return out
 
 
-def run(data: Path, unet: Path, n: int = 30, style: str = "sketch", threads: int = 4) -> dict:
+def run(data: Path, unet: Path, n: int = 30, style: str = "sketch", threads: int = 4, paths=PATHS,
+        dense_weights: Path | None = None, dense_gate: Path | None = None) -> dict:
     env = {**os.environ, "HF_HUB_OFFLINE": "1"}
     res = {"what": "peak resident memory and time per query, each path in its own process", "style": style,
            "split": "test", "config": {"data": str(data), "unet": str(unet), "torch_threads": threads,
                                        "cpu_count": os.cpu_count(), "platform": platform.platform(),
                                        "python": platform.python_version()},
            "paths": {}}
-    for which in PATHS:
+    for which in paths:
         cmd = [sys.executable, "-m", "iha.eval_resources", "--child", which, "--data", str(data), "--unet", str(unet),
                "--n", str(n), "--style", style, "--threads", str(threads)]
+        if which == "clip_dense":
+            cmd += ["--dense-weights", str(dense_weights), "--dense-gate", str(dense_gate)]
         p = subprocess.run(cmd, capture_output=True, text=True, env=env, check=True)
         res["paths"][which] = json.loads(p.stdout.strip().splitlines()[-1])
     import torch
@@ -126,12 +143,17 @@ def main():
     ap.add_argument("--n", type=int, default=30)
     ap.add_argument("--style", default="sketch")
     ap.add_argument("--threads", type=int, default=4)
-    ap.add_argument("--child", choices=PATHS, help=argparse.SUPPRESS)
+    ap.add_argument("--paths", nargs="+", choices=PATHS + EXTRA_PATHS, default=list(PATHS))
+    ap.add_argument("--dense-weights", default="weights/clip_dense_blocks8_final_seed0.pt")
+    ap.add_argument("--dense-gate", default="results/clip_path_v1/gate_thresholds.json")
+    ap.add_argument("--child", choices=PATHS + EXTRA_PATHS, help=argparse.SUPPRESS)
     a = ap.parse_args()
     if a.child:
-        print(json.dumps(_child(a.child, Path(a.data), Path(a.unet), a.n, a.style, a.threads)))
+        print(json.dumps(_child(a.child, Path(a.data), Path(a.unet), a.n, a.style, a.threads,
+                                Path(a.dense_weights), Path(a.dense_gate))))
         return
-    r = run(Path(a.data), Path(a.unet), a.n, a.style, a.threads)
+    r = run(Path(a.data), Path(a.unet), a.n, a.style, a.threads, tuple(a.paths), Path(a.dense_weights),
+            Path(a.dense_gate))
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     f = out / f"resources_{a.style}.json"

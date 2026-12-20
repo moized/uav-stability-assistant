@@ -1,0 +1,31 @@
+{
+  "calibration": "99.5th percentile of each score on clean val drawings (sketch, drawing), with floors {'fragments': 0.005}; class maps from the dense CLIP reader",
+  "n_images": 600,
+  "reader": "clip_dense",
+  "thresholds": {
+    "noise": 8.208837337493897,
+    "fragments": 0.005,
+    "asymmetry": 0.2631984175871177
+  },
+  "clean_score_quantiles": {
+    "noise": {
+      "50": 4.425660729408264,
+      "90": 7.25727972984314,
+      "99": 8.065775690078736,
+      "100": 8.49639892578125
+    },
+    "fragments": {
+      "50": 0.0,
+      "90": 0.0,
+      "99": 0.0,
+      "100": 0.0037060471843080034
+    },
+    "asymmetry": {
+      "50": 0.07312705878004194,
+      "90": 0.13644451998948273,
+      "99": 0.2542585396111273,
+      "100": 0.2958041958041958
+    }
+  },
+  "clean_rejected_fraction": 0.01
+}

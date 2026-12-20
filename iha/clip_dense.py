@@ -524,12 +524,24 @@ class DenseReader:
     U-Net's, so the same measurement (segment.geometry_from_classes) and the same reading-quality gate apply."""
 
     def __init__(self, weights: Path = DENSE_WEIGHTS, threads: int = 4):
-        from iha.end2end import clip_model
+        import logging
+
+        import open_clip
+
+        from iha.end2end import CLIP_NAME, QUICK_GELU
         torch.set_num_threads(threads)
-        clip, self.prep = clip_model()
+        # The saved state holds every weight of the image tower and the decoder, so CLIP's architecture is built
+        # without its pre-trained weights (no download; the same preprocessing, OpenAI's image mean and standard
+        # deviation). Checked on 15 drawings: the same class maps and logits as with the downloaded weights loaded first.
+        logging.disable(logging.WARNING)        # open_clip warns that the model starts from random weights
+        try:
+            clip, _, self.prep = open_clip.create_model_and_transforms(CLIP_NAME, pretrained=None,
+                                                                       force_quick_gelu=QUICK_GELU)
+        finally:
+            logging.disable(logging.NOTSET)
         self.model = DenseCLIP(clip.visual).cpu().float()
         del clip
-        self.model.load_state_dict(torch.load(Path(weights), map_location="cpu"))
+        self.model.load_state_dict(torch.load(Path(weights), map_location="cpu"))   # strict: every weight replaced
         self.model.eval()
 
     def classes(self, image) -> np.ndarray:

@@ -1,4 +1,4 @@
-# A multimodal stability assistant for small UAVs: reading the planform from a drawing and the masses from text
+# Using CLIP to check a student UAV's pitch stability from a drawing and a parts list
 
 *Experimental results come from saved files of the repository, named next to them in Sections 3-6 and Appendix A;
 the abstract and Sections 1 and 7 summarise them. Published aircraft values and design conventions are attributed
@@ -7,23 +7,27 @@ to their sources. The numeric result tables are rebuilt from the result files by
 Repository: [the public repository's URL with its pinned tag, written in when the PDF is built]
 
 **Abstract.** Student teams that build small unmanned aerial vehicles (UAVs) check pitch stability with tools
-that need the whole geometry and every mass typed in by hand. We built an assistant that takes what a team has: a
-top-view drawing and a parts list in text. It returns the static margin (how far the centre of gravity lies ahead of
-the neutral point, in % of the mean aerodynamic chord, MAC), whether it lies in a 5-25 % band, and where to put the
-battery. A small segmentation network (U-Net) reads the planform, the outline of wing, tail and fuselage seen from
-above; a vortex-lattice method (VLM) computes the neutral point; the text gives the scale and the masses (hybrid
-path). The end-to-end alternatives predict the margin directly from a CLIP image embedding (a pretrained
-vision-language encoder) and the text numbers, with the encoder frozen or fine-tuned. On 600 synthetic test records
-of shapes beyond the training ranges, the hybrid's median error is 49-64 % lower than the frozen-CLIP model's over
-three seeds, and 44-59 % lower than the fine-tuned model's. How CLIP's image features are used matters: with the same physics after
-it, a fine-tuned CLIP reader that regresses the planform numbers from the pooled embedding has a median
-static-margin error of 16.2 % MAC on unseen shapes, while a reader that decodes CLIP's patch features into a
-segmentation mask, tried after the experiment freeze, reaches 6.1, against 5.7 for the U-Net (means of three
-seeds). On familiar shapes, following the battery advice puts 98 % of the test aircraft in the band, and 87 % meet
-both the band and the requirement that the battery lie inside the fuselage. On real technical drawings the U-Net
-fails: a reading-quality gate refuses them, and the assistant asks for the planform numbers instead. From those and
-the parts lists it came within 0.1-2.5 points of two real teams' margins, and within 0.2-7.2 points for three more
-aircraft from their stated centre of gravity.
+that need the whole geometry and every mass typed in by hand. We asked how CLIP, a pretrained vision-language
+encoder, can be used to make this check from what a team has: a top-view drawing and a parts list in text. The
+assistant returns the static margin (how far the centre of gravity lies ahead of the neutral point, in % of the mean
+aerodynamic chord, MAC), whether it lies in a 5-25 % band, and where to put the battery. We used CLIP's image encoder
+in three ways under one evaluation harness: end to end, its embedding joined with the text's numbers in a network
+that predicts the margin (encoder frozen or fine-tuned); as a reader that regresses the planform (the outline of
+wing, tail and fuselage seen from above) for a vortex-lattice method (VLM) that computes the neutral point; and as a
+dense reader that decodes CLIP's patch features into a segmentation mask from which the planform is measured. A small
+U-Net segmenter without CLIP is the reference reader. On 600 synthetic records of shapes beyond the training ranges,
+the median error is 13.1 % MAC end to end (frozen; 12.2 fine-tuned), 16.2 with the regression reader and 6.1 with
+the dense reader, against 5.7 with the U-Net (means of three seeds). Our main claim, fixed before the first
+comparison, tested the design choice with the U-Net as the reader: reading an explicit planform for the physics
+lowered the end-to-end error on unseen shapes by 49-64 %. With the dense CLIP reader, added after the experiment
+freeze, the reduction is 34-66 %. The assistant now reads drawings with that dense CLIP reader, behind a
+reading-quality gate recalibrated on its outputs. On familiar shapes, following its battery advice puts 97.5 % of
+the test aircraft in the band (98.2 % with the U-Net); it reads noisy, blurred and low-resolution drawings better
+than the U-Net, and rotated ones worse. On real technical drawings no reader we tried is reliable (the dense reader
+reads two of three held-out drawings within 15 % of the MAC); the assistant then asks for the planform numbers, and
+from those and the parts lists it came within 0.1-2.5 points of two real teams' margins, and within 0.2-7.2 points
+for three more aircraft from their stated centre of gravity. CLIP's text encoder is not used: the parts list is read
+by rules, because the physics needs its numbers exactly.
 
 ## 1. Problem, intended use, and measurable success criteria
 
@@ -47,13 +51,17 @@ range for that band with its ideal point (10 % margin), the battery position tha
 that position is inside the fuselage, conflicts between the text and the drawing, and an explicit refusal when the
 text lacks the scale or a part's position.
 
-**How the assistant was built.** This is an application project: the goal is an assistant whose answer a team
-can act on. The design question is whether the assistant should predict the margin directly, fusing the drawing and
-the text inside one network, or first recover an explicit planform from the drawing and combine it with the text's
-masses in a physics model. Both designs were built and compared under one harness, on familiar and on unseen
-synthetic shapes (Section 6). The assistant uses the second design, with a U-Net reading the planform. The CLIP
-models remain in the report as the strongest end-to-end alternatives we tested, and our main claim (I2, Section 2)
-tests this design choice.
+**How the assistant was built.** This is an application project built around CLIP (Radford et al., 2021), the
+vision-language model the student's research project for this course examined: the goal is an assistant whose
+answer a team can act on, and the question is how CLIP's pretrained image features are best put to work for it. One
+design predicts the margin directly, fusing the drawing and the text inside one network (end to end); the other first
+recovers an explicit planform from the drawing and combines it with the text's masses in a physics model. Both were
+built and compared under one harness, on familiar and on unseen synthetic shapes (Section 6), and our main claim (I2,
+Section 2) tests this choice. The planform can be read by CLIP or by a small U-Net trained from scratch: CLIP readers
+that regress the planform numbers failed on unseen shapes, and a reader that decodes CLIP's patch features into a
+mask, built after the experiment freeze, came close to the U-Net (Appendix A). The assistant reads drawings with this
+dense CLIP reader. The U-Net, slightly more accurate on our synthetic tests, is kept as the reference reader without
+CLIP and reads the drawing when the CLIP reader's weights are not available.
 
 **Where it sits in the design loop.** The assistant automates one check: longitudinal static stability. The CG
 location strongly affects stability (FAA, *Pilot's Handbook of Aeronautical Knowledge*, p. 5-8), and moving a load
@@ -84,12 +92,14 @@ the advice achieves its purpose; whether the advised battery position fits insid
 1. *Unresolved problem:* existing tools compute stability well but need the geometry and masses as typed
    numbers; a team holding only a drawing and a parts list cannot use them quickly.
 2. *What we develop:* an assistant that takes the drawing and a short text and returns the static margin, a
-   battery position and input-conflict warnings. It reads the planform with a learned segmenter (trained and tested on synthetic
-   drawings; real technical three-views are refused by a reading-quality gate, and the planform is then typed in)
-   and computes the neutral point with a physics solver (hybrid path). An end-to-end path, in which a learned model predicts the
-   margin directly from a frozen or a fine-tuned CLIP encoder and the text numbers, is built under the same harness
-   as the strongest end-to-end alternative. We do not claim to introduce segmentation, CLIP or the vortex-lattice
-   method: the contribution is their combination for this task, with the text's masses and scale, and its evaluation.
+   battery position and input-conflict warnings. CLIP's image encoder, fine-tuned to decode the drawing into a class
+   mask, reads the planform (trained and tested on synthetic drawings; a reading-quality gate refuses drawings it
+   cannot read, and the planform can then be typed in), and a physics solver computes the neutral point (hybrid
+   path). Under the same harness we compare it with CLIP used end to end (a learned model predicts the margin from
+   the frozen or fine-tuned CLIP encoder and the text numbers), with CLIP readers that regress the planform numbers,
+   and with a U-Net reader without CLIP. We do not claim to introduce segmentation, CLIP, dense prediction from CLIP's
+   features or the vortex-lattice method: the contribution is their combination for this task, with the text's
+   masses and scale, and its evaluation.
 3. *Why multimodal:* the NP depends on the planform (image), the CG on the masses and their positions (text),
    and the scale comes only from the text. Neither modality alone determines stability (Section 6).
 4. *Experiment that tests it:* paired comparison of all methods on the same hand-drawn-style test split (the
@@ -105,8 +115,10 @@ unknown, without the text the CG and the scale are unknown), so it is a precondi
 The open multimodal design question is I2: should the two modalities be fused inside one neural network, or
 through an explicit intermediate representation (measured geometry) and a physics model? I2 asks which of the
 two generalises better to unseen shapes. It compares the two systems as built (a U-Net reading the planform for the
-physics, against CLIP and an MLP), so it tests the design choice, not the fusion step alone. Section 6 examines
-the two with component comparisons, and shows that the result also depends on how the image is turned into a planform.
+physics, against CLIP and an MLP), so it tests the design choice, not the fusion step alone. It was written when the
+U-Net was our only accurate planform reader; the dense CLIP reader came later and is compared on the same records
+(Section 6). Section 6 examines the two designs with component comparisons, and shows that the result also depends
+on how the image is turned into a planform.
 
 **Scope boundary (not tested).** Lateral and dynamic stability; the pitching moment of the fuselage and of wing
 camber (2D planform, lifting surfaces only); configurations other than conventional and T-tails (flying wings,
@@ -149,12 +161,23 @@ canards, V-tails, twin booms); photographs; 3D CFD and flexible structures.
 
 ## 4. Architecture, learning method, and implementation decisions
 
-- **Hybrid path** (`iha/segment.py`, `iha/baselines.py`, `iha/assistant.py`). A U-Net (Ronneberger et al., MICCAI 2015; base width 12, 256 px)
-  segments fuselage, wing, horizontal tail and fin (10 epochs, validation part IoU 0.915;
-  `results/seg_v3/train_log.json`, weights pinned in `results/seg_v3/unet.pt`). Trapezoids fitted to the
-  wing and tail masks, scaled by the wingspan, give the planform; the NP comes from the VLM or from the
-  classical wing-tail formula. The tail height is not visible from above: the VLM uses the training median
-  (0.157 x tail arm), which moves the NP by a median 1.05 % MAC on the true
+- **The assistant's planform reader: dense CLIP** (`iha/clip_dense.py`, `iha/assistant.py`). The image encoder of
+  CLIP ViT-B/32 (Radford et al., ICML 2021) with a decoder: the patch tokens after blocks 3, 6, 9 and 12 are projected
+  to 48 channels each and upsampled (pixel shuffle to 112 px, then bilinear to 256 px) into five classes
+  (background, fuselage, wing, horizontal tail, fin), the idea of DenseCLIP and CLIPSeg (Section 2). The last 8 of
+  the 12 transformer blocks and the decoder are trained with class-weighted cross-entropy and a Dice loss on the
+  training drawings, with early stopping on 10 % of the training geometries held out (the final test's seed-0 model:
+  best epoch 16, 34 minutes on the CPU; `results/clip_dense_final_v1/summary_sketch_seed0.json`). The weights (353 MB)
+  are in the repository in four parts that the assistant joins on first use (`iha/weights.py`). The design and its
+  selection on held-out training geometries are in Appendix A.
+- **Reference reader without CLIP: U-Net** (`iha/segment.py`). A U-Net (Ronneberger et al., MICCAI 2015; base width
+  12, 256 px) segments the same five classes (10 epochs, validation part IoU 0.915; `results/seg_v3/train_log.json`,
+  weights pinned in `results/seg_v3/unet.pt`). It is the reader of the main claim I2 and of most system-level
+  results below, and the assistant's reader when the CLIP weights are absent.
+- **Hybrid path** (`iha/segment.py`, `iha/baselines.py`, `iha/assistant.py`). Either reader's class mask goes
+  through the same measurement: trapezoids fitted to the wing and tail masks, scaled by the wingspan, give the
+  planform; the NP comes from the VLM or from the classical wing-tail formula. The tail height is not visible from
+  above: the VLM uses the training median (0.157 x tail arm), which moves the NP by a median 1.05 % MAC on the true
   geometries of the validation split (`results/sensitivity_v1/tail_height.json`). The CG combines the text
   masses with the perceived structural positions.
 - **End-to-end path** (`iha/end2end.py`). Frozen CLIP ViT-B/32 (Radford et al., ICML 2021) image embedding (512-d; 50 visual tokens) joined
@@ -178,28 +201,31 @@ canards, V-tails, twin booms); photographs; 3D CFD and flexible structures.
 - **Picture of the answer**: the assistant can also draw the planform it used, nose up, with the CG,
   the NP, the allowed CG range for the 5-25 % band and the battery advice (`--plot`); a misread planform is then
   visible at a glance (demonstration, scene 5).
-- **What learns:** the U-Net (perception) in the hybrid path; the MLP in the end-to-end path, and in the
-  fine-tuned variant also the last four encoder blocks. The physics and the text parser are fixed.
+- **What learns:** the planform reader in the hybrid path (the last 8 blocks of CLIP's image encoder and the
+  decoder; or the U-Net); the MLP in the end-to-end path, and in the fine-tuned variant also the last four encoder
+  blocks. The physics and the text parser are fixed.
 - **Where the modalities meet.** In the hybrid path, at two explicit points: the text's wingspan turns the
   drawing's pixels into centimetres, and the CG combines the text's masses and payload positions with the
   structural positions read from the drawing; the margin then compares that CG with the NP of the scaled planform.
   In the end-to-end path, at the input of the MLP: the image embedding and the 21 text numbers are joined into one
-  vector, and the network has to learn how they interact.
-- **Choice of planform reader.** The assistant uses the U-Net: it has the lowest error of the readers we tried, is
-  small (0.28 M parameters) and works with the reading-quality gate. CLIP readers that regress the planform numbers
-  from CLIP's image features read too coarsely for the physics, above all on unseen shapes. A reader added after
-  the experiment freeze instead decodes CLIP's patch features into the same class mask the U-Net produces, and comes
-  close to the U-Net on unseen shapes (Section 6 and Appendix A); it is an evaluated alternative, not the deployed
-  reader.
+  vector, and the network has to learn how they interact. In neither path does the text pass through CLIP's text
+  encoder: the parts list holds numbers (grams, centimetres) that the physics needs exactly, so a rule-based parser
+  reads them.
+- **Choice of planform reader.** The project's subject is CLIP, so after the experiment freeze the student made the
+  dense CLIP reader the assistant's reader. On our synthetic tests it is slightly less accurate than the U-Net (6.1
+  against 5.7 % MAC on unseen shapes and 3.5 against 2.8 on familiar ones, means of three seeds), far larger (88 M
+  parameters against 0.28 M) and slower (Section 6). CLIP readers that regress the planform numbers from CLIP's pooled
+  embedding read too coarsely for the physics, above all on unseen shapes (Appendix A).
 
 ![The two paths compared under one evaluation harness](figures/architecture.png)
 
-*Figure 1. The two paths (`python report/make_figures.py`, which reads every number in the figure from the result
-files). Top: the hybrid assistant reads the planform with the U-Net, refuses drawings it cannot read and asks for
-the planform as text instead, scales the planform by the text's wingspan, and computes the neutral point with the
-VLM and the CG from the text's masses. Bottom: the end-to-end model joins the CLIP image embedding with 21 numbers
-from the text and predicts the margin with an MLP. The errors in the two labels at the top right of each path are
-seed 0.*
+*Figure 1. The two paths in the configuration of the main claim I2 (`python report/make_figures.py`, which reads
+every number in the figure from the result files). Top: the hybrid path reads the planform with the U-Net, refuses
+drawings it cannot read and asks for the planform as text instead, scales the planform by the text's wingspan, and
+computes the neutral point with the VLM and the CG from the text's masses. The assistant now has the dense CLIP
+reader in the U-Net's place (box 1), with its own gate; every step after it is the same. Bottom: the end-to-end
+model joins the CLIP image embedding with 21 numbers from the text and predicts the margin with an MLP. The errors in
+the two labels at the top right of each path are seed 0.*
 
 ## 5. Experimental protocol, baselines, and controls
 
@@ -250,6 +276,14 @@ out-of-distribution splits, once. Earlier readers had already been measured on t
 independent confirmation on unseen evaluation data: the main claim I2 is the primary evaluation, and the later
 reader comparisons are exploratory.
 
+**The assistant with the dense CLIP reader** (`iha/eval_clip_path.py`, `results/clip_path_v1/`). When the student
+made the dense CLIP reader the assistant's reader (20 December), the items measured for the U-Net path but not yet for
+this reader were measured with the final test's seed-0 weights, as a description: nothing was retrained, selected or
+tuned, and the rules were written before the results. Its reading-quality gate was recalibrated with the U-Net's rule
+on its own class maps of the clean validation drawings (both styles; no test drawing read). The corruption test, the
+battery advice, the conflict rules and the time and memory per query then followed the U-Net path's protocols on the
+same test records.
+
 **Minimum defensible evaluation package** (the six evaluation items the course lecture specified; where each is
 answered):
 
@@ -260,7 +294,7 @@ answered):
 | 3 | Paired results + uncertainty | Section 6: every method on the same records with per-item predictions; 95 % cluster-bootstrap intervals over geometries; three training seeds |
 | 4 | Stage-wise error decomposition | Section 6: perception (MAC, NP), CG and decision flips; oracle geometry; perception x last-step table; real aircraft stage by stage (physics, CG, perception) |
 | 5 | Full resource accounting | Section 6, Resources: P50/P95 per query, memory per path, 50 visual tokens and no text tokens, no retries, no external service, CPU only |
-| 6 | One-command reproducibility | README: one command per result, and the main claim's sequence (Quick start, then `python -m iha.eval_claim`); pinned U-Net weights (`results/seg_v3/unet.pt`; seeds 1 and 2 and the technical-style U-Net in `results/seg_v3_seed1/`, `seg_v3_seed2/`, `seg_tech_v1/`), library versions (`requirements.txt`), seeds and configurations inside every result file, the text parsers in `iha/text.py` (template) and `iha/freetext.py` (free text), per-item predictions in `results/*/predictions_*.csv`. CLIP's weights are the public OpenAI ViT-B/32 release; the end-to-end MLP is retrained by the harness, and the fine-tuned encoders and the dense CLIP reader are not stored (one command per seed rebuilds them) |
+| 6 | One-command reproducibility | README: one command per result, and the main claim's sequence (Quick start, then `python -m iha.eval_claim`); pinned U-Net weights (`results/seg_v3/unet.pt`; seeds 1 and 2 and the technical-style U-Net in `results/seg_v3_seed1/`, `seg_v3_seed2/`, `seg_tech_v1/`), library versions (`requirements.txt`), seeds and configurations inside every result file, the text parsers in `iha/text.py` (template) and `iha/freetext.py` (free text), per-item predictions in `results/*/predictions_*.csv`. CLIP's weights are the public OpenAI ViT-B/32 release; the assistant's dense CLIP reader (seed 0) is stored in four parts with its SHA-256 checked on joining (`iha/weights.py`); the end-to-end MLP is retrained by the harness, and the fine-tuned encoders and the other seeds of the dense reader are not stored (one command per seed rebuilds them) |
 
 ## 6. Results, resource measurements, and failure analysis
 
@@ -322,8 +356,8 @@ and keeps 1081 MiB resident; it answers in 36 ms (P50; P95 46 ms); the fine-tune
 architecture and was not timed separately. The classical path peaks at 337 MiB and answers
 in 13 ms. The text is parsed into 21 numbers by a template parser, so there are no text tokens; nothing calls an
 external service and nothing is retried. The latency column of the table above times the prediction step inside
-the evaluation harness; these times are for a whole query. The dense CLIP reader of Appendix A was not benchmarked
-for time or memory.
+the evaluation harness; these times are for a whole query. The dense CLIP reader, the assistant's reader, is measured
+the same way below ("The assistant with the dense CLIP reader").
 
 **Main claim I2 holds** (out-of-distribution split, 600 records: aspect ratio 12-15, sweep 10-20 degrees, tail
 volume 0.75-0.95; `results/baselines_v3/summary_ood_sketch.json`, `results/baselines_v3/claim_I2.json`, paired
@@ -358,6 +392,13 @@ bootstrap with 5000 resamples over geometries; fine-tuned row from `results/clip
   is still 44.4, 56.4 and 58.8 % lower out of distribution (lowest lower bound 36.6 %) and 36.6-40.8 % lower on
   the test split: I2 also holds against this stronger end-to-end model. Its "stable?" accuracy out of
   distribution, 73.5-78.5 %, stays below the 79.7 % base rate.
+- **With the dense CLIP reader in the U-Net's place** (after the experiment freeze;
+  `results/clip_dense_final_v1/summary_sketch_seed*.json`, the same records and bootstrap). Against the frozen
+  end-to-end model the reduction out of distribution is 33.7 % [24.1, 42.8], 65.5 % [60.4, 69.8] and 57.7 % [50.1,
+  63.8] by seed, so the claim's criterion, a lower bound above 30 %, is met in two of the three seeds; against the
+  fine-tuned model it is 27.6 % [18.9, 36.5], 57.9 % [52.8, 62.5] and 61.2 % [55.6, 66.5]. Reading an explicit
+  planform for the physics also beats using CLIP end to end when CLIP itself reads the planform, though by a smaller
+  and less certain margin in seed 0.
 - The end-to-end model falls below the out-of-distribution base rate (72.8 % vs 79.7 %); the text-only model
   drops to 48.7 %, because larger tails move the NP aft and the text does not show the tail.
 - Both paths degrade relative to the test split (median error x1.5 end-to-end, x2.2 hybrid). For the hybrid the
@@ -421,8 +462,8 @@ every reader tried is in Appendix A):
 | Frozen CLIP and an MLP | 8.09 ± 0.23 | 20.07 ± 1.70 (21.39 / 20.66 / 18.15) |
 | CLIP, last 8 blocks fine-tuned (chosen) | 4.11 ± 0.53 | 16.16 ± 5.04 (13.44 / 21.98 / 13.07) |
 | The same, twice the training aircraft | 3.17 ± 0.08 | 13.20 ± 5.10 (18.40 / 8.20 / 13.00) |
-| Dense CLIP reader (after the experiment freeze) | 3.54 ± 0.35 | 6.11 ± 1.60 (7.96 / 5.12 / 5.24) |
-| U-Net (the assistant's reader) | 2.76 ± 0.04 | 5.66 ± 0.41 (6.12 / 5.31 / 5.57) |
+| Dense CLIP reader (the assistant's; after the experiment freeze) | 3.54 ± 0.35 | 6.11 ± 1.60 (7.96 / 5.12 / 5.24) |
+| U-Net (reference reader without CLIP) | 2.76 ± 0.04 | 5.66 ± 0.41 (6.12 / 5.31 / 5.57) |
 
 - The formula's better score with the U-Net (4.89 vs 6.12) is partly error cancellation: on the true planform the
   formula places the neutral point a median 0.8 % MAC aft out of distribution
@@ -433,6 +474,63 @@ every reader tried is in Appendix A):
   its own training records is 3.3-4.9: it fits the training aircraft but does not generalise from them. Its median
   error on unseen shapes stays between 11.9 and 13.8 at every size. A fine-tuned encoder (above) lowers the error
   on familiar shapes but not on unseen ones.
+
+**The assistant with the dense CLIP reader** (Section 5; `results/clip_path_v1/`; test split, seed 0; measured
+after the experiment freeze, as a description). Median static-margin error, % MAC, and "stable?" accuracy with every
+drawing answered, and the share of drawings the assistant leaves without an answer: refused by the reader's gate, or
+with a planform that cannot be measured. Each reader has its own gate, calibrated by the same rule on its own class
+maps of clean validation drawings; the U-Net's values are those of the reading-quality gate further below.
+
+| Test drawings, seed 0 | Dense CLIP reader: error ("stable?") | No answer | U-Net: error ("stable?") | No answer |
+|---|---|---|---|---|
+| Clean | 3.6 (91.2 %) | 1.0 % | 2.8 (92.0 %) | 1.0 % |
+| JPEG quality 10 | 3.7 (91.3 %) | 0.0 % | 3.4 (92.0 %) | 1.3 % |
+| Down to 96 px and back | 4.8 (88.7 %) | 1.7 % | 7.2 (81.8 %) | 10.0 % |
+| Rotation 15 degrees | 9.0 (76.0 %) | 19.3 % | 7.1 (82.5 %) | 26.3 % |
+| Blur, radius 2 px | 6.0 (87.5 %) | 2.7 % | 10.6 (72.3 %) | 45.7 % |
+| 15 % occluded | 13.2 (73.0 %, 91 % read) | 91.3 % | 12.5 (69.6 %) | 88.3 % |
+| Gaussian noise, sigma 15 | 3.9 (90.7 %) | 100 % | 26.7 (34.8 %) | 100 % |
+| Gaussian noise, sigma 25 | 4.1 (91.7 %) | 100 % | 25.9 (35.3 %) | 100 % |
+| Gaussian noise, sigma 40 | 4.0 (89.8 %) | 100 % | 22.4 (35.2 %) | 100 % |
+| Salt-and-pepper, 5 % of pixels | 6.1 (85.0 %) | 100 % | 24.7 (35.7 %) | 100 % |
+
+- *Clean drawings.* Each gate refuses 1.0 %; the dense reader's error is higher than the U-Net's (3.6 against 2.8),
+  as in the final test.
+- *Noise.* The dense reader reads noisy drawings almost as well as clean ones: 3.9-4.1 % MAC at the three Gaussian
+  levels and 6.1 with salt-and-pepper noise, against 22.4-26.7 for the U-Net. Its gate still refuses every noisy
+  drawing: the noise score measures the paper, not the reading, so its threshold is the same for both readers. For
+  this reader the noise check refuses drawings it reads well; a gate rule chosen for this reader on validation data
+  was not tried.
+- *Blur and lower resolution* also hurt it less (6.0 and 4.8 against 10.6 and 7.2), and its gate refuses only 2.7 and
+  1.7 % of these drawings, against 45.7 and 10.0 % with the U-Net.
+- *Rotation and occlusion* hurt it more. Rotated by 15 degrees, its error is 9.0 against 7.1; its gate refuses 19.3 %
+  and the answered drawings have a median error of 7.6 (U-Net 6.48). With 15 % of the drawing occluded, 8.7 % of the
+  planforms cannot be measured and the gate refuses 85.3 %; the 8.7 % it answers have a median error of 54.2 % MAC
+  (U-Net 25.49): as with the U-Net, a hidden nose shifts every position, and the gate does not see it.
+
+The course's other evaluation items with the dense CLIP reader, beside the U-Net's (test split, seed 0; the
+battery advice and the conflict rules without the gate, as for the U-Net; time and memory measured as in Resources
+above, each path in its own process):
+
+| Item (test split, seed 0) | Dense CLIP reader | U-Net |
+|---|---|---|
+| Clean validation drawings refused by the gate (its calibration) | 1.0 % | 1.0 % |
+| True margin in the 5-25 % band after the battery advice | 97.5 % [95.7, 99.0] | 98.2 % [96.5, 99.5] |
+| Distance to the 10 % target, median / P90 (% MAC) | 3.5 / 9.2 | 2.7 / 8.6 |
+| "Fits in the fuselage" answer right | 99.3 % | 99.7 % |
+| Battery outside the fuselage caught | 100.0 % | 100.0 % |
+| Wrong wingspan caught | 61.4 % | 61.4 % |
+| False alarms on clean records | 1.0 % | 1.0 % |
+| Reader parameters (weights file) | 88.3 M (337 MiB) | 0.28 M (1.1 MiB) |
+| Peak memory of the whole assistant (MiB) | 1149 | 396 |
+| Time per query, P50 / P95 (ms) | 423 / 508 | 380 / 426 |
+
+- *The advice* works almost as well with the CLIP reader: 97.5 % of the test aircraft end in the band against 98.2 %,
+  with a slightly larger distance to the 10 % target.
+- *The conflict rules* give the same rates with both readers; the classical reading and the true shape, scored again
+  in the same run, reproduced the earlier values exactly.
+- *The price of CLIP* is size, not speed: 88.3 M parameters against 0.28 M and about three times the peak memory,
+  for 11 % more time per query. The reader needs no download: its weights hold the whole image tower.
 
 ![Two paired cases: where each path wins](figures/error_examples_comparison.png)
 
@@ -507,7 +605,11 @@ NP errors in % MAC with the same assumed tail height on both sides, so they meas
 trained on synthetic drawings, does not transfer to real technical drawings (grey fills, motor mounts, ribs,
 leftover dimension lines); the classical silhouette method works on three of six. The reading-quality gate rejects
 all six U-Net readings, so the assistant answers "the drawing could not be read reliably" instead of a wrong
-margin; on clean validation drawings it rejects 1 % (`results/gate_v1/thresholds.json`). Synthetic-to-real perception is the weak link.
+margin; on clean validation drawings it rejects 1 % (`results/gate_v1/thresholds.json`). The dense CLIP reader, the
+assistant's reader, reads the same six drawings with a median MAC error of 36.1 % (one within 15 %: Tritonado, -9 %)
+and two of the three held-out drawings below within 15 % (XE-23 +7 %, AirHERCULES -13 %; Cornell 2021-22 +66 %;
+`results/clip_dense_final_v1/real_drawings_seed0.json`). Synthetic-to-real perception is the weak link of both
+readers.
 
 *An attempt to close the gap: a technical-drawing style* (`iha/render.py`, style `technical`;
 `results/seg_tech_v1/`, `results/real_v4/perception_dr.json`). We added to the generator the features of the real
@@ -521,7 +623,7 @@ classical method two (+7 and +7 %; +52 % on the third). On the six drawings abov
 the synthetic splits it was slightly worse (hybrid with the VLM 2.89 and 6.25 % MAC, against 2.80 and 6.12;
 `results/baselines_tech_v1/`). The original gate rejected all nine of the original U-Net's real-drawing
 readings, and the gate recalibrated on the three styles (`results/gate_tech_v1/`) every reading of the
-technical-style U-Net. The assistant keeps the original U-Net.
+technical-style U-Net. The original U-Net stays the reference reader.
 
 **Structural centre-of-mass assumption** (`results/sensitivity_v1/sensitivity_test.json`). Labels and
 the hybrid path place the fuselage's centre of mass at 45 % of its length and the wing's and tails' at 42 % of
@@ -591,8 +693,9 @@ The text-only model is unaffected (12.0, 66.2 %). Against the end-to-end model, 
 median error under blur, low resolution, rotation and JPEG (the classical method is sometimes lower still, at
 reduced coverage), has a similar median error under occlusion (12.5 against 12.9), and collapses under pixel noise: the U-Net,
 trained on clean drawings and mildly noisy sketches, mis-segments a noisy image and the error reaches 26 % MAC,
-with "stable?" accuracy falling to 35.3 %. The frozen CLIP encoder of the end-to-end model is barely affected by the same noise.
-Under corrupted drawings the learned perception is the hybrid path's weak point.
+with "stable?" accuracy falling to 35.3 %. The frozen CLIP encoder of the end-to-end model is barely affected by the same noise,
+and neither is the dense CLIP reader (above, "The assistant with the dense CLIP reader"). Under corrupted drawings the
+U-Net is the hybrid path's weak point.
 
 **Reading-quality gate** (`iha/gate.py`, `results/gate_v1/`). Before answering, the assistant
 scores the drawing: pixel noise on the paper (residual against a 3x3 median, away from the pen lines), the share of
@@ -628,13 +731,15 @@ percentile of the hybrid's error among those where the physics on the true planf
 (oracle 16.8 %). B: the worst of the 35 occluded test drawings that pass the gate (of the 299 with a hybrid answer): the hidden nose shifts
 every position.*
 
-**Demonstration** (`python -m iha.demo`; output saved in `results/demo_v1/scenes.json`). Seven
-scenes on one test aircraft tie the evaluation to single cases: the typical answer and its battery advice (scenes
-1-2; on the test split the advice puts 98.2 % of the aircraft in the band), a text without the wingspan and a
-drawing without text (scenes 3 and 6: what each modality contributes), a noisy drawing that the gate refuses
-(scene 4; in the corruption test every noisy drawing was refused), a hidden nose that the gate lets through and that gives a wrong margin
-(scene 5; the 12 % of occluded drawings above), and the text-only route that replaces an unreadable drawing
-(scene 7; 0.26 % MAC median error on the test split).
+**Demonstration** (`python -m iha.demo`; output saved in `results/clip_path_v1/demo_scenes.json`). Eight scenes,
+read by the dense CLIP reader, tie the evaluation to single cases. On one test aircraft: the typical answer (a margin
+of -7 % against the true -7.9 %) and its battery advice (scenes 1-2; moving the battery to 51 cm, as advised, gives
+9.7 % on the true aircraft), a text without the wingspan and a drawing without text (scenes 3 and 6: what each
+modality contributes), a noisy drawing and a drawing with the nose hidden, both refused by the gate (scenes 4 and 5;
+the U-Net's gate let this hidden nose through, with a margin of -76 %, `results/demo_v1/scenes.json`), and the
+text-only route that replaces an unreadable drawing (scene 7; 0.26 % MAC median error on the test split). Scene 8 is
+a shape beyond the training ranges (Figure 5). `python -m iha.demo --reader unet` runs the first seven scenes with
+the U-Net.
 
 **CLIP reader comparison mode** (`python -m iha.demo --reader clip`; saved in `results/demo_clip_v1/scenes.json`).
 The same scenes with the fine-tuned scalar CLIP reader first and the U-Net beside it on an unseen shape and on a
@@ -644,17 +749,17 @@ evaluation this reader's median error is 16.2 % MAC against 5.7 for the U-Net.
 ![The assistant's answer for the example aircraft](figures/demo/scene1.png)
 
 *Figure 4. The assistant's answer for the example test aircraft (scene 1; `python -m iha.demo --out
-report/figures/demo`). Left: the planform read from the drawing, nose up, with the CG (circle) and the NP
-(triangle). Right: the same distances from the nose, zoomed in: the allowed CG range for a 5-25 % margin and its
-ideal point, the CG now, the NP and the advised battery move (from 90 to 57 cm).*
+report/figures/demo`). Left: the planform the dense CLIP reader read from the drawing, nose up, with the CG (circle)
+and the NP (triangle). Right: the same distances from the nose, zoomed in: the allowed CG range for a 5-25 % margin
+and its ideal point, the CG now, the NP and the advised battery move (from 90 to 51 cm; on the true aircraft a 10 %
+margin needs 50 cm, `examples/uav_truth.json`).*
 
-![The known failure with the nose hidden](figures/demo/scene5.png)
+![The answer for a shape beyond the training ranges](figures/demo/scene8.png)
 
-*Figure 5. The known failure (scene 5): a white box hides the nose and the gate lets the drawing through. Every
-distance is then measured from the wrong nose: the wing is read far forward and the fuselage short (about 122 cm, against
-175 cm read from the unhidden drawing, `results/demo_v1/scenes.json`, and 173 cm true, `examples/uav_planform.txt`),
-and the margin comes out at -76 %
-instead of -7.9 %.*
+*Figure 5. A shape beyond the training ranges (scene 8; record o00141_l1 of the out-of-distribution split, chosen
+earlier by a rule fixed before looking at the results, for the scalar CLIP reader's demonstration; `examples/ood/`).
+The dense CLIP reader's planform gives a margin of 17 % against the true 21.0 %, and the advice moves the battery aft
+to 22 cm (27 cm on the true aircraft, `examples/ood/uav_truth.json`).*
 
 ## 7. Limitations and conclusions supported by the evidence
 
@@ -672,8 +777,16 @@ instead of -7.9 %.*
   range behind the check reflects our generator, not a physical limit.
 - The free-text reader follows fixed rules; it was tested on 40 texts in a few styles (20 by its author, 20 by a
   second AI), not on texts from real users; positions are taken from the nose.
-- The U-Net does not transfer to real technical drawings, and training it with a synthetic technical-drawing style
-  did not help on three held-out drawings; the gate turns these failures into refusals.
+- Neither learned reader transfers reliably to real technical drawings. The U-Net reads none of the six earlier
+  ones within 15 % of the MAC, and training it with a synthetic technical-drawing style did not help on three held-out
+  drawings; its gate turns these failures into refusals. The dense CLIP reader reads three of the nine within 15 %;
+  what its gate does with real drawings was not measured.
+- The assistant's reader was chosen after the experiment freeze, for the project's subject rather than for a
+  measured advantage, and its system-level items (Section 6) were measured once, with the seed-0 weights, as a
+  description. Its gate is the U-Net's rule recalibrated: the noise check refuses noisy drawings that this reader
+  reads almost as well as clean ones, and it lets through occluded drawings whose answers are far off (54.2 % MAC).
+- CLIP's text encoder is not used: the parts list is read by fixed rules, and CLIP contributes its image tower only.
+  Whether a vision-language model can read the parts list itself was not tested.
 - CLIP was fine-tuned on a CPU: in its last four blocks as the end-to-end model, and in its last four or eight
   blocks (or with a patch-token head) as the planform reader; a full fine-tune was not tried. Of the techniques
   found in the literature, LP-FT, WiSE-FT and attention pooling were tried on the reader (chosen on the range split,
@@ -691,16 +804,25 @@ instead of -7.9 %.*
 **Conclusions supported by the evidence.**
 - Both modalities contribute for the drawing-and-parts-list input: alone, each stays near the base rate (66.2 and
   66.5 % "stable?" accuracy on the test split, against 65.2 % for always answering "stable").
-- The hybrid path (the U-Net's planform, then the physics; Section 6 shows that both steps contribute) cuts the
-  error of the frozen-CLIP end-to-end model by about half or more on
-  unseen synthetic shapes (aspect ratio, sweep and tail size beyond the training ranges; 49-64 % over three seeds)
-  and by two thirds on familiar ones. Against a fine-tuned encoder the cut is 44-59 % on unseen shapes and
-  37-41 % on familiar ones. The claim also holds against labels from an independent solver. The price is speed: a
-  query takes 0.38 s on a CPU against 0.04 s, with about a quarter of the peak memory (396 against 1634 MiB).
-- For the intended use: on synthetic drawings of familiar shapes (gate not applied), following the assistant's
-  battery advice puts 98 % of the test aircraft inside the 5-25 % band; 87 % meet both the band and the requirement
-  that the battery lie inside the fuselage, and the assistant's "fits" answer agrees with the truth in 99.7 %. On real technical drawings the assistant does not yet read the planform
-  reliably; it then asks for a few planform numbers, and from text alone it matches the margins of two real teams
+- *How to use CLIP here: not end to end.* CLIP used end to end, frozen or fine-tuned, generalised poorly to unseen
+  synthetic shapes (aspect ratio, sweep and tail size beyond the training ranges; median errors 13.1 and 12.2 % MAC,
+  means of three seeds). Reading an explicit planform from the drawing and computing the margin with the physics cut
+  that error by 49-64 % with the U-Net as the reader (the main claim, fixed in advance; 44-59 % against the
+  fine-tuned model, and two thirds on familiar shapes), and by 34-66 % with the dense CLIP reader (after the freeze;
+  the claim's criterion met in two of three seeds). The claim also holds against labels from an independent solver.
+- *How CLIP reads the planform matters.* Regressing the planform numbers from CLIP's pooled embedding stayed at
+  13.2 % MAC or more on unseen shapes in every design, data amount and fine-tuning technique we tried. Decoding
+  CLIP's patch features into a mask and measuring the planform from it reached 6.1, against 5.7 for a U-Net trained
+  from scratch, and 3.5 against 2.8 on familiar shapes. This came after the experiment freeze and needs confirmation
+  on fresh data.
+- *The assistant with the dense CLIP reader* (seed 0, a description): following its battery advice puts 97.5 % of
+  the test aircraft in the 5-25 % band (98.2 % with the U-Net), and its conflict rules perform as with the U-Net. It
+  reads noisy, blurred and low-resolution drawings far better than the U-Net (4.1 against 25.9 % MAC with noise of
+  sigma 25), but rotation and a hidden nose hurt it more, and its gate, built on the U-Net's rule, refuses every
+  noisy drawing. CLIP costs size, not speed: about three times the U-Net assistant's peak memory (1149 against 396
+  MiB) for 11 % more time per query.
+- For the intended use on real aircraft: neither learned reader yet reads real technical drawings reliably; the
+  assistant then asks for a few planform numbers, and from text alone it matches the margins of two real teams
   within 0.1-0.8 points (VIPER, Duck Force One mission 1) and 2.5 points (Duck Force One mission 2). Where a report
   gives only the CG, the answer is 0.2-7.2 points from the team's margin, the gap of the two neutral points.
 - On unseen shapes, in the configurations we tested, the advantage came from both parts: an accurate, explicit
@@ -709,14 +831,6 @@ instead of -7.9 %.*
   establishes an advantage of the complete hybrid system under this evaluation, not of its fusion step alone, nor a
   general superiority over end-to-end learning; the independent-solver check supports the ranking, but neither it
   nor the synthetic advice results establish physical accuracy on real aircraft.
-- The encoder alone does not explain the difference between the readers: how the planform is recovered from its
-  features also matters. Regressing the planform
-  numbers from CLIP's pooled embedding stayed at 13.2 % MAC or more on unseen shapes (means of three seeds) in every
-  design, data amount and fine-tuning technique we tried, against 5.7 for the U-Net, although on familiar shapes it
-  came within 0.4 points with twice the training aircraft. Decoding CLIP's patch features into a mask and measuring
-  the planform from it, as the U-Net path does, reached 6.1. This result came after the experiment freeze and needs
-  confirmation on fresh data; it does not make the dense reader the deployed one, and neither learned reader yet
-  reads real technical drawings reliably.
 - On synthetic data most of the remaining error comes from perception (0.2-0.4 % MAC with the true planform). On real
   aircraft, perception fails on technical drawings, and the CG estimate needs the structural positions of
   pod-and-boom aircraft (Section 6).
@@ -724,7 +838,9 @@ instead of -7.9 %.*
 **Future work.** In order of priority:
 - Perception on real technical drawings: train on labelled real drawings (our synthetic technical style did not
   transfer), and fall back to the classical reading, with its own plausibility check, when the gate rejects the
-  U-Net.
+  learned reader.
+- A reading-quality gate designed for the dense CLIP reader, chosen on validation data: its noise check refuses
+  drawings this reader reads well, and occluded drawings it passes are far off.
 - Ask for the structural positions when the drawing shows a pod and boom.
 - Confirm the dense CLIP reader on a freshly generated dataset, and test whether its accuracy depends on neutral-point
   and centre-of-gravity errors that cancel; supervising the reader on those quantities as well as on the geometry,
@@ -751,8 +867,9 @@ instead of -7.9 %.*
   10 and 14 December; its suggestions, such as candidate design reports, were checked against the primary sources
   before use.
 - **The student** chose the problem, made the design and scope decisions (among them the application framing,
-  fine-tuning the encoder, the input modes, the range-held-out validation, the data-amount curve and consulting
-  other AI assistants), predicted the outcome of key experiments before seeing it, and reviewed the results.
+  fine-tuning the encoder, the input modes, the range-held-out validation, the data-amount curve, consulting other AI
+  assistants and, at the end, building the assistant around the dense CLIP reader), predicted the outcome of key
+  experiments before seeing it, and reviewed the results.
 - No language model or external AI service is used at run time; the assistant uses only the networks described in
   Section 4.
 
@@ -817,8 +934,8 @@ freeze are further below:
 | LP-FT (measured after the selection) | 4.44 ± 0.56 | 16.48 ± 0.47 (16.55 / 15.99 / 16.92) | 5.89 |
 | WiSE-FT, alpha 0.5 (measured after the selection) | 11.27 ± 0.50 | 47.07 ± 10.16 (42.03 / 58.77 / 40.41) | 12.94 |
 | Attention pooling head (measured after the selection) | 4.29 ± 0.86 | 16.91 ± 1.30 (17.99 / 15.47 / 17.27) | 6.67 |
-| Dense CLIP reader (after the experiment freeze) | 3.54 ± 0.35 | 6.11 ± 1.60 (7.96 / 5.12 / 5.24) | 3.58 |
-| U-Net (the assistant's reader) | 2.76 ± 0.04 | 5.66 ± 0.41 (6.12 / 5.31 / 5.57) | 3.64 |
+| Dense CLIP reader (the assistant's; after the experiment freeze) | 3.54 ± 0.35 | 6.11 ± 1.60 (7.96 / 5.12 / 5.24) | 3.58 |
+| U-Net (reference reader without CLIP) | 2.76 ± 0.04 | 5.66 ± 0.41 (6.12 / 5.31 / 5.57) | 3.64 |
 
 - **CLIP as the perception of the hybrid path** (`iha/clip_hybrid.py`,
   `results/clip_hybrid_v2/summary_sketch.json`; three seeds, each paired with the end-to-end model of the same seed).

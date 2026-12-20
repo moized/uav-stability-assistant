@@ -126,8 +126,8 @@ Split `ood`, style `sketch`, n = 600, seed 0. Errors in % of the mean aerodynami
 | Frozen CLIP and an MLP | 8.09 ± 0.23 | 20.07 ± 1.70 (21.39 / 20.66 / 18.15) |
 | CLIP, last 8 blocks fine-tuned (chosen) | 4.11 ± 0.53 | 16.16 ± 5.04 (13.44 / 21.98 / 13.07) |
 | The same, twice the training aircraft | 3.17 ± 0.08 | 13.20 ± 5.10 (18.40 / 8.20 / 13.00) |
-| Dense CLIP reader (after the experiment freeze) | 3.54 ± 0.35 | 6.11 ± 1.60 (7.96 / 5.12 / 5.24) |
-| U-Net (the assistant's reader) | 2.76 ± 0.04 | 5.66 ± 0.41 (6.12 / 5.31 / 5.57) |
+| Dense CLIP reader (the assistant's; after the experiment freeze) | 3.54 ± 0.35 | 6.11 ± 1.60 (7.96 / 5.12 / 5.24) |
+| U-Net (reference reader without CLIP) | 2.76 ± 0.04 | 5.66 ± 0.41 (6.12 / 5.31 / 5.57) |
 
 | Planform reader of the hybrid path | Familiar shapes (test), 3 seeds | Unseen shapes, 3 seeds (by seed) | Aspect ratio 10-12, seed 0 |
 |---|---|---|---|
@@ -139,8 +139,8 @@ Split `ood`, style `sketch`, n = 600, seed 0. Errors in % of the mean aerodynami
 | LP-FT (measured after the selection) | 4.44 ± 0.56 | 16.48 ± 0.47 (16.55 / 15.99 / 16.92) | 5.89 |
 | WiSE-FT, alpha 0.5 (measured after the selection) | 11.27 ± 0.50 | 47.07 ± 10.16 (42.03 / 58.77 / 40.41) | 12.94 |
 | Attention pooling head (measured after the selection) | 4.29 ± 0.86 | 16.91 ± 1.30 (17.99 / 15.47 / 17.27) | 6.67 |
-| Dense CLIP reader (after the experiment freeze) | 3.54 ± 0.35 | 6.11 ± 1.60 (7.96 / 5.12 / 5.24) | 3.58 |
-| U-Net (the assistant's reader) | 2.76 ± 0.04 | 5.66 ± 0.41 (6.12 / 5.31 / 5.57) | 3.64 |
+| Dense CLIP reader (the assistant's; after the experiment freeze) | 3.54 ± 0.35 | 6.11 ± 1.60 (7.96 / 5.12 / 5.24) | 3.58 |
+| U-Net (reference reader without CLIP) | 2.76 ± 0.04 | 5.66 ± 0.41 (6.12 / 5.31 / 5.57) | 3.64 |
 
 | Training aircraft, aspect ratio up to 10 | Error on aspect ratio 10-12, by seed | Mean ± SD | Chord (MAC) error, mean of seeds |
 |---|---|---|---|
@@ -171,3 +171,29 @@ Split `ood`, style `sketch`, n = 600, seed 0. Errors in % of the mean aerodynami
 | Landmark reader (14 corner points) | 4.14 / 3.58 / 8.66 | 5.46 |
 | Dense and landmark readers combined, no training | 3.37 / 3.68 / 4.75 | 3.93 |
 | U-Net (reference, seed 0 only) | 3.64 | - |
+
+| Test drawings, seed 0 | Dense CLIP reader: error ("stable?") | No answer | U-Net: error ("stable?") | No answer |
+|---|---|---|---|---|
+| Clean | 3.6 (91.2 %) | 1.0 % | 2.8 (92.0 %) | 1.0 % |
+| JPEG quality 10 | 3.7 (91.3 %) | 0.0 % | 3.4 (92.0 %) | 1.3 % |
+| Down to 96 px and back | 4.8 (88.7 %) | 1.7 % | 7.2 (81.8 %) | 10.0 % |
+| Rotation 15 degrees | 9.0 (76.0 %) | 19.3 % | 7.1 (82.5 %) | 26.3 % |
+| Blur, radius 2 px | 6.0 (87.5 %) | 2.7 % | 10.6 (72.3 %) | 45.7 % |
+| 15 % occluded | 13.2 (73.0 %, 91 % read) | 91.3 % | 12.5 (69.6 %) | 88.3 % |
+| Gaussian noise, sigma 15 | 3.9 (90.7 %) | 100 % | 26.7 (34.8 %) | 100 % |
+| Gaussian noise, sigma 25 | 4.1 (91.7 %) | 100 % | 25.9 (35.3 %) | 100 % |
+| Gaussian noise, sigma 40 | 4.0 (89.8 %) | 100 % | 22.4 (35.2 %) | 100 % |
+| Salt-and-pepper, 5 % of pixels | 6.1 (85.0 %) | 100 % | 24.7 (35.7 %) | 100 % |
+
+| Item (test split, seed 0) | Dense CLIP reader | U-Net |
+|---|---|---|
+| Clean validation drawings refused by the gate (its calibration) | 1.0 % | 1.0 % |
+| True margin in the 5-25 % band after the battery advice | 97.5 % [95.7, 99.0] | 98.2 % [96.5, 99.5] |
+| Distance to the 10 % target, median / P90 (% MAC) | 3.5 / 9.2 | 2.7 / 8.6 |
+| "Fits in the fuselage" answer right | 99.3 % | 99.7 % |
+| Battery outside the fuselage caught | 100.0 % | 100.0 % |
+| Wrong wingspan caught | 61.4 % | 61.4 % |
+| False alarms on clean records | 1.0 % | 1.0 % |
+| Reader parameters (weights file) | 88.3 M (337 MiB) | 0.28 M (1.1 MiB) |
+| Peak memory of the whole assistant (MiB) | 1149 | 396 |
+| Time per query, P50 / P95 (ms) | 423 / 508 | 380 / 426 |

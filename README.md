@@ -1,4 +1,4 @@
-# Stability assistant for small UAVs (YZM5110 practical project)
+# A CLIP-based stability assistant for small UAVs (YZM5110 practical project)
 
 **Input:** a top-view drawing of a small fixed-wing UAV (clean drawing or hand-drawn sketch) and a short text:
 wingspan (the scale), the masses of the structural parts (their positions come from the drawing), and the mass and
@@ -6,8 +6,10 @@ position of each payload part (motor, battery, camera, avionics). The text may f
 English or Turkish sentences in any order, with the supported units (g, kg, oz, lb; mm, cm, m, in, ft), read by
 fixed rules. With only the drawing, the assistant says where to
 balance the aircraft; with only text that gives the planform (chords, positions, spans), it needs no drawing.
-The U-Net was trained on synthetic drawings: a CAD three-view with ribs, dimension lines and labels is usually
-refused, so for such a drawing, type the planform into the text instead (`examples/uav_planform.txt`).
+The drawing is read by CLIP's image encoder, fine-tuned to decode it into a mask of fuselage, wing and tails (the
+dense CLIP reader); a small U-Net without CLIP is the reference reader. Both were trained on synthetic drawings: a CAD
+three-view with ribs, dimension lines and labels is often misread or refused, so for such a drawing, type the planform
+into the text instead (`examples/uav_planform.txt`).
 
 **Output:** centre of gravity, neutral point, static margin, stable or not, inside the 5-25 % band or not, the
 allowed centre-of-gravity range for that band with its ideal point (10 % margin), the battery position for a 10 %
@@ -17,7 +19,9 @@ nose, can still pass it.
 
 Two paths are compared on the same data and the same test split:
 
-- **Hybrid:** a small U-Net reads the planform from the drawing; a vortex-lattice solver (AeroSandbox VLM)
+- **Hybrid (the assistant):** a planform reader turns the drawing into a mask and the planform is measured from it:
+  the dense CLIP reader (CLIP ViT-B/32 patch features decoded into five classes; the assistant's reader), or the
+  U-Net (the reference without CLIP, and the reader of the main claim). A vortex-lattice solver (AeroSandbox VLM)
   computes the neutral point; the centre of gravity comes from the text masses and the perceived part positions.
 - **End-to-end:** a CLIP ViT-B/32 image embedding (frozen, or with its last four blocks fine-tuned on our drawings)
   and the numbers parsed from the text go into a small MLP that predicts the static margin directly (no physics at
@@ -29,22 +33,25 @@ and T-tails, photographs.
 
 ## Start here
 
-This repository holds the assistant with its trained U-Net, a small runnable example, the synthetic-data generator,
-the evaluation code, the saved results and the report. After the setup below, run from the repository root:
+This repository holds the assistant with its trained readers (the dense CLIP reader and the U-Net), a small runnable
+example, the synthetic-data generator, the evaluation code, the saved results and the report. After the setup below,
+run from the repository root:
 
 ```bash
-python -m iha.assistant --image examples/uav_sketch.png --text "$(cat examples/uav_text.txt)" --unet results/seg_v3/unet.pt
+python -m iha.assistant --image examples/uav_sketch.png --text "$(cat examples/uav_text.txt)"
 python -m iha.demo
 python report/make_tables.py --check report/report.md
 ```
 
-- **Example:** the assistant finds the aircraft unstable (margin -5 %) and advises moving the battery from 90 to
-  57 cm from the nose.
-- **Demonstration:** seven scenes in about 5 s on a CPU, including a known failure; pictures go to
-  `examples/demo_out/`.
+- **Example:** the dense CLIP reader reads the drawing; the assistant finds the aircraft unstable (margin -7 %; the
+  true margin is -7.9 %) and advises moving the battery from 90 to 51 cm from the nose (the true answer is 50 cm). The
+  first run joins the CLIP reader's weights from their four parts (below). With `--unet results/seg_v3/unet.pt` the
+  U-Net reads it instead: margin -5 %, battery to 57 cm.
+- **Demonstration:** eight scenes in about 30 s on a CPU, including two drawings the reading-quality gate refuses;
+  pictures go to `examples/demo_out/`.
 - **Check:** rebuilds the report's numeric tables from the saved results and compares them with the report.
 
-None of the three needs the dataset or any training. The report is `report/report.md` (full tables in
+None of the three needs the dataset, any training or a download: the CLIP reader's weights are in the repository and hold its whole image tower, so CLIP's original weights are not fetched. The report is `report/report.md` (full tables in
 `report/tables.md`); the example and the demonstration are explained in `examples/README.md`.
 
 ## Setup
@@ -66,13 +73,36 @@ export AVL_BIN=/tmp/avl_build/AVL3.52rel09032025/bin/avl
 
 Comments in the code that say "decision N" refer to the project's internal decision log, which is not published.
 
+## The CLIP reader's weights
+
+The assistant's dense CLIP reader (the final test's seed-0 model, `iha/clip_dense.py`) has a 353 MB weights file.
+GitHub takes files of at most 100 MB, so the repository stores it in four parts,
+`weights/clip_dense_blocks8_final_seed0.pt.part1` to `.part4`. The assistant and the demo join them on first use into
+`weights/clip_dense_blocks8_final_seed0.pt` and check its SHA-256
+(`234c4d1661a6c120789745cb3db0370301042b80f9ed2ce923f337b73d3a5be2`, the file the training run wrote); a damaged part
+is refused. To join and check them by hand:
+
+```bash
+python -m iha.weights
+```
+
+The file holds every weight of CLIP's image tower, fine-tuned from OpenAI's CLIP ViT-B/32 (MIT licence), and of the
+decoder, so the reader does not download CLIP. Without the parts (for example after deleting `weights/`), the
+assistant and the demo fall back to the U-Net and say so. Retraining the reader needs the dataset (below) and about
+34 minutes on a 4-core CPU; a retrained reader may differ in the last digits:
+
+```bash
+python -m iha.clip_dense --data data/iha_v1 --out results/clip_dense_final_v1 --seed 0 --final
+```
+
 ## Resources and limits of reproducibility
 
 - **Hardware.** Everything ran on a CPU without a GPU, 4 threads. Measured there: the U-Net trains 10 epochs of
   279-343 s each, about 50 min in all (`results/seg_v3/train_log.json`); fine-tuning CLIP takes 23-45 min per seed, depending on the model; the geometry and label
   stage of dataset v1 took 126 s with 4 workers (`results/dataset_v1_summary.json`); `python -m iha.demo` runs in
-  about 5 s. Memory at query time: up to 1.6 GiB while CLIP loads, 0.4 GiB for the hybrid assistant
-  (`results/resources_v1/`). Disk: about 0.2 GB for the generated dataset with its caches, 20 MB for the saved
+  about 30 s with the dense CLIP reader (about 5 s with `--reader unet`). Memory at query time: 1.1 GiB for the
+  assistant with the dense CLIP reader (`results/clip_path_v1/`), 0.4 GiB with the U-Net, up to 1.6 GiB while the
+  end-to-end model loads CLIP (`results/resources_v1/`). Disk: about 0.2 GB for the generated dataset with its caches, 20 MB for the saved
   `results/`; the optional checkpoints, extra datasets and corrupted drawings of the full evaluation need more.
 - **Downloads, once.** Python packages (PyPI and the PyTorch CPU index); OpenAI's CLIP ViT-B/32 weights, fetched by
   open_clip 4.3.0 from the Hugging Face Hub (`timm/vit_base_patch32_clip_224.openai`; the results here used snapshot
@@ -83,10 +113,11 @@ Comments in the code that say "decision N" refer to the project's internal decis
 - **Limits.** The end-to-end results depend on CLIP weights hosted outside this repository; if those files change
   or disappear, these numbers cannot be reproduced exactly. The snapshot and SHA-256 above identify the weights we
   used; the code does not pin that revision, so check a fresh download against the SHA-256 before an exact
-  reproduction. By default the assistant does not use CLIP, and its U-Net
-  weights are in the repository (`results/seg_v3/unet.pt`; seeds 1 and 2 and the technical-style variant next to
-  it). The fine-tuned CLIP reader (`--clip-reader`, and the demo's `--reader clip`) needs its own weights, 352 MB,
-  which are not in the repository; see "Optional demonstration: the fine-tuned scalar CLIP reader" below. Retraining on another CPU or with other library builds can change results in the last digits; the experiment
+  reproduction. The assistant's dense CLIP reader does not need them: its weights in this repository hold the
+  whole image tower (above). The U-Net's weights are in the repository too (`results/seg_v3/unet.pt`; seeds 1 and 2
+  and the technical-style variant next to it). The earlier fine-tuned scalar CLIP reader (`--clip-reader`, and the
+  demo's `--reader clip`) needs its own weights, 352 MB, which are not in the repository; see "Optional
+  demonstration: the fine-tuned scalar CLIP reader" below. Retraining on another CPU or with other library builds can change results in the last digits; the experiment
   summaries record their seeds and configurations, and most also the library versions. The synthetic dataset is not in the repository;
   `python -m iha.dataset` regenerates it from its seed (two runs with the same seed gave byte-identical records and
   drawings on a small set; only the timings in `summary.json` differ). The real-aircraft checks use published design reports that
@@ -96,6 +127,7 @@ Comments in the code that say "decision N" refer to the project's internal decis
 ## Small runnable example (no data generation)
 
 ```bash
+python -m iha.assistant --image examples/uav_sketch.png --text "$(cat examples/uav_text.txt)"   # the dense CLIP reader
 python -m iha.assistant --image examples/uav_sketch.png --text "$(cat examples/uav_text.txt)" --unet results/seg_v3/unet.pt
 ```
 
@@ -103,17 +135,19 @@ See `examples/README.md`; the true answer is in `examples/uav_truth.json`.
 
 ## Demonstration
 
-`python -m iha.demo` runs seven scenes with the pinned U-Net in about 5 s on a CPU, with no dataset and no CLIP
-weights: the battery advice, a text without the wingspan, a noisy drawing that the gate refuses, a hidden nose that
-passes the gate and gives a wrong margin, the drawing-only and the text-only routes. `examples/README.md` explains
-each scene; the pictures go to `examples/demo_out/`.
+`python -m iha.demo` runs the scenes with the dense CLIP reader and its reading-quality gate, with no dataset:
+the battery advice, a text without the wingspan, a noisy drawing, a hidden nose, the drawing-only and the text-only
+routes, and an eighth scene with a shape beyond the training ranges (`examples/ood/`). `python -m iha.demo --reader
+unet` runs the first seven with the pinned U-Net, in about 5 s. `examples/README.md` explains each scene; the
+pictures go to `examples/demo_out/`.
 
 ### Optional demonstration: the fine-tuned scalar CLIP reader
 
 This seven-scene presentation demonstrates the fine-tuned CLIP reader as an evaluated candidate. It performs worse
 than the U-Net on unseen shapes: on unseen synthetic shapes its median static-margin error is 16.2 % MAC against 5.7 for the U-Net (means of three seeds). The U-Net appears
-alongside CLIP on a rule-selected unseen shape and a noisy drawing to make those limitations visible. The reported
-assistant uses the U-Net and physics hybrid; the ordinary `python -m iha.demo` command runs that demonstration.
+alongside CLIP on a rule-selected unseen shape and a noisy drawing to make those limitations visible. The
+assistant reads drawings with the dense CLIP reader instead; the ordinary `python -m iha.demo` command runs that
+demonstration.
 
 ```bash
 # optional: the reader's weights (352 MB, not in the repository), the chosen variant, seed 0. They need the
@@ -156,8 +190,10 @@ python -m iha.assistant --image data/iha_v1/img/g00006_sketch.png --unet results
   --text "Wingspan 223 cm. Structure: wing 722 g, horizontal tail 302 g, fin 54 g, fuselage 663 g. Equipment: motor 176 g at 3 cm from the nose; battery 537 g at 99 cm from the nose; flight controller and receiver 44 g at 53 cm from the nose."
 ```
 
-`--unet` defaults to the pinned U-Net (`results/seg_v3/unet.pt`) with the reading-quality gate; `--unet none` uses
-the classical silhouette method instead, without the gate. `--solver analytic` replaces the VLM with the classical
+Without `--unet`, the dense CLIP reader reads the drawing when its weights are in `weights/` (above), else the pinned
+U-Net (`results/seg_v3/unet.pt`); each reader has its own reading-quality gate (`results/clip_path_v1/` and
+`results/gate_v1/`). `--unet results/seg_v3/unet.pt` chooses the U-Net, `--unet none` the classical silhouette method,
+without a gate. `--solver analytic` replaces the VLM with the classical
 wing-tail neutral-point formula.
 
 It also answers with only the drawing (where to balance the aircraft) or with only text that gives the planform, and
@@ -293,10 +329,16 @@ python -m iha.clip_two_readers --data data/iha_v1 --check-true-inputs inner   # 
 for s in 0 1 2; do python -m iha.clip_two_readers --data data/iha_v1 --seed $s; done
 python -m iha.eval_clip_readers --data data/iha_v1 --what components
 for s in 0 1 2; do for w in np_cg oracle; do python -m iha.eval_clip_readers --data data/iha_v1 --what $w --seed $s; done; done
-# the assistant and the demo with the dense reader (the final test's weights, seed 0)
+# the assistant and the demo with the dense reader (the final test's weights, seed 0; --compare-scalar also needs the
+# scalar reader's weights, see "Optional demonstration")
 python -m iha.assistant --image examples/uav_sketch.png --text "$(cat examples/uav_text.txt)" \
   --dense-reader weights/clip_dense_blocks8_final_seed0.pt
 python -m iha.demo --reader clip_dense --compare-scalar --out examples/demo_out_dense
+# the assistant with the dense reader on the course's other items (after the experiment freeze; seed-0 weights, no
+# retraining): its gate from clean validation drawings, corrupted drawings, the battery advice, the conflict rules,
+# then memory and time per query
+for w in gate robustness advice conflicts; do python -m iha.eval_clip_path --data data/iha_v1 --what $w; done
+python -m iha.eval_resources --data data/iha_v1 --paths clip_dense --out results/clip_path_v1
 python -m iha.eval_mapping --data data/iha_v1 --out results/mapping_v2 --formula-bias   # the formula's bias, true planform
 python -m iha.eval_sensitivity --data data/iha_v1 --split test --out results/sensitivity_v1   # structural CG assumptions
 python -m iha.eval_sensitivity --data data/iha_v1 --split val --out results/sensitivity_v1 --tail-height  # assumed tail height
@@ -326,7 +368,8 @@ python -m pytest -q         # all tests (the AVL test runs when AVL_BIN points t
 
 | Path | Content |
 |---|---|
-| `iha/` | geometry sampler, physics labels (VLM), text template and parser, drawings and masks, dataset, classical baseline, U-Net, end-to-end model, evaluation scripts, the assistant |
+| `iha/` | geometry sampler, physics labels (VLM), text template and parser, drawings and masks, dataset, classical baseline, U-Net, CLIP readers (dense: `clip_dense.py`), end-to-end model, evaluation scripts, the assistant |
+| `weights/` | the dense CLIP reader's weights in four parts (`iha/weights.py` joins and checks them) |
 | `aero/` | verification of the stability physics (VLM against analytic results), AVL wrapper |
 | `tests/` | tests |
 | `results/` | saved results (JSON, CSV) |

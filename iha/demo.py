@@ -1,6 +1,9 @@
 """Demo for the presentation (decision 29): one aircraft, seven scenes.
 
-The example aircraft in examples/ (synthetic test record g00058_l0, never used in training) with the pinned U-Net:
+Who reads the drawings (decision 56): the dense CLIP reader (iha.clip_dense) when its weights are in weights/, with its
+own reading-quality gate, plus an eighth scene, a new shape never seen in training (examples/ood/); otherwise the
+pinned U-Net (--reader unet forces it). The scenes, on the example aircraft in examples/ (synthetic test record
+g00058_l0, never used in training):
   1. As given: unstable; the assistant says where to move the battery.
   2. The battery moved where the assistant said: the assistant now reads a margin near the 10 % target. On the true
      aircraft the same move gives the margin saved by iha.eval_system (results/system_v2), printed next to it.
@@ -25,6 +28,7 @@ records, the one whose CLIP and U-Net errors (seed 0, saved predictions) are tog
 that the gate passes. The CLIP weights (352 MB) are not in the repository: see the README.
 
 Run: python -m iha.demo            (CPU, a few seconds; --json prints the full answers)
+     python -m iha.demo --reader unet  (the U-Net, without the dense CLIP reader's weights)
      python -m iha.demo --reader clip --out examples/demo_out_clip
 """
 from __future__ import annotations
@@ -39,7 +43,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-from iha.assistant import draw_answer, GATE_FILE, assess
+from iha.assistant import DENSE_FILE, DENSE_GATE_FILE, GATE_FILE, assess, draw_answer
 from iha.dataset import TARGET_SM
 from iha.eval_robustness import corrupt
 
@@ -227,9 +231,10 @@ def main():
     ap.add_argument("--out", default=str(EXAMPLE / "demo_out"))
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--save", default=None, help="write the scenes' answers to this JSON file")
-    ap.add_argument("--reader", default="unet", choices=("unet", "clip", "clip_dense"),
-                    help="who reads the drawings: the U-Net (default), the fine-tuned CLIP (with the U-Net next to "
-                         "CLIP's failures) or the dense CLIP reader (decision 54; with the reading-quality gate)")
+    ap.add_argument("--reader", default="auto", choices=("auto", "clip_dense", "unet", "clip"),
+                    help="who reads the drawings: auto (default) is the dense CLIP reader when its weights are there, "
+                         "with its reading-quality gate, else the U-Net; clip is the earlier fine-tuned scalar CLIP "
+                         "reader (with the U-Net next to its failures)")
     ap.add_argument("--dense-weights", default=None,
                     help="the dense CLIP reader's weights (default: weights/clip_dense_blocks8_final_seed0.pt)")
     ap.add_argument("--compare-scalar", action="store_true",
@@ -240,17 +245,25 @@ def main():
     a = ap.parse_args()
     from iha.gate import load_thresholds
     from iha.segment import load_unet
+    if a.reader == "auto":
+        from iha.weights import ensure          # joins the stored parts into the weights file on first use
+        a.reader = "clip_dense" if (Path(a.dense_weights).is_file() if a.dense_weights else ensure(DENSE_FILE)) \
+            else "unet"
+        if a.reader == "unet":
+            print("Note: the dense CLIP reader's weights are not in weights/ (README: 'The CLIP reader's weights'), "
+                  "so the U-Net reads the drawings.")
     unet, gate = load_unet(Path(a.unet)), load_thresholds(Path(GATE_FILE))
     if a.pick_ood:
         t = pick_ood_example(Path(a.pick_ood), unet, gate)
         print(json.dumps(t["selection"], indent=1))
         return
     if a.reader == "clip_dense":
-        from iha.clip_dense import DENSE_WEIGHTS, DenseReader
-        weights = Path(a.dense_weights) if a.dense_weights else DENSE_WEIGHTS
-        if not weights.is_file():
-            ap.error(f"dense CLIP reader weights not found: {weights} "
-                     "(python -m iha.clip_dense --final --seed 0 trains and saves them; it needs data/iha_v1)")
+        from iha.clip_dense import DenseReader
+        weights = Path(a.dense_weights) if a.dense_weights else DENSE_FILE
+        from iha.weights import ensure
+        if not (weights.is_file() or (weights.resolve() == DENSE_FILE and ensure(DENSE_FILE))):
+            ap.error(f"dense CLIP reader weights not found: {weights} (README: 'The CLIP reader's weights')")
+        gate = load_thresholds(Path(DENSE_GATE_FILE))     # the gate calibrated on this reader's class maps
         scalar = None
         if a.compare_scalar:
             from iha.clip_ft_hybrid import READER_WEIGHTS, ClipReader

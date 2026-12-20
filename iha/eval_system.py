@@ -36,7 +36,8 @@ def true_margin_after(rec: dict, x_battery: float) -> float:
 
 
 def run(data: Path, unet_path: Path | None, split: str, out: Path, style: str = "sketch", solver: str = "vlm",
-        seed: int = 0) -> dict:
+        seed: int = 0, reader=None) -> dict:
+    """reader: a perception that replaces the U-Net (iha.clip_dense.DenseReader, decision 56); no gate here either."""
     unet = None
     if unet_path is not None:
         from iha.segment import load_unet
@@ -44,7 +45,7 @@ def run(data: Path, unet_path: Path | None, split: str, out: Path, style: str = 
     recs = load(data, split)
     rows = []
     for r in recs:
-        a = assess(data / r["images"][style], r["text"], unet, solver)
+        a = assess(data / r["images"][style], r["text"], unet, solver, reader=reader)
         row = {"id": r["id"], "geometry_id": r["geometry_id"], "family": r["family"],
                "sm_true_before": r["static_margin"], "ok": a["ok"]}
         if a["ok"] and "battery" in a:
@@ -67,7 +68,8 @@ def run(data: Path, unet_path: Path | None, split: str, out: Path, style: str = 
     fit_ok = np.array([float(x["fits_said"] == x["fits_true"]) for x in done])
     t = np.array([x["seconds"] for x in done])
     res = {"split": split, "style": style, "solver": solver, "n": len(rows), "coverage": len(done) / len(rows),
-           "perception": "unet" if unet is not None else "classical", "tail_height_ratio_assumed": Z_RATIO,
+           "perception": ("clip_dense" if reader is not None else "unet" if unet is not None else "classical"),
+           "tail_height_ratio_assumed": Z_RATIO,
            "success_in_band": float(succ.mean()), "success_in_band_95ci": boot_ci(succ, rng, groups=groups),
            "bootstrap": BOOTSTRAP_NOTE,
            "already_in_band_before": float(np.mean([SM_BAND[0] <= x["sm_true_before"] <= SM_BAND[1] for x in rows])),

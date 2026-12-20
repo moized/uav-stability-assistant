@@ -36,13 +36,16 @@ def wing_loading_band(data: Path, lo: float = 0.5, hi: float = 99.5) -> list:
     return [float(np.percentile(wl, lo)), float(np.percentile(wl, hi))]
 
 
-def _planform(rec: dict, data: Path, source: str, style: str, unet=None):
+def _planform(rec: dict, data: Path, source: str, style: str, unet=None, reader=None):
     """(fuselage length, wing area) in metres, scaled by the text's wingspan; None if perception fails."""
     p = parse(rec["text"])
     if source == "oracle":
         u, k = UAV.from_dict(rec["geometry"]), p["span"] / rec["span"]
         return u.fus_len * k, u.wing.area() * k * k
-    if source == "unet":
+    if source == "clip_dense":
+        from iha.segment import geometry_from_classes
+        g = geometry_from_classes(reader.classes(data / rec["images"][style]))
+    elif source == "unet":
         from iha.segment import geometry_from_classes, predict_classes
         g = geometry_from_classes(predict_classes(unet, data / rec["images"][style]))
     else:
@@ -53,9 +56,10 @@ def _planform(rec: dict, data: Path, source: str, style: str, unet=None):
     return G["fus_len"], G["wing"].area()
 
 
-def detect(rec: dict, data: Path, source: str, style: str, band: list | None = None, unet=None) -> dict | None:
+def detect(rec: dict, data: Path, source: str, style: str, band: list | None = None, unet=None,
+           reader=None) -> dict | None:
     """Which rules fire for one record (None if perception fails)."""
-    pf = _planform(rec, data, source, style, unet)
+    pf = _planform(rec, data, source, style, unet, reader)
     if pf is None:
         return None
     L, S = pf
@@ -67,22 +71,27 @@ def detect(rec: dict, data: Path, source: str, style: str, band: list | None = N
     return out
 
 
-def run(data: Path, split: str, out: Path, style: str = "sketch", unet_path: Path | None = None) -> dict:
+def run(data: Path, split: str, out: Path, style: str = "sketch", unet_path: Path | None = None,
+        reader=None) -> dict:
+    """reader: the dense CLIP reader as the only learned source (decision 56); the classical reading and the true
+    shape are scored again alongside it."""
     conf, clean = load(data, split, conflicts=True), load(data, split)
     clean = [r for r in clean if r["id"].endswith("_l0")][: len(conf)]
     band = wing_loading_band(data)
     unet = None
     sources = ["classical", "oracle"]
-    if unet_path is not None:
+    if reader is not None:
+        sources = ["classical", "clip_dense", "oracle"]
+    elif unet_path is not None:
         from iha.segment import load_unet
         unet, sources = load_unet(unet_path), ["classical", "unet", "oracle"]
     res = {"split": split, "style": style, "n_conflict": len(conf), "n_clean": len(clean),
            "wing_loading_band_kg_m2": band, "sources": {}}
     for source in sources:
         d = {}
-        rows = {"clean": [detect(r, data, source, style, band, unet) for r in clean]}
+        rows = {"clean": [detect(r, data, source, style, band, unet, reader) for r in clean]}
         for kind in ("battery_outside", "span_mismatch"):
-            rows[kind] = [detect(r, data, source, style, band, unet) for r in conf if r["conflict"] == kind]
+            rows[kind] = [detect(r, data, source, style, band, unet, reader) for r in conf if r["conflict"] == kind]
         for rule in ("outside", "wing_loading", "either"):
             fire = lambda v: (v["outside"] or v["wing_loading"]) if rule == "either" else v[rule]
             for kind, vs in rows.items():

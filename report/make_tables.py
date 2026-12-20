@@ -315,8 +315,8 @@ def t_clip_reader():
              f"{rs0['lpft']['wise']['0.5']['sm_medae_pct_mac_vlm']:.2f}"],
             ["Attention pooling head (measured after the selection)", *cells(lit["attn_blocks8_epochs30"]),
              f"{rs0['attn']['outer']['sm_medae_pct_mac_vlm']:.2f}"],
-            ["Dense CLIP reader (after the experiment freeze)", *cells(_dense_final()), f"{_dense_range()[0]:.2f}"],
-            ["U-Net (the assistant's reader)", *cells(unet), outer("unet")]]
+            ["Dense CLIP reader (the assistant's; after the experiment freeze)", *cells(_dense_final()), f"{_dense_range()[0]:.2f}"],
+            ["U-Net (reference reader without CLIP)", *cells(unet), outer("unet")]]
     return ("| Planform reader of the hybrid path | Familiar shapes (test), 3 seeds | Unseen shapes, 3 seeds (by seed) | "
             "Aspect ratio 10-12, seed 0 |"), rows
 
@@ -344,7 +344,7 @@ def t_reader_focus():
     column (the full table is in Appendix A)."""
     head, rows = t_clip_reader()
     keep = ("Frozen CLIP and an MLP", "CLIP, last 8 blocks fine-tuned (chosen)", "The same, twice the training aircraft",
-            "Dense CLIP reader (after the experiment freeze)", "U-Net (the assistant's reader)")
+            "Dense CLIP reader (the assistant's; after the experiment freeze)", "U-Net (reference reader without CLIP)")
     picked = {r[0]: r[:3] for r in rows}
     return ("| Planform reader, the same physics after it | Familiar shapes (test), 3 seeds | "
             "Unseen shapes, 3 seeds (by seed) |"), [picked[k] for k in keep]
@@ -428,8 +428,77 @@ def t_methods():
             "Lower than the chosen reader in every seed? |"), rows
 
 
+CLIP_PATH = "results/clip_path_v1"
+CLIP_PATH_ROWS = [("clean", "Clean"), ("jpeg", "JPEG quality 10"), ("lowres", "Down to 96 px and back"),
+                  ("rotate", "Rotation 15 degrees"), ("blur", "Blur, radius 2 px"), ("occlude", "15 % occluded"),
+                  ("noise15", "Gaussian noise, sigma 15"), ("noise", "Gaussian noise, sigma 25"),
+                  ("noise40", "Gaussian noise, sigma 40"), ("saltpepper", "Salt-and-pepper, 5 % of pixels")]
+
+
+def _share(x: float) -> str:
+    return "100 %" if x == 1.0 else f"{100 * x:.1f} %"
+
+
+def t_clip_path_drawings():
+    """Decision 56: the assistant with the dense CLIP reader (the final test's seed-0 weights, after the experiment
+    freeze) on clean and corrupted test drawings: median static-margin error and "stable?" accuracy without the gate
+    (an unreadable drawing counts as the largest error), and the share left without an answer: refused by the gate
+    (recalibrated on the reader's own class maps of clean validation drawings) or with a planform that cannot be
+    measured. The U-Net's values are those of the gate table (results/gate_v1), where every record the gate accepted
+    was answered."""
+    clip = _load(f"{CLIP_PATH}/robustness_test_sketch.json")["kinds"]
+    unet = _load("results/gate_v1/gate_eval_test_sketch.json")["conditions"]
+    rows = []
+    for k, label in CLIP_PATH_ROWS:
+        c, u = clip[k], unet[k]
+        read = "" if c["coverage"] == 1.0 else f", {100 * c['coverage']:.0f} % read"
+        u_none = u["rejected"] + u["accepted"]["n_no_answer"] / u["all"]["n"]
+        rows.append([label, f"{c['sm_medae_pct_mac']:.1f} ({100 * c['stable_acc_readable']:.1f} %{read})",
+                     _share(c["no_answer_share"]),
+                     f"{u['all']['sm_medae_pct_mac']:.1f} ({100 * u['all']['stable_acc']:.1f} %)", _share(u_none)])
+    return ("| Test drawings, seed 0 | Dense CLIP reader: error (\"stable?\") | No answer | "
+            "U-Net: error (\"stable?\") | No answer |"), rows
+
+
+def t_clip_path_items():
+    """Decision 56: the course's other evaluation items with the dense CLIP reader as the assistant's perception,
+    beside the U-Net's (test split, seed 0; the advice and the conflict rules without the gate, as for the U-Net)."""
+    cg, ug = _load(f"{CLIP_PATH}/gate_thresholds.json"), _load("results/gate_v1/thresholds.json")
+    cs, us = (_load(f"{CLIP_PATH}/system_test_sketch_clip_dense_vlm.json"),
+              _load("results/system_v2/system_test_sketch_unet_vlm.json"))
+    cc = _load(f"{CLIP_PATH}/conflict_test_sketch.json")["sources"]["clip_dense"]["either"]
+    uc = _load("results/conflict_v2/conflict_test_sketch.json")["sources"]["unet"]["either"]
+    cr = _load(f"{CLIP_PATH}/resources_sketch.json")["paths"]["clip_dense"]
+    ur = _load("results/resources_v1/resources_sketch.json")["paths"]["hybrid"]
+
+    def both(f):
+        return [f(cs), f(us)]
+    rows = [["Clean validation drawings refused by the gate (its calibration)", _share(cg["clean_rejected_fraction"]),
+             _share(ug["clean_rejected_fraction"])],
+            ["True margin in the 5-25 % band after the battery advice",
+             *both(lambda s: f"{100 * s['success_in_band']:.1f} % {_ci(s['success_in_band_95ci'], 100)}")],
+            ["Distance to the 10 % target, median / P90 (% MAC)",
+             *both(lambda s: f"{s['target_error_median_pct_mac']:.1f} / {s['target_error_p90_pct_mac']:.1f}")],
+            ["\"Fits in the fuselage\" answer right", *both(lambda s: f"{100 * s['fits_agreement']:.1f} %")],
+            ["Battery outside the fuselage caught", f"{100 * cc['recall_battery_outside']:.1f} %",
+             f"{100 * uc['recall_battery_outside']:.1f} %"],
+            ["Wrong wingspan caught", f"{100 * cc['recall_span_mismatch']:.1f} %",
+             f"{100 * uc['recall_span_mismatch']:.1f} %"],
+            ["False alarms on clean records", f"{100 * cc['false_alarm_rate']:.1f} %",
+             f"{100 * uc['false_alarm_rate']:.1f} %"],
+            ["Reader parameters (weights file)",
+             f"{cr['models']['dense_params'] / 1e6:.1f} M ({cr['models']['dense_file_mib']:.0f} MiB)",
+             f"{ur['models']['unet_params'] / 1e6:.2f} M ({ur['models']['unet_file_mib']:.1f} MiB)"],
+            ["Peak memory of the whole assistant (MiB)", f"{cr['peak_mib_after_queries']:.0f}",
+             f"{ur['peak_mib_after_queries']:.0f}"],
+            ["Time per query, P50 / P95 (ms)", f"{cr['query_ms']['p50']:.0f} / {cr['query_ms']['p95']:.0f}",
+             f"{ur['query_ms']['p50']:.0f} / {ur['query_ms']['p95']:.0f}"]]
+    return "| Item (test split, seed 0) | Dense CLIP reader | U-Net |", rows
+
+
 REPORT_TABLES = (t_test_split, t_ood_split, t_mapping, t_physics, t_cg, t_perception, t_robustness, t_gate,
-                 t_reader_focus, t_clip_reader, t_data_curve, t_methods, t_dense_final, t_dense_range)
+                 t_reader_focus, t_clip_reader, t_data_curve, t_methods, t_dense_final, t_dense_range,
+                 t_clip_path_drawings, t_clip_path_items)
 
 
 def report_tables() -> list[tuple[str, list[list[str]]]]:
