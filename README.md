@@ -256,7 +256,8 @@ python -m iha.eval_leakage --data data/iha_v1 --out results/leakage_v1   # nothi
 python -m iha.eval_freetext --part parse --cases tests/freetext_cases_gemini.json --label gemini_first_run  # 20 texts by a second author
 python -m iha.eval_freetext --part typed --data data/iha_v1  # the true planform typed in the text, no drawing
 python -m iha.eval_freetext --part real                      # real aircraft from text alone
-python -m iha.demo --save results/demo_v1/scenes.json        # the seven demo scenes
+python -m iha.demo --reader unet --save results/demo_v1/scenes.json   # the U-Net's seven demo scenes
+python -m iha.demo --save results/clip_path_v1/demo_scenes.json        # the dense CLIP reader's eight scenes
 # a randomised technical-drawing style, a U-Net trained on it, its own gate, real drawings
 # (PDF_DIR: the teams' reports, named as in iha/real_examples.py; the cut drawings go to DRAWINGS_DIR; EARLIER_DIR holds
 #  the six earlier drawings; the reports and drawings are not redistributed)

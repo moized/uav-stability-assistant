@@ -20,7 +20,7 @@ the median error is 13.1 % MAC end to end (frozen; 12.2 fine-tuned), 16.2 with t
 the dense reader, against 5.7 with the U-Net (means of three seeds). Our main claim, fixed before the first
 comparison, tested the design choice with the U-Net as the reader: reading an explicit planform for the physics
 lowered the end-to-end error on unseen shapes by 49-64 %. With the dense CLIP reader, added after the experiment
-freeze, the reduction is 34-66 %. The assistant now reads drawings with that dense CLIP reader, behind a
+freeze, the reduction is 34-66 %, and the claim's criterion is met in two of three seeds. The assistant now reads drawings with that dense CLIP reader, behind a
 reading-quality gate recalibrated on its outputs. On familiar shapes, following its battery advice puts 97.5 % of
 the test aircraft in the band (98.2 % with the U-Net); it reads noisy, blurred and low-resolution drawings better
 than the U-Net, and rotated ones worse. On real technical drawings no reader we tried is reliable: the dense reader
@@ -201,7 +201,7 @@ canards, V-tails, twin booms); photographs; 3D CFD and flexible structures.
   be the generated template or ordinary English or Turkish sentences (`iha/freetext.py`, rule-based; Section 6).
 - **Picture of the answer**: the assistant can also draw the planform it used, nose up, with the CG,
   the NP, the allowed CG range for the 5-25 % band and the battery advice (`--plot`); a misread planform is then
-  visible at a glance (demonstration, scene 5).
+  visible at a glance (the U-Net's demonstration, scene 5: `python -m iha.demo --reader unet`).
 - **What learns:** the planform reader in the hybrid path (the last 8 blocks of CLIP's image encoder and the
   decoder; or the U-Net); the MLP in the end-to-end path, and in the fine-tuned variant also the last four encoder
   blocks. The physics and the text parser are fixed.
@@ -215,7 +215,7 @@ canards, V-tails, twin booms); photographs; 3D CFD and flexible structures.
 - **Choice of planform reader.** The project's subject is CLIP, so after the experiment freeze the student made the
   dense CLIP reader the assistant's reader. On our synthetic tests it is slightly less accurate than the U-Net (6.1
   against 5.7 % MAC on unseen shapes and 3.5 against 2.8 on familiar ones, means of three seeds), far larger (88 M
-  parameters against 0.28 M) and slower (Section 6). CLIP readers that regress the planform numbers from CLIP's pooled
+  parameters against 0.28 M) and 11 % slower per query (Section 6). CLIP readers that regress the planform numbers from CLIP's pooled
   embedding read too coarsely for the physics, above all on unseen shapes (Appendix A).
 
 ![The two paths compared under one evaluation harness](figures/architecture.png)
@@ -349,7 +349,7 @@ report/report.md` rebuilds the numeric tables of this report from the result fil
   chord). Assistant latency P50 349 ms.
 
 **Resources** (rubric item 5; `results/resources_v1/resources_sketch.json`; each path in its own process, 30 test
-drawings; a 4-core x86-64 Linux machine without a GPU, Python 3.13, PyTorch 2.15 CPU build, 4 threads). Python with the libraries takes 333 MiB. The hybrid assistant (U-Net with 0.28 M
+drawings; a 4-core x86-64 Linux machine without a GPU, Python 3.13, PyTorch 2.15 CPU build, 4 threads). Python with the libraries takes 333 MiB. The hybrid assistant with the U-Net (0.28 M
 parameters in a 1.1 MiB file, the gate, the VLM and the advice) peaks at 396 MiB and answers a query in 380 ms
 (P50; P95 426 ms). The end-to-end path loads CLIP ViT-B/32 (151 M parameters; the 88 M of the image tower are
 used, the text tower is loaded but not used; an image becomes 50 visual tokens), peaks at 1634 MiB while loading
