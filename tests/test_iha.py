@@ -1022,3 +1022,13 @@ def test_weight_parts_join_and_check(tmp_path):
     with pytest.raises(RuntimeError):
         w.ensure(f, sha)
     assert not f.exists() and not w.ensure(tmp_path / "none.pt", sha)
+
+
+def test_assistant_refuses_a_missing_gate_file():
+    """A --gate path that does not exist is an error, not a silent "no gate" (Gemini's G8 review, 21 December)."""
+    import subprocess
+    import sys
+    r = subprocess.run([sys.executable, "-m", "iha.assistant", "--image", "examples/uav_sketch.png", "--text",
+                        Path("examples/uav_text.txt").read_text(encoding="utf-8"), "--unet", "results/seg_v3/unet.pt",
+                        "--gate", "no_such_gate.json"], capture_output=True, text=True, timeout=300)
+    assert r.returncode == 2 and "gate thresholds not found" in r.stderr

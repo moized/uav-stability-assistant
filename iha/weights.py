@@ -83,7 +83,11 @@ def main():
     if not ensure(DENSE):
         raise SystemExit(f"neither {DENSE.relative_to(ROOT)} nor its parts are here (README: 'The CLIP reader's "
                          "weights')")
-    print(f"{DENSE.relative_to(ROOT)}: SHA-256 {sha256(DENSE)} (the trained file)")
+    got = sha256(DENSE)
+    if got != DENSE_SHA256:                     # a file already there is checked too, not only a fresh join
+        raise SystemExit(f"{DENSE.relative_to(ROOT)}: SHA-256 {got} is not the trained file's ({DENSE_SHA256}); "
+                         "delete it and run this again to join the parts")
+    print(f"{DENSE.relative_to(ROOT)}: SHA-256 {got}, the same as the trained file")
 
 
 if __name__ == "__main__":

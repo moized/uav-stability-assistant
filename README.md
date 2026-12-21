@@ -57,7 +57,8 @@ None of the three needs the dataset, any training or a download: the CLIP reader
 
 ## Setup
 
-Tested with Python 3.12 and 3.13 on Linux, CPU only. Run every command from the repository root in Bash; the
+Needs Python 3.12 or newer (the pinned NumPy, SciPy and scikit-learn require it); tested with Python 3.12 and 3.13
+on Linux, CPU only. Run every command from the repository root in Bash; the
 library versions are pinned in `requirements.txt`.
 
 ```bash
@@ -317,8 +318,9 @@ done   # 30-43 min per run on our CPU
 # a dense CLIP reader, added after the experiment freeze (report, Appendix A): CLIP's patch features from four
 # blocks are decoded into the U-Net's five classes, then the U-Net's measurement and the same physics. The design is
 # chosen on the range split (training data only); the final test trains on all training geometries and scores the
-# test and out-of-distribution splits once (25-35 min per seed on our CPU; the weights, 353 MB, are not in the
-# repository). A second range-split run with --model-out gave identical results (results/clip_dense_v1_rerun/).
+# test and out-of-distribution splits once (25-35 min per seed on our CPU; 353 MB of weights per run, of which only
+# seed 0's final model is in the repository, in weights/). A second range-split run with --model-out gave identical
+# results (results/clip_dense_v1_rerun/).
 for s in 0 1 2; do python -m iha.clip_dense --data data/iha_v1 --out results/clip_dense_v1 --seed $s \
   --model-out weights/clip_dense_range_seed$s.pt; done
 for s in 0 1 2; do python -m iha.clip_dense --data data/iha_v1 --out results/clip_dense_v2 --seed $s \

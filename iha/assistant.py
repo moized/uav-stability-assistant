@@ -363,6 +363,8 @@ def main():
             ap.error(f"cannot read {a.image} as an image; give a PNG or JPG top view, nose up")
     unet, gate, reader = None, None, None
     dense = None                                # the dense CLIP reader's weights, when it reads the drawing
+    if a.image and a.unet is not None and a.clip_reader:
+        ap.error("give one reader: --dense-reader, --unet or --clip-reader")
     if a.image and a.dense_reader not in ("auto", "none"):
         if a.unet is not None or a.clip_reader:
             ap.error("give one reader: --dense-reader, --unet or --clip-reader")
@@ -382,7 +384,9 @@ def main():
         from iha.clip_dense import DenseReader
         reader = DenseReader(dense)
         gate_file = Path(a.gate) if a.gate else DENSE_GATE_FILE
-        if a.gate != "none" and gate_file.exists():
+        if a.gate != "none":                    # a missing threshold file is an error, never a silent "no gate"
+            if not gate_file.is_file():
+                ap.error(f"gate thresholds not found: {gate_file}; give --gate none to switch the gate off")
             from iha.gate import load_thresholds
             gate = load_thresholds(gate_file)
     elif a.image and a.clip_reader:             # the CLIP reader replaces the U-Net (and its gate)
@@ -396,7 +400,9 @@ def main():
         from iha.segment import load_unet
         unet = load_unet(Path(a.unet))
         gate_file = Path(a.gate) if a.gate else GATE_FILE
-        if a.gate != "none" and gate_file.exists():
+        if a.gate != "none":                    # a missing threshold file is an error, never a silent "no gate"
+            if not gate_file.is_file():
+                ap.error(f"gate thresholds not found: {gate_file}; give --gate none to switch the gate off")
             from iha.gate import load_thresholds
             gate = load_thresholds(gate_file)
     r = assess(Path(a.image) if a.image else None, a.text, unet, a.solver, gate=gate, reader=reader)
