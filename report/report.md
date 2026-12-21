@@ -1,4 +1,4 @@
-# Using CLIP to check a student UAV's pitch stability from a drawing and a parts list
+# Can CLIP help check a student UAV's pitch stability? CLIP as the drawing reader of a multimodal, physics-based assistant
 
 *Experimental results come from saved files of the repository, named next to them in Sections 3-6 and Appendix A;
 the abstract and Sections 1 and 7 summarise them. Published aircraft values and design conventions are attributed
