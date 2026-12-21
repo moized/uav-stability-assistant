@@ -874,9 +874,8 @@ to 22 cm (27 cm on the true aircraft, `examples/ood/uav_truth.json`).*
   freeze (the dense reader's design, the landmark reader and the combination of the two), reviewed their protocols,
   and reviewed this report before submission. It saw only written summaries, never the data; Claude implemented,
   ran and measured every suggestion and checked its edits against the result files.
-- **Another AI assistant** [name to be filled in by the student] was consulted for independent opinions between
-  10 and 14 December; its suggestions, such as candidate design reports, were checked against the primary sources
-  before use.
+- **Another general-purpose AI chat assistant** was consulted for independent opinions between 10 and 14 December;
+  its suggestions, such as candidate design reports, were checked against the primary sources before use.
 - **The student** chose the problem, made the design and scope decisions (among them the application framing,
   fine-tuning the encoder, the input modes, the range-held-out validation, the data-amount curve, consulting other AI
   assistants and, at the end, building the assistant around the dense CLIP reader), predicted the outcome of key
