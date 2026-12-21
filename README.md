@@ -87,7 +87,8 @@ is refused. To join and check them by hand:
 python -m iha.weights
 ```
 
-The file holds every weight of CLIP's image tower, fine-tuned from OpenAI's CLIP ViT-B/32 (MIT licence), and of the
+The file holds every weight of CLIP's image tower, fine-tuned from OpenAI's public CLIP ViT-B/32 release (the
+`openai/CLIP` repository's code is under the MIT licence; it states no separate terms for the weights), and of the
 decoder, so the reader does not download CLIP. Without the parts (for example after deleting `weights/`), the
 assistant and the demo fall back to the U-Net and say so. Retraining the reader needs the dataset (below) and about
 34 minutes on a 4-core CPU; a retrained reader may differ in the last digits:

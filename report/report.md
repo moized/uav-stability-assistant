@@ -150,6 +150,10 @@ canards, V-tails, twin booms); photographs; 3D CFD and flexible structures.
   text gives the lower bound: "adequate static stability is achieved if the static margin is at least 5 %"
   (W. G. Dettmer, EG-296 lecture notes, Swansea University, PDF p. 109). We take the widest stated range, 5-25 %,
   as the band; the 10 % ideal point lies inside every stated range.
+- **Pretrained model.** CLIP ViT-B/32 is OpenAI's public release (the `openai/CLIP` repository's code is under the MIT
+  licence; it states no separate terms for the weights), loaded through open_clip from the Hugging Face Hub for the
+  end-to-end models. The assistant's dense CLIP reader, fine-tuned from it on our synthetic drawings, is distributed
+  in the repository and holds the whole image tower, so the assistant runs without downloading CLIP.
 - **Training vs deployment.** The synthetic true geometry and physics labels are used for training and evaluation,
   never as inputs to the drawing-based predictor; at deployment only the drawing and the text exist (the text-only
   route accepts a typed planform explicitly).
