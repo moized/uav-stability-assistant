@@ -1,8 +1,8 @@
 """The whole assistant on real aircraft: their published shapes and parts lists, against the margin each team reports.
 
 Aircraft: every one we have with one fuselage and an aft tail, published dimensions, and a parts list with positions.
-VIPER, Duck Force One and Cornell 2021-22 come from iha.real_examples; BRICK and Bell-Air were found on 22 December 2026,
-after every model was finished, and are used nowhere else. No model was trained or tuned on any of them.
+VIPER, Duck Force One and Cornell 2021-22 come from iha.real_examples; the numbers of BRICK and Bell-Air were taken from their
+reports on 22 December 2026, after the assistant's models were finished, and are used nowhere else. No model was trained or tuned on any of them.
 Drawing: ours. The teams' drawings may not be redistributed, so the published dimensions are drawn once by the test set's
 own renderer (sketch style, seed 0). This tests real shapes and real lists, not the style of real drawings; for that, see
 results/multimodal_v1/real_drawings.json.

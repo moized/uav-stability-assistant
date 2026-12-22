@@ -67,6 +67,6 @@ results: among the 600 records, the errors of two earlier readers on it are toge
 passes it (`ood/uav_truth.json`).
 
 The real aircraft is BRICK of the University of New South Wales, one of the top three design reports of the AIAA Design/Build/Fly competition
-2024-25. It was found after every model was finished. The team's drawing may not be redistributed, so we drew the aircraft from its published
+2024-25. Its numbers were taken from the report after the models were finished. The team's drawing may not be redistributed, so we drew the aircraft from its published
 sizes; the list is the team's weight table in grams and centimetres. It is the one with the middle error of the three real aircraft whose
 lists place every part, by a rule written before any result (`real/uav_truth.json`; all eleven lists: `results/real_aircraft_v1/`).

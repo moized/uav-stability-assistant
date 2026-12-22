@@ -326,7 +326,7 @@ def test_report_numeric_tables_match_saved_results():
     spec.loader.exec_module(mt)
     report = Path(__file__).parents[1] / "report" / "report.md"
     numeric = {head for head, _ in mt.report_tables()}
-    assert len(numeric) == len(mt.REPORT_TABLES) == 11
+    assert len(numeric) == len(mt.REPORT_TABLES) == 12
     # the only other tables of the report are in words: the alternatives and the course's evaluation package
     assert sorted(h.split("|")[1].strip() for h in mt.tables_in(report) if h not in numeric) == [
         "Alternative", "Item of the course's minimum evaluation package"]

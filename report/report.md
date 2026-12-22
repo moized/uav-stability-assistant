@@ -199,6 +199,7 @@ Errors are absolute differences between predicted and reference static margins i
 | Trained on aspect ratio up to 10 | Median error on 10-12, by seed | Mean |
 |---|---|---|
 | **Two-tower CLIP: drawing and list, trained together** | 2.00 / 1.90 / 2.22 | 2.04 |
+| Trained without the margin's error | 1.85 | - |
 | Trained on the dataset's own drawings only (seed 0; not chosen) | 2.26 | - |
 | One look at the drawing | 2.06 / 1.98 / 2.22 | 2.08 |
 | One look, without the edge branch | 4.00 / 4.91 / 6.89 | 5.27 |
@@ -208,7 +209,7 @@ Errors are absolute differences between predicted and reference static margins i
 
 - *M1 is met:* the error is lower than the dense reader's in every seed, 45 % on average. *M2 is met:* 100 % of the wrong wingspans are
   caught, with 1.5 % false alarms on average (1.5 / 2.1 / 0.8 by seed). *M3 is met:* every list is read exactly.
-- The gain comes from the image side: from the edge branch, the sub-pixel measurement and the redrawn training aircraft. Training with the margin's error, the signal that links both towers, was not measured on its own. The middle
+- The gain comes from the image side: from the edge branch, the sub-pixel measurement and the redrawn training aircraft. Training with the margin's error, the signal that links both towers, did not help on this exam (2.00 against 1.85, seed 0); the design had been fixed before this was measured. The middle
   rows take a part out of the trained model without retraining, which can cost more than training without it would.
 
 **Final test.** Trained on all training geometries and scored once:
@@ -406,8 +407,8 @@ Every design is in `report/tables.md`, with its seeds.
   (`results/freetext_v1/real_text_only.json`). On the synthetic test aircraft the typed route has a median error of 0.26 % MAC.
 
 *Drawing and list together* (`iha/eval_real_aircraft.py`, `results/real_aircraft_v1/`; rule written before any result). Five DBF aircraft whose
-reports give the sizes and a weight table, eleven lists in all; BRICK and Bell-Air were found after every model was finished. The teams' drawings may
-not be redistributed, so we drew each aircraft once from its published sizes in the sketch style: this tests real shapes and lists, not real
+reports give the sizes and a weight table, eleven lists in all; the numbers of BRICK and Bell-Air were taken from their reports only after the assistant's
+models were finished. The teams' drawings may not be redistributed, so we drew each aircraft once from its published sizes in the sketch style: this tests real shapes and lists, not real
 drawings. Static margins in % MAC, seed 0:
 
 | Real aircraft (missions) | Static margin, the team's | Our physics on the published sizes | The assistant | With "low tail" in the list | Wingspan check |
@@ -459,7 +460,7 @@ CG range, the CG now, the NP and the advised battery move, enlarged.*
 - *What the combination contributes.* The drawing gives the neutral point and the places of the structure, the list the masses and the scale. Take one
   away and the answer is worse than a constant. Together they catch wrong wingspans, estimate missing ones, and use a word to tell what no top view shows.
 - *Where the gain comes from.* The lower error against the image-only reader comes from the image side: finer edges, measurement below a pixel and
-  redrawn training aircraft. The text makes the list part of the model and makes the checks possible.
+  redrawn training aircraft. Sending the margin's error back into both towers in training did not lower it. The text makes the list part of the model and makes the checks possible.
 - *How to use CLIP here:* not end to end. Let it find parts and meanings, measure explicitly, and leave the last step to physics.
 - *In use* the assistant is a pre-check on drawings like ours. For technical drawings of real aircraft, type the planform.
 
