@@ -223,6 +223,17 @@ def parse_free(text: str) -> dict:
             "planform": planform, "cg_x": cg_x}
 
 
+# What a top view cannot show and a word can tell: whether the horizontal tail sits on top of the fin or low, on the fuselage
+TAIL_TYPES = {"t_tail": r"\bT[- ]?tail|\bT[- ](?:tipi )?kuyru(?:k|ğ)",
+              "low": r"\b(?:low|conventional|classic)[- ](?:set |mounted )?tail|\b(?:alçak|klasik|geleneksel|normal) kuyru(?:k|ğ)"}
+
+
+def tail_type(text: str | None) -> str | None:
+    """"t_tail" or "low" when the text says which tail the aircraft has; None when it says nothing or both."""
+    said = [k for k, p in TAIL_TYPES.items() if re.search(p, text or "", re.I)]
+    return said[0] if len(said) == 1 else None
+
+
 PLANFORM_NEEDED = {"wing": ("root_chord", "x_le"), "htail": ("span", "root_chord", "x_le")}
 PLANFORM_EXAMPLE = ("Wing: root chord 30 cm, tip chord 20 cm, leading edge 40 cm from the nose. Horizontal tail: span "
                     "60 cm, chord 15 cm, leading edge 140 cm from the nose. Fuselage length 160 cm.")

@@ -1,0 +1,37 @@
+{
+  "what": "What the parts of the image side contribute, on the range exam (aspect ratio 10-12, not in training): the trained\nmodels with one part taken out at use time, without retraining. one_look: the drawing measured once; no_edges: the edge\nbranch switched off (its last layer zero, as before training); earlier_measurement: the planform measured from the\nmost likely class of every pixel (iha.segment.geometry_from_classes) instead of below one pixel; neither: both out.\nThe last three also look once. The lists are read by rules here (the model reads them all right on this exam).",
+  "records": 840,
+  "drawings": 420,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "errors": {
+    "whole": [
+      2.000846299132039,
+      1.9046578349193877,
+      2.218222768148528
+    ],
+    "one_look": [
+      2.058627579830251,
+      1.977639724282298,
+      2.218222768148528
+    ],
+    "earlier_measurement": [
+      4.243699929187907,
+      3.6613022244361852,
+      4.056180392237646
+    ],
+    "no_edges": [
+      4.00496479957793,
+      4.909496460057557,
+      6.887882074645098
+    ],
+    "neither": [
+      6.181444681016473,
+      4.704350336245622,
+      8.586372729424376
+    ]
+  }
+}

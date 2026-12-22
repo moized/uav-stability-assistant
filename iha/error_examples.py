@@ -73,7 +73,7 @@ def numbers(r: dict) -> dict:
             "hybrid_cg_error_pct_mac": 100 * (_v(r, f"{H}:x_cg") - _v(r, "x_cg")) / mac}
 
 
-def panel(img: Path, cls: np.ndarray, true_mask: Path, title: str, out: Path):
+def panel(img: Path, cls: np.ndarray, true_mask: Path, title: str, out: Path, reading: str = "U-Net reading"):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -85,7 +85,7 @@ def panel(img: Path, cls: np.ndarray, true_mask: Path, title: str, out: Path):
     ax[0].imshow(Image.open(img).convert("L"), cmap="gray")
     ax[1].imshow(cls, cmap=cmap, vmin=0, vmax=4, interpolation="nearest")
     ax[2].imshow(true, cmap=cmap, vmin=0, vmax=4, interpolation="nearest")
-    for a, t in zip(ax, ("drawing (input)", "U-Net reading", "true parts")):
+    for a, t in zip(ax, ("drawing (input)", reading, "true parts")):
         a.set_title(t, fontsize=9)
         a.axis("off")
     fig.suptitle(title, fontsize=9)

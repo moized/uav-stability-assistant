@@ -1,0 +1,22 @@
+{
+  "split": "test",
+  "style": "sketch",
+  "solver": "vlm",
+  "n": 600,
+  "coverage": 1.0,
+  "perception": "clip_multimodal",
+  "tail_height_ratio_assumed": 0.157,
+  "success_in_band": 1.0,
+  "success_in_band_95ci": [
+    1.0,
+    1.0
+  ],
+  "bootstrap": "cluster bootstrap over geometry_id (records of one geometry share the drawing), 2000 resamples",
+  "already_in_band_before": 0.39,
+  "target_error_median_pct_mac": 1.8261581472628214,
+  "target_error_p90_pct_mac": 5.194693071024096,
+  "fits_agreement": 0.9983333333333333,
+  "ideal_cg_error_median_abs_pct_mac": 2.1466391048449873,
+  "latency_ms_p50": 433.50093499998366,
+  "latency_ms_p95": 527.3956697500009
+}

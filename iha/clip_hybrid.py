@@ -38,7 +38,7 @@ def to_vector(g: dict) -> np.ndarray:
 def from_vector(v: np.ndarray) -> dict:
     """The inverse of to_vector with the span set to 1; chords and semi-spans are kept positive."""
     from iha.geometry import Trapezoid
-    d = dict(zip(FIELDS, np.asarray(v, dtype=float)))
+    d = dict(zip(FIELDS, np.asarray(v, dtype=float).tolist()))              # Python floats: the answer is written as JSON
     out = {"fus_len": max(d[("fus_len", None)], 1e-3), "span_px": 1.0}
     for p in ("wing", "htail"):
         out[p] = Trapezoid(d[(p, "x_le_root")], max(d[(p, "chord_root")], 1e-3), d[(p, "x_le_tip")],

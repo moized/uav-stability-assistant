@@ -1,0 +1,26 @@
+{
+ "train": {
+  "lists": 2800,
+  "tokens_median": 89.0,
+  "tokens_max": 96,
+  "share_longer_than_77_with_markers": 0.9760714285714286,
+  "share_of_camera_lines_starting_after_the_cut": 0.9919273461150353,
+  "longest_piece_with_markers": 33
+ },
+ "test": {
+  "lists": 600,
+  "tokens_median": 89.0,
+  "tokens_max": 96,
+  "share_longer_than_77_with_markers": 0.98,
+  "share_of_camera_lines_starting_after_the_cut": 0.995249406175772,
+  "longest_piece_with_markers": 33
+ },
+ "ood": {
+  "lists": 600,
+  "tokens_median": 88.0,
+  "tokens_max": 93,
+  "share_longer_than_77_with_markers": 0.9566666666666667,
+  "share_of_camera_lines_starting_after_the_cut": 0.9892761394101877,
+  "longest_piece_with_markers": 32
+ }
+}

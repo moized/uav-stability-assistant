@@ -1,0 +1,31 @@
+# The README's quick start on clean Linux and Windows machines: install, the example, the demonstration, the report's
+# tables against the saved results, and the tests. No dataset, no training, no GPU.
+name: Quick start
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quickstart:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: PyTorch without CUDA (Linux only; the ordinary Windows wheels are CPU-only)
+        if: runner.os == 'Linux'
+        run: pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
+      - name: The other packages
+        run: pip install -r requirements.txt
+      - name: Example (joins the model's weights on first use)
+        run: python -m iha.assistant --image examples/uav_sketch.png --text-file examples/uav_text.txt
+      - name: Demonstration
+        run: python -m iha.demo

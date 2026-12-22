@@ -1,0 +1,92 @@
+{
+  "_about": {
+    "what": "the nine real top views read by the range exam's two seed-0 models (trained on aspect ratio up to 10): the dataset's own drawings only, and 85 % of the training drawings made anew from the same aircraft (12 % of those in the technical style); a description, no selection",
+    "commands": [
+      "python -m iha.eval_multimodal --what real --real-drawings EARLIER_DIR DRAWINGS_DIR --weights weights/multimodal_range_seed0.pt --out OUT",
+      "python -m iha.eval_multimodal --what real --real-drawings EARLIER_DIR DRAWINGS_DIR --weights weights/multimodal_range_seed0_redraw.pt --out OUT"
+    ],
+    "good_reading": "|MAC error| < 15 %"
+  },
+  "own_drawings": {
+    "UCSD Prototype 1": {
+      "mac_error_pct": -8.533124914671053,
+      "np_error_pct_mac": -2.895237023900158
+    },
+    "Tritonado": {
+      "mac_error_pct": -30.86803963113486,
+      "np_error_pct_mac": -7.647251439328912
+    },
+    "TLAR": {
+      "mac_error_pct": -44.41850334064217,
+      "np_error_pct_mac": 93.50431225956505
+    },
+    "Duck Force One": {
+      "mac_error_pct": -43.024606323698066,
+      "np_error_pct_mac": 13.812181457009032
+    },
+    "Ursa Major": {
+      "mac_error_pct": -12.18291924849887,
+      "np_error_pct_mac": 3.391428675290861
+    },
+    "VIPER": {
+      "mac_error_pct": -36.64278631101826,
+      "np_error_pct_mac": 22.933873078987133
+    },
+    "XE-23": {
+      "mac_error_pct": -18.120643223515554,
+      "np_error_pct_mac": 5.080201711033276
+    },
+    "AirHERCULES": {
+      "mac_error_pct": -12.706375194691367,
+      "np_error_pct_mac": -7.55723464827534
+    },
+    "Cornell 2021-22": {
+      "mac_error_pct": -0.25077694350491564,
+      "np_error_pct_mac": -0.5804090570797769
+    }
+  },
+  "redrawn": {
+    "UCSD Prototype 1": {
+      "mac_error_pct": -5.211422050344483,
+      "np_error_pct_mac": -2.3905014771174464
+    },
+    "Tritonado": {
+      "mac_error_pct": -10.940993031147162,
+      "np_error_pct_mac": -1.2820913892700148
+    },
+    "TLAR": {
+      "mac_error_pct": -34.17263812630102,
+      "np_error_pct_mac": 84.79370295461341
+    },
+    "Duck Force One": {
+      "mac_error_pct": -27.86735190178673,
+      "np_error_pct_mac": 1.5157448560753295
+    },
+    "Ursa Major": {
+      "mac_error_pct": -4.4960105586756445,
+      "np_error_pct_mac": 2.0846063260409124
+    },
+    "VIPER": {
+      "mac_error_pct": -26.561531115316694,
+      "np_error_pct_mac": 14.731433124698526
+    },
+    "XE-23": {
+      "mac_error_pct": -4.289939203833559,
+      "np_error_pct_mac": -1.372118656727224
+    },
+    "AirHERCULES": {
+      "mac_error_pct": -10.321568581543783,
+      "np_error_pct_mac": -9.109520857503782
+    },
+    "Cornell 2021-22": {
+      "mac_error_pct": 1.9596658456630278,
+      "np_error_pct_mac": 4.200204066975857
+    }
+  },
+  "summary": {
+    "good_own": 4,
+    "good_redrawn": 6,
+    "smaller_error_with_redrawing": 8,
+    "of": 9
+  }
+}

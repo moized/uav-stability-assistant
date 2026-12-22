@@ -1,0 +1,48 @@
+{
+ "what": "peak resident memory and time per query, each path in its own process",
+ "style": "sketch",
+ "split": "test",
+ "config": {
+  "data": "/tmp/claude-0/s/620866569126/scratchpad/iha_v1",
+  "unet": "results/seg_v3/unet.pt",
+  "torch_threads": 4,
+  "cpu_count": 4,
+  "platform": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "versions": {
+   "torch": "2.15.0+cpu",
+   "numpy": "2.5.3"
+  }
+ },
+ "paths": {
+  "clip_multimodal": {
+   "path": "clip_multimodal",
+   "n_queries": 30,
+   "peak_mib_after_imports": 335.5234375,
+   "rss_mib_after_imports": 333.2265625,
+   "models": {
+    "params": 154133062,
+    "image_tower_params": 87849216,
+    "text_tower_params": 63165952,
+    "file_mib": 294.1136636734009,
+    "visual_tokens": 50,
+    "looks_per_drawing": 4,
+    "text_tokens_per_list_median": 101.0
+   },
+   "peak_mib_after_models": 1948.921875,
+   "rss_mib_after_models": 1513.13671875,
+   "peak_mib_after_queries": 1948.921875,
+   "rss_mib_after_queries": 1566.05078125,
+   "query_ms": {
+    "first": 462.44811200000413,
+    "p50": 528.7529329999643,
+    "p95": 686.1680849999743
+   }
+  }
+ },
+ "inputs": {
+  "retries": 0,
+  "external_services": "none (CPU only, no API calls)",
+  "text": "parsed by a template parser into numbers; no text encoder and no text tokens"
+ }
+}

@@ -1,0 +1,3 @@
+Uçağın kanat açıklığı 2,88 m. Kanatlar 942 gram geliyor; yatay stabilize 202 g, dikey kuyruk 138 g, gövde 549 g.
+Burundan 3 cm uzakta 94 g motor var. LiPo pil 470 g, burundan 0,90 m geride. Uçuş kontrol kartı ve alıcı 100 g, burundan 58 cm.
+Kamera: 533 g, burnun 34 cm gerisinde.

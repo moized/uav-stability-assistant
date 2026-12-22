@@ -45,8 +45,11 @@ def build_airplane(uav: UAV, x_ref: float = 0.0, with_fin: bool = False) -> asb.
 def neutral_point(uav: UAV, with_fin: bool = False, res: dict | None = None) -> float:
     """res: panel resolution (default VLM_RES, the labels' 12 x 6; a finer one only for convergence checks)."""
     ap = build_airplane(uav, with_fin=with_fin)
+    # only the angle-of-attack derivatives give x_np; without the other four the result is identical (difference 0.0)
+    # and three times faster
     r = asb.VortexLatticeMethod(airplane=ap, op_point=asb.OperatingPoint(velocity=V_REF, alpha=ALPHA_REF),
-                                **(res or VLM_RES)).run_with_stability_derivatives()
+                                **(res or VLM_RES)).run_with_stability_derivatives(alpha=True, beta=False, p=False,
+                                                                                   q=False, r=False)
     return float(np.ravel(r["x_np"])[0])
 
 

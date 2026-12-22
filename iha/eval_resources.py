@@ -18,7 +18,6 @@ import argparse
 import json
 import os
 import platform
-import resource
 import subprocess
 import sys
 import time
@@ -26,12 +25,21 @@ from pathlib import Path
 
 import numpy as np
 
+try:
+    import resource
+except ImportError:                                        # Windows: this measurement needs Linux or macOS
+    resource = None
+
 PATHS = ("classical", "hybrid", "end2end")
-EXTRA_PATHS = ("clip_dense",)   # decision 56: the dense CLIP reader with its own gate (iha.eval_clip_path)
+# decision 56: the dense CLIP reader with its own gate (iha.eval_clip_path); decision 58: the two-tower model, which
+# reads the drawing and the list, with its own gate (iha.eval_multimodal)
+EXTRA_PATHS = ("clip_dense", "clip_multimodal")
 
 
 def peak_mib() -> float:
     """Peak resident memory of this process so far, MiB (ru_maxrss is in KiB on Linux, in bytes on macOS)."""
+    if resource is None:
+        raise SystemExit("iha.eval_resources measures memory with Python's resource module, which Windows does not have")
     r = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     return r / (1024 * 1024) if sys.platform == "darwin" else r / 1024
 
@@ -65,6 +73,10 @@ def _child(which: str, data: Path, unet_path: Path, n: int, style: str, threads:
     elif which == "clip_dense":
         from iha.clip_dense import DenseReader
         from iha.gate import load_thresholds
+    elif which == "clip_multimodal":
+        from iha.assistant import MODEL_FILE, MODEL_GATE_FILE
+        from iha.gate import load_thresholds
+        from iha.multimodal import MultimodalReader
     out["peak_mib_after_imports"], out["rss_mib_after_imports"] = peak_mib(), rss_mib()
 
     models = {}
@@ -79,6 +91,17 @@ def _child(which: str, data: Path, unet_path: Path, n: int, style: str, threads:
         reader, gate = DenseReader(dense_weights, threads=threads), load_thresholds(dense_gate)
         models["dense_params"] = int(sum(p.numel() for p in reader.model.parameters()))
         models["dense_file_mib"] = Path(dense_weights).stat().st_size / 2**20
+    elif which == "clip_multimodal":
+        from iha.weights import ensure
+        ensure(MODEL_FILE)
+        reader, gate = MultimodalReader(MODEL_FILE, threads=threads), load_thresholds(MODEL_GATE_FILE)
+        m = reader.model
+        count = lambda *mods: int(sum(p.numel() for q in mods for p in q.parameters()))
+        sizes = [int((reader.lists([r["text"]])["tokens"] > 0).sum()) for r in recs]
+        models.update(params=int(sum(p.numel() for p in m.parameters())), image_tower_params=count(m.image.visual),
+                      text_tower_params=count(m.transformer, m.token_embedding, m.ln_final) + m.positional_embedding.numel(),
+                      file_mib=MODEL_FILE.stat().st_size / 2**20, visual_tokens=int(m.image.visual.positional_embedding.shape[0]),
+                      looks_per_drawing=reader.meta["looks"], text_tokens_per_list_median=float(np.median(sizes)))
     elif which == "end2end":
         clip, prep = clip_model()
         n_text = len(text_features(recs[0]["text"]))
@@ -98,7 +121,7 @@ def _child(which: str, data: Path, unet_path: Path, n: int, style: str, threads:
             assess(img, text, None, "analytic")
         elif which == "hybrid":
             assess(img, text, unet, "vlm", gate=gate)
-        elif which == "clip_dense":
+        elif which in ("clip_dense", "clip_multimodal"):
             assess(img, text, None, "vlm", gate=gate, reader=reader)
         else:
             with torch.no_grad():

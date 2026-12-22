@@ -1,0 +1,76 @@
+{
+ "template": {
+  "lists": 300,
+  "clip": {
+   "values_right": 1.0,
+   "lists_all_right": 1.0,
+   "wrong_examples": []
+  },
+  "rules": {
+   "values_right": 1.0,
+   "lists_all_right": 1.0
+  },
+  "assistant": {
+   "right_and_answers": 300,
+   "right_and_warns": 0,
+   "right_and_asks": 0,
+   "wrong_and_answers": 0,
+   "wrong_and_warns": 0,
+   "wrong_and_asks": 0
+  }
+ },
+ "new names": {
+  "lists": 300,
+  "clip": {
+   "values_right": 0.7857142857142857,
+   "lists_all_right": 0.12333333333333334,
+   "wrong_examples": [
+    "Our tip-to-tip span is 267 cm. Wing halves is 2126 g\na 153g elevator and stabilizer is mounted 256 cm from the nose\nthe rudder assembly weighs 4.1 oz\nMain body = 1.429kg.\npowerplant mass 96 g, position 1 cm\nLi-ion pack at 920 mm from the nose, 803 g\nPixhawk mass 140gram, position 94 cm. take-off mas",
+    "Tip-to-tip span of 232cm. Wing halves 0.461 kg. Elevator and stabilizer: 41g. We put the upright tail (29 g) 201cm from the nose. the hull weighs 647 g. Li-ion pack 176g @ 99 cm. Thermal camera (140 g) 41cm behind the nose. Pixhawk at 88 cm from the nose, 82 g. a 0.129 kg outrunner motor is mounted ",
+    "uçtan uca açıklık: 271 cm. Taşıyıcı kanat ağırlığı 1578 gr\nYatay kuyruk yüzeyi ağırlığı 213 gram\nDikey kuyruk yüzeyi: 0,080 kg\nUçak gövdesi ağırlığı 0,584 kg.\nfırçasız motor: 0,108 kg, burundan 6 cm uzakta\nbataryamız 0,352 kg @ 0,62 m\notopilot: 0,077 kg, burundan 26,7in uzakta.",
+    "Tip-to-tip span = 229cm. Mainplane is 1139 g; elevator and stabilizer mass 112g; the rudder assembly weighs 52 g; the main body weighs 0.649 kg. powerplant 104g at 0.04m from the nose; Li-ion pack - 809g - 76 cm; we put the Pixhawk (109g) 50 cm from the nose; we put the GoPro (408 g) 26 cm from the ",
+    "Uçtan uca açıklık 142 cm. Yapı: taşıyıcı kanat 172g @ 1,10m; yatay kuyruk yüzeyi 13g; 14 g dikey kuyruk yüzeyi; uçak gövdesi (399 g). Ekipman: 153 g fırçasız motor, burnun 0 cm gerisinde; burundan 337 mm uzakta 517 g güç paketi; 40 g otopilot, burnun 42 cm gerisinde.\nkök veter 79 cm.\nboş ağırlık 299",
+    "Taşıyıcı kanat 11,1 oz geliyor; yatay kuyruk yüzeyi (40 g); dikey kuyruk yüzeyi 17 g; uçak gövdesi ağırlığı 388 g. Burundan 0 cm uzakta 0,148 kg fırçasız motor; bataryamız 203 g ve burundan 67mm mesafede; otopilot 94g ve burundan 52 cm mesafede; termal kamera: 260 g, burundan 53 cm uzakta; yakıt dep"
+   ]
+  },
+  "rules": {
+   "values_right": 0.5430664309168982,
+   "lists_all_right": 0.02666666666666667
+  },
+  "assistant": {
+   "right_and_answers": 1,
+   "right_and_warns": 36,
+   "right_and_asks": 0,
+   "wrong_and_answers": 2,
+   "wrong_and_warns": 35,
+   "wrong_and_asks": 226
+  }
+ },
+ "frozen free texts": {
+  "lists": 32,
+  "clip": {
+   "values_right": 0.9502617801047121,
+   "lists_all_right": 0.84375,
+   "wrong_examples": [
+    "Burundan 90 cm'de 470 gramlık pil, burundan 3 cm'de 94 gramlık motor, burundan 34 cm'de 533 gramlık kamera ve burundan 58 cm'de 100 gramlık uçuş kontrolcüsü var. Kanat açıklığı 288 cm; kanat 942 g, yatay kuyruk 202 g, dikey kuyruk 138 g, gövde 549 g.",
+    "Battery 0.52 kg at 280 mm from the nose; camera 0.24 kg at 150 mm from the nose; motor 0.185 kg at 40 mm from the nose; flight controller and receiver 0.075 kg at 420 mm from the nose. Wingspan: 2200 mm. Fuselage 0.49 kg, wing 0.78 kg, fin 0.085 kg, horizontal tail 0.135 kg.",
+    "Burundan 28 cm'de 520 g batarya, burundan 4 cm'de 185 g motor, burundan 15 cm'de 240 g kamera ve burundan 42 cm'de 75 g alıcı bulunuyor. Kanat açıklığı 220 cm; gövde 490 g, kanat 780 g, yatay stabilize 135 g, dikey stabilize 85 g.",
+    "Kanat açıklığı 145 cm. Gövde 310 g, kanat 480 g, yatay kuyruk 72 g, dikey kuyruk 38 g. Pil 260 g (burundan 19 cm), motor 115 g (burundan 3,5 cm), uçuş kontrolcüsü 32 g (burundan 27 cm).",
+    "Kamera 458 g, burundan 22,1 cm'de; pil 848 g, burundan 41,9 cm'de; uçuş kontrolcüsü ve alıcı 109 g, burundan 64 cm'de; motor 308 g, burundan 5,1 cm'de. Gövde 620 g, dikey kuyruk 154 g, yatay kuyruk 240 g, kanat 1240 g. Kanat açıklığı 310 cm."
+   ]
+  },
+  "rules": {
+   "values_right": 1.0,
+   "lists_all_right": 1.0,
+   "wrong_examples": []
+  },
+  "assistant": {
+   "right_and_answers": 23,
+   "right_and_warns": 0,
+   "right_and_asks": 4,
+   "wrong_and_answers": 0,
+   "wrong_and_warns": 0,
+   "wrong_and_asks": 5
+  }
+ }
+}

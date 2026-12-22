@@ -1,0 +1,71 @@
+{
+ "what": "What the measurement alone loses: the 11 numbers from exact masks against the true aircraft, in pixels, and the\nstatic-margin error this causes (classical formula on both sides), beside the earlier measurement on the\ndataset's own masks (iha.segment.geometry_from_classes).",
+ "test": {
+  "drawings": 300,
+  "unreadable": 0,
+  "median_px": {
+   "fus_len": 0.011,
+   "wing.x_le_root": 0.024,
+   "wing.chord_root": -0.0,
+   "wing.x_le_tip": 0.034,
+   "wing.chord_tip": -0.008,
+   "wing.semi_span": 0.0,
+   "htail.x_le_root": -0.07,
+   "htail.chord_root": -0.002,
+   "htail.x_le_tip": -0.06,
+   "htail.chord_tip": -0.014,
+   "htail.semi_span": 0.092
+  },
+  "sd_px": {
+   "fus_len": 0.21,
+   "wing.x_le_root": 0.181,
+   "wing.chord_root": 0.108,
+   "wing.x_le_tip": 0.175,
+   "wing.chord_tip": 0.079,
+   "wing.semi_span": 0.0,
+   "htail.x_le_root": 0.193,
+   "htail.chord_root": 0.109,
+   "htail.x_le_tip": 0.184,
+   "htail.chord_tip": 0.087,
+   "htail.semi_span": 0.04
+  },
+  "largest_median_px": 0.09151963174518349,
+  "largest_sd_px": 0.209677251933054,
+  "margin_error_median_pct_mac": 0.288024647426534,
+  "earlier_measurement_margin_error_median_pct_mac": 1.045742594430504
+ },
+ "ood": {
+  "drawings": 300,
+  "unreadable": 0,
+  "median_px": {
+   "fus_len": -0.037,
+   "wing.x_le_root": -0.026,
+   "wing.chord_root": 0.047,
+   "wing.x_le_tip": -0.025,
+   "wing.chord_tip": 0.042,
+   "wing.semi_span": 0.0,
+   "htail.x_le_root": -0.11,
+   "htail.chord_root": 0.006,
+   "htail.x_le_tip": -0.112,
+   "htail.chord_tip": -0.006,
+   "htail.semi_span": 0.099
+  },
+  "sd_px": {
+   "fus_len": 0.211,
+   "wing.x_le_root": 0.184,
+   "wing.chord_root": 0.1,
+   "wing.x_le_tip": 0.185,
+   "wing.chord_tip": 0.082,
+   "wing.semi_span": 0.0,
+   "htail.x_le_root": 0.201,
+   "htail.chord_root": 0.112,
+   "htail.x_le_tip": 0.196,
+   "htail.chord_tip": 0.081,
+   "htail.semi_span": 0.038
+  },
+  "largest_median_px": 0.1122659336732331,
+  "largest_sd_px": 0.21122850090412595,
+  "margin_error_median_pct_mac": 0.5415493705160879,
+  "earlier_measurement_margin_error_median_pct_mac": 1.9816498590629144
+ }
+}

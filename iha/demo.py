@@ -1,35 +1,32 @@
-"""Demo for the presentation (decision 29): one aircraft, seven scenes.
+"""Demo for the presentation: eleven scenes, read by the two-tower model (decision 58).
 
-Who reads the drawings (decision 56): the dense CLIP reader (iha.clip_dense) when its weights are in weights/, with its
-own reading-quality gate, plus an eighth scene, a new shape never seen in training (examples/ood/); otherwise the
-pinned U-Net (--reader unet forces it). The scenes, on the example aircraft in examples/ (synthetic test record
-g00058_l0, never used in training):
+The assistant's model (iha.multimodal) reads the drawing and the parts list together, with its own reading-quality
+gate. On the example aircraft in examples/ (synthetic test record g00058_l0, never used in training):
   1. As given: unstable; the assistant says where to move the battery.
-  2. The battery moved where the assistant said: the assistant now reads a margin near the 10 % target. On the true
-     aircraft the same move gives the margin saved by iha.eval_system (results/system_v2), printed next to it.
-  3. The text without the wingspan: refused, with the reason.
-  4. The drawing with pixel noise (sigma 25/255, as in the corruption test): the reading-quality gate refuses it.
-  5. The nose hidden under a white square (15 % of the image, the size used in the corruption test): the gate lets
-     it through and the margin is wrong, because every position measured from the nose shifts (a known failure,
-     report Section 6, reading-quality gate).
-  6. The drawing only, no text: where to balance the aircraft, as a share of the fuselage length (decision 40).
-  7. The text only, no drawing: the planform typed as the team would measure it (examples/uav_planform.txt) plus the
-     parts list: the full answer without an image (decision 40).
-The two altered drawings are written to examples/demo_out/ so they can be shown.
+  2. The battery moved where the assistant said; the margin this gives on the true aircraft is printed next to it.
+  3. The same list in a student's own Turkish words (examples/uav_text_tr.txt): the same answer.
+  4. A wrong wingspan in the list: the masses and the drawing's proportions contradict it, and the assistant says so.
+  5. The list without the wingspan: what is missing, and the wingspan the two inputs imply together.
+  6. The drawing with pixel noise (sigma 25/255, as in the corruption test): the model still reads it.
+  7. The nose hidden under a white square: a failure. Every distance is measured from the nose, so the answer is wrong;
+     what the assistant can do is notice that it makes no sense.
+  8. The drawing only, no list: where to balance the aircraft, as a share of the fuselage length.
+  9. The list only, with the planform typed as the team would measure it (examples/uav_planform.txt), no drawing.
+  10. A new shape, unlike any in training (examples/ood/).
+  11. The same new shape, and the list also says "T-tail": the height of the tail, which no top view shows.
+The altered drawings and a picture of every full answer are written to examples/demo_out/.
 
-With --reader clip (the student's model, decision 47) the fine-tuned CLIP reads the drawings instead, and the U-Net
-appears only next to CLIP's failures:
-  1. As given, read by CLIP.  2. The battery moved where CLIP said; the true margin after the move is printed.
-  3. The text without the wingspan.  4. A new shape (out of distribution, examples/ood/) read by CLIP;
-  5. the same drawing read by the U-Net.  6. The noisy drawing read by CLIP, which has no reading-quality gate;
-  7. the same noisy drawing with the U-Net and its gate.
-The new shape was chosen by a rule written before looking at the results (--pick-ood): among the out-of-distribution
-records, the one whose CLIP and U-Net errors (seed 0, saved predictions) are together nearest their own medians, and
-that the gate passes. The CLIP weights (352 MB) are not in the repository: see the README.
+Earlier readers of the drawing alone, with the list read by rules (kept for comparison):
+  --reader unet        seven scenes with the pinned U-Net; also the fallback when the model's weights are missing
+  --reader clip_dense  eight scenes with the dense CLIP reader (decision 56; its weights are not in the repository)
+  --reader clip        seven scenes with the fine-tuned scalar CLIP reader and the U-Net next to its failures (decision
+                       52; weights not in the repository: README). Its new shape was chosen by a rule written before
+                       looking at the results (--pick-ood): among the out-of-distribution records, the one whose CLIP
+                       and U-Net errors (seed 0, saved predictions) are together nearest their own medians, and that the
+                       gate passes. The two-tower demo uses the same new shape.
 
-Run: python -m iha.demo            (CPU, a few seconds; --json prints the full answers)
-     python -m iha.demo --reader unet  (the U-Net, without the dense CLIP reader's weights)
-     python -m iha.demo --reader clip --out examples/demo_out_clip
+Run: python -m iha.demo            (CPU, under a minute; --json prints the full answers)
+     python -m iha.demo --reader unet
 """
 from __future__ import annotations
 
@@ -43,7 +40,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-from iha.assistant import DENSE_FILE, DENSE_GATE_FILE, GATE_FILE, assess, draw_answer
+from iha.assistant import DENSE_FILE, DENSE_GATE_FILE, GATE_FILE, MODEL_FILE, MODEL_GATE_FILE, assess, draw_answer
 from iha.dataset import TARGET_SM
 from iha.eval_robustness import corrupt
 
@@ -120,6 +117,45 @@ def dense_scenes(reader, gate, out_dir: Path, example: Path = EXAMPLE, ood: Path
     if scalar is not None:
         rows.append({"scene": 9, "what": "the same new shape read by the earlier scalar CLIP reader",
                      "result": assess(ood_img, ood_text, reader=scalar)})
+    return rows
+
+
+def wrong_wingspan(text: str, factor: float = 0.6) -> str:
+    """The same text with the wingspan multiplied by `factor` (a unit or typing error)."""
+    return re.sub(r"Wingspan (\d+) cm", lambda m: f"Wingspan {round(factor * int(m.group(1)))} cm", text)
+
+
+def multimodal_scenes(reader, gate, out_dir: Path, example: Path = EXAMPLE, ood: Path = OOD_EXAMPLE) -> list[dict]:
+    """The demo with the two-tower model (iha.multimodal, decision 58): it reads the drawing and the parts list
+    together in every scene but those with one input (8: no list, 9: no drawing)."""
+    img = example / "uav_sketch.png"
+    text = (example / "uav_text.txt").read_text(encoding="utf-8").strip()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rows = []
+
+    def add(what, image, txt, **extra):
+        rows.append({"scene": len(rows) + 1, "what": what, "result": assess(image, txt, gate=gate, reader=reader), **extra})
+        return rows[-1]["result"]
+
+    r1 = add("as given: one drawing and one parts list, read together", img, text)
+    x_new = round(100 * r1["battery"]["x_for_target_m"])
+    add(f"battery moved to {x_new} cm from the nose, as advised", img, move_battery(text, x_new), x_battery_m=x_new / 100)
+    add("the same list in a student's own Turkish words (examples/uav_text_tr.txt)", img,
+        (example / "uav_text_tr.txt").read_text(encoding="utf-8").strip())
+    add("a wrong wingspan in the list (60 % of the true one): do the drawing and the masses agree with it?", img, wrong_wingspan(text))
+    add("the list without the wingspan", img, drop_wingspan(text))
+    noisy = out_dir / "noise.png"
+    corrupt(Image.open(img), "noise", np.random.default_rng(0)).save(noisy)
+    add(f"pixel noise, sigma 25/255 ({noisy})", noisy, text)
+    hidden = out_dir / "nose_hidden.png"
+    hide_nose(Image.open(img)).save(hidden)
+    add(f"nose hidden under a white square ({hidden})", hidden, text)
+    add("the drawing only, no list", img, None)
+    add("the list only, with the planform typed in centimetres, no drawing", None,
+        text + " " + (example / "uav_planform.txt").read_text(encoding="utf-8").strip())
+    ood_img, ood_text = ood / "uav_sketch.png", (ood / "uav_text.txt").read_text(encoding="utf-8").strip()
+    add(f"a new shape, unlike any in training ({ood_img})", ood_img, ood_text)
+    add("the same new shape, and the list also says 'T-tail', which no top view shows", ood_img, ood_text + " T-tail.")
     return rows
 
 
@@ -231,10 +267,10 @@ def main():
     ap.add_argument("--out", default=str(EXAMPLE / "demo_out"))
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--save", default=None, help="write the scenes' answers to this JSON file")
-    ap.add_argument("--reader", default="auto", choices=("auto", "clip_dense", "unet", "clip"),
-                    help="who reads the drawings: auto (default) is the dense CLIP reader when its weights are there, "
-                         "with its reading-quality gate, else the U-Net; clip is the earlier fine-tuned scalar CLIP "
-                         "reader (with the U-Net next to its failures)")
+    ap.add_argument("--reader", default="auto", choices=("auto", "multimodal", "unet", "clip_dense", "clip"),
+                    help="who reads the inputs: auto (default) is the two-tower model when its weights are there, else the "
+                         "U-Net; clip_dense and clip are the earlier CLIP readers of the drawing alone")
+    ap.add_argument("--model", default=None, help="the two-tower model's weights (default: weights/multimodal_final_seed0.pt)")
     ap.add_argument("--dense-weights", default=None,
                     help="the dense CLIP reader's weights (default: weights/clip_dense_blocks8_final_seed0.pt)")
     ap.add_argument("--compare-scalar", action="store_true",
@@ -245,24 +281,29 @@ def main():
     a = ap.parse_args()
     from iha.gate import load_thresholds
     from iha.segment import load_unet
+    from iha.weights import ensure              # joins the stored parts into the weights file on first use
+    model = Path(a.model) if a.model else MODEL_FILE
+    have_model = model.is_file() or (model.resolve() == MODEL_FILE and ensure(MODEL_FILE))
     if a.reader == "auto":
-        from iha.weights import ensure          # joins the stored parts into the weights file on first use
-        a.reader = "clip_dense" if (Path(a.dense_weights).is_file() if a.dense_weights else ensure(DENSE_FILE)) \
-            else "unet"
+        a.reader = "multimodal" if have_model else "unet"
         if a.reader == "unet":
-            print("Note: the dense CLIP reader's weights are not in weights/ (README: 'The CLIP reader's weights'), "
-                  "so the U-Net reads the drawings.")
+            print("Note: the model's weights are not in weights/ (README: 'The model's weights'), so the U-Net reads the "
+                  "drawings and rules read the lists.")
+    if a.reader == "multimodal" and not have_model:
+        ap.error(f"model weights not found: {model} (README: 'The model's weights')")
     unet, gate = load_unet(Path(a.unet)), load_thresholds(Path(GATE_FILE))
     if a.pick_ood:
         t = pick_ood_example(Path(a.pick_ood), unet, gate)
         print(json.dumps(t["selection"], indent=1))
         return
-    if a.reader == "clip_dense":
+    if a.reader == "multimodal":
+        from iha.multimodal import MultimodalReader
+        rows = multimodal_scenes(MultimodalReader(model), load_thresholds(Path(MODEL_GATE_FILE)), Path(a.out))
+    elif a.reader == "clip_dense":
         from iha.clip_dense import DenseReader
         weights = Path(a.dense_weights) if a.dense_weights else DENSE_FILE
-        from iha.weights import ensure
         if not (weights.is_file() or (weights.resolve() == DENSE_FILE and ensure(DENSE_FILE))):
-            ap.error(f"dense CLIP reader weights not found: {weights} (README: 'The CLIP reader's weights')")
+            ap.error(f"dense CLIP reader weights not found: {weights} (python -m iha.clip_dense --final trains them)")
         gate = load_thresholds(Path(DENSE_GATE_FILE))     # the gate calibrated on this reader's class maps
         scalar = None
         if a.compare_scalar:
@@ -291,7 +332,21 @@ def main():
             print(f"  Truth: static margin {100 * truth['true_static_margin']:.1f} % "
                   f"(examples/uav_truth.json); a 10 % margin needs the battery at "
                   f"{100 * truth['true_battery_x_for_10pct_margin_m']:.0f} cm.")
-        if a.reader == "clip_dense":
+        if a.reader == "multimodal":
+            if row["scene"] == 2:
+                print(f"  On the true aircraft this move gives a {100 * true_margin_after_move(truth, row['x_battery_m']):.1f} % "
+                      "margin (examples/uav_truth.json).")
+            if row["scene"] == 4:
+                print(f"  Truth: the wingspan is {100 * truth['span_m']:.0f} cm (examples/uav_truth.json).")
+            if row["scene"] in (6, 7):
+                print(f"  Truth: static margin {100 * truth['true_static_margin']:.1f} % (examples/uav_truth.json)."
+                      + (" The nose is hidden, so every distance is measured from the wrong point: a known failure."
+                         if row["scene"] == 7 else ""))
+            if row["scene"] in (10, 11):
+                ood = json.loads((OOD_EXAMPLE / "uav_truth.json").read_text())
+                print(f"  Truth: static margin {100 * ood['true_static_margin']:.1f} % ({OOD_EXAMPLE}/uav_truth.json); "
+                      f"a 10 % margin needs the battery at {100 * ood['true_battery_x_for_10pct_margin_m']:.0f} cm.")
+        elif a.reader == "clip_dense":
             if row["scene"] == 2:
                 print(f"  On the true aircraft this move gives a {100 * true_margin_after_move(truth, row['x_battery_m']):.1f} % "
                       "margin (examples/uav_truth.json).")
@@ -322,7 +377,8 @@ def main():
             print(json.dumps(r, indent=2))
     if a.save:
         Path(a.save).parent.mkdir(parents=True, exist_ok=True)
-        keep = ("ok", "partial", "abstained", "static_margin", "geometry_source", "balance", "missing", "message")
+        keep = ("ok", "partial", "abstained", "static_margin", "geometry_source", "balance", "missing", "conflicts",
+                "size_check", "message")
         Path(a.save).write_text(json.dumps([{"scene": row["scene"], "what": row["what"],
                                              **{k: row["result"][k] for k in keep if k in row["result"]}}
                                             for row in rows], indent=2), encoding="utf-8")

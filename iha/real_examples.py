@@ -378,11 +378,12 @@ def prepare_top_view(pdf: Path, page: int, crop: tuple, out_png: Path, rotate: f
 
 
 def perception_check(image: Path, d: dict, unet=None, gate: dict | None = None,
-                     classes=None) -> dict:
+                     classes=None, planform: dict | None = None) -> dict:
     """Perception stage on a real drawing: the planform read by the U-Net (or the classical method), scaled with
     the true span, against the drawing's own geometry. Neutral points from the VLM, both with the same assumed
     tail height ratio (so the difference is perception only), in % of each MAC from each MAC leading edge.
-    classes: a class map from another reader (the dense CLIP reader, decision 54), scored in the "unet" slot."""
+    classes: a class map from another reader (the dense CLIP reader, decision 54), scored in the "unet" slot.
+    planform: with classes, the planform that reader measured itself (span 1; the two-tower model, decision 58)."""
     from dataclasses import replace
 
     from PIL import Image
@@ -403,7 +404,7 @@ def perception_check(image: Path, d: dict, unet=None, gate: dict | None = None,
     if unet is not None or classes is not None:
         from iha.segment import geometry_from_classes, predict_classes
         cls = classes if classes is not None else predict_classes(unet, image)
-        g_u = geometry_from_classes(cls)
+        g_u = geometry_from_classes(cls) if planform is None else planform
         if gate is not None:
             s = scores(image, cls)
             out["gate"] = {"scores": s, "failed": check(s, gate)}

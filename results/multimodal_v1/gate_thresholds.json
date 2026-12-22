@@ -1,0 +1,88 @@
+{
+  "calibration": "99.5th percentile of each score on clean val drawings (sketch, drawing), with floors {'fragments': 0.005}; class maps from the two-tower CLIP model",
+  "n_images": 600,
+  "reader": "clip_multimodal",
+  "thresholds": {
+    "noise": 35.25258541107178,
+    "fragments": 0.005,
+    "asymmetry": 0.1982483049056098
+  },
+  "clean_score_quantiles": {
+    "noise": {
+      "50": 4.425660729408264,
+      "90": 7.25727972984314,
+      "99": 8.065775690078736,
+      "100": 8.49639892578125
+    },
+    "fragments": {
+      "50": 0.0,
+      "90": 0.0,
+      "99": 0.0,
+      "100": 0.00012064909211562114
+    },
+    "asymmetry": {
+      "50": 0.052777138084183606,
+      "90": 0.10598404694413013,
+      "99": 0.18653198959144146,
+      "100": 0.253789302267318
+    }
+  },
+  "clean_rejected_fraction": 0.01,
+  "noise_rule": {
+    "rule": "99.5th percentile of the score at the strongest noise read within 0.5 % MAC of clean val drawings",
+    "drawings": 150,
+    "levels": [
+      {
+        "sigma": 0,
+        "median_error": 0.9679929284930247,
+        "unreadable": 0,
+        "noise_score_p99.5": 8.282114515304563
+      },
+      {
+        "sigma": 10,
+        "median_error": 1.1490619753867417,
+        "unreadable": 0,
+        "noise_score_p99.5": 13.195751185417175
+      },
+      {
+        "sigma": 20,
+        "median_error": 1.0536610603750218,
+        "unreadable": 0,
+        "noise_score_p99.5": 18.65143308639526
+      },
+      {
+        "sigma": 30,
+        "median_error": 1.1026610077312364,
+        "unreadable": 0,
+        "noise_score_p99.5": 24.180259647369382
+      },
+      {
+        "sigma": 40,
+        "median_error": 1.372948095767172,
+        "unreadable": 0,
+        "noise_score_p99.5": 29.69617380142212
+      },
+      {
+        "sigma": 50,
+        "median_error": 1.3895641883382552,
+        "unreadable": 0,
+        "noise_score_p99.5": 35.25258541107178
+      },
+      {
+        "sigma": 60,
+        "median_error": 1.891863109954108,
+        "unreadable": 0,
+        "noise_score_p99.5": 40.72519344329834
+      },
+      {
+        "sigma": 80,
+        "median_error": 2.3935857568238337,
+        "unreadable": 0,
+        "noise_score_p99.5": 51.5312273979187
+      }
+    ],
+    "strongest_noise_read": 50,
+    "threshold": 35.25258541107178
+  },
+  "noise_threshold_of_clean_drawings": 8.208837337493897
+}

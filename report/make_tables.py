@@ -127,6 +127,21 @@ def t_ood_split():
              row("Hybrid U-Net + formula", m["hybrid_unet"], ci=True), row("Oracle geometry + VLM", m["oracle_geom"])])
 
 
+def t_claim():
+    """The comparison behind the design (claim I2): every method on the same records, seed 0, familiar and unseen shapes."""
+    m = {sp: _load(f"results/baselines_v3/summary_{sp}_sketch.json")["methods"] for sp in ("test", "ood")}
+    ft = _load("results/clip_ft_v2/summary_sketch_seed0.json")["splits"]
+    r = {sp: {**m[sp], "ft": ft[sp]["clip_finetuned"]} for sp in m}
+    cell = lambda q: [f"{q['sm_medae_pct_mac']:.1f}", _acc(q)]
+    rows = [["Always \"stable\" (base rate)", "-", f"{100 * _base_rate('test'):.1f} %", "-", f"{100 * _base_rate('ood'):.1f} %"]]
+    for k, label in (("shuffled", "Shuffled labels (blind control)"), ("text_only", "Text only (boosted trees)"), ("image_only", "Drawing only (CLIP and ridge regression)"),
+                     ("end2end", "CLIP end to end, frozen"), ("ft", "CLIP end to end, fine-tuned"), ("classical", "Classical image processing and formula"),
+                     ("hybrid_unet_vlm", "Explicit planform (U-Net) and VLM"), ("oracle_geom", "True planform and VLM (upper bound)")):
+        note = f" (reads {100 * m['test'][k]['coverage']:.0f} / {100 * m['ood'][k]['coverage']:.0f} %)" if k == "classical" else ""
+        rows.append([label + note, *cell(r["test"][k]), *(cell(r["ood"][k]) if k in r["ood"] else ["-", "-"])])
+    return ("| Seed 0; the list read by rules | Familiar shapes: median error | \"Stable?\" right | Unseen shapes: median error | \"Stable?\" right |"), rows
+
+
 def t_mapping():
     s = _load("results/mapping_v2/mapping_sketch.json")["splits"]
     rows = []
@@ -315,7 +330,7 @@ def t_clip_reader():
              f"{rs0['lpft']['wise']['0.5']['sm_medae_pct_mac_vlm']:.2f}"],
             ["Attention pooling head (measured after the selection)", *cells(lit["attn_blocks8_epochs30"]),
              f"{rs0['attn']['outer']['sm_medae_pct_mac_vlm']:.2f}"],
-            ["Dense CLIP reader (the assistant's; after the experiment freeze)", *cells(_dense_final()), f"{_dense_range()[0]:.2f}"],
+            ["Dense CLIP reader (after the experiment freeze)", *cells(_dense_final()), f"{_dense_range()[0]:.2f}"],
             ["U-Net (reference reader without CLIP)", *cells(unet), outer("unet")]]
     return ("| Planform reader of the hybrid path | Familiar shapes (test), 3 seeds | Unseen shapes, 3 seeds (by seed) | "
             "Aspect ratio 10-12, seed 0 |"), rows
@@ -339,19 +354,8 @@ def _dense_range(name: str = "results/clip_dense_v1/clip_dense_blocks8_seed{s}.j
     return out
 
 
-def t_reader_focus():
-    """Section 6: the readers that matter for the conclusion, the same rows as t_clip_reader without the range
-    column (the full table is in Appendix A)."""
-    head, rows = t_clip_reader()
-    keep = ("Frozen CLIP and an MLP", "CLIP, last 8 blocks fine-tuned (chosen)", "The same, twice the training aircraft",
-            "Dense CLIP reader (the assistant's; after the experiment freeze)", "U-Net (reference reader without CLIP)")
-    picked = {r[0]: r[:3] for r in rows}
-    return ("| Planform reader, the same physics after it | Familiar shapes (test), 3 seeds | "
-            "Unseen shapes, 3 seeds (by seed) |"), [picked[k] for k in keep]
-
-
 def t_dense_final():
-    """Appendix A: the dense reader's final test by seed, paired with the scalar reader and the U-Net path on the
+    """The dense reader's final test by seed, paired with the scalar reader and the U-Net path on the
     same records (each seed's three readers trained with that seed)."""
     rows = []
     for label, col in (("Scalar CLIP reader (last 8 blocks)", "clip_scalar_reader_vlm"),
@@ -362,7 +366,7 @@ def t_dense_final():
 
 
 def t_dense_range():
-    """Appendix A: the readers tried after the experiment freeze on the range split (trained on aspect ratio up to 10,
+    """The readers tried after the experiment freeze on the range split (trained on aspect ratio up to 10,
     scored on the 840 records with aspect ratio 10-12), with the scalar reader and the U-Net for reference."""
     import statistics as st
 
@@ -439,30 +443,10 @@ def _share(x: float) -> str:
     return "100 %" if x == 1.0 else f"{100 * x:.1f} %"
 
 
-def t_clip_path_drawings():
-    """Decision 56: the assistant with the dense CLIP reader (the final test's seed-0 weights, after the experiment
-    freeze) on clean and corrupted test drawings: median static-margin error and "stable?" accuracy without the gate
-    (an unreadable drawing counts as the largest error), and the share left without an answer: refused by the gate
-    (recalibrated on the reader's own class maps of clean validation drawings) or with a planform that cannot be
-    measured. The U-Net's values are those of the gate table (results/gate_v1), where every record the gate accepted
-    was answered."""
-    clip = _load(f"{CLIP_PATH}/robustness_test_sketch.json")["kinds"]
-    unet = _load("results/gate_v1/gate_eval_test_sketch.json")["conditions"]
-    rows = []
-    for k, label in CLIP_PATH_ROWS:
-        c, u = clip[k], unet[k]
-        read = "" if c["coverage"] == 1.0 else f", {100 * c['coverage']:.0f} % read"
-        u_none = u["rejected"] + u["accepted"]["n_no_answer"] / u["all"]["n"]
-        rows.append([label, f"{c['sm_medae_pct_mac']:.1f} ({100 * c['stable_acc_readable']:.1f} %{read})",
-                     _share(c["no_answer_share"]),
-                     f"{u['all']['sm_medae_pct_mac']:.1f} ({100 * u['all']['stable_acc']:.1f} %)", _share(u_none)])
-    return ("| Test drawings, seed 0 | Dense CLIP reader: error (\"stable?\") | No answer | "
-            "U-Net: error (\"stable?\") | No answer |"), rows
-
-
 def t_clip_path_items():
     """Decision 56: the course's other evaluation items with the dense CLIP reader as the assistant's perception,
-    beside the U-Net's (test split, seed 0; the advice and the conflict rules without the gate, as for the U-Net)."""
+    beside the U-Net's (test split, seed 0; the advice and the conflict rules without the gate, as for the U-Net).
+    The report shows them beside the two-tower model's in t_mm_items."""
     cg, ug = _load(f"{CLIP_PATH}/gate_thresholds.json"), _load("results/gate_v1/thresholds.json")
     cs, us = (_load(f"{CLIP_PATH}/system_test_sketch_clip_dense_vlm.json"),
               _load("results/system_v2/system_test_sketch_unet_vlm.json"))
@@ -496,9 +480,215 @@ def t_clip_path_items():
     return "| Item (test split, seed 0) | Dense CLIP reader | U-Net |", rows
 
 
-REPORT_TABLES = (t_test_split, t_ood_split, t_mapping, t_physics, t_cg, t_perception, t_robustness, t_gate,
-                 t_reader_focus, t_clip_reader, t_data_curve, t_methods, t_dense_final, t_dense_range,
-                 t_clip_path_drawings, t_clip_path_items)
+MM = "results/multimodal_v1"                        # decision 58: the two-tower model
+
+
+def _mm(split: str, key: str = "vlm", field: str = "median") -> list[float]:
+    return [_load(f"{MM}/final_seed{s}.json")["splits"][split]["errors"][key][field] for s in range(3)]
+
+
+def _nd(v: list[float]) -> int:
+    """Decimals of a row of errors: two below 10 % MAC, one above."""
+    return 1 if sum(v) / len(v) >= 10 else 2
+
+
+def _pm(v: list[float]) -> str:
+    """Mean ± standard deviation over the seeds; a value that no seed changes stands alone."""
+    import statistics as st
+    nd = _nd(v)
+    return f"{st.mean(v):.{nd}f}" + (f" ± {st.stdev(v):.{nd}f}" if max(v) > min(v) else "")
+
+
+def _by_seed(v: list[float]) -> str:
+    return _pm(v) + " (" + " / ".join(f"{x:.{_nd(v)}f}" for x in v) + ")"
+
+
+def _mean_pct(v: list[float]) -> str:
+    return f"{100 * sum(v) / len(v):.1f} %"
+
+
+def _fresh(model: str, split: str) -> list[float]:
+    """Medians by seed on the newly generated aircraft (iha.eval_fresh)."""
+    return [e["median"] for e in _load("results/fresh_v1/summary.json")["splits"][split]["errors"][model]]
+
+
+def t_mm_main():
+    """The assistant's model against the earlier readers and paths: the same records, three seeds each (final test), and the
+    newly generated aircraft for the three that read a planform."""
+    dense = [_load(f"results/clip_dense_final_v1/summary_sketch_seed{s}.json")["splits"] for s in range(3)]
+
+    def old(col, acc):
+        err = {sp: [d[sp][col]["sm_medae_pct_mac"] for d in dense] for sp in ("test", "ood")}
+        return [_pm(err["test"]), _by_seed(err["ood"]), _mean_pct([d["ood"][col][acc] for d in dense])]
+    new = lambda m: [_pm(_fresh(m, "test")), _pm(_fresh(m, "ood"))]
+    rows = [["Two-tower CLIP: drawing and list, trained together (the assistant's model)", _pm(_mm("test")), _by_seed(_mm("ood")),
+             _mean_pct(_mm("ood", field="stable_acc")), *new("two_tower")],
+            ["Dense CLIP reader: drawing; list by rules", *old("clip_dense_vlm", "stable_acc_readable"), *new("dense_clip")],
+            ["U-Net: drawing; list by rules", *old("hybrid_unet_vlm", "stable_acc"), *new("unet")],
+            ["CLIP end to end, fine-tuned: drawing; numbers by rules; no physics", *old("end2end_finetuned", "stable_acc"), "-", "-"],
+            ["CLIP end to end, frozen: drawing; numbers by rules; no physics", *old("end2end_frozen", "stable_acc"), "-", "-"]]
+    return ("| Model and what reads the inputs | Familiar shapes (test) | Unseen shapes (by seed) | \"Stable?\" right, unseen shapes | "
+            "New aircraft, familiar | New aircraft, unseen |"), rows
+
+
+def t_mm_ablation():
+    """The same trained model with one input withheld or replaced (means of three seeds)."""
+    rows = [[label, _pm(_mm("test", k)), _pm(_mm("ood", k)), _mean_pct(_mm("ood", k, "stable_acc"))] for k, label in (
+        ("vlm", "Drawing and list"), ("no_span", "Both, the wingspan missing (inferred from both)"),
+        ("height_inferred", "Both, the tail height inferred, not assumed"),
+        ("shuffled_text", "The drawing with another aircraft's list"),
+        ("no_text", "The drawing alone (a typical centre of gravity)"),
+        ("no_drawing", "The list alone (a typical planform)"),
+        ("median_margin", "Neither: always the training median margin"))]
+    named = _load(f"{MM}/error_sources.json")["splits"]
+    rows[1:1] = [[label, _pm(named["test"][k]["median"]), _pm(named["ood"][k]["median"]), _mean_pct(named["ood"][k]["stable_acc"])] for k, label in (
+        ("tail_named", "Both, the list naming the tail's type (added after the final test)"),)]
+    return "| What the two-tower model is given | Familiar shapes (test) | Unseen shapes | \"Stable?\" right, unseen shapes |", rows
+
+
+def t_mm_check():
+    """Lists that contradict the drawing (means of three seeds), beside the rules this check replaces (seed 0)."""
+    chk = {sp: [_load(f"{MM}/final_seed{s}.json")["splits"][sp]["check"] for s in range(3)] for sp in ("test", "ood")}
+    rules = _load("results/clip_path_v1/conflict_test_sketch.json")["sources"]["clip_dense"]["either"]
+    get = lambda kind, k: [_mean_pct([c[kind][k] for c in chk[sp]]) for sp in ("test", "ood")]
+    med = lambda k: [f"{sum(c['span_mismatch'][k] for c in chk[sp]) / 3:.1f}" for sp in ("test", "ood")]
+    rows = [["Wrong wingspan (x0.6 or x1.6) caught", *get("span_mismatch", "caught_by_either"), f"{100 * rules['recall_span_mismatch']:.1f} %"],
+            ["Battery outside the fuselage caught", *get("battery_outside", "caught_by_either"), f"{100 * rules['recall_battery_outside']:.1f} %"],
+            ["False alarms on correct lists", *[_mean_pct([c["false_alarm_either"] for c in chk[sp]]) for sp in ("test", "ood")],
+             f"{100 * rules['false_alarm_rate']:.1f} %"],
+            ["Median error if the wrong wingspan is believed (% MAC)", *med("median_error_as_written"), "-"],
+            ["Median error with the wingspan inferred instead (% MAC)", *med("median_error_with_implied_span"), "-"]]
+    return "| Lists that contradict the drawing | Two-tower CLIP, familiar shapes | Two-tower CLIP, unseen shapes | Earlier rules, familiar shapes |", rows
+
+
+def t_mm_text():
+    """Reading parts lists: CLIP's text tower (seed 0) and the rule-based readers, neither trained on these texts."""
+    r = _load(f"{MM}/text_test_multimodal_final_seed0.json")
+    cell = lambda d: f"{100 * d['values_right']:.1f} % / {100 * d['lists_all_right']:.1f} %"
+    return ("| Parts lists (number) | CLIP's text tower: values right / whole lists right | Rules: values right / whole lists right |",
+            [[f"{label} ({r[k]['lists']})", cell(r[k]["clip"]), cell(r[k]["rules"])] for k, label in (
+                ("template", "The test split's template"), ("new names", "Part names never used in training, English and Turkish"),
+                ("frozen free texts", "Free texts written earlier for the rules, English and Turkish"))])
+
+
+MM_CHOSEN = "_redraw"                               # decision 58's rule on seed 0: the design with the lower exam error
+MM_OTHER = {"_redraw": ("", "the dataset's own drawings only"), "": ("_redraw", "training aircraft redrawn")}[MM_CHOSEN]
+
+
+def _mm_exam(tag: str, key: str = "vlm") -> list[float]:
+    out = []
+    for s in range(3):
+        f = f"{MM}/range_seed{s}{tag}.json"
+        if (ROOT / f).is_file():
+            out.append(_load(f)["splits"]["outer"]["errors"][key]["median"])
+    return out
+
+
+def t_mm_exam():
+    """The exam of criterion M (trained up to aspect ratio 10, scored on 10-12, 840 records of training aircraft): the model, the
+    same trained differently, the same with a part of its image side taken out at use time, and the value to beat."""
+    import statistics as st
+    part = _load(f"{MM}/image_parts.json")["errors"]
+
+    def row(label, v):
+        return [label, " / ".join(f"{x:.2f}" for x in v), f"{st.mean(v):.2f}" if len(v) == 3 else "-"]
+    rows = [row("**Two-tower CLIP: drawing and list, trained together**", _mm_exam(MM_CHOSEN)),
+            row("Trained without the margin's error", _mm_exam(MM_CHOSEN + "_nomargin")),
+            row(f"Trained on {MM_OTHER[1]} (seed 0; not chosen)", _mm_exam(MM_OTHER[0])),
+            row("One look at the drawing", part["one_look"]),
+            row("One look, without the edge branch", part["no_edges"]),
+            row("One look, measured in whole pixels", part["earlier_measurement"]),
+            row("One look, without either", part["neither"]),
+            row("Dense CLIP reader: drawing only, list by rules (to beat)", _dense_range())]
+    return "| Trained on aspect ratio up to 10 | Median error on 10-12, by seed | Mean |", [r for r in rows if r[1]]
+
+
+def t_mm_sources():
+    """The final test's readings with one thing at a time put right (iha.eval_multimodal --what sources)."""
+    d = _load(f"{MM}/error_sources.json")["splits"]
+    cell = lambda sp, k: f"{sum(d[sp][k]['median']) / 3:.2f} ({sum(d[sp][k]['low']) / 3:.2f} / {sum(d[sp][k]['t_tail']) / 3:.2f})"
+    return ("| The final test's readings, one thing put right | Familiar shapes: all (low tails / T-tails) | Unseen shapes: all (low tails / T-tails) |",
+            [[label, cell("test", k), cell("ood", k)] for k, label in (
+                ("as_read", "As answered (a typical tail height)"), ("tail_named", "The list names the type of the tail"),
+                ("true_height", "The tail's true height"), ("true_wing", "The wing's true numbers"),
+                ("true_tailplane", "The horizontal tail's true numbers"), ("true_planform", "The whole planform true, the typical tail height"))])
+
+
+def t_mm_drawings():
+    """Clean and corrupted test drawings (seed 0): the assistant's model beside the two earlier readers, each with its
+    own gate calibrated by the same rule: median static-margin error with every drawing answered (an unreadable one
+    counts as the largest error), and the share left without an answer (refused by the gate, or a planform that cannot
+    be measured). The U-Net's values are those of the gate table (results/gate_v1)."""
+    two = _load(f"{MM}/robustness_test_sketch.json")["kinds"]
+    clip = _load(f"{CLIP_PATH}/robustness_test_sketch.json")["kinds"]
+    unet = _load("results/gate_v1/gate_eval_test_sketch.json")["conditions"]
+    cell = lambda c: f"{c['sm_medae_pct_mac']:.1f}; {_share(c['no_answer_share'])}"
+    rows = []
+    for k, label in CLIP_PATH_ROWS:
+        if k in ("jpeg", "noise15", "noise40"):                                # close to their neighbours; in the results file
+            continue
+        u = unet[k]
+        none = u["rejected"] + u["accepted"]["n_no_answer"] / u["all"]["n"]
+        rows.append([label, cell(two[k]), cell(clip[k]), f"{u['all']['sm_medae_pct_mac']:.1f}; {_share(none)}"])
+    return "| Test drawings, seed 0: median error; no answer | Two-tower CLIP | Dense CLIP reader | U-Net |", rows
+
+
+def t_mm_real():
+    """The nine real top views: chord and neutral-point errors of the assistant's model, the dense CLIP reader and the
+    U-Net, with the decision of the first two readers' own gates (the U-Net's gate refuses all nine)."""
+    two = _load(f"{MM}/real_drawings.json")
+    dense = _load(f"{CLIP_PATH}/real_drawings_gate.json")
+    unet = _load("results/real_v4/perception_dr.json")
+    err = lambda r: "not read" if r is None else f"{r['mac_error_pct']:+.0f} %, {r['np_error_pct_mac']:+.1f}"
+    gate = lambda r: "refused" if r["gate_failed"] else "passed"
+    rows = []
+    for group, note in (("earlier", ""), ("heldout", " (held out)")):
+        for name, r in two[group].items():
+            if name.startswith("_"):
+                continue
+            d = dense[group][name]
+            rows.append([name.replace("UCSD ", "") + note, err(r["clip_multimodal"]), gate(r), err(d["clip_dense"]), gate(d),
+                         err(unet[group][name]["unet_old"]["unet"])])
+    return ("| Real drawing | Two-tower CLIP: MAC error, NP error | Its gate | Dense CLIP reader: MAC error, NP error | Its gate | "
+            "U-Net: MAC error, NP error |"), rows
+
+
+def t_mm_items():
+    """The course's other evaluation items for the assistant's model beside the two earlier readers (test split, seed
+    0); the conflict items are in t_mm_check."""
+    g = _load(f"{MM}/gate_thresholds.json")
+    s = _load(f"{MM}/system_test_sketch_clip_multimodal_vlm.json")
+    r = _load(f"{MM}/resources_sketch.json")["paths"]["clip_multimodal"]
+    m, (_, old) = r["models"], t_clip_path_items()
+    old = {q[0]: q[1:] for q in old}
+    rows = [["Clean validation drawings refused by the gate (its calibration)", _share(g["clean_rejected_fraction"])],
+            ["True margin in the 5-25 % band after the battery advice",
+             f"{100 * s['success_in_band']:.1f} % {_ci(s['success_in_band_95ci'], 100)}"],
+            ["Distance to the 10 % target, median / P90 (% MAC)",
+             f"{s['target_error_median_pct_mac']:.1f} / {s['target_error_p90_pct_mac']:.1f}"],
+            ["\"Fits in the fuselage\" answer right", f"{100 * s['fits_agreement']:.1f} %"],
+            ["Reader parameters (weights file)", f"{m['params'] / 1e6:.1f} M ({m['file_mib']:.0f} MiB)"],
+            ["Peak memory of the whole assistant (MiB)", f"{r['peak_mib_after_queries']:.0f}"],
+            ["Time per query, P50 / P95 (ms)", f"{r['query_ms']['p50']:.0f} / {r['query_ms']['p95']:.0f}"]]
+    return ("| Item (test split, seed 0) | Two-tower CLIP | Dense CLIP reader | U-Net |",
+            [[a, b, *old[a]] for a, b in rows])
+
+
+# in the report, and only in report/tables.md (the earlier experiments in full)
+REPORT_TABLES = (t_mm_exam, t_mm_main, t_mm_ablation, t_mm_check, t_mm_text, t_mm_drawings, t_mm_real, t_mm_items, t_mm_sources,
+                 t_claim, t_physics)
+MORE_TABLES = ((t_test_split, "Every method of the claim on familiar shapes (test split), seed 0"),
+               (t_ood_split, "Every method of the claim on unseen shapes (out-of-distribution split), seed 0"),
+               (t_mapping, "Perception and last step swapped one at a time: median error, three seeds for the learned steps"),
+               (t_robustness, "Corrupted test drawings, the earlier methods: median error (\"stable?\" right)"),
+               (t_gate, "The U-Net's reading-quality gate on the test split"),
+               (t_perception, "Six real drawings read by the U-Net and by classical image processing, with the U-Net's gate"),
+               (t_cg, "Centre of gravity of real aircraft from their parts lists: error against the team's table, % MAC"),
+               (t_clip_reader, "CLIP's image tower as the planform reader: every design tried, the same physics after each"),
+               (t_data_curve, "The pooled CLIP reader with more training aircraft, the range fixed"),
+               (t_methods, "The pooled CLIP reader with techniques from the literature, range exam"),
+               (t_dense_final, "Planform readers on the final synthetic test, by seed"),
+               (t_dense_range, "Planform readers on the range exam, by seed"))
 
 
 def report_tables() -> list[tuple[str, list[list[str]]]]:
@@ -563,6 +753,8 @@ def main():
         if a.report_tables:
             parts.append("\n## The numeric tables of report.md, rebuilt from the saved results\n")
             parts += ["\n" + _md(head, rows) for head, rows in report_tables()]
+            parts.append("\n## More tables of the earlier experiments (static-margin errors in % MAC)\n")
+            parts += [f"\n{title}:\n\n" + _md(*f()) for f, title in MORE_TABLES]
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text("".join(parts), encoding="utf-8")
         print(f"wrote {a.out}")

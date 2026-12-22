@@ -601,6 +601,7 @@ def test_seed_spread_and_the_seed_free_check(tmp_path):
 def test_peak_memory_sees_a_known_allocation():
     import subprocess
     import sys
+    pytest.importorskip("resource", reason="the memory measurement needs Linux or macOS")
     code = ("from iha.eval_resources import peak_mib, rss_mib; import numpy as np; r0 = rss_mib(); "
             "x = np.ones(25_000_000); print(r0, rss_mib(), peak_mib())")
     r0, r1, peak = map(float, subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,

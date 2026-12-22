@@ -3,17 +3,20 @@ centre of gravity, neutral point, static margin, stable?, inside the 5-25 % band
 range for the band with its ideal point (10 % margin), the battery position for that margin (and whether it fits
 in the fuselage), and conflicts between the text and the drawing.
 
-Perception (decision 56): the dense CLIP reader (iha.clip_dense.DenseReader) when its weights are in weights/, else the
-U-Net; or the classical silhouette method. With either learned reader, a reading-quality gate (iha.gate, decision 25;
-calibrated for each reader on its own class maps of clean validation drawings) makes the assistant abstain when the
-drawing cannot be read reliably (noise, scattered parts, asymmetric planform). Physics: VLM (default) or the analytic
-formula. The tail height is not visible from above; the VLM uses the median of the training geometries.
+The model (decision 58): a two-tower CLIP trained on drawings and parts lists together (iha.multimodal). Its image tower
+reads the drawing, its text tower the list; it matches every mass with its place in the drawing and checks the written
+wingspan against the one that the masses and the drawing's proportions imply. It is used when its weights are in weights/. The earlier readers of the drawing alone remain as
+options, with the list read by rules: the U-Net (also the fallback without the weights), the dense CLIP reader, the
+classical silhouette method. With a learned reader, a reading-quality gate (iha.gate, decision 25; calibrated for each
+reader on clean validation drawings) makes the assistant abstain when the drawing cannot be read reliably (noise,
+scattered parts, asymmetric planform). Physics: VLM (default) or the analytic formula.
 
 Inputs (decision 40, draft awaiting the user's approval): drawing and text; drawing only (the balance range, as a
 share of the mean chord and of the fuselage length); text only, when it gives the planform (iha.freetext). The text may
 be the generated template or ordinary English or Turkish sentences.
 
-Run: python -m iha.assistant --image drawing.png --text "Wingspan 180 cm. Structure: ..."   (dense CLIP reader if present)
+Run: python -m iha.assistant --image drawing.png --text "Wingspan 180 cm. Structure: ..."   (the two-tower model)
+     python -m iha.assistant --image drawing.png --text-file parts.txt             (the text from a file)
      python -m iha.assistant --image drawing.png --text "..." --unet results/seg_v3/unet.pt   (the U-Net)
      python -m iha.assistant --image drawing.png                                 (drawing only)
      python -m iha.assistant --text "Wingspan 183 cm. Wing: root chord 43 cm, ..."  (text only)
@@ -32,16 +35,25 @@ from iha.baselines import _cg, perceived_positions, uav_from_perceived
 from iha.classical import analytic_neutral_point, extract_geometry, scale_geometry
 from iha.dataset import SM_BAND, TARGET_SM
 from iha.physics import BATTERY_X_LIMITS, neutral_point
-from iha.freetext import PLANFORM_EXAMPLE, parse_free, planform_missing, planform_trapezoids
+from iha.freetext import PLANFORM_EXAMPLE, parse_free, planform_missing, planform_trapezoids, tail_type
 from iha.text import parse
 
 Z_RATIO = 0.157   # median tail height / tail arm of the v1 training geometries (iha.baselines.tail_height_ratio)
+# the same medians by the type of the tail, used when the text names it (iha.eval_multimodal --what sources): T-tails sit five
+# times higher than low tails, and a top view does not show the difference
+Z_BY_TYPE = {"low": 0.073, "t_tail": 0.352}
 GATE_FILE = Path(__file__).resolve().parent.parent / "results" / "gate_v1" / "thresholds.json"
 UNET_FILE = Path(__file__).resolve().parent.parent / "results" / "seg_v3" / "unet.pt"   # pinned U-Net weights
-# Decision 56: the dense CLIP reader of the final test (seed 0; 353 MB, not in git: README, "The CLIP reader's
-# weights") and the gate calibrated on its class maps (iha.eval_clip_path --what gate)
+# Decision 58: the two-tower model of the final test (seed 0; README, "The model's weights") and the gate calibrated on
+# its class maps (iha.eval_multimodal --what gate)
+MODEL_FILE = Path(__file__).resolve().parent.parent / "weights" / "multimodal_final_seed0.pt"
+MODEL_GATE_FILE = Path(__file__).resolve().parent.parent / "results" / "multimodal_v1" / "gate_thresholds.json"
+# Decision 56: the earlier dense CLIP reader (seed 0; not in the repository) and its gate (iha.eval_clip_path --what gate)
 DENSE_FILE = Path(__file__).resolve().parent.parent / "weights" / "clip_dense_blocks8_final_seed0.pt"
 DENSE_GATE_FILE = Path(__file__).resolve().parent.parent / "results" / "clip_path_v1" / "gate_thresholds.json"
+# Margins no sensible design has; the generator's own limits (iha.physics.realistic_layout clips its targets to them). An
+# answer outside them comes from a drawing or a list that is not what it seems: a hidden nose, a wrong unit
+PLAUSIBLE_SM = (-0.60, 0.80)
 WL_FILE = Path(__file__).resolve().parent.parent / "results" / "conflict_v2" / "wing_loading_band.json"
 
 
@@ -82,6 +94,37 @@ def _uav(G: dict, z_ratio: float):
     return u
 
 
+def _model_reads_list(reader, text: str, seen: dict | None, rules: dict | None) -> dict:
+    """The parts list as the two-tower model reads it (decision 58), in the fields the assistant uses. The rule-based
+    reading keeps two jobs: it names the parts, and it is a second reader whose disagreement is reported."""
+    items = reader.read(text, seen)
+    names = {} if rules is None else {(round(m, 4), round(x, 3)): k for k, (m, x) in rules["comps"].items()}
+    comps = {}
+    for k, (m, x) in items["comps"].items():
+        name = names.get((round(m, 4), round(x, 3)), k) if k.startswith("other") else k
+        comps[name if name not in comps else k] = (m, x)
+    items["comps"] = comps
+    from iha.text import NAMES, STRUCT_NAMES
+    items["missing"] = ([] if items["span"] else ["the wingspan"])
+    if items["cg_x"] is None:
+        items["missing"] += [f"the mass of the {v}" for k, v in STRUCT_NAMES.items() if k not in items["struct"]]
+        items["missing"] += [f"the position of the {NAMES.get(k, 'part')}" for k in items["unplaced"]]
+        if not comps and not items["unplaced"]:
+            items["missing"].append("the equipment (each part's mass and distance from the nose)")
+    items["planform"] = None if rules is None else rules.get("planform")
+    items["differs"] = [] if rules is None else _differences(items, rules)
+    return items
+
+
+def _differences(a: dict, b: dict) -> list[str]:
+    """Where the model's reading of a list and the rule-based one disagree, in words."""
+    far = lambda x, y: x is None or y is None or abs(x - y) > 1e-6 + 2e-3 * abs(y)
+    out = ["the wingspan"] if (a["span"] or b["span"]) and far(a["span"], b["span"]) else []
+    out += [f"the mass of the {k}" for k in sorted(set(a["struct"]) | set(b["struct"])) if far(a["struct"].get(k), b["struct"].get(k))]
+    key = lambda c: sorted((round(m, 4), round(x, 3)) for m, x in c.values())
+    return out + (["the equipment's masses or positions"] if key(a["comps"]) != key(b["comps"]) else [])
+
+
 def assess(image: Path | None, text: str | None, unet=None, solver: str = "vlm", z_ratio: float = Z_RATIO,
            gate: dict | None = None, reader=None) -> dict:
     """Image and text, image only, or text only (decision 40, draft awaiting the user's approval).
@@ -94,10 +137,14 @@ def assess(image: Path | None, text: str | None, unet=None, solver: str = "vlm",
     dense CLIP reader's).
     reader: an object whose read(path) gives the planform with the wingspan set to 1 (iha.clip_ft_hybrid.ClipReader);
     it reads the drawing instead of the U-Net, without a reading-quality gate. A reader with classes(path) instead
-    (iha.clip_dense.DenseReader, decision 54) gives a class map, which goes through the U-Net's measurement and gate."""
+    (iha.clip_dense.DenseReader, decision 54) gives a class map, which goes through the U-Net's measurement and gate.
+    A reader with check() is the two-tower model (iha.multimodal.MultimodalReader, decision 58): it reads the drawing
+    and the parts list together and checks the written wingspan against the one that the masses and the drawing's
+    proportions imply."""
     t0 = time.perf_counter()
-    dense = reader is not None and hasattr(reader, "classes")
-    parsed = _read_text(text)
+    multi = reader is not None and hasattr(reader, "check")
+    dense = reader is not None and hasattr(reader, "classes") and not multi
+    parsed, seen = _read_text(text), None
     span = parsed["span"] if parsed else None
     notes = []
     pf = parsed.get("planform") if parsed else None
@@ -111,7 +158,23 @@ def assess(image: Path | None, text: str | None, unet=None, solver: str = "vlm",
                 "message": "Cannot assess the stability without a drawing: send a top view (nose up), or write the "
                            "planform in the text (missing: " + ", ".join(need) + "). For example: " + PLANFORM_EXAMPLE}
     else:
-        if reader is not None and not dense:    # the fine-tuned CLIP reads the planform (decision 47); no gate
+        if multi:                               # the drawing first, then the list in its light
+            seen = reader.look(Path(image))
+            if gate is not None:
+                from iha.gate import check, message, scores
+                gs = scores(Path(image), seen["classes"])
+                failed = check(gs, gate)
+                if failed:
+                    return {"ok": False, "abstained": True, "gate_scores": gs, "gate_failed": failed,
+                            "message": message(failed) + " " + ASK_PLANFORM, "seconds": time.perf_counter() - t0}
+            if text is not None and text.strip():
+                parsed = _model_reads_list(reader, text, seen, parsed)
+                span = parsed["span"]
+            from iha.clip_hybrid import from_vector
+            g = from_vector(seen["v"]) if seen["ok"] else None
+            full = parsed is not None and not parsed["missing"]
+            z_ratio = reader.height(seen, parsed if full else None) if seen["ok"] else z_ratio
+        elif reader is not None and not dense:    # the fine-tuned CLIP reads the planform (decision 47); no gate
             g = reader.read(Path(image))
             notes.append("the drawing was read by the fine-tuned CLIP, which has no reading-quality gate")
         elif dense or unet is not None:         # a class map: the dense CLIP reader's (decision 54) or the U-Net's
@@ -132,9 +195,21 @@ def assess(image: Path | None, text: str | None, unet=None, solver: str = "vlm",
         if g is None:
             return {"ok": False, "message": "Could not read the wing and tail from the drawing. " + ASK_PLANFORM}
         G, source = scale_geometry(g, span if span else 1.0), "drawing"
+    if source == "drawing" and solver == "vlm":     # what the drawing hides, the text may tell: the tail's height (the
+        # classical formula does not use it)
+        kind = tail_type(text)
+        if kind:
+            z_ratio = Z_BY_TYPE[kind]
+            notes.append(f"the tail's height follows the text ({'T-tail' if kind == 't_tail' else 'low tail'})")
+        else:
+            notes.append("the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' "
+                         "in the list for a better answer")
     # who read the planform: "none" when the text gave it
-    perception = "none" if source == "text" else ("clip_dense" if dense else "clip" if reader is not None
-                                                  else "unet" if unet is not None else "classical")
+    perception = "none" if source == "text" else ("clip_multimodal" if multi else "clip_dense" if dense else
+                                                  "clip" if reader is not None else "unet" if unet is not None
+                                                  else "classical")
+    # the wingspan that the masses and the drawing's proportions imply together (the two-tower model)
+    size = reader.check(seen, parsed) if multi and seen is not None and source == "drawing" and parsed is not None else None
     scaled = span is not None
     wing, L = G["wing"], G["fus_len"]
     if solver == "vlm":
@@ -143,6 +218,14 @@ def assess(image: Path | None, text: str | None, unet=None, solver: str = "vlm",
         x_np = analytic_neutral_point(wing, G["htail"])
     mac = wing.mac()
     np_frac = (x_np - wing.x_le_mac()) / mac
+    if size is not None and [m for m in parsed["missing"] if m != "the wingspan"] == [] and parsed.get("cg_x") is None:
+        def margin_at(b: float) -> float:
+            """The static margin if the wingspan were b metres: drawn lengths grow with it, masses and written positions
+            do not."""
+            k = b / (span if span else 1.0)
+            return (k * x_np - _cg(parsed, {q: k * x for q, x in perceived_positions(G).items()})) / (k * mac)
+        size["margin_with_implied_span"] = margin_at(size["implied_span_m"])
+        size["margin_range"] = sorted((margin_at(size["low_m"]), margin_at(size["high_m"])))
     balance = {"np_pct_mac": 100 * np_frac, "forward_pct_mac": 100 * (np_frac - SM_BAND[1]),
                "aft_pct_mac": 100 * (np_frac - SM_BAND[0]), "ideal_pct_mac": 100 * (np_frac - TARGET_SM)}
     lim = {"forward": x_np - SM_BAND[1] * mac, "aft": x_np - SM_BAND[0] * mac, "ideal": x_np - TARGET_SM * mac}
@@ -156,9 +239,11 @@ def assess(image: Path | None, text: str | None, unet=None, solver: str = "vlm",
     elif parsed.get("cg_x") is None:
         missing += [m for m in parsed["missing"] if m != "the wingspan"]
     if missing:
+        msg = balance_summary(balance, missing, scaled, source, no_text=parsed is None)
+        if size is not None and not scaled:
+            msg += f" From the masses and the drawing's proportions together the wingspan is probably about {_size_words(size)}. Write the measured one."
         return {"ok": False, "partial": True, "geometry_source": source, "perception": perception, "missing": missing,
-                "balance": balance,
-                "message": balance_summary(balance, missing, scaled, source, no_text=parsed is None),
+                "balance": balance, "message": msg, **({"size_check": size} if size else {}),
                 "seconds": time.perf_counter() - t0}
     st, comps = parsed["struct"], parsed["comps"]
     m_tot = sum(st.values()) + sum(c[0] for c in comps.values())
@@ -188,7 +273,19 @@ def assess(image: Path | None, text: str | None, unet=None, solver: str = "vlm",
                           "fits_in_fuselage": BATTERY_X_LIMITS[0] * L <= x_new <= BATTERY_X_LIMITS[1] * L}
     out["conflicts"] = [f"{k} at {100 * x:.0f} cm from the nose is outside the fuselage read from the drawing "
                         f"({100 * L:.0f} cm)" for k, (_, x) in comps.items() if x > 1.02 * L or x < -0.02 * L]
-    band = _wing_loading_band()
+    if not PLAUSIBLE_SM[0] <= sm <= PLAUSIBLE_SM[1]:
+        out["conflicts"].append(f"a static margin of {100 * sm:.0f} % is far outside any sensible design; check that the whole "
+                                "aircraft, nose included, is visible in the drawing, and the positions in the list")
+    if size is not None:
+        out["size_check"], out["tail_height_ratio"] = size, z_ratio
+        if not size["agrees"]:
+            out["conflicts"].append(
+                f"the wingspan in the text is {100 * span:.0f} cm, but the masses and the drawing's proportions together fit "
+                f"about {_size_words(size)}. Check the wingspan, or whether the list belongs to this drawing")
+    if parsed.get("differs"):
+        out["conflicts"].append("a second, rule-based reader of the text reads " + ", ".join(parsed["differs"]) +
+                                " differently: check how the list is written")
+    band = _wing_loading_band() if size is None else None      # the older rule, for the readers without a check
     if band is not None and m_tot > 0:
         wl = m_tot / wing.area()
         if not band[0] <= wl <= band[1]:
@@ -206,6 +303,15 @@ def assess(image: Path | None, text: str | None, unet=None, solver: str = "vlm",
     out["seconds"] = time.perf_counter() - t0
     out["message"] = summary(out)
     return out
+
+
+def _size_words(size: dict) -> str:
+    """The implied wingspan with its two-standard-deviation range, and the static margin it would give."""
+    s = f"{100 * size['implied_span_m']:.0f} cm ({100 * size['low_m']:.0f}-{100 * size['high_m']:.0f} cm)"
+    if "margin_with_implied_span" in size:
+        lo, hi = (100 * m for m in size["margin_range"])
+        s += f", which would give a margin of about {100 * size['margin_with_implied_span']:.0f} % ({lo:.0f} to {hi:.0f} %)"
+    return s
 
 
 def balance_summary(b: dict, missing: list, scaled: bool, source: str, no_text: bool = False) -> str:
@@ -332,10 +438,16 @@ def main():
     ap.add_argument("--text", default=None,
                     help="the wingspan and the parts list (mass and distance from the nose of each part), as the "
                          "template or as English or Turkish sentences; may give the planform instead of a drawing")
+    ap.add_argument("--text-file", nargs="+", default=None, metavar="TXT",
+                    help="read the text from these UTF-8 files instead (safe for Turkish letters in every terminal), e.g. the "
+                         "parts list and the typed planform")
+    ap.add_argument("--model", default="auto", metavar="WEIGHTS",
+                    help="the two-tower model's weights (default: weights/multimodal_final_seed0.pt, used whenever that "
+                         "file or its parts exist; README, 'The model's weights')")
     ap.add_argument("--unet", default=None,
-                    help="read the drawing with these U-Net weights (results/seg_v3/unet.pt is the pinned U-Net, "
-                         "which also reads the drawing when the dense CLIP reader's weights are absent); 'none' for "
-                         "the classical silhouette reader, which has no reading-quality gate")
+                    help="read the drawing with these U-Net weights and the list with rules (results/seg_v3/unet.pt is "
+                         "the pinned U-Net, also the fallback without the model's weights); 'none' for the classical "
+                         "silhouette reader, which has no reading-quality gate")
     ap.add_argument("--solver", default="vlm", choices=("vlm", "analytic"),
                     help="neutral point from the vortex-lattice solver (default) or the analytic formula")
     ap.add_argument("--gate", default=None,
@@ -344,12 +456,19 @@ def main():
     ap.add_argument("--clip-reader", default=None, metavar="WEIGHTS",
                     help="read the drawing with the fine-tuned CLIP instead of the U-Net (the weights written by "
                          "iha.clip_ft_hybrid --select-only --model-out; this reader has no reading-quality gate)")
-    ap.add_argument("--dense-reader", nargs="?", const=str(DENSE_FILE), default="auto", metavar="WEIGHTS",
-                    help="the dense CLIP reader's weights (default: weights/clip_dense_blocks8_final_seed0.pt, used "
-                         "whenever that file exists; README, 'The CLIP reader's weights'); 'none' for the U-Net")
+    ap.add_argument("--dense-reader", nargs="?", const=str(DENSE_FILE), default=None, metavar="WEIGHTS",
+                    help="read the drawing with the earlier dense CLIP reader (default weights: "
+                         "weights/clip_dense_blocks8_final_seed0.pt; not in the repository) and the list with rules")
     ap.add_argument("--plot", default=None, metavar="PNG",
                     help="also draw the planform with the CG, the neutral point and the allowed CG range")
     a = ap.parse_args()
+    if a.text_file:
+        if a.text:
+            ap.error("give --text or --text-file, not both")
+        for f in a.text_file:
+            if not Path(f).is_file():
+                ap.error(f"text file not found: {f}")
+        a.text = "\n".join(Path(f).read_text(encoding="utf-8-sig").strip() for f in a.text_file)
     if not a.image and not a.text:
         ap.error("give --image, --text or both")
     if a.image:                                 # a clear message instead of a traceback for a wrong file
@@ -361,50 +480,45 @@ def main():
                 im.load()
         except (UnidentifiedImageError, OSError):
             ap.error(f"cannot read {a.image} as an image; give a PNG or JPG top view, nose up")
-    unet, gate, reader = None, None, None
-    dense = None                                # the dense CLIP reader's weights, when it reads the drawing
-    if a.image and a.unet is not None and a.clip_reader:
-        ap.error("give one reader: --dense-reader, --unet or --clip-reader")
-    if a.image and a.dense_reader not in ("auto", "none"):
-        if a.unet is not None or a.clip_reader:
-            ap.error("give one reader: --dense-reader, --unet or --clip-reader")
+    unet, gate, reader, gate_file = None, None, None, None
+    chosen = [n for n, v in (("--unet", a.unet), ("--clip-reader", a.clip_reader), ("--dense-reader", a.dense_reader),
+                             ("--model", None if a.model == "auto" else a.model)) if v]
+    if len(chosen) > 1:
+        ap.error("give one reader: " + " or ".join(chosen))
+    from iha.weights import ensure              # joins the stored parts into the weights file on first use
+    if a.image and a.dense_reader:
         dense = Path(a.dense_reader)
-        from iha.weights import ensure          # the repository stores the default weights in parts
         if not (ensure(dense) if dense.resolve() == DENSE_FILE else dense.is_file()):
-            ap.error(f"dense CLIP reader weights not found: {dense} (README: 'The CLIP reader's weights')")
-    elif a.image and a.dense_reader == "auto" and a.unet is None and not a.clip_reader:
-        from iha.weights import ensure          # joins the stored parts into the weights file on first use
-        if ensure(DENSE_FILE):
-            dense = DENSE_FILE
-        else:
-            print(f"Note: the dense CLIP reader's weights are not in {DENSE_FILE.parent.name}/ (README: 'The CLIP "
-                  "reader's weights'), so the U-Net reads the drawing.", file=sys.stderr)
-    a.unet = a.unet if a.unet is not None else str(UNET_FILE)
-    if dense is not None:                       # the dense CLIP reader replaces the U-Net, with its own gate
+            ap.error(f"dense CLIP reader weights not found: {dense} (python -m iha.clip_dense --final trains them)")
         from iha.clip_dense import DenseReader
-        reader = DenseReader(dense)
-        gate_file = Path(a.gate) if a.gate else DENSE_GATE_FILE
-        if a.gate != "none":                    # a missing threshold file is an error, never a silent "no gate"
-            if not gate_file.is_file():
-                ap.error(f"gate thresholds not found: {gate_file}; give --gate none to switch the gate off")
-            from iha.gate import load_thresholds
-            gate = load_thresholds(gate_file)
-    elif a.image and a.clip_reader:             # the CLIP reader replaces the U-Net (and its gate)
+        reader, gate_file = DenseReader(dense), DENSE_GATE_FILE
+    elif a.image and a.clip_reader:             # the scalar CLIP reader, without a gate
         if not Path(a.clip_reader).is_file():
             ap.error(f"CLIP reader weights not found: {a.clip_reader} (README: 'Optional demonstration: the fine-tuned scalar CLIP reader')")
         from iha.clip_ft_hybrid import ClipReader
         reader = ClipReader(Path(a.clip_reader))
-    elif a.image and a.unet != "none" and not Path(a.unet).exists():   # text only needs no U-Net
-        ap.error(f"U-Net weights not found: {a.unet}; give --unet none for the classical reader")
-    elif a.unet != "none" and a.image:
+    elif a.image and a.unet is None:            # the two-tower model
+        model = MODEL_FILE if a.model == "auto" else Path(a.model)
+        if ensure(model) if model.resolve() == MODEL_FILE else model.is_file():
+            from iha.multimodal import MultimodalReader
+            reader, gate_file = MultimodalReader(model), MODEL_GATE_FILE
+        elif a.model != "auto":
+            ap.error(f"model weights not found: {model} (README: 'The model's weights')")
+        else:
+            print(f"Note: the model's weights are not in {MODEL_FILE.parent.name}/ (README: 'The model's weights'), so the "
+                  "U-Net reads the drawing and rules read the list.", file=sys.stderr)
+    if a.image and reader is None and a.unet != "none":          # text only needs no reader
+        weights = Path(a.unet) if a.unet is not None else UNET_FILE
+        if not weights.exists():
+            ap.error(f"U-Net weights not found: {weights}; give --unet none for the classical reader")
         from iha.segment import load_unet
-        unet = load_unet(Path(a.unet))
-        gate_file = Path(a.gate) if a.gate else GATE_FILE
-        if a.gate != "none":                    # a missing threshold file is an error, never a silent "no gate"
-            if not gate_file.is_file():
-                ap.error(f"gate thresholds not found: {gate_file}; give --gate none to switch the gate off")
-            from iha.gate import load_thresholds
-            gate = load_thresholds(gate_file)
+        unet, gate_file = load_unet(weights), GATE_FILE
+    if gate_file is not None and a.gate != "none":   # a missing threshold file is an error, never a silent "no gate"
+        gate_file = Path(a.gate) if a.gate else gate_file
+        if not gate_file.is_file():
+            ap.error(f"gate thresholds not found: {gate_file}; give --gate none to switch the gate off")
+        from iha.gate import load_thresholds
+        gate = load_thresholds(gate_file)
     r = assess(Path(a.image) if a.image else None, a.text, unet, a.solver, gate=gate, reader=reader)
     print(r["message"])
     if a.plot:

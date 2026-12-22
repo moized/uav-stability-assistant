@@ -34,15 +34,16 @@ WEIGHTS = Path("weights/clip_dense_blocks8_final_seed0.pt")
 STYLE = "sketch"
 
 
-def gate(data: Path, reader, out: Path = OUT, split: str = "val", styles=("sketch", "drawing")) -> dict:
-    """iha.gate.calibrate with the dense reader's class maps instead of the U-Net's."""
+def gate(data: Path, reader, out: Path = OUT, split: str = "val", styles=("sketch", "drawing"),
+         name: str = "clip_dense", words: str = "the dense CLIP reader") -> dict:
+    """iha.gate.calibrate with another reader's class maps instead of the U-Net's (the dense reader's by default)."""
     from iha.gate import FLOORS, PERCENTILE, SCORES, check, scores
     paths = sorted({r["images"][s] for r in load(data, split) for s in styles})
     rows = [{"image": rel, **scores(data / rel, reader.classes(data / rel))} for rel in paths]
     thr = {k: max(float(np.percentile([r[k] for r in rows], PERCENTILE)), FLOORS.get(k, 0.0)) for k in SCORES}
     res = {"calibration": f"{PERCENTILE}th percentile of each score on clean {split} drawings ({', '.join(styles)}), "
-                          f"with floors {FLOORS}; class maps from the dense CLIP reader",
-           "n_images": len(rows), "reader": "clip_dense", "thresholds": thr,
+                          f"with floors {FLOORS}; class maps from {words}",
+           "n_images": len(rows), "reader": name, "thresholds": thr,
            "clean_score_quantiles": {k: {q: float(np.percentile([r[k] for r in rows], q)) for q in (50, 90, 99, 100)}
                                      for k in SCORES},
            "clean_rejected_fraction": float(np.mean([bool(check(r, thr)) for r in rows]))}
