@@ -34,14 +34,18 @@ assistant says where to balance the aircraft; with only text that gives the plan
 
 "Unseen" means wings and tails beyond the training ranges; nothing similar was added to the training data.
 
-**What to send it:** clean drawings and sketches in the style of `examples/`: nose up, one aircraft alone in the picture, on a sheet of
-any format. All training data are synthetic. Of nine real technical
+**What to send it:** a plain top view of one aircraft, to scale, nose up, on a light background; the sheet may have any format. A hand
+sketch in the style of `examples/`, outlines from a slide or a CAD program, and coloured or grey shapes all work. Photographs, light
+lines on a dark background and drawings on their side are as a rule refused, not guessed. All training data are synthetic. Of nine real technical
 drawings (CAD three-views with ribs, dimension lines and labels) the model read six within 15 % of the chord, but its gate passed only
-two; for such a drawing, type the planform into the text (`examples/uav_planform.txt`). Write the list in the form of
-`examples/uav_text.txt`: in that form every part is read, whatever its name. In other wordings, names the model has never seen are often
-misread, so check any warning about the text. Say "T-tail" or "low tail" in the list: a top view does not show it, and the answer gets
-better. The warning about the wingspan is a question, not a verdict: it was wrong for three of four real aircraft (`results/real_aircraft_v1/`),
-whose structures are heavier for their area than any in the training data.
+two; for such a drawing, type the planform into the text (`examples/uav_planform.txt`).
+
+Write the list in the form of `examples/uav_text.txt`: in that form every part is read, whatever its name. Ordinary sentences work too,
+English or Turkish (`examples/uav_text_tr.txt`), but part names the model has never seen are often misread there, so check any warning
+about the text. This is no chat assistant: it needs the numbers, says which ones are missing, and answers one question, in English. Say
+"T-tail" or "low tail" in the list: a top view does not show it, and the answer gets better. The warning about the wingspan is a question,
+not a verdict: it was wrong for three of four real aircraft (`results/real_aircraft_v1/`), whose structures are heavier for their area
+than any in the training data.
 
 **Scope:** first-order, 2D planform, longitudinal static stability. Not covered: lateral and dynamic stability, the pitching moment of
 the fuselage and of camber, configurations other than conventional and T-tails, photographs. It is a design aid, not a proof of flight
