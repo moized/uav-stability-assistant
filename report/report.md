@@ -167,25 +167,27 @@ With the drawing alone the assistant says where to balance the aircraft; with a 
   the training maxima of aspect ratio, sweep and tail volume. The training code stops if a geometry or drawing is on both sides.
 - **Selection.** All choices use training aircraft: designs on the range exam (`iha/exam.py`: trained to aspect ratio 10, scored on 10-12),
   epochs and thresholds on held-out geometries; the gate and the U-Net's design used validation data. The test splits
-  select nothing.
-- **Training drawings.** Two candidates were written down before the first result: the dataset's own
-  drawings, or 85 % of them redrawn. The better one on the exam (seed 0) was run with three seeds, held against claim 2, then
-  trained on all training geometries and scored once.
+  select nothing. Two candidates were written down before the first result: the dataset's own drawings, or 85 % redrawn. The better
+  one on the exam (seed 0) was run with three seeds, held against claim 2, then trained on all training geometries and scored once.
 - **Controls.** Shuffled labels, a constant answer, another aircraft's list, one input withheld, and the true planform as an upper bound.
 - **Confirmation on new aircraft.** The test splits had been scored before, during development, and one finding there, chords read too wide on
   unseen shapes, was a reason for the sub-pixel measurement; the rule for the type of the tail was written after the final test. So 300
-  familiar and 300 unseen aircraft were generated with a new seed, by a rule written before they existed. No training, threshold or choice used
-  them, and they were scored once, after the compared models were finished (`iha/eval_fresh.py`). They share the generator with the training data, not
+  familiar and 300 unseen aircraft were generated with a new seed, by a rule written before they existed, and scored once, after the
+  compared models were finished (`iha/eval_fresh.py`). No training, threshold or choice used them. They share the generator with the training data, not
   the aircraft.
 
-| Item of the course's minimum evaluation package | Where |
+| What the course asks for | Where |
 |---|---|
 | Falsifiable claim and scope | Section 2: two claims, fixed before their results; what was not tested |
-| Strong cheap baseline, blind control | Section 6, table of methods: classical method, single inputs, shuffled labels; another aircraft's list |
-| Paired results with uncertainty | Section 6: same records, cluster bootstrap, three seeds |
-| Stage-wise error decomposition | Section 6: "Where the remaining error comes from" |
-| Resource accounting | Section 6: P50/P95 time, memory, tokens; no retries, no external service |
-| One-command reproducibility | README: one command per result; pinned weights with checksum, versions, seeds, per-item predictions |
+| Simple reference, blind control | Section 6, table of methods: classical, constant, shuffled labels |
+| Unimodal alternatives | Section 6: image-only CLIP, drawing alone, list alone, one withheld |
+| Ablation of the contribution | Section 6, first table: parts left out, one at a time |
+| Missing, corrupt, conflicting inputs | Section 6: one input withheld, damaged drawings, contradicting lists |
+| Quality and resource measurements | Section 6: P50/P95 time, memory, tokens; no external service |
+| Failure analysis, stage-wise error | Section 6: "Where the remaining error comes from", "Real drawings" |
+| Paired results, uncertainty, repeats | Section 6: same records, cluster bootstrap, three seeds |
+| Demonstration, typical and failing | Section 6: "Demonstration"; a recording is in `examples/` |
+| One-command reproducibility | README: commands, pinned weights, versions, seeds, predictions |
 
 ## 6. Results, resource measurements, and failure analysis
 
@@ -236,7 +238,7 @@ the list for all but ours.
   42-53 % lower than the image-only CLIP's and 38-43 % lower than the U-Net's (lowest bounds 33 and 30 %), and 100 % of
   the wrong wingspans are caught with 0.9 % false alarms.
 - *Claim 1 holds.* Through an explicit planform and physics the error on unseen shapes is 70-79 % lower than that of CLIP end to end, frozen or
-  fine-tuned (lowest bound 66 %). The claim was first tested with the U-Net as the reader: 49.0 % lower than frozen CLIP [40.7, 56.7] in seed 0, 64.3 and 55.0 %
+  fine-tuned (lowest bound 66 %). It holds with the U-Net as the reader too, its first test: 49.0 % lower than frozen CLIP [40.7, 56.7] in seed 0, 64.3 and 55.0 %
   in the others (`results/seeds_v2/`), and 44-59 % lower than fine-tuned CLIP (lowest bound 36.6 %). Scored
   against AVL, an independent solver that no method used, it was 54.8 % lower [48.0, 61.5] (`results/avl_labels_v2/`).
 - *Why physics:* it carries over to new shapes. With the true planform the VLM's error goes from 0.2 to 0.4 % MAC, that of a network that learned

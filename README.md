@@ -119,8 +119,8 @@ it states no separate terms for the weights), so the assistant does not download
 ## Reproducing the results
 
 **Without the dataset or training, about a minute in all:** the table check above; the final test against the other methods, from the
-saved predictions; claim 1 as first tested (the path through an explicit planform and physics, with the U-Net as its reader, against
-CLIP end to end, on unseen shapes); and the assistant on five real aircraft with their teams' eleven parts lists:
+saved predictions; claim 1 with the U-Net as the reader, its first test (an explicit planform and physics against CLIP end to end, on
+unseen shapes); and the assistant on five real aircraft with their teams' eleven parts lists:
 
 ```bash
 python -m iha.eval_multimodal --what compare                   # means, spreads and paired intervals over three seeds
