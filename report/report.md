@@ -210,7 +210,7 @@ Errors are absolute differences between predicted and reference static margins i
 
 - *M1 is met:* the error is lower than the dense reader's in every seed, 45 % on average. *M2 is met:* 100 % of the wrong wingspans are
   caught, with 1.5 % false alarms on average (1.5 / 2.1 / 0.8 by seed). *M3 is met:* every list is read exactly.
-- The gain comes from the image side: from the edge branch, the sub-pixel measurement and the redrawn training aircraft. Training with the margin's error, the signal that links both towers, did not help on this exam (2.04 against 1.96; the 95 % interval of the difference includes zero in every seed); the design had been fixed before this was measured. The middle
+- The gain comes from the image side: from the edge branch, the sub-pixel measurement and the redrawn training aircraft. Training with the margin's error, the signal that links both towers, did not help on this exam (2.04 against 1.96; the 95 % interval of the difference includes zero in every seed); the design had been fixed before this was measured. The "One look"
   rows take a part out of the trained model without retraining, which can cost more than training without it would.
 
 **Final test.** Trained on all training geometries and scored once:

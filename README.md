@@ -113,11 +113,14 @@ it states no separate terms for the weights), so the assistant does not download
 
 ## Reproducing the results
 
-**From the saved predictions, without data or training:** the table check above, and the older main claim (the path through an explicit
-planform and physics against CLIP end to end, on unseen shapes):
+**Without the dataset or training, about a minute in all:** the table check above; the final test against the earlier readers, from the saved
+predictions; the older main claim (the path through an explicit planform and physics against CLIP end to end, on unseen shapes); and
+the assistant on five real aircraft with their teams' eleven parts lists:
 
 ```bash
-python -m iha.eval_claim --pred-dir results/baselines_v3   # 49.0 % lower [40.7, 56.7]; "holds: True"
+python -m iha.eval_multimodal --what compare                   # means, spreads and paired intervals over three seeds
+python -m iha.eval_claim --pred-dir results/baselines_v3       # 49.0 % lower [40.7, 56.7]; "holds: True"
+python -m iha.eval_real_aircraft --out build/real_aircraft     # 10 of 11 lists answered, 4.4 points from the teams' margins (median)
 ```
 
 **From scratch.** The commands below write to the original output paths and can overwrite the saved results and the pinned weights; use a
@@ -145,7 +148,6 @@ python -m iha.soft_measure --data data/iha_v1                                   
 python -m iha.dataset --out data/iha_fresh --n 2000 --n-ood 300 --layouts 2 --seed 3
 python -m iha.eval_fresh --data data/iha_v1 --fresh data/iha_fresh --out results/fresh_v1
 for w in tokens gate text robustness advice sources failures; do python -m iha.eval_multimodal --data data/iha_v1 --what $w; done
-python -m iha.eval_multimodal --what compare                                                      # means, spreads and paired intervals, from the saved predictions
 python -m iha.eval_multimodal --what real --real-drawings EARLIER_DIR DRAWINGS_DIR                # nine real drawings (not redistributed)
 python -m iha.eval_resources --data data/iha_v1 --paths clip_multimodal --out results/multimodal_v1
 python -m iha.eval_real_aircraft --models weights/multimodal_final_seed{0,1,2}.pt                  # five real aircraft, eleven parts lists
@@ -290,7 +292,8 @@ python -m pytest -q         # all tests (the AVL test runs when AVL_BIN points t
   web.mit.edu. Nothing calls an external service at run time: no API, no language model.
 - **Not in the repository.** The synthetic dataset (`python -m iha.dataset` regenerates it from its seed; two runs gave byte-identical
   records and drawings on a small set), the weights of the other seeds and of the earlier CLIP readers, and the teams' design reports and
-  drawings (the numbers taken from them are in `iha/real_examples.py`; the drawings are identified by their SHA-256).
+  drawings (the numbers taken from them are in `iha/real_examples.py` and `iha/eval_real_aircraft.py`; the drawings are identified by their
+  SHA-256).
 
 ## Code
 
