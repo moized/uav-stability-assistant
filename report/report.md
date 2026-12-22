@@ -446,8 +446,8 @@ CG range, the CG now, the NP and the advised battery move, enlarged.*
 ## 7. Limitations and conclusions supported by the evidence
 
 **Limitations.**
-- *Synthetic evidence.* All training data and all accuracy figures, the new aircraft included, come from one generator, and the labels from the solver
-  the assistant uses. AVL supports the ranking of the methods, not their physical accuracy.
+- *Synthetic evidence.* One generator made all training data and, except for the small checks on real aircraft and real drawings, all test data, the new
+  aircraft included. The labels come from the solver the assistant uses. AVL supports the ranking of the methods, not their physical accuracy.
 - *Real drawings.* Nine are few, and three are misread badly (chord 30-39 % off).
 - *Hidden parts* defeat the reading, and the gate does not notice a clean white area.
 - *The wingspan check* rests on our generator's mass per area. It doubts the right wingspan of three of the four real aircraft it checked, whose structures are heavier for their area. There it is a question to the team, no more.
