@@ -13,7 +13,7 @@ list means; CLIP's similarity matches each mass with its part in the drawing. Ph
 centre of gravity lies ahead of the neutral point in % of the mean aerodynamic chord (MAC), and in training the margin's error
 reaches both towers. On synthetic aircraft beyond the training ranges, with nothing similar in the training data, the median error
 is 3.2 % MAC (mean of three seeds), against 6.1 for our best CLIP reader of the drawing alone, 5.7 for a U-Net and 12.2 or more for
-CLIP used end to end; on familiar shapes it is 1.9. Newly generated aircraft, scored once at the very end, confirm this
+CLIP used end to end; on familiar shapes it is 1.9. Newly generated aircraft, scored once after that test, confirm this
 (3.3 and 1.9). Without the list, or without the drawing, the same model does worse than a constant answer. On synthetic lists the
 two inputs together catch 100 % of wrong wingspans at 0.9 % false alarms, and one word in the list, the type of the tail, which no top view shows,
 lowers the errors to 2.9 and 1.3 (a rule added after the final test). Of nine real technical drawings the model reads six within 15 % of
@@ -61,7 +61,8 @@ baselines.
 **Novelty statement.**
 1. *Unresolved:* tools compute stability well but need typed numbers. A team that has a drawing and a parts list cannot use them quickly.
 2. *What we develop:* one multimodal model for this task and an assistant around it. A differentiable physics layer turns the
-   readings of both CLIP towers into the static margin, whose error trains both. The two inputs also check each other: masses and
+   readings of both CLIP towers into the static margin, whose error trains both; measured on its own, this last signal brought no gain
+   (Section 6). The two inputs also check each other: masses and
    drawn proportions together imply a wingspan. CLIP, segmentation, region-text matching and the vortex-lattice method are not
    ours; their combination into one trained model for this task, and its evaluation, are.
 3. *Why multimodal:* the NP depends on the shape (drawing), the CG on the masses (text) and on where the structure sits (both),
@@ -175,7 +176,7 @@ With the drawing alone the assistant says where to balance the aircraft; with a 
 - **Confirmation on new aircraft.** The test splits had been used for earlier readers, and one finding there, chords read too wide on
   unseen shapes, was a reason for the sub-pixel measurement; the rule for the type of the tail was written after the final test. So 300
   familiar and 300 unseen aircraft were generated with a new seed, by a rule written before they existed. No training, threshold or choice used
-  them, and they were scored once, after every model was finished (`iha/eval_fresh.py`). They share the generator with the training data, not
+  them, and they were scored once, after the compared models were finished (`iha/eval_fresh.py`). They share the generator with the training data, not
   the aircraft.
 
 | Item of the course's minimum evaluation package | Where |
@@ -199,7 +200,7 @@ Errors are absolute differences between predicted and reference static margins i
 | Trained on aspect ratio up to 10 | Median error on 10-12, by seed | Mean |
 |---|---|---|
 | **Two-tower CLIP: drawing and list, trained together** | 2.00 / 1.90 / 2.22 | 2.04 |
-| Trained without the margin's error | 1.85 | - |
+| Trained without the margin's error | 1.85 / 1.87 / 2.16 | 1.96 |
 | Trained on the dataset's own drawings only (seed 0; not chosen) | 2.26 | - |
 | One look at the drawing | 2.06 / 1.98 / 2.22 | 2.08 |
 | One look, without the edge branch | 4.00 / 4.91 / 6.89 | 5.27 |
@@ -209,7 +210,7 @@ Errors are absolute differences between predicted and reference static margins i
 
 - *M1 is met:* the error is lower than the dense reader's in every seed, 45 % on average. *M2 is met:* 100 % of the wrong wingspans are
   caught, with 1.5 % false alarms on average (1.5 / 2.1 / 0.8 by seed). *M3 is met:* every list is read exactly.
-- The gain comes from the image side: from the edge branch, the sub-pixel measurement and the redrawn training aircraft. Training with the margin's error, the signal that links both towers, did not help on this exam (2.00 against 1.85, seed 0); the design had been fixed before this was measured. The middle
+- The gain comes from the image side: from the edge branch, the sub-pixel measurement and the redrawn training aircraft. Training with the margin's error, the signal that links both towers, did not help on this exam (2.04 against 1.96; the 95 % interval of the difference includes zero in every seed); the design had been fixed before this was measured. The middle
   rows take a part out of the trained model without retraining, which can cost more than training without it would.
 
 **Final test.** Trained on all training geometries and scored once:

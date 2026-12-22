@@ -439,3 +439,24 @@ def test_the_exact_reader_is_trusted_only_when_it_read_every_item():
     for bad in (good.replace("camera 80.5 g", "camera 0.08 kg"), good.replace("camera 80.5 g at", "battery 80.5 g at"),
                 good.replace("fin 127 g,", "fin 127 g, tail boom 200 g,"), good.replace("80.5 g at 24.5 cm", "80.5g at 24.5cm")):
         assert not _read_text(bad).get("listed"), bad
+
+
+def test_the_comparisons_come_back_from_the_saved_predictions(tmp_path):
+    """--what compare rebuilds the final test's means, spreads and paired reductions from the prediction files alone."""
+    import shutil
+
+    from iha.eval_multimodal import OUT, compare
+    for f in [*OUT.glob("final_seed*.json"), *OUT.glob("predictions_final_seed*.csv"), *OUT.glob("predictions_range_seed*_redraw*_outer.csv")]:
+        shutil.copyfile(f, tmp_path / f.name)
+    got, want = compare(tmp_path, n=50), json.loads((OUT / "summary_final.json").read_text(encoding="utf-8"))
+    ablation = got.pop("ablation")
+    assert set(got) == set(want)
+    for k, v in want.items():
+        if ".vs_" in k:                                       # the intervals depend on the number of resamples, the rest does not
+            assert [x["red"] for x in got[k]] == pytest.approx([x["red"] for x in v]) and all(x["red"] > 0 for x in v)
+        else:
+            assert got[k] == pytest.approx(v)
+    for s, v in ablation.items():
+        if s != "mean":
+            saved = json.loads((OUT / f"range_{s}_redraw_nomargin.json").read_text(encoding="utf-8"))
+            assert v["without_it"] == pytest.approx(saved["splits"]["outer"]["errors"]["vlm"]["median"])

@@ -25,7 +25,7 @@ assistant says where to balance the aircraft; with only text that gives the plan
 | Median static-margin error, % of the mean chord (means of three seeds) | Familiar shapes | Unseen shapes |
 |---|---|---|
 | **This model: drawing and list** | **1.9** | **3.2** |
-| This model on newly generated aircraft, scored once at the end | 1.9 | 3.3 |
+| This model on newly generated aircraft, scored once after the final test | 1.9 | 3.3 |
 | The same model without the list | 22.9 | 44.2 |
 | The same model without the drawing | 20.2 | 30.3 |
 | Our earlier CLIP reader of the drawing alone; rules read the list | 3.5 | 6.1 |
@@ -145,6 +145,7 @@ python -m iha.soft_measure --data data/iha_v1                                   
 python -m iha.dataset --out data/iha_fresh --n 2000 --n-ood 300 --layouts 2 --seed 3
 python -m iha.eval_fresh --data data/iha_v1 --fresh data/iha_fresh --out results/fresh_v1
 for w in tokens gate text robustness advice sources failures; do python -m iha.eval_multimodal --data data/iha_v1 --what $w; done
+python -m iha.eval_multimodal --what compare                                                      # means, spreads and paired intervals, from the saved predictions
 python -m iha.eval_multimodal --what real --real-drawings EARLIER_DIR DRAWINGS_DIR                # nine real drawings (not redistributed)
 python -m iha.eval_resources --data data/iha_v1 --paths clip_multimodal --out results/multimodal_v1
 python -m iha.eval_real_aircraft --models weights/multimodal_final_seed{0,1,2}.pt                  # five real aircraft, eleven parts lists

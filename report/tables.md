@@ -47,7 +47,7 @@ Split `ood`, style `sketch`, n = 600, seed 0. Errors in % of the mean aerodynami
 | Trained on aspect ratio up to 10 | Median error on 10-12, by seed | Mean |
 |---|---|---|
 | **Two-tower CLIP: drawing and list, trained together** | 2.00 / 1.90 / 2.22 | 2.04 |
-| Trained without the margin's error | 1.85 | - |
+| Trained without the margin's error | 1.85 / 1.87 / 2.16 | 1.96 |
 | Trained on the dataset's own drawings only (seed 0; not chosen) | 2.26 | - |
 | One look at the drawing | 2.06 / 1.98 / 2.22 | 2.08 |
 | One look, without the edge branch | 4.00 / 4.91 / 6.89 | 5.27 |

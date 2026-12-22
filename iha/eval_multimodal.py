@@ -18,6 +18,9 @@
   parts       what the parts of the image side contribute, on the range exam's models: each taken out at use time
   sources     where the final test's remaining error comes from: its readings with one thing at a time put right (the tail's
               height, also as told by one word in the list, T-tail or low tail; the wing; the tailplane)
+  compare     the final test over its three seeds: means, spreads, and the relative reduction of the median error against each
+              earlier method on the same records; and the exam with and without the margin's error in training (the saved
+              predictions are enough: no weights, no dataset)
   failures    where the final test's errors are: by stage (chord, neutral point, centre of gravity), by shape family and
               aspect ratio, and two cases with their drawings, chosen by rules fixed before the final test
 
@@ -103,6 +106,88 @@ def text(reader, data: Path, split: str = "test", seed: int = 0) -> dict:
         res[name]["assistant"] = {f"{w}_and_{k}": int(((does == k) & (right == (w == "right"))).sum())
                                   for w in ("right", "wrong") for k in ("answers", "warns", "asks")}
     return res
+
+
+def _errors(path: Path, split: str | None = None, col: str = "vlm") -> dict:
+    """{record: (absolute static-margin error in % MAC, geometry)} of a saved prediction file; an unanswered one counts as the
+    largest error."""
+    import csv
+
+    from iha.multimodal import UNREADABLE
+    out = {}
+    with path.open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if split is None or r["split"] == split:
+                e = abs(float(r[col]) - float(r["static_margin"])) if r[col] not in ("", "nan") else UNREADABLE
+                out[r["id"]] = (e if np.isfinite(e) else UNREADABLE, r["geometry_id"])
+    return out
+
+
+def compare(out: Path, n: int = 5000) -> dict:
+    """summary_final.json: the final test's medians over the seeds and, per seed, how much lower they are than each earlier
+    method's on the same records. ablation_margin.json: the exam's median error with and without the margin's error in
+    training, and their difference. 95 % intervals: whole geometries are resampled."""
+    import csv
+    import statistics as st
+
+    from iha.clip_ft_hybrid import FT_E2E, _column
+    from iha.eval_claim import reduction
+    from iha.multimodal import UNREADABLE
+    from iha.stats import resample_indices
+    root = Path("results")
+    f = lambda v: float(v) if v not in ("", "nan", None) else float("nan")
+
+    def column(path: Path, col: str, split: str | None = None) -> dict:
+        with path.open(encoding="utf-8") as h:
+            return {r["id"]: f(r[col]) for r in csv.DictReader(h) if split is None or r["split"] == split}
+
+    def other(base: str, split: str, seed: int) -> dict:
+        if base == "dense":
+            return column(root / f"clip_dense_final_v1/predictions_sketch_seed{seed}.csv", "clip_dense_vlm", split)
+        if base == "e2e_ft":
+            return {k: f(v) for k, v in _column(FT_E2E.format(seed=seed), "clip_finetuned", split).items()}
+        d = {0: "baselines_v3", 1: "baselines_v3_seed1", 2: "baselines_v3_seed2"}[seed]
+        return column(root / d / f"predictions_{split}_sketch.csv", {"e2e": "end2end", "unet": "hybrid_unet_vlm"}[base])
+
+    def paired(split: str, base: str, seed: int) -> dict:
+        with (out / f"predictions_final_seed{seed}_{split}.csv").open(encoding="utf-8") as h:
+            rows = {r["id"]: r for r in csv.DictReader(h)}
+        b_of = other(base, split, seed)
+        ids = [i for i in rows if i in b_of]
+        y = np.array([f(rows[i]["static_margin"]) for i in ids])
+        a = np.abs(np.array([f(rows[i]["vlm"]) for i in ids]) - y)
+        b = np.abs(100 * np.array([b_of[i] for i in ids]) - y)              # the earlier files keep fractions, not %
+        a, b = np.where(np.isfinite(a), a, UNREADABLE), np.where(np.isfinite(b), b, UNREADABLE)
+        return reduction(a, b, np.random.default_rng(0), n, np.array([rows[i]["geometry_id"] for i in ids]))
+
+    res = {}
+    runs = [json.loads((out / f"final_seed{s}.json").read_text(encoding="utf-8")) for s in range(3)]
+    for sp in ("test", "ood"):
+        for k in runs[0]["splits"][sp]["errors"]:
+            v = [r["splits"][sp]["errors"][k]["median"] for r in runs]
+            a = [100 * r["splits"][sp]["errors"][k]["stable_acc"] for r in runs]
+            res[f"{sp}.{k}"] = dict(mean=st.mean(v), sd=st.stdev(v), seeds=v, stable=st.mean(a), stable_seeds=a)
+        for base in ("dense", "unet", "e2e", "e2e_ft"):
+            r = [paired(sp, base, s) for s in range(3)]
+            res[f"{sp}.vs_{base}"] = [dict(red=100 * x["reduction"], lo=100 * x["ci95"][0], hi=100 * x["ci95"][1]) for x in r]
+    (out / "summary_final.json").write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
+    ablation = {}
+    for s in range(3):
+        with_, without = (out / f"predictions_range_seed{s}_redraw{t}_outer.csv" for t in ("", "_nomargin"))
+        if not without.is_file():
+            continue
+        a, b = _errors(with_), _errors(without)
+        if set(a) != set(b):
+            raise ValueError(f"seed {s}: the two runs answered different records")
+        ids = sorted(a)
+        A, B, g = np.array([a[i][0] for i in ids]), np.array([b[i][0] for i in ids]), np.array([a[i][1] for i in ids])
+        d = [np.median(A[i]) - np.median(B[i]) for i in resample_indices(len(ids), np.random.default_rng(0), n, g)]
+        ablation[f"seed{s}"] = {"records": len(ids), "with_the_margins_error": float(np.median(A)), "without_it": float(np.median(B)),
+                                "difference": float(np.median(A) - np.median(B)), "ci95": [float(np.percentile(d, q)) for q in (2.5, 97.5)]}
+    if ablation:
+        ablation["mean"] = {k: st.mean(v[k] for v in list(ablation.values())) for k in ("with_the_margins_error", "without_it", "difference")}
+        (out / "ablation_margin.json").write_text(json.dumps(ablation, indent=1) + "\n", encoding="utf-8")
+    return {**res, "ablation": ablation}
 
 
 def tokens(lists, data: Path) -> dict:
@@ -445,7 +530,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", type=Path, default=Path("data/iha_v1"))
     ap.add_argument("--weights", type=Path, default=WEIGHTS)
-    ap.add_argument("--what", choices=("text", "tokens", "gate", "robustness", "advice", "real", "parts", "sources", "failures"), required=True)
+    ap.add_argument("--what", choices=("text", "tokens", "gate", "robustness", "advice", "real", "parts", "sources", "compare", "failures"), required=True)
     ap.add_argument("--real-drawings", nargs=2, type=Path, metavar=("EARLIER_DIR", "HELDOUT_DIR"))
     ap.add_argument("--corrupt-root", type=Path, default=None, help="where the corrupted copies of the data live")
     ap.add_argument("--kinds", nargs="*", default=None, help="robustness: only these conditions")
@@ -461,6 +546,9 @@ def main():
         return
     if a.what == "sources":                                 # the saved predictions of the final test
         sources(a.data, a.out)
+        return
+    if a.what == "compare":                                 # the saved predictions of the final test and of the exam
+        print(json.dumps(compare(a.out)["ablation"], indent=1))
         return
     if a.what == "parts":                                   # the exam's three models, not the delivered one
         print(json.dumps(parts(a.data, a.out)["errors"], indent=1))

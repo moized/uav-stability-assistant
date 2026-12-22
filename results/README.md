@@ -4,7 +4,7 @@ Every number of the report comes from these files. "v2", "v3" mark the version o
 
 | Folder or file | Content | Report |
 |---|---|---|
-| **`multimodal_v1/`** | **The assistant's model.** Exam: `range_*.json`; final test: `final_seed*.json`; per-record answers: `predictions_*.csv`; contradictory lists: `conflicts_*.csv`; also the image side's parts, the gate, damaged drawings, reading the lists, battery advice, real drawings, error sources, failures, resources, the demo's scenes | Section 6 |
+| **`multimodal_v1/`** | **The assistant's model.** Exam: `range_*.json`; final test: `final_seed*.json`; per-record answers: `predictions_*.csv`; contradictory lists: `conflicts_*.csv`; means, spreads and paired intervals: `summary_final.json`, `ablation_margin.json` (`iha.eval_multimodal --what compare`); also the image side's parts, the gate, damaged drawings, reading the lists, battery advice, real drawings, error sources, failures, resources, the demo's scenes | Section 6 |
 | **`fresh_v1/`** | **The confirmation on newly generated aircraft**, three methods, three seeds each | Sections 5, 6 |
 | `baselines_v3/`, `_seed1/`, `_seed2/` | Claim I2: text only, drawing only, CLIP end to end (frozen), classical method, explicit planform (U-Net), true planform, shuffled labels; per-record answers | Section 6 |
 | `clip_ft_v2/` | CLIP end to end, fine-tuned (`clip_ft_v1/`: its first configuration) | Section 6 |
