@@ -12,7 +12,7 @@ list means; CLIP's similarity matches each mass with its part in the drawing. Ph
 centre of gravity lies ahead of the neutral point in % of the mean aerodynamic chord (MAC), and in training the margin's error
 reaches both towers. On synthetic aircraft beyond the training ranges, with nothing similar in the training data, the median error
 is 3.2 % MAC (mean of three seeds), against 6.1 for CLIP reading the drawing alone, 5.7 for a U-Net, 7.2 for classical image
-processing and 12.2 or more for CLIP used end to end; on familiar shapes it is 1.9. Newly generated aircraft, scored once after that
+processing (on the 93 % of the drawings it reads) and 12.2 or more for CLIP used end to end; on familiar shapes it is 1.9. Newly generated aircraft, scored once after that
 test, confirm this (3.3 and 1.9). Without the list, or without the drawing, the same model does worse than a constant answer. On synthetic lists the
 two inputs together catch 100 % of wrong wingspans at 0.9 % false alarms, and one word in the list, the type of the tail, which no top view shows,
 lowers the errors to 2.9 and 1.3 (a rule added after the final test). Of nine real technical drawings the model reads six within 15 % of
@@ -143,7 +143,7 @@ points: match, check, and the training signal.
   height, are fitted again on what the finished model reads from the training aircraft. A seed takes about 76 minutes on 4 cores.
 
 **The alternatives it is compared with** (rules read the list for all of them):
-- *Image-only CLIP:* the image tower after its own first task, with whole-pixel measurement and the same physics; dense prediction from CLIP, as in DenseCLIP.
+- *Image-only CLIP:* the image tower after its own first task, with whole-pixel measurement and the same physics; dense prediction from CLIP, in the manner of DenseCLIP.
 - *U-Net:* the standard segmentation network, small, in the same place.
 - *CLIP end to end:* its image embedding and 21 numbers from the text go into an MLP that predicts the margin without
   physics, with CLIP frozen or its last four blocks fine-tuned.
@@ -214,22 +214,22 @@ Errors are absolute differences between predicted and reference static margins i
 
 ### Against existing methods (claim 1)
 
-The final test: trained on all training geometries, scored once; median error, mean of three seeds ± their standard deviation. Rules read the list
-for every method but the first. The last two columns give familiar / unseen shapes.
+The final test, scored once. Median errors, mean of three seeds ± standard deviation; last two columns: familiar / unseen shapes. Rules read
+the list for all but ours.
 
-| Method | Familiar shapes | Unseen shapes | "Stable?" right | New aircraft |
+| Method | Familiar shapes | Unseen shapes | "Stable?" right (%) | New aircraft |
 |---|---|---|---|---|
-| **Two-tower CLIP and physics (this project)** | 1.91 ± 0.11 | 3.18 ± 0.13 | 94.7 % / 93.7 % | 1.85 / 3.27 |
-| Image-only CLIP and physics | 3.54 ± 0.35 | 6.11 ± 1.60 | 91.7 % / 89.5 % | 3.57 / 6.17 |
-| U-Net and physics | 2.76 ± 0.04 | 5.66 ± 0.41 | 93.4 % / 91.3 % | 2.76 / 5.50 |
-| Classical image processing, formula | 4.66 | 7.22 | 87.9 % / 87.2 % | - |
-| CLIP end to end, fine-tuned | 4.49 ± 0.19 | 12.2 ± 1.3 | 89.6 % / 75.8 % | - |
-| CLIP end to end, frozen | 8.10 ± 0.20 | 13.1 ± 1.5 | 82.2 % / 70.9 % | - |
-| The drawing alone (CLIP, regression) | 12.0 | 13.1 | 66.5 % / 79.0 % | - |
-| The list alone (boosted trees) | 12.0 | 19.9 | 66.2 % / 48.7 % | - |
-| Shuffled labels (blind control) | 12.8 ± 0.7 | 15.1 ± 0.2 | 60.5 % / 67.2 % | - |
-| Always "stable" (base rate) | - | - | 65.2 % / 79.7 % | - |
-| True planform, physics (upper bound) | 0.21 | 0.39 | 99.5 % / 99.2 % | - |
+| **Two-tower CLIP (ours)** | 1.91 ± 0.11 | 3.18 ± 0.13 | 94.7 / 93.7 | 1.85 / 3.27 |
+| Image-only CLIP, same physics | 3.54 ± 0.35 | 6.11 ± 1.60 | 91.7 / 89.5 | 3.57 / 6.17 |
+| U-Net, same physics | 2.76 ± 0.04 | 5.66 ± 0.41 | 93.4 / 91.3 | 2.76 / 5.50 |
+| Classical method (reads 94 / 93 %) | 4.66 | 7.22 | 87.9 / 87.2 | - |
+| CLIP end to end, fine-tuned | 4.49 ± 0.19 | 12.2 ± 1.3 | 89.6 / 75.8 | - |
+| CLIP end to end, frozen | 8.10 ± 0.20 | 13.1 ± 1.5 | 82.2 / 70.9 | - |
+| Drawing alone (CLIP, regression) | 12.0 | 13.1 | 66.5 / 79.0 | - |
+| List alone (boosted trees) | 12.0 | 19.9 | 66.2 / 48.7 | - |
+| Shuffled labels (blind control) | 12.8 ± 0.7 | 15.1 ± 0.2 | 60.5 / 67.2 | - |
+| Always "stable" (base rate) | - | - | 65.2 / 79.7 | - |
+| True planform (upper bound) | 0.21 | 0.39 | 99.5 / 99.2 | - |
 
 - On unseen shapes the median error is 39-58 % lower than the image-only CLIP's by seed (lowest lower bound 27 %) and 41-46 % lower than the
   U-Net's (lowest bound 33 %). *The new aircraft confirm it* (`results/fresh_v1/`): there it is
@@ -241,7 +241,7 @@ for every method but the first. The last two columns give familiar / unseen shap
   against AVL, an independent solver that no method used, it was 54.8 % lower [48.0, 61.5] (`results/avl_labels_v2/`).
 - *Why physics:* it carries over to new shapes. With the true planform the VLM's error goes from 0.2 to 0.4 % MAC, that of a network that learned
   the same step from 1.5 to 3.1 (`results/mapping_v2/`).
-- *Simple methods.* Each input alone stays near the base rate. Classical image processing, which reads 94 and 93 % of the drawings, is the best method without learning.
+- *Simple methods.* Each input alone stays near the base rate. Classical image processing is the best method without learning; its errors are for the drawings it reads.
 
 ### What each input contributes
 
@@ -443,7 +443,7 @@ CG range, the CG now, the NP and the advised battery move, enlarged.*
 
 **Conclusions supported by the evidence.**
 - *One model trained on both inputs does this task best on our synthetic data:* 3.2 % MAC on unseen shapes and 1.9 on familiar ones, against 6.1 and 3.5 for
-  CLIP on the drawing alone, 5.7 and 2.8 for the U-Net, and 7.2 and 4.7 without learning. It met the criterion written before its first result, and new aircraft confirmed it.
+  CLIP on the drawing alone, 5.7 and 2.8 for the U-Net, and 7.2 and 4.7 for the classical method where it reads the drawing. It met the criterion written before its first result, and new aircraft confirmed it.
 - *What the combination contributes.* The drawing gives the neutral point and the places of the structure, the list the masses and the scale. Take one
   away and the answer is worse than a constant. Together they catch wrong wingspans, estimate missing ones, and use a word to tell what no top view shows.
 - *Where the gain comes from.* The lower error against the image-only CLIP comes from the image side: finer edges, measurement below a pixel and

@@ -30,7 +30,7 @@ assistant says where to balance the aircraft; with only text that gives the plan
 | The same model without the drawing | 20.2 | 30.3 |
 | CLIP reading the drawing alone; rules read the list | 3.5 | 6.1 |
 | U-Net in its place | 2.8 | 5.7 |
-| Classical image processing and the textbook formula | 4.7 | 7.2 |
+| Classical image processing and the textbook formula (on the 94 / 93 % of the drawings it reads) | 4.7 | 7.2 |
 | CLIP end to end without physics, fine-tuned / frozen | 4.5 / 8.1 | 12.2 / 13.1 |
 
 "Unseen" means wings and tails beyond the training ranges; nothing similar was added to the training data.

@@ -68,25 +68,26 @@ def t_methods():
     dense = [_load(f"results/clip_dense_final_v1/summary_sketch_seed{s}.json")["splits"] for s in range(3)]
     tuned = [_load(f"results/clip_ft_v2/summary_sketch_seed{s}.json")["splits"] for s in range(3)]
     simple = [{sp: _load(f"{SIMPLE[s]}/summary_{sp}_sketch.json")["methods"] for sp in ("test", "ood")} for s in range(3)]
-    both = lambda f: " / ".join(_mean_pct(f(sp)) for sp in ("test", "ood"))
+    both = lambda f: " / ".join(f"{100 * st.mean(f(sp)):.1f}" for sp in ("test", "ood"))
     new = lambda m: " / ".join(f"{st.mean(_fresh(m, sp)):.2f}" for sp in ("test", "ood"))
 
     def row(label, runs, col, acc="stable_acc", fresh="-"):
         err = {sp: [r[sp][col]["sm_medae_pct_mac"] for r in runs] for sp in ("test", "ood")}
         return [label, _pm(err["test"]), _pm(err["ood"]), both(lambda sp: [r[sp][col][acc] for r in runs]), fresh]
-    rows = [["**Two-tower CLIP and physics (this project)**", _pm(_mm("test")), _pm(_mm("ood")),
+    rows = [["**Two-tower CLIP (ours)**", _pm(_mm("test")), _pm(_mm("ood")),
              both(lambda sp: _mm(sp, field="stable_acc")), new("two_tower")],
-            row("Image-only CLIP and physics", dense, "clip_dense_vlm", "stable_acc_readable", new("dense_clip")),
-            row("U-Net and physics", simple, "hybrid_unet_vlm", fresh=new("unet")),
-            row("Classical image processing, formula", simple, "classical"),
+            row("Image-only CLIP, same physics", dense, "clip_dense_vlm", "stable_acc_readable", new("dense_clip")),
+            row("U-Net, same physics", simple, "hybrid_unet_vlm", fresh=new("unet")),
+            row("Classical method (reads {:.0f} / {:.0f} %)".format(*(100 * simple[0][sp]["classical"]["coverage"] for sp in ("test", "ood"))),
+                simple, "classical"),
             row("CLIP end to end, fine-tuned", tuned, "clip_finetuned"),
             row("CLIP end to end, frozen", simple, "end2end"),
-            row("The drawing alone (CLIP, regression)", simple, "image_only"),
-            row("The list alone (boosted trees)", simple, "text_only"),
+            row("Drawing alone (CLIP, regression)", simple, "image_only"),
+            row("List alone (boosted trees)", simple, "text_only"),
             row("Shuffled labels (blind control)", simple, "shuffled"),
-            ["Always \"stable\" (base rate)", "-", "-", f"{100 * _base_rate('test'):.1f} % / {100 * _base_rate('ood'):.1f} %", "-"],
-            row("True planform, physics (upper bound)", simple, "oracle_geom")]
-    return "| Method | Familiar shapes | Unseen shapes | \"Stable?\" right | New aircraft |", rows
+            ["Always \"stable\" (base rate)", "-", "-", f"{100 * _base_rate('test'):.1f} / {100 * _base_rate('ood'):.1f}", "-"],
+            row("True planform (upper bound)", simple, "oracle_geom")]
+    return "| Method | Familiar shapes | Unseen shapes | \"Stable?\" right (%) | New aircraft |", rows
 
 
 def _mm_exam(tag: str, key: str = "vlm") -> list[float]:
