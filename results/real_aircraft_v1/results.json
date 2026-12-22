@@ -1,0 +1,2286 @@
+{
+ "summary": {
+  "as_written": {
+   "multimodal_final_seed0": {
+    "answered": 10,
+    "of": 11,
+    "called_stable": 10,
+    "median_abs_minus_team": 4.436976706479664,
+    "with_team_margin": 8,
+    "median_abs_minus_physics": 2.8631192230574385,
+    "with_a_warning": 8
+   },
+   "multimodal_final_seed1": {
+    "answered": 9,
+    "of": 11,
+    "called_stable": 9,
+    "median_abs_minus_team": 5.776615276109499,
+    "with_team_margin": 7,
+    "median_abs_minus_physics": 4.244671738161763,
+    "with_a_warning": 7
+   },
+   "multimodal_final_seed2": {
+    "answered": 8,
+    "of": 11,
+    "called_stable": 8,
+    "median_abs_minus_team": 4.4541675398369875,
+    "with_team_margin": 6,
+    "median_abs_minus_physics": 2.896069420872216,
+    "with_a_warning": 6
+   }
+  },
+  "low_tail": {
+   "multimodal_final_seed0": {
+    "answered": 10,
+    "of": 11,
+    "called_stable": 10,
+    "median_abs_minus_team": 1.8644820550345358,
+    "with_team_margin": 8,
+    "median_abs_minus_physics": 1.5233546673839715,
+    "with_a_warning": 8
+   },
+   "multimodal_final_seed1": {
+    "answered": 9,
+    "of": 11,
+    "called_stable": 9,
+    "median_abs_minus_team": 3.1445327579331313,
+    "with_team_margin": 7,
+    "median_abs_minus_physics": 1.612589219985395,
+    "with_a_warning": 7
+   },
+   "multimodal_final_seed2": {
+    "answered": 8,
+    "of": 11,
+    "called_stable": 8,
+    "median_abs_minus_team": 1.9057600956888745,
+    "with_team_margin": 6,
+    "median_abs_minus_physics": 1.7981484176382097,
+    "with_a_warning": 6
+   }
+  },
+  "demo_aircraft": {
+   "errors": {
+    "VIPER M2": null,
+    "Duck Force One M1": 3.6187917766438353,
+    "UNSW BRICK M1": 4.401757116717214
+   },
+   "chosen": "UNSW BRICK M1"
+  }
+ },
+ "aircraft": {
+  "VIPER M2": {
+   "source": "AIAA DBF 2024-2025 top-3 design reports, Embry-Riddle Aeronautical University",
+   "text": "Wingspan 183 cm. Structure: wing 1869 g at 66 cm from the nose, horizontal tail 136 g at 160 cm from the nose, fin 163 g at 156 cm from the nose, fuselage 1052 g at 56 cm from the nose. Equipment: motor 871 g at 5 cm from the nose; flight controller and receiver 844 g at 18 cm from the nose; battery 708 g at 33 cm from the nose; main landing gear 254 g at 67 cm from the nose; nose landing gear 64 g at 13 cm from the nose; tail boom 200 g at 118 cm from the nose; internal fuel tank 6804 g at 60 cm from the nose; external fuel tanks 4536 g at 68 cm from the nose; X-1 vehicle 73 g at 67 cm from the nose.",
+   "drawing": "results/real_aircraft_v1/inputs/viper.png",
+   "team_margin_pct": [
+    17.8,
+    18.4
+   ],
+   "team_cg_minus_list_pct_mac": null,
+   "physics": {
+    "margin_pct": 18.457811901261877,
+    "margin_typical_height_pct": 20.013029150958353,
+    "margin_low_tail_pct": 18.455013820388046,
+    "np_pct_mac": 43.768565595178586,
+    "tail_height_over_arm": 0.07315175097276264,
+    "aspect_ratio": 4.982698961937717,
+    "wing_kg_per_m2": 2.784463469734322,
+    "tail_kg_per_m2": 0.8783350900035135
+   },
+   "as_written": {
+    "multimodal_final_seed0": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": null,
+     "gate_failed": [
+      "asymmetry"
+     ],
+     "battery": null,
+     "size_check": null,
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "The drawing could not be read reliably (the planform read from it is not symmetric), so no stability answer is given. Please send a cleaner top view, nose up. Or write the planform in the text instead of sending a drawing, for example: Wing: root chord 30 cm, tip chord 20 cm, leading edge 40 cm from the nose. Horizontal tail: span 60 cm, chord 15 cm, leading edge 140 cm from the nose. Fuselage length 160 cm."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": 21.188041960743963,
+     "stable": true,
+     "minus_team": 2.788041960743964,
+     "minus_physics": 2.7302300594820856,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 244 cm (234-256 cm), which would give a margin of about 61 % (55 to 66 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.33,
+      "x_for_target_m": 1.3682692066817221,
+      "move_m": 1.038269206681722,
+      "fits_in_fuselage": false
+     },
+     "size_check": {
+      "implied_span_m": 2.444735050201416,
+      "low_m": 2.3370468595251257,
+      "high_m": 2.557385377757362,
+      "z": -12.858134836414319,
+      "threshold": 2.2928454869341937,
+      "agrees": false,
+      "margin_with_implied_span": 0.6081335223668755,
+      "margin_range": [
+       0.5537789041636048,
+       0.6600938727378386
+      ]
+     },
+     "mac_m": 0.3738681963822576,
+     "x_cg_m": 0.5891623989985206,
+     "message": "Static margin 21 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 57 and 65 cm from the nose (ideal 63 cm; now 59 cm). For a 10 % margin, move the battery 104 cm aft (to 137 cm from the nose; NOT inside the fuselage: change another mass). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 244 cm (234-256 cm), which would give a margin of about 61 % (55 to 66 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read tail boom (200 g at 118 cm), x-1 vehicle (73 g at 67 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": null,
+     "gate_failed": [
+      "asymmetry"
+     ],
+     "battery": null,
+     "size_check": null,
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "The drawing could not be read reliably (the planform read from it is not symmetric), so no stability answer is given. Please send a cleaner top view, nose up. Or write the planform in the text instead of sending a drawing, for example: Wing: root chord 30 cm, tip chord 20 cm, leading edge 40 cm from the nose. Horizontal tail: span 60 cm, chord 15 cm, leading edge 140 cm from the nose. Fuselage length 160 cm."
+    }
+   },
+   "low_tail": {
+    "multimodal_final_seed0": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": null,
+     "gate_failed": [
+      "asymmetry"
+     ],
+     "battery": null,
+     "size_check": null,
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "The drawing could not be read reliably (the planform read from it is not symmetric), so no stability answer is given. Please send a cleaner top view, nose up. Or write the planform in the text instead of sending a drawing, for example: Wing: root chord 30 cm, tip chord 20 cm, leading edge 40 cm from the nose. Horizontal tail: span 60 cm, chord 15 cm, leading edge 140 cm from the nose. Fuselage length 160 cm."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": 19.67123068355707,
+     "stable": true,
+     "minus_team": 1.2712306835570715,
+     "minus_physics": 1.213418782295193,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 244 cm (234-256 cm), which would give a margin of about 59 % (54 to 64 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.33,
+      "x_for_target_m": 1.2275065560788272,
+      "move_m": 0.8975065560788271,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.444735050201416,
+      "low_m": 2.3370468595251257,
+      "high_m": 2.557385377757362,
+      "z": -12.858134836414319,
+      "threshold": 2.2928454869341937,
+      "agrees": false,
+      "margin_with_implied_span": 0.5929654095950063,
+      "margin_range": [
+       0.5386107913917358,
+       0.6449257599659697
+      ]
+     },
+     "mac_m": 0.3738681963822576,
+     "x_cg_m": 0.5891623989985206,
+     "message": "Static margin 20 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 57 and 64 cm from the nose (ideal 63 cm; now 59 cm). For a 10 % margin, move the battery 90 cm aft (to 123 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 244 cm (234-256 cm), which would give a margin of about 59 % (54 to 64 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height follows the text (low tail); the model did not read tail boom (200 g at 118 cm), x-1 vehicle (73 g at 67 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": null,
+     "gate_failed": [
+      "asymmetry"
+     ],
+     "battery": null,
+     "size_check": null,
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "The drawing could not be read reliably (the planform read from it is not symmetric), so no stability answer is given. Please send a cleaner top view, nose up. Or write the planform in the text instead of sending a drawing, for example: Wing: root chord 30 cm, tip chord 20 cm, leading edge 40 cm from the nose. Horizontal tail: span 60 cm, chord 15 cm, leading edge 140 cm from the nose. Fuselage length 160 cm."
+    }
+   }
+  },
+  "Duck Force One M1": {
+   "source": "Cornell University DBF, AIAA DBF 2025-26 design report (team site)",
+   "text": "Wingspan 118 cm. Structure: wing 735 g at 36 cm from the nose, horizontal tail 91 g at 108 cm from the nose, fin 50 g at 108 cm from the nose, fuselage 386 g at 37 cm from the nose. Equipment: motor and propeller 390 g at 3 cm from the nose; nose cone 154 g at 9 cm from the nose; front gear 104 g at 14 cm from the nose; battery 689 g at 19 cm from the nose; receiver 23 g at 24 cm from the nose; servo battery 45 g at 24 cm from the nose; gyroscope 23 g at 24 cm from the nose; main gear 127 g at 37 cm from the nose; tail boom 163 g at 66 cm from the nose.",
+   "drawing": "results/real_aircraft_v1/inputs/duck_force_one.png",
+   "team_margin_pct": [
+    21.8,
+    21.8
+   ],
+   "team_cg_minus_list_pct_mac": 0.8740886778889355,
+   "physics": {
+    "margin_pct": 22.555769740050195,
+    "margin_typical_height_pct": 25.237956861035475,
+    "margin_low_tail_pct": 23.436000235576977,
+    "np_pct_mac": 41.12170761190185,
+    "tail_height_over_arm": 0.015780337699226762,
+    "aspect_ratio": 3.846980976013234,
+    "wing_kg_per_m2": 2.026036501670278,
+    "tail_kg_per_m2": 1.428682809759836
+   },
+   "as_written": {
+    "multimodal_final_seed0": {
+     "margin_pct": 25.418791776643836,
+     "stable": true,
+     "minus_team": 3.6187917766438353,
+     "minus_physics": 2.863022036593641,
+     "warnings": [
+      "the wingspan in the text is 118 cm, but the masses and the drawing's proportions together fit about 178 cm (153-206 cm), which would give a margin of about 58 % (48 to 67 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.19,
+      "x_for_target_m": 0.396654682550027,
+      "move_m": 0.206654682550027,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 1.7751811742782593,
+      "low_m": 1.5330559037998779,
+      "high_m": 2.0555468288541285,
+      "z": -5.56996263147356,
+      "threshold": 2.3346542153243477,
+      "agrees": false,
+      "margin_with_implied_span": 0.5835447607078161,
+      "margin_range": [
+       0.4804155629503171,
+       0.6726076844066095
+      ]
+     },
+     "mac_m": 0.3098830805339553,
+     "x_cg_m": 0.30440939597315436,
+     "message": "Static margin 25 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 31 and 37 cm from the nose (ideal 35 cm; now 30 cm). For a 10 % margin, move the battery 21 cm aft (to 40 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 118 cm, but the masses and the drawing's proportions together fit about 178 cm (153-206 cm), which would give a margin of about 58 % (48 to 67 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read nose cone (154 g at 9 cm), tail boom (163 g at 66 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": null,
+     "gate_failed": [
+      "asymmetry"
+     ],
+     "battery": null,
+     "size_check": null,
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "The drawing could not be read reliably (the planform read from it is not symmetric), so no stability answer is given. Please send a cleaner top view, nose up. Or write the planform in the text instead of sending a drawing, for example: Wing: root chord 30 cm, tip chord 20 cm, leading edge 40 cm from the nose. Horizontal tail: span 60 cm, chord 15 cm, leading edge 140 cm from the nose. Fuselage length 160 cm."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": null,
+     "gate_failed": [
+      "asymmetry"
+     ],
+     "battery": null,
+     "size_check": null,
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "The drawing could not be read reliably (the planform read from it is not symmetric), so no stability answer is given. Please send a cleaner top view, nose up. Or write the planform in the text instead of sending a drawing, for example: Wing: root chord 30 cm, tip chord 20 cm, leading edge 40 cm from the nose. Horizontal tail: span 60 cm, chord 15 cm, leading edge 140 cm from the nose. Fuselage length 160 cm."
+    }
+   },
+   "low_tail": {
+    "multimodal_final_seed0": {
+     "margin_pct": 23.52757662874038,
+     "stable": true,
+     "minus_team": 1.7275766287403798,
+     "minus_physics": 0.9718068886901854,
+     "warnings": [
+      "the wingspan in the text is 118 cm, but the masses and the drawing's proportions together fit about 178 cm (153-206 cm), which would give a margin of about 56 % (46 to 65 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.19,
+      "x_for_target_m": 0.37130714094720135,
+      "move_m": 0.18130714094720135,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 1.7751811742782593,
+      "low_m": 1.5330559037998779,
+      "high_m": 2.0555468288541285,
+      "z": -5.56996263147356,
+      "threshold": 2.3346542153243477,
+      "agrees": false,
+      "margin_with_implied_span": 0.5646326092287816,
+      "margin_range": [
+       0.4615034114712825,
+       0.653695532927575
+      ]
+     },
+     "mac_m": 0.3098830805339553,
+     "x_cg_m": 0.30440939597315436,
+     "message": "Static margin 24 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 30 and 36 cm from the nose (ideal 35 cm; now 30 cm). For a 10 % margin, move the battery 18 cm aft (to 37 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 118 cm, but the masses and the drawing's proportions together fit about 178 cm (153-206 cm), which would give a margin of about 56 % (46 to 65 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height follows the text (low tail); the model did not read nose cone (154 g at 9 cm), tail boom (163 g at 66 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": null,
+     "gate_failed": [
+      "asymmetry"
+     ],
+     "battery": null,
+     "size_check": null,
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "The drawing could not be read reliably (the planform read from it is not symmetric), so no stability answer is given. Please send a cleaner top view, nose up. Or write the planform in the text instead of sending a drawing, for example: Wing: root chord 30 cm, tip chord 20 cm, leading edge 40 cm from the nose. Horizontal tail: span 60 cm, chord 15 cm, leading edge 140 cm from the nose. Fuselage length 160 cm."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": null,
+     "gate_failed": [
+      "asymmetry"
+     ],
+     "battery": null,
+     "size_check": null,
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "The drawing could not be read reliably (the planform read from it is not symmetric), so no stability answer is given. Please send a cleaner top view, nose up. Or write the planform in the text instead of sending a drawing, for example: Wing: root chord 30 cm, tip chord 20 cm, leading edge 40 cm from the nose. Horizontal tail: span 60 cm, chord 15 cm, leading edge 140 cm from the nose. Fuselage length 160 cm."
+    }
+   }
+  },
+  "Duck Force One M2": {
+   "source": "Cornell University DBF, AIAA DBF 2025-26 design report (team site)",
+   "text": "Wingspan 118 cm. Structure: wing 735 g at 36 cm from the nose, horizontal tail 91 g at 108 cm from the nose, fin 50 g at 108 cm from the nose, fuselage 386 g at 37 cm from the nose. Equipment: motor and propeller 390 g at 3 cm from the nose; nose cone 154 g at 9 cm from the nose; front gear 104 g at 14 cm from the nose; battery 689 g at 16 cm from the nose; receiver 23 g at 24 cm from the nose; servo battery 45 g at 24 cm from the nose; gyroscope 23 g at 24 cm from the nose; main gear 127 g at 37 cm from the nose; tail boom 163 g at 66 cm from the nose; passenger 118 g at 44 cm from the nose; cargo 191 g at 33 cm from the nose.",
+   "drawing": "results/real_aircraft_v1/inputs/duck_force_one.png",
+   "team_margin_pct": [
+    20.0,
+    20.0
+   ],
+   "team_cg_minus_list_pct_mac": 1.6620176264225373,
+   "physics": {
+    "margin_pct": 22.534235543645902,
+    "margin_typical_height_pct": 25.21642266463118,
+    "margin_low_tail_pct": 23.414466039172687,
+    "np_pct_mac": 41.12170761190185,
+    "tail_height_over_arm": 0.015780337699226762,
+    "aspect_ratio": 3.846980976013234,
+    "wing_kg_per_m2": 2.026036501670278,
+    "tail_kg_per_m2": 1.428682809759836
+   },
+   "as_written": {
+    "multimodal_final_seed0": {
+     "margin_pct": 25.39745195316714,
+     "stable": true,
+     "minus_team": 5.397451953167138,
+     "minus_physics": 2.863216409521236,
+     "warnings": [
+      "the wingspan in the text is 118 cm, but the masses and the drawing's proportions together fit about 178 cm (153-206 cm), which would give a margin of about 58 % (48 to 67 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.16,
+      "x_for_target_m": 0.38776730008228555,
+      "move_m": 0.22776730008228555,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 1.7751811742782593,
+      "low_m": 1.5330559037998779,
+      "high_m": 2.0555468288541285,
+      "z": -5.56996263147356,
+      "threshold": 2.3346542153243477,
+      "agrees": false,
+      "margin_with_implied_span": 0.5834029104444889,
+      "margin_range": [
+       0.4802513093726094,
+       0.672485181764738
+      ]
+     },
+     "mac_m": 0.3098830805339553,
+     "x_cg_m": 0.30447552447552445,
+     "message": "Static margin 25 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 31 and 37 cm from the nose (ideal 35 cm; now 30 cm). For a 10 % margin, move the battery 23 cm aft (to 39 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 118 cm, but the masses and the drawing's proportions together fit about 178 cm (153-206 cm), which would give a margin of about 58 % (48 to 67 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read nose cone (154 g at 9 cm), tail boom (163 g at 66 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": null,
+     "gate_failed": [
+      "asymmetry"
+     ],
+     "battery": null,
+     "size_check": null,
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "The drawing could not be read reliably (the planform read from it is not symmetric), so no stability answer is given. Please send a cleaner top view, nose up. Or write the planform in the text instead of sending a drawing, for example: Wing: root chord 30 cm, tip chord 20 cm, leading edge 40 cm from the nose. Horizontal tail: span 60 cm, chord 15 cm, leading edge 140 cm from the nose. Fuselage length 160 cm."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": null,
+     "gate_failed": [
+      "asymmetry"
+     ],
+     "battery": null,
+     "size_check": null,
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "The drawing could not be read reliably (the planform read from it is not symmetric), so no stability answer is given. Please send a cleaner top view, nose up. Or write the planform in the text instead of sending a drawing, for example: Wing: root chord 30 cm, tip chord 20 cm, leading edge 40 cm from the nose. Horizontal tail: span 60 cm, chord 15 cm, leading edge 140 cm from the nose. Fuselage length 160 cm."
+    }
+   },
+   "low_tail": {
+    "multimodal_final_seed0": {
+     "margin_pct": 23.50623680526369,
+     "stable": true,
+     "minus_team": 3.50623680526369,
+     "minus_physics": 0.9720012616177875,
+     "warnings": [
+      "the wingspan in the text is 118 cm, but the masses and the drawing's proportions together fit about 178 cm (153-206 cm), which would give a margin of about 56 % (46 to 65 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.16,
+      "x_for_target_m": 0.35979143956829396,
+      "move_m": 0.19979143956829395,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 1.7751811742782593,
+      "low_m": 1.5330559037998779,
+      "high_m": 2.0555468288541285,
+      "z": -5.56996263147356,
+      "threshold": 2.3346542153243477,
+      "agrees": false,
+      "margin_with_implied_span": 0.5644907589654543,
+      "margin_range": [
+       0.4613391578935748,
+       0.6535730302857036
+      ]
+     },
+     "mac_m": 0.3098830805339553,
+     "x_cg_m": 0.30447552447552445,
+     "message": "Static margin 24 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 30 and 36 cm from the nose (ideal 35 cm; now 30 cm). For a 10 % margin, move the battery 20 cm aft (to 36 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 118 cm, but the masses and the drawing's proportions together fit about 178 cm (153-206 cm), which would give a margin of about 56 % (46 to 65 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height follows the text (low tail); the model did not read nose cone (154 g at 9 cm), tail boom (163 g at 66 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": null,
+     "gate_failed": [
+      "asymmetry"
+     ],
+     "battery": null,
+     "size_check": null,
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "The drawing could not be read reliably (the planform read from it is not symmetric), so no stability answer is given. Please send a cleaner top view, nose up. Or write the planform in the text instead of sending a drawing, for example: Wing: root chord 30 cm, tip chord 20 cm, leading edge 40 cm from the nose. Horizontal tail: span 60 cm, chord 15 cm, leading edge 140 cm from the nose. Fuselage length 160 cm."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": null,
+     "gate_failed": [
+      "asymmetry"
+     ],
+     "battery": null,
+     "size_check": null,
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "The drawing could not be read reliably (the planform read from it is not symmetric), so no stability answer is given. Please send a cleaner top view, nose up. Or write the planform in the text instead of sending a drawing, for example: Wing: root chord 30 cm, tip chord 20 cm, leading edge 40 cm from the nose. Horizontal tail: span 60 cm, chord 15 cm, leading edge 140 cm from the nose. Fuselage length 160 cm."
+    }
+   }
+  },
+  "Cornell 2021-22 M1": {
+   "source": "Cornell University DBF, AIAA DBF 2021-22 design report (team site)",
+   "text": "Wingspan 243 cm. Structure: wing 766 g at 47 cm from the nose, horizontal tail 96 g at 185 cm from the nose, fin 45 g at 188 cm from the nose, fuselage 952 g at 43 cm from the nose. Equipment: batteries 634 g at 5 cm from the nose; receiver 9 g at 33 cm from the nose; speed controllers 36 g at 26 cm from the nose; motors 280 g at 26 cm from the nose; propellers 139 g at 25 cm from the nose; nose gear 106 g at 24 cm from the nose; rear gear 423 g at 60 cm from the nose; control servos 38 g at 100 cm from the nose; gear servos 15 g at 63 cm from the nose; front gear servo 9 g at 22 cm from the nose; dropping mechanism 161 g at 54 cm from the nose.",
+   "drawing": "results/real_aircraft_v1/inputs/cornell_2021_22.png",
+   "team_margin_pct": null,
+   "team_cg_minus_list_pct_mac": -0.37873673513520933,
+   "physics": {
+    "margin_pct": 55.0156975082533,
+    "margin_typical_height_pct": 58.45967387905571,
+    "margin_low_tail_pct": 56.809427674936764,
+    "np_pct_mac": 60.70734965805401,
+    "tail_height_over_arm": 0.0,
+    "aspect_ratio": 7.78853192354616,
+    "wing_kg_per_m2": 1.008436754252404,
+    "tail_kg_per_m2": 0.610228681923427
+   },
+   "as_written": {
+    "multimodal_final_seed0": {
+     "margin_pct": 54.23258353338486,
+     "stable": true,
+     "minus_team": null,
+     "minus_physics": -0.783113974868435,
+     "warnings": [],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.05,
+      "x_for_target_m": 0.8630447012023523,
+      "move_m": 0.8130447012023523,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.5030176639556885,
+      "low_m": 2.095070623208013,
+      "high_m": 2.99039915727564,
+      "z": -0.3328182160383441,
+      "threshold": 2.3346542153243477,
+      "agrees": true,
+      "margin_with_implied_span": 0.5823468997507245,
+      "margin_range": [
+       0.3230053545969252,
+       0.7994204188286619
+      ]
+     },
+     "mac_m": 0.3141988144216411,
+     "x_cg_m": 0.4310514963602049,
+     "message": "Static margin 54 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 52 and 59 cm from the nose (ideal 57 cm; now 43 cm). For a 10 % margin, move the battery 81 cm aft (to 86 cm from the nose; inside the fuselage). Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read propellers (139 g at 25 cm), dropping mechanism (161 g at 54 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": 57.67955497917752,
+     "stable": true,
+     "minus_team": null,
+     "minus_physics": 2.6638574709242206,
+     "warnings": [],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.05,
+      "x_for_target_m": 0.9226097806642605,
+      "move_m": 0.8726097806642604,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.5152456760406494,
+      "low_m": 2.123320930107246,
+      "high_m": 2.979512291870849,
+      "z": -0.4071007740977634,
+      "threshold": 2.2928454869341937,
+      "agrees": true,
+      "margin_with_implied_span": 0.6234938203955831,
+      "margin_range": [
+       0.37778442881866553,
+       0.8309168561765039
+      ]
+     },
+     "mac_m": 0.31283858135252784,
+     "x_cg_m": 0.4310514963602049,
+     "message": "Static margin 58 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 53 and 60 cm from the nose (ideal 58 cm; now 43 cm). For a 10 % margin, move the battery 87 cm aft (to 92 cm from the nose; inside the fuselage). Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read propellers (139 g at 25 cm), dropping mechanism (161 g at 54 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": 54.91148447295322,
+     "stable": true,
+     "minus_team": null,
+     "minus_physics": -0.1042130353000772,
+     "warnings": [],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.05,
+      "x_for_target_m": 0.8656468794063952,
+      "move_m": 0.8156468794063951,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.410470485687256,
+      "low_m": 2.045989683720077,
+      "high_m": 2.839881358445942,
+      "z": 0.09844199842521671,
+      "threshold": 2.4416493290583055,
+      "agrees": true,
+      "margin_with_implied_span": 0.5378651279667491,
+      "margin_range": [
+       0.2885046409662271,
+       0.7495204819567073
+      ]
+     },
+     "mac_m": 0.310439655870279,
+     "x_cg_m": 0.4310514963602049,
+     "message": "Static margin 55 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 52 and 59 cm from the nose (ideal 57 cm; now 43 cm). For a 10 % margin, move the battery 82 cm aft (to 87 cm from the nose; inside the fuselage). Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read propellers (139 g at 25 cm), dropping mechanism (161 g at 54 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    }
+   },
+   "low_tail": {
+    "multimodal_final_seed0": {
+     "margin_pct": 52.56067507577408,
+     "stable": true,
+     "minus_team": null,
+     "minus_physics": -2.4550224324792183,
+     "warnings": [],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.05,
+      "x_for_target_m": 0.8323131408057078,
+      "move_m": 0.7823131408057078,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.5030176639556885,
+      "low_m": 2.095070623208013,
+      "high_m": 2.99039915727564,
+      "z": -0.3328182160383441,
+      "threshold": 2.3346542153243477,
+      "agrees": true,
+      "margin_with_implied_span": 0.5656278151746166,
+      "margin_range": [
+       0.30628627002081715,
+       0.7827013342525541
+      ]
+     },
+     "mac_m": 0.3141988144216411,
+     "x_cg_m": 0.4310514963602049,
+     "message": "Static margin 53 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 52 and 58 cm from the nose (ideal 56 cm; now 43 cm). For a 10 % margin, move the battery 78 cm aft (to 83 cm from the nose; inside the fuselage). Note: the tail's height follows the text (low tail); the model did not read propellers (139 g at 25 cm), dropping mechanism (161 g at 54 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": 55.96049027511986,
+     "stable": true,
+     "minus_team": null,
+     "minus_physics": 0.9447927668665628,
+     "warnings": [],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.05,
+      "x_for_target_m": 0.8911482312640926,
+      "move_m": 0.8411482312640925,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.5152456760406494,
+      "low_m": 2.123320930107246,
+      "high_m": 2.979512291870849,
+      "z": -0.4071007740977634,
+      "threshold": 2.2928454869341937,
+      "agrees": true,
+      "margin_with_implied_span": 0.6063031733550064,
+      "margin_range": [
+       0.3605937817780887,
+       0.8137262091359272
+      ]
+     },
+     "mac_m": 0.31283858135252784,
+     "x_cg_m": 0.4310514963602049,
+     "message": "Static margin 56 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 53 and 59 cm from the nose (ideal 57 cm; now 43 cm). For a 10 % margin, move the battery 84 cm aft (to 89 cm from the nose; inside the fuselage). Note: the tail's height follows the text (low tail); the model did not read propellers (139 g at 25 cm), dropping mechanism (161 g at 54 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": 53.23882963032906,
+     "stable": true,
+     "minus_team": null,
+     "minus_physics": -1.7768678779242393,
+     "warnings": [],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.05,
+      "x_for_target_m": 0.8352694443534081,
+      "move_m": 0.7852694443534081,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.410470485687256,
+      "low_m": 2.045989683720077,
+      "high_m": 2.839881358445942,
+      "z": 0.09844199842521671,
+      "threshold": 2.4416493290583055,
+      "agrees": true,
+      "margin_with_implied_span": 0.5211385795405072,
+      "margin_range": [
+       0.2717780925399856,
+       0.7327939335304655
+      ]
+     },
+     "mac_m": 0.310439655870279,
+     "x_cg_m": 0.4310514963602049,
+     "message": "Static margin 53 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 52 and 58 cm from the nose (ideal 57 cm; now 43 cm). For a 10 % margin, move the battery 79 cm aft (to 84 cm from the nose; inside the fuselage). Note: the tail's height follows the text (low tail); the model did not read propellers (139 g at 25 cm), dropping mechanism (161 g at 54 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    }
+   }
+  },
+  "Cornell 2021-22 M2": {
+   "source": "Cornell University DBF, AIAA DBF 2021-22 design report (team site)",
+   "text": "Wingspan 243 cm. Structure: wing 766 g at 47 cm from the nose, horizontal tail 96 g at 185 cm from the nose, fin 45 g at 188 cm from the nose, fuselage 952 g at 43 cm from the nose. Equipment: batteries 634 g at 5 cm from the nose; receiver 9 g at 33 cm from the nose; speed controllers 36 g at 26 cm from the nose; motors 280 g at 26 cm from the nose; propellers 139 g at 25 cm from the nose; nose gear 106 g at 24 cm from the nose; rear gear 423 g at 60 cm from the nose; control servos 38 g at 100 cm from the nose; gear servos 15 g at 63 cm from the nose; front gear servo 9 g at 22 cm from the nose; dropping mechanism 161 g at 54 cm from the nose; racks and syringes 749 g at 49 cm from the nose.",
+   "drawing": "results/real_aircraft_v1/inputs/cornell_2021_22.png",
+   "team_margin_pct": null,
+   "team_cg_minus_list_pct_mac": -0.34119204940087217,
+   "physics": {
+    "margin_pct": 51.867915821592284,
+    "margin_typical_height_pct": 55.31189219239469,
+    "margin_low_tail_pct": 53.66164598827575,
+    "np_pct_mac": 60.70734965805401,
+    "tail_height_over_arm": 0.0,
+    "aspect_ratio": 7.78853192354616,
+    "wing_kg_per_m2": 1.008436754252404,
+    "tail_kg_per_m2": 0.610228681923427
+   },
+   "as_written": {
+    "multimodal_final_seed0": {
+     "margin_pct": 51.080410880423145,
+     "stable": true,
+     "minus_team": null,
+     "minus_physics": -0.7875049411691393,
+     "warnings": [],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.05,
+      "x_for_target_m": 0.9575908878083641,
+      "move_m": 0.907590887808364,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.5030176639556885,
+      "low_m": 2.095070623208013,
+      "high_m": 2.99039915727564,
+      "z": -0.3328182160383441,
+      "threshold": 2.3346542153243477,
+      "agrees": true,
+      "margin_with_implied_span": 0.551744720401372,
+      "margin_range": [
+       0.28644439353983137,
+       0.7738058465129204
+      ]
+     },
+     "mac_m": 0.3141988144216411,
+     "x_cg_m": 0.4409555854643338,
+     "message": "Static margin 51 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 52 and 59 cm from the nose (ideal 57 cm; now 44 cm). For a 10 % margin, move the battery 91 cm aft (to 96 cm from the nose; inside the fuselage). Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read propellers (139 g at 25 cm), dropping mechanism (161 g at 54 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": 54.51367656951669,
+     "stable": true,
+     "minus_team": null,
+     "minus_physics": 2.645760747924406,
+     "warnings": [],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.05,
+      "x_for_target_m": 1.0291846123274226,
+      "move_m": 0.9791846123274226,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.5152456760406494,
+      "low_m": 2.123320930107246,
+      "high_m": 2.979512291870849,
+      "z": -0.4071007740977634,
+      "threshold": 2.2928454869341937,
+      "agrees": true,
+      "margin_with_implied_span": 0.5929080028400361,
+      "margin_range": [
+       0.3415530498198854,
+       0.8050969105549831
+      ]
+     },
+     "mac_m": 0.31283858135252784,
+     "x_cg_m": 0.4409555854643338,
+     "message": "Static margin 55 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 53 and 60 cm from the nose (ideal 58 cm; now 44 cm). For a 10 % margin, move the battery 98 cm aft (to 103 cm from the nose; inside the fuselage). Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read propellers (139 g at 25 cm), dropping mechanism (161 g at 54 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": 51.72114170686427,
+     "stable": true,
+     "minus_team": null,
+     "minus_physics": -0.14677411472801083,
+     "warnings": [],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.05,
+      "x_for_target_m": 0.9607185530641265,
+      "move_m": 0.9107185530641264,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.410470485687256,
+      "low_m": 2.045989683720077,
+      "high_m": 2.839881358445942,
+      "z": 0.09844199842521671,
+      "threshold": 2.4416493290583055,
+      "agrees": true,
+      "margin_with_implied_span": 0.5057032202909295,
+      "margin_range": [
+       0.2506132821618157,
+       0.7222216904119839
+      ]
+     },
+     "mac_m": 0.310439655870279,
+     "x_cg_m": 0.4409555854643338,
+     "message": "Static margin 52 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 52 and 59 cm from the nose (ideal 57 cm; now 44 cm). For a 10 % margin, move the battery 91 cm aft (to 96 cm from the nose; inside the fuselage). Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read propellers (139 g at 25 cm), dropping mechanism (161 g at 54 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    }
+   },
+   "low_tail": {
+    "multimodal_final_seed0": {
+     "margin_pct": 49.408502422812376,
+     "stable": true,
+     "minus_team": null,
+     "minus_physics": -2.4594133987799083,
+     "warnings": [],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.05,
+      "x_for_target_m": 0.9206533584882672,
+      "move_m": 0.8706533584882672,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.5030176639556885,
+      "low_m": 2.095070623208013,
+      "high_m": 2.99039915727564,
+      "z": -0.3328182160383441,
+      "threshold": 2.3346542153243477,
+      "agrees": true,
+      "margin_with_implied_span": 0.535025635825264,
+      "margin_range": [
+       0.2697253089637233,
+       0.7570867619368126
+      ]
+     },
+     "mac_m": 0.3141988144216411,
+     "x_cg_m": 0.4409555854643338,
+     "message": "Static margin 49 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 52 and 58 cm from the nose (ideal 56 cm; now 44 cm). For a 10 % margin, move the battery 87 cm aft (to 92 cm from the nose; inside the fuselage). Note: the tail's height follows the text (low tail); the model did not read propellers (139 g at 25 cm), dropping mechanism (161 g at 54 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": 52.79461186545903,
+     "stable": true,
+     "minus_team": null,
+     "minus_physics": 0.9266960438667482,
+     "warnings": [],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.05,
+      "x_for_target_m": 0.9913696791308867,
+      "move_m": 0.9413696791308866,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.5152456760406494,
+      "low_m": 2.123320930107246,
+      "high_m": 2.979512291870849,
+      "z": -0.4071007740977634,
+      "threshold": 2.2928454869341937,
+      "agrees": true,
+      "margin_with_implied_span": 0.5757173557994594,
+      "margin_range": [
+       0.32436240277930856,
+       0.7879062635144065
+      ]
+     },
+     "mac_m": 0.31283858135252784,
+     "x_cg_m": 0.4409555854643338,
+     "message": "Static margin 53 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 53 and 59 cm from the nose (ideal 57 cm; now 44 cm). For a 10 % margin, move the battery 94 cm aft (to 99 cm from the nose; inside the fuselage). Note: the tail's height follows the text (low tail); the model did not read propellers (139 g at 25 cm), dropping mechanism (161 g at 54 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": 50.048486864240104,
+     "stable": true,
+     "minus_team": null,
+     "minus_physics": -1.81942895735218,
+     "warnings": [],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.05,
+      "x_for_target_m": 0.9242066615930514,
+      "move_m": 0.8742066615930514,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.410470485687256,
+      "low_m": 2.045989683720077,
+      "high_m": 2.839881358445942,
+      "z": 0.09844199842521671,
+      "threshold": 2.4416493290583055,
+      "agrees": true,
+      "margin_with_implied_span": 0.48897667186468763,
+      "margin_range": [
+       0.23388673373557428,
+       0.7054951419857421
+      ]
+     },
+     "mac_m": 0.310439655870279,
+     "x_cg_m": 0.4409555854643338,
+     "message": "Static margin 50 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 52 and 58 cm from the nose (ideal 57 cm; now 44 cm). For a 10 % margin, move the battery 87 cm aft (to 92 cm from the nose; inside the fuselage). Note: the tail's height follows the text (low tail); the model did not read propellers (139 g at 25 cm), dropping mechanism (161 g at 54 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    }
+   }
+  },
+  "UNSW BRICK M1": {
+   "source": "University of New South Wales, AIAA DBF 2024-25 top-3 design reports",
+   "text": "Wingspan 183 cm. Structure: wing 2595 g at 50 cm from the nose, horizontal tail 399 g at 166 cm from the nose, fin 127 g at 166 cm from the nose, fuselage 1048 g at 63 cm from the nose. Equipment: propellers 172 g at 31 cm from the nose; winglets 408 g at 64 cm from the nose; battery 957 g at 25 cm from the nose.",
+   "drawing": "results/real_aircraft_v1/inputs/unsw_brick.png",
+   "team_margin_pct": [
+    17.4,
+    17.4
+   ],
+   "team_cg_minus_list_pct_mac": 0.009337068160607878,
+   "physics": {
+    "margin_pct": 18.931943537947735,
+    "margin_typical_height_pct": 22.00299323267711,
+    "margin_low_tail_pct": 19.587288004170887,
+    "np_pct_mac": 47.99483918399526,
+    "tail_height_over_arm": -0.04020313161235717,
+    "aspect_ratio": 3.8095238095238098,
+    "wing_kg_per_m2": 2.9558039715726703,
+    "tail_kg_per_m2": 1.6215521585845052,
+    "team_np_pct_mac": 46.613756613756614
+   },
+   "as_written": {
+    "multimodal_final_seed0": {
+     "margin_pct": 21.801757116717212,
+     "stable": true,
+     "minus_team": 4.401757116717214,
+     "minus_physics": 2.8698135787694774,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 310 cm (259-370 cm), which would give a margin of about 72 % (58 to 84 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.25,
+      "x_for_target_m": 0.5918568207265213,
+      "move_m": 0.34185682072652135,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 3.0963027477264404,
+      "low_m": 2.589983231457107,
+      "high_m": 3.7016033884453665,
+      "z": -5.890463888344987,
+      "threshold": 2.3346542153243477,
+      "agrees": false,
+      "margin_with_implied_span": 0.7173510479232748,
+      "margin_range": [
+       0.5762819337277849,
+       0.8353519896952345
+      ]
+     },
+     "mac_m": 0.48582263738589787,
+     "x_cg_m": 0.5931633368384157,
+     "message": "Static margin 22 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 58 and 67 cm from the nose (ideal 65 cm; now 59 cm). For a 10 % margin, move the battery 34 cm aft (to 59 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 310 cm (259-370 cm), which would give a margin of about 72 % (58 to 84 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read winglets (408 g at 64 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": 23.176615276109498,
+     "stable": true,
+     "minus_team": 5.776615276109499,
+     "minus_physics": 4.244671738161763,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 313 cm (267-366 cm), which would give a margin of about 74 % (61 to 84 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.25,
+      "x_for_target_m": 0.6334030132899896,
+      "move_m": 0.3834030132899896,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 3.1290957927703857,
+      "low_m": 2.671798602865965,
+      "high_m": 3.6646626245820078,
+      "z": -6.790564534769715,
+      "threshold": 2.2928454869341937,
+      "agrees": false,
+      "margin_with_implied_span": 0.7363865380011598,
+      "margin_range": [
+       0.6147204571902424,
+       0.8402719049745319
+      ]
+     },
+     "mac_m": 0.4880134891262134,
+     "x_cg_m": 0.5931633368384157,
+     "message": "Static margin 23 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 58 and 68 cm from the nose (ideal 66 cm; now 59 cm). For a 10 % margin, move the battery 38 cm aft (to 63 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 313 cm (267-366 cm), which would give a margin of about 74 % (61 to 84 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read the position of the wing, the position of the horizontal tail, propellers (172 g at 31 cm), winglets (408 g at 64 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": 21.8250784131727,
+     "stable": true,
+     "minus_team": 4.425078413172702,
+     "minus_physics": 2.893134875224966,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 296 cm (252-346 cm), which would give a margin of about 68 % (55 to 79 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.25,
+      "x_for_target_m": 0.5933626512878837,
+      "move_m": 0.3433626512878837,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.9572997093200684,
+      "low_m": 2.5245694066833275,
+      "high_m": 3.4642032607985174,
+      "z": -6.067537209943476,
+      "threshold": 2.4416493290583055,
+      "agrees": false,
+      "margin_with_implied_span": 0.682540601677126,
+      "margin_range": [
+       0.553350021894244,
+       0.7928272203528276
+      ]
+     },
+     "mac_m": 0.48700026205690944,
+     "x_cg_m": 0.5931633368384157,
+     "message": "Static margin 22 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 58 and 68 cm from the nose (ideal 65 cm; now 59 cm). For a 10 % margin, move the battery 34 cm aft (to 59 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 296 cm (252-346 cm), which would give a margin of about 68 % (55 to 79 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read the position of the wing, the position of the horizontal tail, propellers (172 g at 31 cm), winglets (408 g at 64 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    }
+   },
+   "low_tail": {
+    "multimodal_final_seed0": {
+     "margin_pct": 19.229262465272086,
+     "stable": true,
+     "minus_team": 1.8292624652720875,
+     "minus_physics": 0.2973189273243513,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 310 cm (259-370 cm), which would give a margin of about 69 % (55 to 81 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.25,
+      "x_for_target_m": 0.5173403877766087,
+      "move_m": 0.26734038777660873,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 3.0963027477264404,
+      "low_m": 2.589983231457107,
+      "high_m": 3.7016033884453665,
+      "z": -5.890463888344987,
+      "threshold": 2.3346542153243477,
+      "agrees": false,
+      "margin_with_implied_span": 0.6916261014088234,
+      "margin_range": [
+       0.5505569872133337,
+       0.8096270431807832
+      ]
+     },
+     "mac_m": 0.48582263738589787,
+     "x_cg_m": 0.5931633368384157,
+     "message": "Static margin 19 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 57 and 66 cm from the nose (ideal 64 cm; now 59 cm). For a 10 % margin, move the battery 27 cm aft (to 52 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 310 cm (259-370 cm), which would give a margin of about 69 % (55 to 81 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height follows the text (low tail); the model did not read winglets (408 g at 64 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": 20.54453275793313,
+     "stable": true,
+     "minus_team": 3.1445327579331313,
+     "minus_physics": 1.612589219985395,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 313 cm (267-366 cm), which would give a margin of about 71 % (59 to 81 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.25,
+      "x_for_target_m": 0.5568167012856917,
+      "move_m": 0.3068167012856917,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 3.1290957927703857,
+      "low_m": 2.671798602865965,
+      "high_m": 3.6646626245820078,
+      "z": -6.790564534769715,
+      "threshold": 2.2928454869341937,
+      "agrees": false,
+      "margin_with_implied_span": 0.7100657128193959,
+      "margin_range": [
+       0.5883996320084789,
+       0.813951079792768
+      ]
+     },
+     "mac_m": 0.4880134891262134,
+     "x_cg_m": 0.5931633368384157,
+     "message": "Static margin 21 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 57 and 67 cm from the nose (ideal 64 cm; now 59 cm). For a 10 % margin, move the battery 31 cm aft (to 56 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 313 cm (267-366 cm), which would give a margin of about 71 % (59 to 81 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height follows the text (low tail); the model did not read the position of the wing, the position of the horizontal tail, propellers (172 g at 31 cm), winglets (408 g at 64 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": 19.27667096902459,
+     "stable": true,
+     "minus_team": 1.876670969024591,
+     "minus_physics": 0.3447274310768549,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 296 cm (252-346 cm), which would give a margin of about 66 % (53 to 77 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.25,
+      "x_for_target_m": 0.5193650078042069,
+      "move_m": 0.2693650078042069,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.9572997093200684,
+      "low_m": 2.5245694066833275,
+      "high_m": 3.4642032607985174,
+      "z": -6.067537209943476,
+      "threshold": 2.4416493290583055,
+      "agrees": false,
+      "margin_with_implied_span": 0.6570565272356448,
+      "margin_range": [
+       0.527865947452763,
+       0.7673431459113464
+      ]
+     },
+     "mac_m": 0.48700026205690944,
+     "x_cg_m": 0.5931633368384157,
+     "message": "Static margin 19 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 57 and 66 cm from the nose (ideal 64 cm; now 59 cm). For a 10 % margin, move the battery 27 cm aft (to 52 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 296 cm (252-346 cm), which would give a margin of about 66 % (53 to 77 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height follows the text (low tail); the model did not read the position of the wing, the position of the horizontal tail, propellers (172 g at 31 cm), winglets (408 g at 64 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    }
+   }
+  },
+  "UNSW BRICK M2": {
+   "source": "University of New South Wales, AIAA DBF 2024-25 top-3 design reports",
+   "text": "Wingspan 183 cm. Structure: wing 2595 g at 50 cm from the nose, horizontal tail 399 g at 166 cm from the nose, fin 127 g at 166 cm from the nose, fuselage 1048 g at 63 cm from the nose. Equipment: propellers 172 g at 31 cm from the nose; winglets 408 g at 64 cm from the nose; battery 957 g at 25 cm from the nose; external tanks 5996 g at 54 cm from the nose; X-1 glider 54 g at 85 cm from the nose; internal fuel tank 10414 g at 57 cm from the nose.",
+   "drawing": "results/real_aircraft_v1/inputs/unsw_brick.png",
+   "team_margin_pct": [
+    22.4,
+    22.4
+   ],
+   "team_cg_minus_list_pct_mac": 0.019310870374710472,
+   "physics": {
+    "margin_pct": 24.06324823923835,
+    "margin_typical_height_pct": 27.134297933967726,
+    "margin_low_tail_pct": 24.718592705461507,
+    "np_pct_mac": 47.99483918399526,
+    "tail_height_over_arm": -0.04020313161235717,
+    "aspect_ratio": 3.8095238095238098,
+    "wing_kg_per_m2": 2.9558039715726703,
+    "tail_kg_per_m2": 1.6215521585845052,
+    "team_np_pct_mac": 46.613756613756614
+   },
+   "as_written": {
+    "multimodal_final_seed0": {
+     "margin_pct": 26.872196296242112,
+     "stable": true,
+     "minus_team": 4.472196296242114,
+     "minus_physics": 2.808948057003761,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 310 cm (259-370 cm), which would give a margin of about 75 % (61 to 86 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.25,
+      "x_for_target_m": 2.148904493233615,
+      "move_m": 1.8989044932336152,
+      "fits_in_fuselage": false
+     },
+     "size_check": {
+      "implied_span_m": 3.0963027477264404,
+      "low_m": 2.589983231457107,
+      "high_m": 3.7016033884453665,
+      "z": -5.890463888344987,
+      "threshold": 2.3346542153243477,
+      "agrees": false,
+      "margin_with_implied_span": 0.7473187366621873,
+      "margin_range": [
+       0.6121080486841752,
+       0.8604192449487142
+      ]
+     },
+     "mac_m": 0.48582263738589787,
+     "x_cg_m": 0.5685299954894,
+     "message": "Static margin 27 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 58 and 67 cm from the nose (ideal 65 cm; now 57 cm). For a 10 % margin, move the battery 190 cm aft (to 215 cm from the nose; NOT inside the fuselage: change another mass). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 310 cm (259-370 cm), which would give a margin of about 75 % (61 to 86 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read winglets (408 g at 64 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": 28.2242916002049,
+     "stable": true,
+     "minus_team": 5.824291600204901,
+     "minus_physics": 4.1610433609665485,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 313 cm (267-366 cm), which would give a margin of about 77 % (65 to 87 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.25,
+      "x_for_target_m": 2.3103273970422533,
+      "move_m": 2.0603273970422533,
+      "fits_in_fuselage": false
+     },
+     "size_check": {
+      "implied_span_m": 3.1290957927703857,
+      "low_m": 2.671798602865965,
+      "high_m": 3.6646626245820078,
+      "z": -6.790564534769715,
+      "threshold": 2.2928454869341937,
+      "agrees": false,
+      "margin_with_implied_span": 0.7659070394010746,
+      "margin_range": [
+       0.6492936007766865,
+       0.8654781752902017
+      ]
+     },
+     "mac_m": 0.4880134891262134,
+     "x_cg_m": 0.5685299954894,
+     "message": "Static margin 28 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 58 and 68 cm from the nose (ideal 66 cm; now 57 cm). For a 10 % margin, move the battery 206 cm aft (to 231 cm from the nose; NOT inside the fuselage: change another mass). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 313 cm (267-366 cm), which would give a margin of about 77 % (65 to 87 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read the position of the wing, the position of the horizontal tail, propellers (172 g at 31 cm), winglets (408 g at 64 cm), x-1 glider (54 g at 85 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": 26.88325666650127,
+     "stable": true,
+     "minus_team": 4.483256666501273,
+     "minus_physics": 2.82000842726292,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 296 cm (252-346 cm), which would give a margin of about 71 % (59 to 82 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.25,
+      "x_for_target_m": 2.1547552229120934,
+      "move_m": 1.9047552229120934,
+      "fits_in_fuselage": false
+     },
+     "size_check": {
+      "implied_span_m": 2.9572997093200684,
+      "low_m": 2.5245694066833275,
+      "high_m": 3.4642032607985174,
+      "z": -6.067537209943476,
+      "threshold": 2.4416493290583055,
+      "agrees": false,
+      "margin_with_implied_span": 0.7138410010733018,
+      "margin_range": [
+       0.5900155466331817,
+       0.8195475525814209
+      ]
+     },
+     "mac_m": 0.48700026205690944,
+     "x_cg_m": 0.5685299954894,
+     "message": "Static margin 27 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 58 and 68 cm from the nose (ideal 65 cm; now 57 cm). For a 10 % margin, move the battery 190 cm aft (to 215 cm from the nose; NOT inside the fuselage: change another mass). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 296 cm (252-346 cm), which would give a margin of about 71 % (59 to 82 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read the position of the wing, the position of the horizontal tail, propellers (172 g at 31 cm), winglets (408 g at 64 cm), external tanks (5996 g at 54 cm), x-1 glider (54 g at 85 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    }
+   },
+   "low_tail": {
+    "multimodal_final_seed0": {
+     "margin_pct": 24.299701644796983,
+     "stable": true,
+     "minus_team": 1.8997016447969841,
+     "minus_physics": 0.23645340555863115,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 310 cm (259-370 cm), which would give a margin of about 72 % (59 to 83 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.25,
+      "x_for_target_m": 1.8593795513304332,
+      "move_m": 1.6093795513304332,
+      "fits_in_fuselage": false
+     },
+     "size_check": {
+      "implied_span_m": 3.0963027477264404,
+      "low_m": 2.589983231457107,
+      "high_m": 3.7016033884453665,
+      "z": -5.890463888344987,
+      "threshold": 2.3346542153243477,
+      "agrees": false,
+      "margin_with_implied_span": 0.721593790147736,
+      "margin_range": [
+       0.586383102169724,
+       0.8346942984342629
+      ]
+     },
+     "mac_m": 0.48582263738589787,
+     "x_cg_m": 0.5685299954894,
+     "message": "Static margin 24 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 57 and 66 cm from the nose (ideal 64 cm; now 57 cm). For a 10 % margin, move the battery 161 cm aft (to 186 cm from the nose; NOT inside the fuselage: change another mass). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 310 cm (259-370 cm), which would give a margin of about 72 % (59 to 83 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height follows the text (low tail); the model did not read winglets (408 g at 64 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": 25.59220908202853,
+     "stable": true,
+     "minus_team": 3.19220908202853,
+     "minus_physics": 1.5289608427901769,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 313 cm (267-366 cm), which would give a margin of about 74 % (62 to 84 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.25,
+      "x_for_target_m": 2.012760180579707,
+      "move_m": 1.7627601805797068,
+      "fits_in_fuselage": false
+     },
+     "size_check": {
+      "implied_span_m": 3.1290957927703857,
+      "low_m": 2.671798602865965,
+      "high_m": 3.6646626245820078,
+      "z": -6.790564534769715,
+      "threshold": 2.2928454869341937,
+      "agrees": false,
+      "margin_with_implied_span": 0.7395862142193108,
+      "margin_range": [
+       0.622972775594923,
+       0.8391573501084378
+      ]
+     },
+     "mac_m": 0.4880134891262134,
+     "x_cg_m": 0.5685299954894,
+     "message": "Static margin 26 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 57 and 67 cm from the nose (ideal 64 cm; now 57 cm). For a 10 % margin, move the battery 176 cm aft (to 201 cm from the nose; NOT inside the fuselage: change another mass). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 313 cm (267-366 cm), which would give a margin of about 74 % (62 to 84 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height follows the text (low tail); the model did not read the position of the wing, the position of the horizontal tail, propellers (172 g at 31 cm), winglets (408 g at 64 cm), x-1 glider (54 g at 85 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": 24.334849222353157,
+     "stable": true,
+     "minus_team": 1.934849222353158,
+     "minus_physics": 0.27160098311480496,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 296 cm (252-346 cm), which would give a margin of about 69 % (56 to 79 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.25,
+      "x_for_target_m": 1.8672459772000174,
+      "move_m": 1.6172459772000174,
+      "fits_in_fuselage": false
+     },
+     "size_check": {
+      "implied_span_m": 2.9572997093200684,
+      "low_m": 2.5245694066833275,
+      "high_m": 3.4642032607985174,
+      "z": -6.067537209943476,
+      "threshold": 2.4416493290583055,
+      "agrees": false,
+      "margin_with_implied_span": 0.6883569266318206,
+      "margin_range": [
+       0.5645314721917007,
+       0.7940634781399398
+      ]
+     },
+     "mac_m": 0.48700026205690944,
+     "x_cg_m": 0.5685299954894,
+     "message": "Static margin 24 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 57 and 66 cm from the nose (ideal 64 cm; now 57 cm). For a 10 % margin, move the battery 162 cm aft (to 187 cm from the nose; NOT inside the fuselage: change another mass). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 296 cm (252-346 cm), which would give a margin of about 69 % (56 to 79 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height follows the text (low tail); the model did not read the position of the wing, the position of the horizontal tail, propellers (172 g at 31 cm), winglets (408 g at 64 cm), external tanks (5996 g at 54 cm), x-1 glider (54 g at 85 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    }
+   }
+  },
+  "UNSW BRICK M3": {
+   "source": "University of New South Wales, AIAA DBF 2024-25 top-3 design reports",
+   "text": "Wingspan 183 cm. Structure: wing 2595 g at 50 cm from the nose, horizontal tail 399 g at 166 cm from the nose, fin 127 g at 166 cm from the nose, fuselage 1048 g at 63 cm from the nose. Equipment: propellers 172 g at 31 cm from the nose; winglets 408 g at 64 cm from the nose; battery 957 g at 25 cm from the nose; external tanks 45 g at 54 cm from the nose; X-1 glider 54 g at 85 cm from the nose.",
+   "drawing": "results/real_aircraft_v1/inputs/unsw_brick.png",
+   "team_margin_pct": [
+    17.0,
+    17.0
+   ],
+   "team_cg_minus_list_pct_mac": 0.020171957671950607,
+   "physics": {
+    "margin_pct": 18.5201076483198,
+    "margin_typical_height_pct": 21.591157343049176,
+    "margin_low_tail_pct": 19.175452114542956,
+    "np_pct_mac": 47.99483918399526,
+    "tail_height_over_arm": -0.04020313161235717,
+    "aspect_ratio": 3.8095238095238098,
+    "wing_kg_per_m2": 2.9558039715726703,
+    "tail_kg_per_m2": 1.6215521585845052,
+    "team_np_pct_mac": 46.613756613756614
+   },
+   "as_written": {
+    "multimodal_final_seed0": {
+     "margin_pct": 21.394806262721204,
+     "stable": true,
+     "minus_team": 4.394806262721204,
+     "minus_physics": 2.874698614401403,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 310 cm (259-370 cm), which would give a margin of about 71 % (57 to 83 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.25,
+      "x_for_target_m": 0.5857955830123651,
+      "move_m": 0.3357955830123651,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 3.0963027477264404,
+      "low_m": 2.589983231457107,
+      "high_m": 3.7016033884453665,
+      "z": -5.890463888344987,
+      "threshold": 2.3346542153243477,
+      "agrees": false,
+      "margin_with_implied_span": 0.7149458565596087,
+      "margin_range": [
+       0.5734065480736712,
+       0.8333401046155489
+      ]
+     },
+     "mac_m": 0.48582263738589787,
+     "x_cg_m": 0.5951403962101636,
+     "message": "Static margin 21 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 58 and 67 cm from the nose (ideal 65 cm; now 60 cm). For a 10 % margin, move the battery 34 cm aft (to 59 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 310 cm (259-370 cm), which would give a margin of about 71 % (57 to 83 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read winglets (408 g at 64 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": 22.771491357242468,
+     "stable": true,
+     "minus_team": 5.771491357242468,
+     "minus_physics": 4.251383708922667,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 313 cm (267-366 cm), which would give a margin of about 73 % (61 to 84 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.25,
+      "x_for_target_m": 0.6280626085698371,
+      "move_m": 0.3780626085698371,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 3.1290957927703857,
+      "low_m": 2.671798602865965,
+      "high_m": 3.6646626245820078,
+      "z": -6.790564534769715,
+      "threshold": 2.2928454869341937,
+      "agrees": false,
+      "margin_with_implied_span": 0.7340172376644952,
+      "margin_range": [
+       0.6119456343771328,
+       0.8382488626170892
+      ]
+     },
+     "mac_m": 0.4880134891262134,
+     "x_cg_m": 0.5951403962101636,
+     "message": "Static margin 23 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 58 and 68 cm from the nose (ideal 66 cm; now 60 cm). For a 10 % margin, move the battery 38 cm aft (to 63 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 313 cm (267-366 cm), which would give a margin of about 73 % (61 to 84 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read the position of the wing, the position of the horizontal tail, propellers (172 g at 31 cm), winglets (408 g at 64 cm), x-1 glider (54 g at 85 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": 21.419111614839267,
+     "stable": true,
+     "minus_team": 4.419111614839267,
+     "minus_physics": 2.899003966519466,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 296 cm (252-346 cm), which would give a margin of about 68 % (55 to 79 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.25,
+      "x_for_target_m": 0.5873275399714796,
+      "move_m": 0.3373275399714796,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.9572997093200684,
+      "low_m": 2.5245694066833275,
+      "high_m": 3.4642032607985174,
+      "z": -6.067537209943476,
+      "threshold": 2.4416493290583055,
+      "agrees": false,
+      "margin_with_implied_span": 0.6800284476380585,
+      "margin_range": [
+       0.5504072656405105,
+       0.7906826601610017
+      ]
+     },
+     "mac_m": 0.48700026205690944,
+     "x_cg_m": 0.5951403962101636,
+     "message": "Static margin 21 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 58 and 68 cm from the nose (ideal 65 cm; now 60 cm). For a 10 % margin, move the battery 34 cm aft (to 59 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 296 cm (252-346 cm), which would give a margin of about 68 % (55 to 79 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read the position of the wing, the position of the horizontal tail, propellers (172 g at 31 cm), winglets (408 g at 64 cm), external tanks (45 g at 54 cm), x-1 glider (54 g at 85 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    }
+   },
+   "low_tail": {
+    "multimodal_final_seed0": {
+     "margin_pct": 18.822311611276074,
+     "stable": true,
+     "minus_team": 1.8223116112760742,
+     "minus_physics": 0.3022039629562734,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 310 cm (259-370 cm), which would give a margin of about 69 % (55 to 81 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.25,
+      "x_for_target_m": 0.5099862781973912,
+      "move_m": 0.2599862781973912,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 3.0963027477264404,
+      "low_m": 2.589983231457107,
+      "high_m": 3.7016033884453665,
+      "z": -5.890463888344987,
+      "threshold": 2.3346542153243477,
+      "agrees": false,
+      "margin_with_implied_span": 0.6892209100451574,
+      "margin_range": [
+       0.54768160155922,
+       0.8076151581010975
+      ]
+     },
+     "mac_m": 0.48582263738589787,
+     "x_cg_m": 0.5951403962101636,
+     "message": "Static margin 19 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 57 and 66 cm from the nose (ideal 64 cm; now 60 cm). For a 10 % margin, move the battery 26 cm aft (to 51 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 310 cm (259-370 cm), which would give a margin of about 69 % (55 to 81 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height follows the text (low tail); the model did not read winglets (408 g at 64 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": 20.139408839066096,
+     "stable": true,
+     "minus_team": 3.139408839066096,
+     "minus_physics": 1.6193011907462953,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 313 cm (267-366 cm), which would give a margin of about 71 % (59 to 81 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.25,
+      "x_for_target_m": 0.550147511972404,
+      "move_m": 0.30014751197240397,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 3.1290957927703857,
+      "low_m": 2.671798602865965,
+      "high_m": 3.6646626245820078,
+      "z": -6.790564534769715,
+      "threshold": 2.2928454869341937,
+      "agrees": false,
+      "margin_with_implied_span": 0.7076964124827313,
+      "margin_range": [
+       0.5856248091953694,
+       0.8119280374353254
+      ]
+     },
+     "mac_m": 0.4880134891262134,
+     "x_cg_m": 0.5951403962101636,
+     "message": "Static margin 20 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 57 and 67 cm from the nose (ideal 64 cm; now 60 cm). For a 10 % margin, move the battery 30 cm aft (to 55 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 313 cm (267-366 cm), which would give a margin of about 71 % (59 to 81 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height follows the text (low tail); the model did not read the position of the wing, the position of the horizontal tail, propellers (172 g at 31 cm), winglets (408 g at 64 cm), x-1 glider (54 g at 85 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": 18.87070417069116,
+     "stable": true,
+     "minus_team": 1.870704170691159,
+     "minus_physics": 0.3505965223713581,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 296 cm (252-346 cm), which would give a margin of about 65 % (52 to 77 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.25,
+      "x_for_target_m": 0.5120460257018089,
+      "move_m": 0.2620460257018089,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.9572997093200684,
+      "low_m": 2.5245694066833275,
+      "high_m": 3.4642032607985174,
+      "z": -6.067537209943476,
+      "threshold": 2.4416493290583055,
+      "agrees": false,
+      "margin_with_implied_span": 0.6545443731965772,
+      "margin_range": [
+       0.5249231911990294,
+       0.7651985857195206
+      ]
+     },
+     "mac_m": 0.48700026205690944,
+     "x_cg_m": 0.5951403962101636,
+     "message": "Static margin 19 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 57 and 66 cm from the nose (ideal 64 cm; now 60 cm). For a 10 % margin, move the battery 26 cm aft (to 51 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 296 cm (252-346 cm), which would give a margin of about 65 % (52 to 77 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height follows the text (low tail); the model did not read the position of the wing, the position of the horizontal tail, propellers (172 g at 31 cm), winglets (408 g at 64 cm), external tanks (45 g at 54 cm), x-1 glider (54 g at 85 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    }
+   }
+  },
+  "UCLA Bell-Air M1": {
+   "source": "University of California, Los Angeles, AIAA DBF 2024-25 top-3 design reports",
+   "text": "Wingspan 183 cm. Structure: wing 680 g at 30 cm from the nose, horizontal tail 113 g at 115 cm from the nose, fin 64 g at 115 cm from the nose, fuselage 295 g at 71 cm from the nose. Equipment: landing gear 513 g at 34 cm from the nose; X-1 and release mechanism 45 g at 36 cm from the nose; motor and propeller 680 g at 3 cm from the nose; battery 680 g at 22 cm from the nose; speed controller 118 g at 22 cm from the nose; avionics battery 59 g at 106 cm from the nose.",
+   "drawing": "results/real_aircraft_v1/inputs/ucla_bell_air.png",
+   "team_margin_pct": [
+    15.0,
+    15.0
+   ],
+   "team_cg_minus_list_pct_mac": 4.683512076596283,
+   "physics": {
+    "margin_pct": 19.364847907625933,
+    "margin_typical_height_pct": 20.329862431358606,
+    "margin_low_tail_pct": 19.57053427117564,
+    "np_pct_mac": 43.938136910753855,
+    "tail_height_over_arm": -0.04836905428255156,
+    "aspect_ratio": 6.811731315042573,
+    "wing_kg_per_m2": 1.3849496846476086,
+    "tail_kg_per_m2": 1.5408290312255932,
+    "team_np_pct_mac": 43.67430897257147
+   },
+   "as_written": {
+    "multimodal_final_seed0": {
+     "margin_pct": 22.224684534164943,
+     "stable": true,
+     "minus_team": 7.224684534164943,
+     "minus_physics": 2.8598366265390105,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 263 cm (249-278 cm), which would give a margin of about 58 % (54 to 63 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.22,
+      "x_for_target_m": 0.3815726046589441,
+      "move_m": 0.1615726046589441,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.6301608085632324,
+      "low_m": 2.4890549949206373,
+      "high_m": 2.779265983684127,
+      "z": -13.15621040244429,
+      "threshold": 2.3346542153243477,
+      "agrees": false,
+      "margin_with_implied_span": 0.5831262406309725,
+      "margin_range": [
+       0.5363369657199752,
+       0.6274053121032415
+      ]
+     },
+     "mac_m": 0.2767940113170697,
+     "x_cg_m": 0.32834000615953185,
+     "message": "Static margin 22 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 32 and 38 cm from the nose (ideal 36 cm; now 33 cm). For a 10 % margin, move the battery 16 cm aft (to 38 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 263 cm (249-278 cm), which would give a margin of about 58 % (54 to 63 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read x-1 and release mechanism (45 g at 36 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": 24.237493992063623,
+     "stable": true,
+     "minus_team": 9.237493992063623,
+     "minus_physics": 4.87264608443769,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 258 cm (230-288 cm), which would give a margin of about 59 % (49 to 68 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.22,
+      "x_for_target_m": 0.40625829873385544,
+      "move_m": 0.18625829873385544,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.576087474822998,
+      "low_m": 2.304277574302146,
+      "high_m": 2.879959754826726,
+      "z": -6.133485743269094,
+      "threshold": 2.2928454869341937,
+      "agrees": false,
+      "margin_with_implied_span": 0.5894666515462236,
+      "margin_range": [
+       0.48904298771828136,
+       0.679294345190006
+      ]
+     },
+     "mac_m": 0.2739735909884981,
+     "x_cg_m": 0.32834000615953185,
+     "message": "Static margin 24 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 33 and 38 cm from the nose (ideal 37 cm; now 33 cm). For a 10 % margin, move the battery 19 cm aft (to 41 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 258 cm (230-288 cm), which would give a margin of about 59 % (49 to 68 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read the position of the wing, the position of the horizontal tail, avionics battery (59 g at 106 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": 22.851942796246526,
+     "stable": true,
+     "minus_team": 7.851942796246526,
+     "minus_physics": 3.487094888620593,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 240 cm (226-254 cm), which would give a margin of about 51 % (46 to 56 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.22,
+      "x_for_target_m": 0.3891815950190068,
+      "move_m": 0.1691815950190068,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.400381088256836,
+      "low_m": 2.2644830938839453,
+      "high_m": 2.544434703188102,
+      "z": -9.310463996082815,
+      "threshold": 2.4416493290583055,
+      "agrees": false,
+      "margin_with_implied_span": 0.5115268124445721,
+      "margin_range": [
+       0.45703544524682865,
+       0.562933141375251
+      ]
+     },
+     "mac_m": 0.2756836152265511,
+     "x_cg_m": 0.32834000615953185,
+     "message": "Static margin 23 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 32 and 38 cm from the nose (ideal 36 cm; now 33 cm). For a 10 % margin, move the battery 17 cm aft (to 39 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 240 cm (226-254 cm), which would give a margin of about 51 % (46 to 56 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read the position of the wing, the position of the horizontal tail, the position of the fuselage, x-1 and release mechanism (45 g at 36 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    }
+   },
+   "low_tail": {
+    "multimodal_final_seed0": {
+     "margin_pct": 21.43955598077609,
+     "stable": true,
+     "minus_team": 6.439555980776088,
+     "minus_physics": 2.0747080731501555,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 263 cm (249-278 cm), which would give a margin of about 58 % (53 to 62 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.22,
+      "x_for_target_m": 0.37119562805814793,
+      "move_m": 0.15119562805814793,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.6301608085632324,
+      "low_m": 2.4890549949206373,
+      "high_m": 2.779265983684127,
+      "z": -13.15621040244429,
+      "threshold": 2.3346542153243477,
+      "agrees": false,
+      "margin_with_implied_span": 0.5752749550970839,
+      "margin_range": [
+       0.5284856801860865,
+       0.6195540265693528
+      ]
+     },
+     "mac_m": 0.2767940113170697,
+     "x_cg_m": 0.32834000615953185,
+     "message": "Static margin 21 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 32 and 37 cm from the nose (ideal 36 cm; now 33 cm). For a 10 % margin, move the battery 15 cm aft (to 37 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 263 cm (249-278 cm), which would give a margin of about 58 % (53 to 62 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height follows the text (low tail); the model did not read x-1 and release mechanism (45 g at 36 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": 23.46362436205942,
+     "stable": true,
+     "minus_team": 8.46362436205942,
+     "minus_physics": 4.098776454433487,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 258 cm (230-288 cm), which would give a margin of about 58 % (48 to 67 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.22,
+      "x_for_target_m": 0.3961343513027466,
+      "move_m": 0.1761343513027466,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.576087474822998,
+      "low_m": 2.304277574302146,
+      "high_m": 2.879959754826726,
+      "z": -6.133485743269094,
+      "threshold": 2.2928454869341937,
+      "agrees": false,
+      "margin_with_implied_span": 0.5817279552461816,
+      "margin_range": [
+       0.4813042914182394,
+       0.6715556488899641
+      ]
+     },
+     "mac_m": 0.2739735909884981,
+     "x_cg_m": 0.32834000615953185,
+     "message": "Static margin 23 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 32 and 38 cm from the nose (ideal 37 cm; now 33 cm). For a 10 % margin, move the battery 18 cm aft (to 40 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 258 cm (230-288 cm), which would give a margin of about 58 % (48 to 67 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height follows the text (low tail); the model did not read the position of the wing, the position of the horizontal tail, avionics battery (59 g at 106 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": 22.07253274780773,
+     "stable": true,
+     "minus_team": 7.072532747807731,
+     "minus_physics": 2.7076848401817983,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 240 cm (226-254 cm), which would give a margin of about 50 % (45 to 56 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.22,
+      "x_for_target_m": 0.37892152482890096,
+      "move_m": 0.15892152482890096,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.400381088256836,
+      "low_m": 2.2644830938839453,
+      "high_m": 2.544434703188102,
+      "z": -9.310463996082815,
+      "threshold": 2.4416493290583055,
+      "agrees": false,
+      "margin_with_implied_span": 0.5037327119601842,
+      "margin_range": [
+       0.44924134476244076,
+       0.5551390408908631
+      ]
+     },
+     "mac_m": 0.2756836152265511,
+     "x_cg_m": 0.32834000615953185,
+     "message": "Static margin 22 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 32 and 38 cm from the nose (ideal 36 cm; now 33 cm). For a 10 % margin, move the battery 16 cm aft (to 38 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 240 cm (226-254 cm), which would give a margin of about 50 % (45 to 56 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height follows the text (low tail); the model did not read the position of the wing, the position of the horizontal tail, the position of the fuselage, x-1 and release mechanism (45 g at 36 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    }
+   }
+  },
+  "UCLA Bell-Air M2": {
+   "source": "University of California, Los Angeles, AIAA DBF 2024-25 top-3 design reports",
+   "text": "Wingspan 183 cm. Structure: wing 680 g at 30 cm from the nose, horizontal tail 113 g at 115 cm from the nose, fin 64 g at 115 cm from the nose, fuselage 295 g at 71 cm from the nose. Equipment: landing gear 513 g at 34 cm from the nose; pylons and bottles 4232 g at 36 cm from the nose; X-1 and release mechanism 132 g at 36 cm from the nose; motor and propeller 680 g at 3 cm from the nose; battery 680 g at 22 cm from the nose; speed controller 118 g at 22 cm from the nose; avionics battery 59 g at 106 cm from the nose.",
+   "drawing": "results/real_aircraft_v1/inputs/ucla_bell_air.png",
+   "team_margin_pct": [
+    15.0,
+    15.0
+   ],
+   "team_cg_minus_list_pct_mac": -4.5112384236524505,
+   "physics": {
+    "margin_pct": 12.647378672473954,
+    "margin_typical_height_pct": 13.612393196206625,
+    "margin_low_tail_pct": 12.853065036023658,
+    "np_pct_mac": 43.938136910753855,
+    "tail_height_over_arm": -0.04836905428255156,
+    "aspect_ratio": 6.811731315042573,
+    "wing_kg_per_m2": 1.3849496846476086,
+    "tail_kg_per_m2": 1.5408290312255932,
+    "team_np_pct_mac": 42.16377084336294
+   },
+   "as_written": {
+    "multimodal_final_seed0": {
+     "margin_pct": 15.695318682124467,
+     "stable": true,
+     "minus_team": 0.6953186821244675,
+     "minus_physics": 3.047940009650514,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 263 cm (249-278 cm), which would give a margin of about 54 % (49 to 58 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.22,
+      "x_for_target_m": 0.39540103183830694,
+      "move_m": 0.17540103183830694,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.6301608085632324,
+      "low_m": 2.4890549949206373,
+      "high_m": 2.779265983684127,
+      "z": -13.15621040244429,
+      "threshold": 2.3346542153243477,
+      "agrees": false,
+      "margin_with_implied_span": 0.5376965487644845,
+      "margin_range": [
+       0.488331841150138,
+       0.5844128832411607
+      ]
+     },
+     "mac_m": 0.2767940113170697,
+     "x_cg_m": 0.34641289981496165,
+     "message": "Static margin 16 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 32 and 38 cm from the nose (ideal 36 cm; now 35 cm). For a 10 % margin, move the battery 18 cm aft (to 40 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 263 cm (249-278 cm), which would give a margin of about 54 % (49 to 58 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read x-1 and release mechanism (132 g at 36 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": 17.640911602416974,
+     "stable": true,
+     "minus_team": 2.640911602416974,
+     "minus_physics": 4.9935329299430204,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 258 cm (230-288 cm), which would give a margin of about 54 % (44 to 64 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.22,
+      "x_for_target_m": 0.45292242431467816,
+      "move_m": 0.23292242431467816,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.576087474822998,
+      "low_m": 2.304277574302146,
+      "high_m": 2.879959754826726,
+      "z": -6.133485743269094,
+      "threshold": 2.2928454869341937,
+      "agrees": false,
+      "margin_with_implied_span": 0.5426058756951131,
+      "margin_range": [
+       0.4366545692929998,
+       0.6373779755156678
+      ]
+     },
+     "mac_m": 0.2739735909884981,
+     "x_cg_m": 0.34641289981496165,
+     "message": "Static margin 18 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 33 and 38 cm from the nose (ideal 37 cm; now 35 cm). For a 10 % margin, move the battery 23 cm aft (to 45 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 258 cm (230-288 cm), which would give a margin of about 54 % (44 to 64 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read the position of the wing, the position of the horizontal tail, avionics battery (59 g at 106 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": 16.296278020674766,
+     "stable": true,
+     "minus_team": 1.296278020674766,
+     "minus_physics": 3.6488993482008123,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 240 cm (226-254 cm), which would give a margin of about 46 % (40 to 52 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.22,
+      "x_for_target_m": 0.4131311276388105,
+      "move_m": 0.1931311276388105,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.400381088256836,
+      "low_m": 2.2644830938839453,
+      "high_m": 2.544434703188102,
+      "z": -9.310463996082815,
+      "threshold": 2.4416493290583055,
+      "agrees": false,
+      "margin_with_implied_span": 0.461547804536255,
+      "margin_range": [
+       0.4040570566172196,
+       0.5157837037250546
+      ]
+     },
+     "mac_m": 0.2756836152265511,
+     "x_cg_m": 0.34641289981496165,
+     "message": "Static margin 16 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 32 and 38 cm from the nose (ideal 36 cm; now 35 cm). For a 10 % margin, move the battery 19 cm aft (to 41 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 240 cm (226-254 cm), which would give a margin of about 46 % (40 to 52 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read the position of the wing, the position of the horizontal tail, the position of the fuselage, x-1 and release mechanism (132 g at 36 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    }
+   },
+   "low_tail": {
+    "multimodal_final_seed0": {
+     "margin_pct": 14.910190128735612,
+     "stable": true,
+     "minus_team": -0.08980987126438755,
+     "minus_physics": 2.262811456261659,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 263 cm (249-278 cm), which would give a margin of about 53 % (48 to 58 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.22,
+      "x_for_target_m": 0.3712211103841567,
+      "move_m": 0.15122111038415673,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.6301608085632324,
+      "low_m": 2.4890549949206373,
+      "high_m": 2.779265983684127,
+      "z": -13.15621040244429,
+      "threshold": 2.3346542153243477,
+      "agrees": false,
+      "margin_with_implied_span": 0.5298452632305959,
+      "margin_range": [
+       0.4804805556162493,
+       0.576561597707272
+      ]
+     },
+     "mac_m": 0.2767940113170697,
+     "x_cg_m": 0.34641289981496165,
+     "message": "Static margin 15 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 32 and 37 cm from the nose (ideal 36 cm; now 35 cm). For a 10 % margin, move the battery 15 cm aft (to 37 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 263 cm (249-278 cm), which would give a margin of about 53 % (48 to 58 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height follows the text (low tail); the model did not read x-1 and release mechanism (132 g at 36 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": 16.86704197241277,
+     "stable": true,
+     "minus_team": 1.8670419724127711,
+     "minus_physics": 4.2196632999388175,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 258 cm (230-288 cm), which would give a margin of about 53 % (43 to 63 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.22,
+      "x_for_target_m": 0.42933209901016073,
+      "move_m": 0.20933209901016073,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.576087474822998,
+      "low_m": 2.304277574302146,
+      "high_m": 2.879959754826726,
+      "z": -6.133485743269094,
+      "threshold": 2.2928454869341937,
+      "agrees": false,
+      "margin_with_implied_span": 0.5348671793950711,
+      "margin_range": [
+       0.4289158729929578,
+       0.6296392792156258
+      ]
+     },
+     "mac_m": 0.2739735909884981,
+     "x_cg_m": 0.34641289981496165,
+     "message": "Static margin 17 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 32 and 38 cm from the nose (ideal 37 cm; now 35 cm). For a 10 % margin, move the battery 21 cm aft (to 43 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 258 cm (230-288 cm), which would give a margin of about 53 % (43 to 63 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height follows the text (low tail); the model did not read the position of the wing, the position of the horizontal tail, avionics battery (59 g at 106 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": 15.516867972235973,
+     "stable": true,
+     "minus_team": 0.516867972235973,
+     "minus_physics": 2.8694892997620194,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 240 cm (226-254 cm), which would give a margin of about 45 % (40 to 51 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.22,
+      "x_for_target_m": 0.3892236157637432,
+      "move_m": 0.1692236157637432,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.400381088256836,
+      "low_m": 2.2644830938839453,
+      "high_m": 2.544434703188102,
+      "z": -9.310463996082815,
+      "threshold": 2.4416493290583055,
+      "agrees": false,
+      "margin_with_implied_span": 0.45375370405186705,
+      "margin_range": [
+       0.3962629561328317,
+       0.5079896032406667
+      ]
+     },
+     "mac_m": 0.2756836152265511,
+     "x_cg_m": 0.34641289981496165,
+     "message": "Static margin 16 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 32 and 38 cm from the nose (ideal 36 cm; now 35 cm). For a 10 % margin, move the battery 17 cm aft (to 39 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 240 cm (226-254 cm), which would give a margin of about 45 % (40 to 51 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height follows the text (low tail); the model did not read the position of the wing, the position of the horizontal tail, the position of the fuselage, x-1 and release mechanism (132 g at 36 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    }
+   }
+  },
+  "UCLA Bell-Air M3": {
+   "source": "University of California, Los Angeles, AIAA DBF 2024-25 top-3 design reports",
+   "text": "Wingspan 183 cm. Structure: wing 680 g at 30 cm from the nose, horizontal tail 113 g at 115 cm from the nose, fin 64 g at 115 cm from the nose, fuselage 295 g at 71 cm from the nose. Equipment: landing gear 513 g at 34 cm from the nose; pylons and bottles 32 g at 36 cm from the nose; X-1 and release mechanism 132 g at 36 cm from the nose; motor and propeller 680 g at 3 cm from the nose; battery 680 g at 22 cm from the nose; speed controller 118 g at 22 cm from the nose; avionics battery 59 g at 106 cm from the nose.",
+   "drawing": "results/real_aircraft_v1/inputs/ucla_bell_air.png",
+   "team_margin_pct": [
+    15.0,
+    15.0
+   ],
+   "team_cg_minus_list_pct_mac": 2.7012065770802685,
+   "physics": {
+    "margin_pct": 18.948820762322327,
+    "margin_typical_height_pct": 19.913835286054997,
+    "margin_low_tail_pct": 19.15450712587203,
+    "np_pct_mac": 43.938136910753855,
+    "tail_height_over_arm": -0.04836905428255156,
+    "aspect_ratio": 6.811731315042573,
+    "wing_kg_per_m2": 1.3849496846476086,
+    "tail_kg_per_m2": 1.5408290312255932,
+    "team_np_pct_mac": 42.16377084336294
+   },
+   "as_written": {
+    "multimodal_final_seed0": {
+     "margin_pct": 21.820307031123683,
+     "stable": true,
+     "minus_team": 6.820307031123683,
+     "minus_physics": 2.8714862688013554,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 263 cm (249-278 cm), which would give a margin of about 58 % (53 to 62 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.22,
+      "x_for_target_m": 0.3819536148081324,
+      "move_m": 0.1619536148081324,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.6301608085632324,
+      "low_m": 2.4890549949206373,
+      "high_m": 2.779265983684127,
+      "z": -13.15621040244429,
+      "threshold": 2.3346542153243477,
+      "agrees": false,
+      "margin_with_implied_span": 0.5803126832691708,
+      "margin_range": [
+       0.533363906337697,
+       0.6247426996188309
+      ]
+     },
+     "mac_m": 0.2767940113170697,
+     "x_cg_m": 0.32945929887106357,
+     "message": "Static margin 22 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 32 and 38 cm from the nose (ideal 36 cm; now 33 cm). For a 10 % margin, move the battery 16 cm aft (to 38 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 263 cm (249-278 cm), which would give a margin of about 58 % (53 to 62 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read pylons and bottles (32 g at 36 cm), x-1 and release mechanism (132 g at 36 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": 23.828953626003777,
+     "stable": true,
+     "minus_team": 8.828953626003777,
+     "minus_physics": 4.88013286368145,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 258 cm (230-288 cm), which would give a margin of about 59 % (49 to 68 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.22,
+      "x_for_target_m": 0.40754402018421854,
+      "move_m": 0.18754402018421854,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.576087474822998,
+      "low_m": 2.304277574302146,
+      "high_m": 2.879959754826726,
+      "z": -6.133485743269094,
+      "threshold": 2.2928454869341937,
+      "agrees": false,
+      "margin_with_implied_span": 0.5865644641119987,
+      "margin_range": [
+       0.48579846163241713,
+       0.67669837533787
+      ]
+     },
+     "mac_m": 0.2739735909884981,
+     "x_cg_m": 0.32945929887106357,
+     "message": "Static margin 24 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 33 and 38 cm from the nose (ideal 37 cm; now 33 cm). For a 10 % margin, move the battery 19 cm aft (to 41 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 258 cm (230-288 cm), which would give a margin of about 59 % (49 to 68 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read the position of the wing, the position of the horizontal tail, avionics battery (59 g at 106 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": 22.445936544982047,
+     "stable": true,
+     "minus_team": 7.445936544982047,
+     "minus_physics": 3.4971157826597192,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 240 cm (226-254 cm), which would give a margin of about 51 % (45 to 56 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.22,
+      "x_for_target_m": 0.3898414686892445,
+      "move_m": 0.16984146868924452,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.400381088256836,
+      "low_m": 2.2644830938839453,
+      "high_m": 2.544434703188102,
+      "z": -9.310463996082815,
+      "threshold": 2.4416493290583055,
+      "agrees": false,
+      "margin_with_implied_span": 0.5084315062723611,
+      "margin_range": [
+       0.4537543810524405,
+       0.5600130765023617
+      ]
+     },
+     "mac_m": 0.2756836152265511,
+     "x_cg_m": 0.32945929887106357,
+     "message": "Static margin 22 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 32 and 38 cm from the nose (ideal 36 cm; now 33 cm). For a 10 % margin, move the battery 17 cm aft (to 39 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 240 cm (226-254 cm), which would give a margin of about 51 % (45 to 56 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read the position of the wing, the position of the horizontal tail, the position of the fuselage, pylons and bottles (32 g at 36 cm), x-1 and release mechanism (132 g at 36 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    }
+   },
+   "low_tail": {
+    "multimodal_final_seed0": {
+     "margin_pct": 21.035178477734824,
+     "stable": true,
+     "minus_team": 6.035178477734824,
+     "minus_physics": 2.086357715412497,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 263 cm (249-278 cm), which would give a margin of about 57 % (53 to 62 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.22,
+      "x_for_target_m": 0.37119633016437503,
+      "move_m": 0.15119633016437503,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.6301608085632324,
+      "low_m": 2.4890549949206373,
+      "high_m": 2.779265983684127,
+      "z": -13.15621040244429,
+      "threshold": 2.3346542153243477,
+      "agrees": false,
+      "margin_with_implied_span": 0.5724613977352823,
+      "margin_range": [
+       0.5255126208038083,
+       0.6168914140849422
+      ]
+     },
+     "mac_m": 0.2767940113170697,
+     "x_cg_m": 0.32945929887106357,
+     "message": "Static margin 21 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 32 and 37 cm from the nose (ideal 36 cm; now 33 cm). For a 10 % margin, move the battery 15 cm aft (to 37 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 263 cm (249-278 cm), which would give a margin of about 57 % (53 to 62 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height follows the text (low tail); the model did not read pylons and bottles (32 g at 36 cm), x-1 and release mechanism (132 g at 36 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": 23.055083995999574,
+     "stable": true,
+     "minus_team": 8.055083995999574,
+     "minus_physics": 4.106263233677247,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 258 cm (230-288 cm), which would give a margin of about 58 % (48 to 67 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.22,
+      "x_for_target_m": 0.3970490380305035,
+      "move_m": 0.1770490380305035,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.576087474822998,
+      "low_m": 2.304277574302146,
+      "high_m": 2.879959754826726,
+      "z": -6.133485743269094,
+      "threshold": 2.2928454869341937,
+      "agrees": false,
+      "margin_with_implied_span": 0.5788257678119568,
+      "margin_range": [
+       0.47805976533237515,
+       0.668959679037828
+      ]
+     },
+     "mac_m": 0.2739735909884981,
+     "x_cg_m": 0.32945929887106357,
+     "message": "Static margin 23 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 32 and 38 cm from the nose (ideal 37 cm; now 33 cm). For a 10 % margin, move the battery 18 cm aft (to 40 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 258 cm (230-288 cm), which would give a margin of about 58 % (48 to 67 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height follows the text (low tail); the model did not read the position of the wing, the position of the horizontal tail, avionics battery (59 g at 106 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": 21.666526496543252,
+     "stable": true,
+     "minus_team": 6.666526496543252,
+     "minus_physics": 2.7177057342209245,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 240 cm (226-254 cm), which would give a margin of about 50 % (45 to 55 %). Check the wingspan, or whether the list belongs to this drawing"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.22,
+      "x_for_target_m": 0.37920537498431783,
+      "move_m": 0.15920537498431783,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.400381088256836,
+      "low_m": 2.2644830938839453,
+      "high_m": 2.544434703188102,
+      "z": -9.310463996082815,
+      "threshold": 2.4416493290583055,
+      "agrees": false,
+      "margin_with_implied_span": 0.5006374057879731,
+      "margin_range": [
+       0.4459602805680526,
+       0.5522189760179738
+      ]
+     },
+     "mac_m": 0.2756836152265511,
+     "x_cg_m": 0.32945929887106357,
+     "message": "Static margin 22 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 32 and 38 cm from the nose (ideal 36 cm; now 33 cm). For a 10 % margin, move the battery 16 cm aft (to 38 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 240 cm (226-254 cm), which would give a margin of about 50 % (45 to 55 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height follows the text (low tail); the model did not read the position of the wing, the position of the horizontal tail, the position of the fuselage, pylons and bottles (32 g at 36 cm), x-1 and release mechanism (132 g at 36 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead."
+    }
+   }
+  }
+ }
+}

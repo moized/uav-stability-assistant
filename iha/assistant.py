@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -82,8 +83,18 @@ def _read_text(text: str | None) -> dict | None:
         # would lose that part, so the free-text reading is used when it leaves less missing (review R3, 18 December)
         if p["missing"] and len(extra["missing"]) < len(p["missing"]):
             return extra
+        p["listed"] = _listed(text, p)
         return p
     return parse_free(text)
+
+
+def _listed(text: str, p: dict) -> bool:
+    """Whether the rules read every item of a list in the documented form ("Structure: name mass, ...; Equipment: name mass at
+    position; ..."): nothing missing, and as many parts as items, so that none was dropped (another unit, a repeated name)."""
+    end = lambda s: re.split(r"\.(?:\s|$)", s, maxsplit=1)[0]              # a decimal point has a digit behind it
+    structure, equipment = text.split("Structure:", 1)[1].split("Equipment:", 1)
+    items = lambda s, sep: sum(bool(x.strip()) for x in end(s).split(sep))
+    return not p["missing"] and items(structure, ",") == len(p["struct"]) and items(equipment, ";") == len(p["comps"])
 
 
 def _uav(G: dict, z_ratio: float):
@@ -96,7 +107,8 @@ def _uav(G: dict, z_ratio: float):
 
 def _model_reads_list(reader, text: str, seen: dict | None, rules: dict | None) -> dict:
     """The parts list as the two-tower model reads it (decision 58), in the fields the assistant uses. The rule-based
-    reading keeps two jobs: it names the parts, and it is a second reader whose disagreement is reported."""
+    reading keeps three jobs: it names the parts; it is a second reader whose disagreement is reported; and in a list of the
+    documented form, which it reads exactly, its numbers replace what the model did not read as written."""
     items = reader.read(text, seen)
     names = {} if rules is None else {(round(m, 4), round(x, 3)): k for k, (m, x) in rules["comps"].items()}
     comps = {}
@@ -112,8 +124,29 @@ def _model_reads_list(reader, text: str, seen: dict | None, rules: dict | None) 
         if not comps and not items["unplaced"]:
             items["missing"].append("the equipment (each part's mass and distance from the nose)")
     items["planform"] = None if rules is None else rules.get("planform")
+    items["corrected"] = _corrected(items, rules)
+    if items["corrected"]:                      # e.g. a part whose name the model does not know, in a list that the rules read exactly
+        items.update({k: rules[k] for k in ("span", "struct", "struct_x", "comps")}, missing=[], unplaced=[])
     items["differs"] = [] if rules is None else _differences(items, rules)
     return items
+
+
+def _corrected(items: dict, rules: dict | None) -> list[str]:
+    """What the model did not read as it is written, in a list of the documented form, which the rules read exactly (_listed).
+    Real teams' lists name parts the model has never met: "winglets", "tail boom" (iha.eval_real_aircraft)."""
+    if rules is None or not rules.get("listed") or items["cg_x"] is not None:
+        return []
+    from iha.text import STRUCT_NAMES
+    key = lambda c: (round(c[0], 4), round(c[1], 3))
+    mine = [key(c) for c in items["comps"].values()]
+    out = _differences({**items, "comps": {}}, {**rules, "comps": {}})
+    out += [f"the position of the {STRUCT_NAMES[k]}" for k, x in rules["struct_x"].items() if abs(items["struct_x"].get(k, -1.0) - x) > 1e-3]
+    for k, c in rules["comps"].items():
+        if key(c) in mine:
+            mine.remove(key(c))
+        else:
+            out.append(f"{k} ({1000 * c[0]:.0f} g at {100 * c[1]:.0f} cm)")
+    return out + (["a number that belongs to no part"] if mine else [])
 
 
 def _differences(a: dict, b: dict) -> list[str]:
@@ -282,6 +315,9 @@ def assess(image: Path | None, text: str | None, unet=None, solver: str = "vlm",
             out["conflicts"].append(
                 f"the wingspan in the text is {100 * span:.0f} cm, but the masses and the drawing's proportions together fit "
                 f"about {_size_words(size)}. Check the wingspan, or whether the list belongs to this drawing")
+    if parsed.get("corrected"):
+        notes.append("the model did not read " + ", ".join(parsed["corrected"]) + " as written; the rule-based reader, which is exact for a list in "
+                     "this form, was used instead")
     if parsed.get("differs"):
         out["conflicts"].append("a second, rule-based reader of the text reads " + ", ".join(parsed["differs"]) +
                                 " differently: check how the list is written")

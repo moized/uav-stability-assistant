@@ -14,10 +14,12 @@ centre of gravity lies ahead of the neutral point in % of the mean aerodynamic c
 reaches both towers. On synthetic aircraft beyond the training ranges, with nothing similar in the training data, the median error
 is 3.2 % MAC (mean of three seeds), against 6.1 for our best CLIP reader of the drawing alone, 5.7 for a U-Net and 12.2 or more for
 CLIP used end to end; on familiar shapes it is 1.9. Newly generated aircraft, scored once at the very end, confirm this
-(3.3 and 1.9). Without the list, or without the drawing, the same model does worse than a constant answer. Together the
-two inputs catch 100 % of wrong wingspans at 0.9 % false alarms, and one word in the list, the type of the tail, which no top view shows,
+(3.3 and 1.9). Without the list, or without the drawing, the same model does worse than a constant answer. On synthetic lists the
+two inputs together catch 100 % of wrong wingspans at 0.9 % false alarms, and one word in the list, the type of the tail, which no top view shows,
 lowers the errors to 2.9 and 1.3 (a rule added after the final test). Of nine real technical drawings the model reads six within 15 % of
-the chord, but its quality gate passes only two: for real aircraft the supported route is still to type a few planform numbers.
+the chord, but its quality gate passes only two; for such drawings the supported route is to type a few planform numbers. Five real aircraft that we
+drew from their published sizes, with their teams' own parts lists, get an answer for ten of eleven lists, in the median 4.4 points from the
+team's margin; there the wingspan check raises false alarms for three of four aircraft.
 
 ## 1. Problem, intended use, and measurable success criteria
 
@@ -104,7 +106,8 @@ and twin booms; photographs; 3D flow computations and flexible structures.
 - **Training and use.** True geometry and physics labels are used for training and evaluation only; in use there are the drawing and the
   text.
 - **Real aircraft.** Design reports of AIAA Design/Build/Fly (DBF) teams and one glider paper, for evaluation only. The repository holds
-  our extracted numbers with page references (`iha/real_examples.py`), not the reports or drawings. No personal data is involved.
+  our extracted numbers with page references (`iha/real_examples.py`, `iha/eval_real_aircraft.py`), not the reports or drawings. No personal
+  data is involved.
 
 ## 4. Architecture, learning method, and implementation decisions
 
@@ -150,7 +153,9 @@ fine-tuned; and *classical* image processing with the wing-tail formula, without
 
 **In use.** Before answering, a *quality gate* scores pixel noise, scattered parts and asymmetry, and refuses a drawing beyond the 99.5th
 percentile of clean validation drawings. The model reads through noise, so its noise threshold is higher: the strongest
-noise that costs at most 0.5 % MAC on validation drawings (sigma 50 of 255). A rule-based *second reader* of the list reports where it disagrees with the model.
+noise that costs at most 0.5 % MAC on validation drawings (sigma 50 of 255). A rule-based *second reader* of the list reports where it disagrees with the model. It reads a
+list in the README's form exactly, so there its numbers replace what the model misreads, and the answer says so (added after the test on real
+lists, Section 6).
 With the drawing alone the assistant says where to balance the aircraft; with a typed planform it needs no drawing.
 
 ## 5. Experimental protocol, baselines, and controls
@@ -255,7 +260,7 @@ Errors are absolute differences between predicted and reference static margins i
 | Median error with the wingspan inferred instead (% MAC) | 3.4 | 6.3 | - |
 
 - Neither input can show a wrong wingspan alone. The assistant does not correct the text silently: it names both wingspans and the
-  margin each would give. The estimate rests on our generator's mass per area, so on a real aircraft it is a question to the team.
+  margin each would give. The estimate rests on our generator's mass per area, so on a real aircraft it is a question to the team (false alarms: "Real aircraft" below).
 
 **Reading the list** (seed 0; no drawing needed for this step; a value is right within 1 %, or 2 g and 0.5 cm):
 
@@ -393,19 +398,43 @@ Every design is in `report/tables.md`, with its seeds.
 | Ursa Major (Cornell, 2023-24) | XFLR5 (no fuselage) | 57.8 | 49.3 (53.1 with the table's tail arm) | 48.8 |
 
 - Four of eight agree with the team within 1 % MAC, one is 2.9 aft, and three are 6.8-8.6 forward, for reasons the reports do not let us separate.
+  For BRICK and Bell-Air (below) ours is 1.4 and 0.3-1.8 aft of the team's XFLR5 value.
 - *CG from the parts list.* With every part's position given, the CG is within 0.04-0.72 % MAC of the team's own table. Without the structural
   positions it fails on pod-and-boom aircraft (up to 46 % MAC), because the assistant places the fuselage's mass at 45 % of its length.
 - *From text alone* (typed planform and parts list): VIPER 18.5 % against the team's 17.8-18.4 %; Duck Force One 22.6 against 21.8 % and 22.5 against
   20.0 % (missions 1 and 2). For three more aircraft with only a stated CG the answer is 0.2-7.2 points from the team's margin
   (`results/freetext_v1/real_text_only.json`). On the synthetic test aircraft the typed route has a median error of 0.26 % MAC.
 
+*Drawing and list together* (`iha/eval_real_aircraft.py`, `results/real_aircraft_v1/`; rule written before any result). Five DBF aircraft whose
+reports give the sizes and a weight table, eleven lists in all; BRICK and Bell-Air were found after every model was finished. The teams' drawings may
+not be redistributed, so we drew each aircraft once from its published sizes in the sketch style: this tests real shapes and lists, not real
+drawings. Static margins in % MAC, seed 0:
+
+| Real aircraft (missions) | Static margin, the team's | Our physics on the published sizes | The assistant | With "low tail" in the list | Wingspan check |
+|---|---|---|---|---|---|
+| VIPER (M2) | 17.8-18.4 | 18.5 | refused by the gate | refused by the gate | - |
+| Duck Force One (M1 / M2) | 21.8 / 20.0 | 22.6 / 22.5 | 25.4 | 23.5 | false alarm (178 cm) |
+| Cornell 2021-22 (M1 / M2) | - | 55.0 / 51.9 | 54.2 / 51.1 | 52.6 / 49.4 | agrees |
+| UNSW BRICK (M1 / M2 / M3) | 17.4 / 22.4 / 17.0 | 18.9 / 24.1 / 18.5 | 21.8 / 26.9 / 21.4 | 19.2 / 24.3 / 18.8 | false alarm (310 cm) |
+| UCLA Bell-Air (M1 / M2 / M3) | 15.0 | 19.4 / 12.6 / 18.9 | 22.2 / 15.7 / 21.8 | 21.4 / 14.9 / 21.0 | false alarm (263 cm) |
+
+- *Shapes.* Ten lists get an answer, 0.8-3.0 points from our physics on the published sizes and in the median 4.4 from the team's margin
+  (1.9 with "low tail" in the list). All say "stable", which is right. Bell-Air differs most (7.2): its report leaves 22 % of the mass without a position.
+- *Names.* The text tower reads the wingspan and every structural mass and position of all eleven lists right and adds no number of its own, but in each it
+  leaves out one or two parts whose names it has not met, such as "winglets" or "tail boom" (`list_reading.json`). In the first run the assistant
+  asked for them and answered only five lists (`results_first_run.json`). Since then, in a list of the README's form, which the rules read exactly, their numbers
+  replace what the model misreads. The other two seeds' models then answer nine and eight lists, in the median 5.8 and 4.5 points from the team's margin.
+- *The wingspan check* doubts the right wingspan of three aircraft. Their wings or tails are heavier for their area than any the generator makes, and
+  BRICK's wing is weighed with its motors.
+
 ### Demonstration
 
-`python -m iha.demo` runs eleven scenes in 15-30 s on a CPU (`results/multimodal_v1/demo_scenes.json`). On a typical test aircraft (Figure 3) the model finds a
+`python -m iha.demo` runs twelve scenes in 15-30 s on a CPU (`results/multimodal_v1/demo_scenes.json`). On a typical test aircraft (Figure 3) the model finds a
 margin of -5 % (true -7.9 %) and moves the battery to a place that gives 7.0 % on the true aircraft; the same list in free Turkish gives the same answer.
 A wingspan written as 173 instead of 288 cm is caught. Pixel noise does not change the answer. With the nose hidden the answer is -77 %, a failure
 that the assistant calls implausible but does not refuse. On an unseen T-tail shape it finds 19 % (true 21.0 %), and with the word "T-tail" in the
-list 21 %.
+list 21 %. The last scene is the real aircraft BRICK, chosen by rule as the middle one of three: 22 %, and 19 % with "low tail", against
+the team's 17.4 %. A captioned recording of the run is in `examples/demo_recording.mp4`.
 
 ![The assistant's answer for the example aircraft](figures/demo/scene1.png)
 
@@ -419,8 +448,9 @@ CG range, the CG now, the NP and the advised battery move, enlarged.*
   the assistant uses. AVL supports the ranking of the methods, not their physical accuracy.
 - *Real drawings.* Nine are few, and three are misread badly (chord 30-39 % off).
 - *Hidden parts* defeat the reading, and the gate does not notice a clean white area.
-- *The wingspan check* rests on our generator's mass per area. It is a warning, and its catch rate on real aircraft is unknown.
-- *Lists* were tested on generated texts and on 40 written by us and a second AI, not on texts from real teams.
+- *The wingspan check* rests on our generator's mass per area. It doubts the right wingspan of three of the four real aircraft it checked, whose structures are heavier for their area. There it is a question to the team, no more.
+- *Lists* were tested on generated texts, on 40 written by us and a second AI, and on eleven real weight tables that we typed in our form; not on
+  a real team's own wording.
 - *Physics.* Lifting surfaces only; the masses of the structure sit at fixed fractions unless the text gives their positions.
 
 **Conclusions supported by the evidence.**
@@ -478,6 +508,8 @@ Bibliographic details as far as the sources used give them; design reports are c
 - Samplawski et al. AGENT: language-model generation of UAV designs, trained on AircraftVerse. arXiv:2504.08981, 2025.
 - Sharpe, P. D. AeroSandbox: A Differentiable Framework for Aircraft Design Optimization. Master's thesis, MIT, 2021.
 - UC San Diego DBF team. AIAA Design/Build/Fly design reports: Prototype 1, 2016-17; Tritonado, 2017-18; TLAR, 2020-21.
+- University of California, Los Angeles DBF team. Bell-Air, AIAA Design/Build/Fly design report, 2024-25.
+- University of New South Wales DBF team. BRICK, AIAA Design/Build/Fly design report, 2024-25.
 - US Federal Aviation Administration. *Pilot's Handbook of Aeronautical Knowledge*, FAA-H-8083-25C (pp. 10-10 to 10-11).
 - Wortsman et al. WiSE-FT. CVPR 2022.
 - Zhong, Y. et al. RegionCLIP: Region-based Language-Image Pretraining. CVPR 2022, pp. 16793-16803.

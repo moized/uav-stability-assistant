@@ -238,5 +238,30 @@
       ]
     },
     "message": "Static margin 21 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 54 and 57 cm from the nose (ideal 56 cm; now 54 cm). For a 10 % margin, move the battery 16 cm aft (to 27 cm from the nose; inside the fuselage). Note: the tail's height follows the text (T-tail); the fuselage's centre of mass was taken at 45 % of its length (70 cm from the nose); for a short pod with a tail boom, write its position, e.g. 'fuselage 950 g at 43 cm from the nose'."
+  },
+  {
+    "scene": 12,
+    "what": "a real aircraft, UNSW BRICK M1: its published sizes drawn by us (examples/real/uav_sketch.png), its team's own parts list",
+    "ok": true,
+    "static_margin": 0.21638355227253353,
+    "geometry_source": "drawing",
+    "conflicts": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 310 cm (259-370 cm), which would give a margin of about 72 % (57 to 83 %). Check the wingspan, or whether the list belongs to this drawing"
+    ],
+    "size_check": {
+      "implied_span_m": 3.096774101257324,
+      "low_m": 2.5903083763981596,
+      "high_m": 3.702265692223518,
+      "z": -5.891288342943354,
+      "threshold": 2.3346542153243477,
+      "agrees": false,
+      "margin_with_implied_span": 0.7157997389195438,
+      "margin_range": [
+        0.5747367382148714,
+        0.8337924178743371
+      ]
+    },
+    "message": "Static margin 22 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 58 and 67 cm from the nose (ideal 65 cm; now 59 cm). For a 10 % margin, move the battery 34 cm aft (to 59 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 310 cm (259-370 cm), which would give a margin of about 72 % (57 to 83 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read winglets (408 g at 64 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead.",
+    "static_margin_low_tail": 0.19067025941093432
   }
 ]

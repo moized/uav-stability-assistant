@@ -1,4 +1,4 @@
-"""Demo for the presentation: eleven scenes, read by the two-tower model (decision 58).
+"""Demo for the presentation: twelve scenes, read by the two-tower model (decision 58).
 
 The assistant's model (iha.multimodal) reads the drawing and the parts list together, with its own reading-quality
 gate. On the example aircraft in examples/ (synthetic test record g00058_l0, never used in training):
@@ -14,6 +14,8 @@ gate. On the example aircraft in examples/ (synthetic test record g00058_l0, nev
   9. The list only, with the planform typed as the team would measure it (examples/uav_planform.txt), no drawing.
   10. A new shape, unlike any in training (examples/ood/).
   11. The same new shape, and the list also says "T-tail": the height of the tail, which no top view shows.
+  12. A real aircraft (examples/real/, chosen by iha.eval_real_aircraft): its published dimensions, drawn by us, and its team's
+      own parts list, next to the static margin the team reports.
 The altered drawings and a picture of every full answer are written to examples/demo_out/.
 
 Earlier readers of the drawing alone, with the list read by rules (kept for comparison):
@@ -46,6 +48,7 @@ from iha.eval_robustness import corrupt
 
 EXAMPLE = Path("examples")
 OOD_EXAMPLE = EXAMPLE / "ood"
+REAL_EXAMPLE = EXAMPLE / "real"
 UNET = Path("results/seg_v3/unet.pt")
 SYSTEM_CSV = Path("results/system_v2/system_test_sketch_unet_vlm.csv")
 CLIP_PRED = Path("results/clip_ft_hybrid_v1/predictions_sketch_seed0_pooled_blocks8_epochs30.csv")
@@ -125,7 +128,8 @@ def wrong_wingspan(text: str, factor: float = 0.6) -> str:
     return re.sub(r"Wingspan (\d+) cm", lambda m: f"Wingspan {round(factor * int(m.group(1)))} cm", text)
 
 
-def multimodal_scenes(reader, gate, out_dir: Path, example: Path = EXAMPLE, ood: Path = OOD_EXAMPLE) -> list[dict]:
+def multimodal_scenes(reader, gate, out_dir: Path, example: Path = EXAMPLE, ood: Path = OOD_EXAMPLE,
+                      real: Path = REAL_EXAMPLE) -> list[dict]:
     """The demo with the two-tower model (iha.multimodal, decision 58): it reads the drawing and the parts list
     together in every scene but those with one input (8: no list, 9: no drawing)."""
     img = example / "uav_sketch.png"
@@ -156,6 +160,10 @@ def multimodal_scenes(reader, gate, out_dir: Path, example: Path = EXAMPLE, ood:
     ood_img, ood_text = ood / "uav_sketch.png", (ood / "uav_text.txt").read_text(encoding="utf-8").strip()
     add(f"a new shape, unlike any in training ({ood_img})", ood_img, ood_text)
     add("the same new shape, and the list also says 'T-tail', which no top view shows", ood_img, ood_text + " T-tail.")
+    r_img, r_text = real / "uav_sketch.png", (real / "uav_text.txt").read_text(encoding="utf-8").strip()
+    name = json.loads((real / "uav_truth.json").read_text(encoding="utf-8"))["name"]
+    add(f"a real aircraft, {name}: its published sizes drawn by us ({r_img}), its team's own parts list", r_img, r_text,
+        low_tail=assess(r_img, r_text + " Low tail.", gate=gate, reader=reader))
     return rows
 
 
@@ -346,6 +354,15 @@ def main():
                 ood = json.loads((OOD_EXAMPLE / "uav_truth.json").read_text())
                 print(f"  Truth: static margin {100 * ood['true_static_margin']:.1f} % ({OOD_EXAMPLE}/uav_truth.json); "
                       f"a 10 % margin needs the battery at {100 * ood['true_battery_x_for_10pct_margin_m']:.0f} cm.")
+            if row["scene"] == 12:
+                real = json.loads((REAL_EXAMPLE / "uav_truth.json").read_text(encoding="utf-8"))
+                lo, hi = real["team_static_margin_pct"]
+                print(f"  The team's own margin ({real['source']}): {f'{lo:.1f}' if lo == hi else f'{lo:.1f}-{hi:.1f}'} % "
+                      f"({REAL_EXAMPLE}/uav_truth.json).")
+                if row["low_tail"].get("ok"):
+                    print(f"  With 'Low tail.' added to the list, as the answer asks: static margin {100 * row['low_tail']['static_margin']:.0f} %.")
+                if r.get("size_check") and not r["size_check"]["agrees"]:
+                    print(f"  The wingspan in the list is right, so its warning is a false alarm. {real['wingspan_check']}")
         elif a.reader == "clip_dense":
             if row["scene"] == 2:
                 print(f"  On the true aircraft this move gives a {100 * true_margin_after_move(truth, row['x_battery_m']):.1f} % "
@@ -380,7 +397,8 @@ def main():
         keep = ("ok", "partial", "abstained", "static_margin", "geometry_source", "balance", "missing", "conflicts",
                 "size_check", "message")
         Path(a.save).write_text(json.dumps([{"scene": row["scene"], "what": row["what"],
-                                             **{k: row["result"][k] for k in keep if k in row["result"]}}
+                                             **{k: row["result"][k] for k in keep if k in row["result"]},
+                                             **({"static_margin_low_tail": row["low_tail"].get("static_margin")} if "low_tail" in row else {})}
                                             for row in rows], indent=2), encoding="utf-8")
 
 

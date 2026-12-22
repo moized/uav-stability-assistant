@@ -1,0 +1,1940 @@
+{
+ "summary": {
+  "as_written": {
+   "multimodal_final_seed0": {
+    "answered": 5,
+    "of": 11,
+    "called_stable": 5,
+    "median_abs_minus_team": 5.09285449427248,
+    "with_team_margin": 3,
+    "median_abs_minus_physics": 3.0847564128239178,
+    "with_a_warning": 5
+   },
+   "multimodal_final_seed1": {
+    "answered": 2,
+    "of": 11,
+    "called_stable": 2,
+    "median_abs_minus_team": null,
+    "with_team_margin": 0,
+    "median_abs_minus_physics": 1.8899800057093863,
+    "with_a_warning": 2
+   },
+   "multimodal_final_seed2": {
+    "answered": 2,
+    "of": 11,
+    "called_stable": 2,
+    "median_abs_minus_team": null,
+    "with_team_margin": 0,
+    "median_abs_minus_physics": 0.896232903121291,
+    "with_a_warning": 2
+   }
+  },
+  "low_tail": {
+   "multimodal_final_seed0": {
+    "answered": 5,
+    "of": 11,
+    "called_stable": 5,
+    "median_abs_minus_team": 2.52035984282735,
+    "with_team_margin": 3,
+    "median_abs_minus_physics": 1.039750458866937,
+    "with_a_warning": 5
+   },
+   "multimodal_final_seed1": {
+    "answered": 2,
+    "of": 11,
+    "called_stable": 2,
+    "median_abs_minus_team": null,
+    "with_team_margin": 0,
+    "median_abs_minus_physics": 0.17091530165172486,
+    "with_a_warning": 2
+   },
+   "multimodal_final_seed2": {
+    "answered": 2,
+    "of": 11,
+    "called_stable": 2,
+    "median_abs_minus_team": null,
+    "with_team_margin": 0,
+    "median_abs_minus_physics": 2.568887745745453,
+    "with_a_warning": 2
+   }
+  },
+  "demo_aircraft": {
+   "errors": {
+    "UNSW BRICK M1": 5.144188648259799
+   },
+   "chosen": null
+  }
+ },
+ "aircraft": {
+  "VIPER M2": {
+   "source": "AIAA DBF 2024-2025 top-3 design reports, Embry-Riddle Aeronautical University",
+   "text": "Wingspan 183 cm. Structure: wing 1869 g at 66 cm from the nose, horizontal tail 136 g at 160 cm from the nose, fin 163 g at 156 cm from the nose, fuselage 1052 g at 56 cm from the nose. Equipment: motor 871 g at 5 cm from the nose; flight controller and receiver 844 g at 18 cm from the nose; battery 708 g at 33 cm from the nose; main landing gear 254 g at 67 cm from the nose; nose landing gear 64 g at 13 cm from the nose; tail boom 200 g at 118 cm from the nose; internal fuel tank 6804 g at 60 cm from the nose; external fuel tanks 4536 g at 68 cm from the nose; X-1 vehicle 73 g at 67 cm from the nose.",
+   "drawing": "results/real_aircraft_v1/inputs/viper.png",
+   "team_margin_pct": [
+    17.8,
+    18.4
+   ],
+   "team_cg_minus_list_pct_mac": null,
+   "physics": {
+    "margin_pct": 18.457811901261877,
+    "margin_typical_height_pct": 20.013029150958353,
+    "margin_low_tail_pct": 18.455013820388046,
+    "np_pct_mac": 43.768565595178586,
+    "tail_height_over_arm": 0.07315175097276264,
+    "aspect_ratio": 4.982698961937717
+   },
+   "as_written": {
+    "multimodal_final_seed0": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": null,
+     "gate_failed": [
+      "asymmetry"
+     ],
+     "battery": null,
+     "size_check": null,
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "The drawing could not be read reliably (the planform read from it is not symmetric), so no stability answer is given. Please send a cleaner top view, nose up. Or write the planform in the text instead of sending a drawing, for example: Wing: root chord 30 cm, tip chord 20 cm, leading edge 40 cm from the nose. Horizontal tail: span 60 cm, chord 15 cm, leading edge 140 cm from the nose. Fuselage length 160 cm."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the flight controller and receiver"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 2.444735050201416,
+      "low_m": 2.3370468595251257,
+      "high_m": 2.557385377757362,
+      "z": -12.858134836414319,
+      "threshold": 2.2928454869341937,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the flight controller and receiver. From the drawing: the neutral point is at 45 % of the mean chord behind its leading edge. Balance the aircraft at 63 cm from the nose for a 10 % margin; keep the centre of gravity between 57 and 65 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": null,
+     "gate_failed": [
+      "asymmetry"
+     ],
+     "battery": null,
+     "size_check": null,
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "The drawing could not be read reliably (the planform read from it is not symmetric), so no stability answer is given. Please send a cleaner top view, nose up. Or write the planform in the text instead of sending a drawing, for example: Wing: root chord 30 cm, tip chord 20 cm, leading edge 40 cm from the nose. Horizontal tail: span 60 cm, chord 15 cm, leading edge 140 cm from the nose. Fuselage length 160 cm."
+    }
+   },
+   "low_tail": {
+    "multimodal_final_seed0": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": null,
+     "gate_failed": [
+      "asymmetry"
+     ],
+     "battery": null,
+     "size_check": null,
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "The drawing could not be read reliably (the planform read from it is not symmetric), so no stability answer is given. Please send a cleaner top view, nose up. Or write the planform in the text instead of sending a drawing, for example: Wing: root chord 30 cm, tip chord 20 cm, leading edge 40 cm from the nose. Horizontal tail: span 60 cm, chord 15 cm, leading edge 140 cm from the nose. Fuselage length 160 cm."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the flight controller and receiver"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 2.444735050201416,
+      "low_m": 2.3370468595251257,
+      "high_m": 2.557385377757362,
+      "z": -12.858134836414319,
+      "threshold": 2.2928454869341937,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the flight controller and receiver. From the drawing: the neutral point is at 44 % of the mean chord behind its leading edge. Balance the aircraft at 63 cm from the nose for a 10 % margin; keep the centre of gravity between 57 and 64 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": null,
+     "gate_failed": [
+      "asymmetry"
+     ],
+     "battery": null,
+     "size_check": null,
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "The drawing could not be read reliably (the planform read from it is not symmetric), so no stability answer is given. Please send a cleaner top view, nose up. Or write the planform in the text instead of sending a drawing, for example: Wing: root chord 30 cm, tip chord 20 cm, leading edge 40 cm from the nose. Horizontal tail: span 60 cm, chord 15 cm, leading edge 140 cm from the nose. Fuselage length 160 cm."
+    }
+   }
+  },
+  "Duck Force One M1": {
+   "source": "Cornell University DBF, AIAA DBF 2025-26 design report (team site)",
+   "text": "Wingspan 118 cm. Structure: wing 735 g at 36 cm from the nose, horizontal tail 91 g at 108 cm from the nose, fin 50 g at 108 cm from the nose, fuselage 386 g at 37 cm from the nose. Equipment: motor and propeller 390 g at 3 cm from the nose; nose cone 154 g at 9 cm from the nose; front gear 104 g at 14 cm from the nose; battery 689 g at 19 cm from the nose; receiver 23 g at 24 cm from the nose; servo battery 45 g at 24 cm from the nose; gyroscope 23 g at 24 cm from the nose; main gear 127 g at 37 cm from the nose; tail boom 163 g at 66 cm from the nose.",
+   "drawing": "results/real_aircraft_v1/inputs/duck_force_one.png",
+   "team_margin_pct": [
+    21.8,
+    21.8
+   ],
+   "team_cg_minus_list_pct_mac": 0.8740886778889355,
+   "physics": {
+    "margin_pct": 22.555769740050195,
+    "margin_typical_height_pct": 25.237956861035475,
+    "margin_low_tail_pct": 23.436000235576977,
+    "np_pct_mac": 41.12170761190185,
+    "tail_height_over_arm": 0.015780337699226762,
+    "aspect_ratio": 3.846980976013234
+   },
+   "as_written": {
+    "multimodal_final_seed0": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the part"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 1.4962174892425537,
+      "low_m": 1.2943642295317772,
+      "high_m": 1.7295493216195459,
+      "z": -3.2766326196005915,
+      "threshold": 2.3346542153243477,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the part. From the drawing: the neutral point is at 44 % of the mean chord behind its leading edge. Balance the aircraft at 35 cm from the nose for a 10 % margin; keep the centre of gravity between 31 and 37 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": null,
+     "gate_failed": [
+      "asymmetry"
+     ],
+     "battery": null,
+     "size_check": null,
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "The drawing could not be read reliably (the planform read from it is not symmetric), so no stability answer is given. Please send a cleaner top view, nose up. Or write the planform in the text instead of sending a drawing, for example: Wing: root chord 30 cm, tip chord 20 cm, leading edge 40 cm from the nose. Horizontal tail: span 60 cm, chord 15 cm, leading edge 140 cm from the nose. Fuselage length 160 cm."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": null,
+     "gate_failed": [
+      "asymmetry"
+     ],
+     "battery": null,
+     "size_check": null,
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "The drawing could not be read reliably (the planform read from it is not symmetric), so no stability answer is given. Please send a cleaner top view, nose up. Or write the planform in the text instead of sending a drawing, for example: Wing: root chord 30 cm, tip chord 20 cm, leading edge 40 cm from the nose. Horizontal tail: span 60 cm, chord 15 cm, leading edge 140 cm from the nose. Fuselage length 160 cm."
+    }
+   },
+   "low_tail": {
+    "multimodal_final_seed0": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the part"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 1.4962174892425537,
+      "low_m": 1.2943642295317772,
+      "high_m": 1.7295493216195459,
+      "z": -3.2766326196005915,
+      "threshold": 2.3346542153243477,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the part. From the drawing: the neutral point is at 42 % of the mean chord behind its leading edge. Balance the aircraft at 35 cm from the nose for a 10 % margin; keep the centre of gravity between 30 and 36 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": null,
+     "gate_failed": [
+      "asymmetry"
+     ],
+     "battery": null,
+     "size_check": null,
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "The drawing could not be read reliably (the planform read from it is not symmetric), so no stability answer is given. Please send a cleaner top view, nose up. Or write the planform in the text instead of sending a drawing, for example: Wing: root chord 30 cm, tip chord 20 cm, leading edge 40 cm from the nose. Horizontal tail: span 60 cm, chord 15 cm, leading edge 140 cm from the nose. Fuselage length 160 cm."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": null,
+     "gate_failed": [
+      "asymmetry"
+     ],
+     "battery": null,
+     "size_check": null,
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "The drawing could not be read reliably (the planform read from it is not symmetric), so no stability answer is given. Please send a cleaner top view, nose up. Or write the planform in the text instead of sending a drawing, for example: Wing: root chord 30 cm, tip chord 20 cm, leading edge 40 cm from the nose. Horizontal tail: span 60 cm, chord 15 cm, leading edge 140 cm from the nose. Fuselage length 160 cm."
+    }
+   }
+  },
+  "Duck Force One M2": {
+   "source": "Cornell University DBF, AIAA DBF 2025-26 design report (team site)",
+   "text": "Wingspan 118 cm. Structure: wing 735 g at 36 cm from the nose, horizontal tail 91 g at 108 cm from the nose, fin 50 g at 108 cm from the nose, fuselage 386 g at 37 cm from the nose. Equipment: motor and propeller 390 g at 3 cm from the nose; nose cone 154 g at 9 cm from the nose; front gear 104 g at 14 cm from the nose; battery 689 g at 16 cm from the nose; receiver 23 g at 24 cm from the nose; servo battery 45 g at 24 cm from the nose; gyroscope 23 g at 24 cm from the nose; main gear 127 g at 37 cm from the nose; tail boom 163 g at 66 cm from the nose; passenger 118 g at 44 cm from the nose; cargo 191 g at 33 cm from the nose.",
+   "drawing": "results/real_aircraft_v1/inputs/duck_force_one.png",
+   "team_margin_pct": [
+    20.0,
+    20.0
+   ],
+   "team_cg_minus_list_pct_mac": 1.6620176264225373,
+   "physics": {
+    "margin_pct": 22.534235543645902,
+    "margin_typical_height_pct": 25.21642266463118,
+    "margin_low_tail_pct": 23.414466039172687,
+    "np_pct_mac": 41.12170761190185,
+    "tail_height_over_arm": 0.015780337699226762,
+    "aspect_ratio": 3.846980976013234
+   },
+   "as_written": {
+    "multimodal_final_seed0": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the part"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 1.483072280883789,
+      "low_m": 1.2963258545816607,
+      "high_m": 1.6967210694379384,
+      "z": -3.3972105569475803,
+      "threshold": 2.3346542153243477,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the part. From the drawing: the neutral point is at 44 % of the mean chord behind its leading edge. Balance the aircraft at 35 cm from the nose for a 10 % margin; keep the centre of gravity between 31 and 37 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": null,
+     "gate_failed": [
+      "asymmetry"
+     ],
+     "battery": null,
+     "size_check": null,
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "The drawing could not be read reliably (the planform read from it is not symmetric), so no stability answer is given. Please send a cleaner top view, nose up. Or write the planform in the text instead of sending a drawing, for example: Wing: root chord 30 cm, tip chord 20 cm, leading edge 40 cm from the nose. Horizontal tail: span 60 cm, chord 15 cm, leading edge 140 cm from the nose. Fuselage length 160 cm."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": null,
+     "gate_failed": [
+      "asymmetry"
+     ],
+     "battery": null,
+     "size_check": null,
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "The drawing could not be read reliably (the planform read from it is not symmetric), so no stability answer is given. Please send a cleaner top view, nose up. Or write the planform in the text instead of sending a drawing, for example: Wing: root chord 30 cm, tip chord 20 cm, leading edge 40 cm from the nose. Horizontal tail: span 60 cm, chord 15 cm, leading edge 140 cm from the nose. Fuselage length 160 cm."
+    }
+   },
+   "low_tail": {
+    "multimodal_final_seed0": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the part"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 1.483072280883789,
+      "low_m": 1.2963258545816607,
+      "high_m": 1.6967210694379384,
+      "z": -3.3972105569475803,
+      "threshold": 2.3346542153243477,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the part. From the drawing: the neutral point is at 42 % of the mean chord behind its leading edge. Balance the aircraft at 35 cm from the nose for a 10 % margin; keep the centre of gravity between 30 and 36 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": null,
+     "gate_failed": [
+      "asymmetry"
+     ],
+     "battery": null,
+     "size_check": null,
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "The drawing could not be read reliably (the planform read from it is not symmetric), so no stability answer is given. Please send a cleaner top view, nose up. Or write the planform in the text instead of sending a drawing, for example: Wing: root chord 30 cm, tip chord 20 cm, leading edge 40 cm from the nose. Horizontal tail: span 60 cm, chord 15 cm, leading edge 140 cm from the nose. Fuselage length 160 cm."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": null,
+     "gate_failed": [
+      "asymmetry"
+     ],
+     "battery": null,
+     "size_check": null,
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "The drawing could not be read reliably (the planform read from it is not symmetric), so no stability answer is given. Please send a cleaner top view, nose up. Or write the planform in the text instead of sending a drawing, for example: Wing: root chord 30 cm, tip chord 20 cm, leading edge 40 cm from the nose. Horizontal tail: span 60 cm, chord 15 cm, leading edge 140 cm from the nose. Fuselage length 160 cm."
+    }
+   }
+  },
+  "Cornell 2021-22 M1": {
+   "source": "Cornell University DBF, AIAA DBF 2021-22 design report (team site)",
+   "text": "Wingspan 243 cm. Structure: wing 766 g at 47 cm from the nose, horizontal tail 96 g at 185 cm from the nose, fin 45 g at 188 cm from the nose, fuselage 952 g at 43 cm from the nose. Equipment: batteries 634 g at 5 cm from the nose; receiver 9 g at 33 cm from the nose; speed controllers 36 g at 26 cm from the nose; motors 280 g at 26 cm from the nose; propellers 139 g at 25 cm from the nose; nose gear 106 g at 24 cm from the nose; rear gear 423 g at 60 cm from the nose; control servos 38 g at 100 cm from the nose; gear servos 15 g at 63 cm from the nose; front gear servo 9 g at 22 cm from the nose; dropping mechanism 161 g at 54 cm from the nose.",
+   "drawing": "results/real_aircraft_v1/inputs/cornell_2021_22.png",
+   "team_margin_pct": null,
+   "team_cg_minus_list_pct_mac": -0.37873673513520933,
+   "physics": {
+    "margin_pct": 55.0156975082533,
+    "margin_typical_height_pct": 58.45967387905571,
+    "margin_low_tail_pct": 56.809427674936764,
+    "np_pct_mac": 60.70734965805401,
+    "tail_height_over_arm": 0.0,
+    "aspect_ratio": 7.78853192354616
+   },
+   "as_written": {
+    "multimodal_final_seed0": {
+     "margin_pct": 53.52065914244508,
+     "stable": true,
+     "minus_team": null,
+     "minus_physics": -1.4950383658082131,
+     "warnings": [
+      "a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.05,
+      "x_for_target_m": 0.7852545989577963,
+      "move_m": 0.7352545989577962,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.1814980506896973,
+      "low_m": 1.865420711950044,
+      "high_m": 2.551131610513818,
+      "z": 1.378428914401344,
+      "threshold": 2.3346542153243477,
+      "agrees": true,
+      "margin_with_implied_span": 0.37811698736174115,
+      "margin_range": [
+       0.11783717528615431,
+       0.6006848471839216
+      ]
+     },
+     "mac_m": 0.3141988144216411,
+     "x_cg_m": 0.4332883543561162,
+     "message": "Static margin 54 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 52 and 59 cm from the nose (ideal 57 cm; now 43 cm). For a 10 % margin, move the battery 74 cm aft (to 79 cm from the nose; inside the fuselage). Check the input: a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": 56.9645351161413,
+     "stable": true,
+     "minus_team": null,
+     "minus_physics": 1.9488376078880023,
+     "warnings": [
+      "a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.05,
+      "x_for_target_m": 0.8400017965543569,
+      "move_m": 0.7900017965543569,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.158252239227295,
+      "low_m": 1.8599563969231063,
+      "high_m": 2.504388132880625,
+      "z": 1.5945672530766755,
+      "threshold": 2.2928454869341937,
+      "agrees": true,
+      "margin_with_implied_span": 0.39525579085459667,
+      "margin_range": [
+       0.14516066998156552,
+       0.6107848246961604
+      ]
+     },
+     "mac_m": 0.31283858135252784,
+     "x_cg_m": 0.4332883543561162,
+     "message": "Static margin 57 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 53 and 60 cm from the nose (ideal 58 cm; now 43 cm). For a 10 % margin, move the battery 79 cm aft (to 84 cm from the nose; inside the fuselage). Check the input: a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": 54.190939286920035,
+     "stable": true,
+     "minus_team": null,
+     "minus_physics": -0.824758221333262,
+     "warnings": [
+      "a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.05,
+      "x_for_target_m": 0.7876463017072115,
+      "move_m": 0.7376463017072115,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.1694507598876953,
+      "low_m": 1.873562559821723,
+      "high_m": 2.5120680251131526,
+      "z": 1.5469610554635789,
+      "threshold": 2.4416493290583055,
+      "agrees": true,
+      "margin_with_implied_span": 0.3742839892122718,
+      "margin_range": [
+       0.12738702713250985,
+       0.5875070375705169
+      ]
+     },
+     "mac_m": 0.310439655870279,
+     "x_cg_m": 0.4332883543561162,
+     "message": "Static margin 54 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 52 and 59 cm from the nose (ideal 57 cm; now 43 cm). For a 10 % margin, move the battery 74 cm aft (to 79 cm from the nose; inside the fuselage). Check the input: a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer."
+    }
+   },
+   "low_tail": {
+    "multimodal_final_seed0": {
+     "margin_pct": 51.8487506848343,
+     "stable": true,
+     "minus_team": null,
+     "minus_physics": -3.1669468234189964,
+     "warnings": [
+      "a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.05,
+      "x_for_target_m": 0.7570087403996507,
+      "move_m": 0.7070087403996507,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.1814980506896973,
+      "low_m": 1.865420711950044,
+      "high_m": 2.551131610513818,
+      "z": 1.378428914401344,
+      "threshold": 2.3346542153243477,
+      "agrees": true,
+      "margin_with_implied_span": 0.3613979027856335,
+      "margin_range": [
+       0.10111809071004664,
+       0.583965762607814
+      ]
+     },
+     "mac_m": 0.3141988144216411,
+     "x_cg_m": 0.4332883543561162,
+     "message": "Static margin 52 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 52 and 58 cm from the nose (ideal 56 cm; now 43 cm). For a 10 % margin, move the battery 71 cm aft (to 76 cm from the nose; inside the fuselage). Check the input: a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written. Note: the tail's height follows the text (low tail)."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": 55.24547041208364,
+     "stable": true,
+     "minus_team": null,
+     "minus_physics": 0.22977290383034443,
+     "warnings": [
+      "a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.05,
+      "x_for_target_m": 0.8110849936680876,
+      "move_m": 0.7610849936680876,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.158252239227295,
+      "low_m": 1.8599563969231063,
+      "high_m": 2.504388132880625,
+      "z": 1.5945672530766755,
+      "threshold": 2.2928454869341937,
+      "agrees": true,
+      "margin_with_implied_span": 0.37806514381401973,
+      "margin_range": [
+       0.12797002294098908,
+       0.5935941776555839
+      ]
+     },
+     "mac_m": 0.31283858135252784,
+     "x_cg_m": 0.4332883543561162,
+     "message": "Static margin 55 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 53 and 59 cm from the nose (ideal 57 cm; now 43 cm). For a 10 % margin, move the battery 76 cm aft (to 81 cm from the nose; inside the fuselage). Check the input: a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written. Note: the tail's height follows the text (low tail)."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": 52.51828444429587,
+     "stable": true,
+     "minus_team": null,
+     "minus_physics": -2.497413063957424,
+     "warnings": [
+      "a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.05,
+      "x_for_target_m": 0.759725925299653,
+      "move_m": 0.709725925299653,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.1694507598876953,
+      "low_m": 1.873562559821723,
+      "high_m": 2.5120680251131526,
+      "z": 1.5469610554635789,
+      "threshold": 2.4416493290583055,
+      "agrees": true,
+      "margin_with_implied_span": 0.35755744078603025,
+      "margin_range": [
+       0.11066047870626818,
+       0.5707804891442751
+      ]
+     },
+     "mac_m": 0.310439655870279,
+     "x_cg_m": 0.4332883543561162,
+     "message": "Static margin 53 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 52 and 58 cm from the nose (ideal 57 cm; now 43 cm). For a 10 % margin, move the battery 71 cm aft (to 76 cm from the nose; inside the fuselage). Check the input: a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written. Note: the tail's height follows the text (low tail)."
+    }
+   }
+  },
+  "Cornell 2021-22 M2": {
+   "source": "Cornell University DBF, AIAA DBF 2021-22 design report (team site)",
+   "text": "Wingspan 243 cm. Structure: wing 766 g at 47 cm from the nose, horizontal tail 96 g at 185 cm from the nose, fin 45 g at 188 cm from the nose, fuselage 952 g at 43 cm from the nose. Equipment: batteries 634 g at 5 cm from the nose; receiver 9 g at 33 cm from the nose; speed controllers 36 g at 26 cm from the nose; motors 280 g at 26 cm from the nose; propellers 139 g at 25 cm from the nose; nose gear 106 g at 24 cm from the nose; rear gear 423 g at 60 cm from the nose; control servos 38 g at 100 cm from the nose; gear servos 15 g at 63 cm from the nose; front gear servo 9 g at 22 cm from the nose; dropping mechanism 161 g at 54 cm from the nose; racks and syringes 749 g at 49 cm from the nose.",
+   "drawing": "results/real_aircraft_v1/inputs/cornell_2021_22.png",
+   "team_margin_pct": null,
+   "team_cg_minus_list_pct_mac": -0.34119204940087217,
+   "physics": {
+    "margin_pct": 51.867915821592284,
+    "margin_typical_height_pct": 55.31189219239469,
+    "margin_low_tail_pct": 53.66164598827575,
+    "np_pct_mac": 60.70734965805401,
+    "tail_height_over_arm": 0.0,
+    "aspect_ratio": 7.78853192354616
+   },
+   "as_written": {
+    "multimodal_final_seed0": {
+     "margin_pct": 50.2692992775847,
+     "stable": true,
+     "minus_team": null,
+     "minus_physics": -1.5986165440075837,
+     "warnings": [
+      "a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.05,
+      "x_for_target_m": 0.8798007855638076,
+      "move_m": 0.8298007855638075,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.1814980506896973,
+      "low_m": 1.865420711950044,
+      "high_m": 2.551131610513818,
+      "z": 1.378428914401344,
+      "threshold": 2.3346542153243477,
+      "agrees": true,
+      "margin_with_implied_span": 0.3418996528144431,
+      "margin_range": [
+       0.07548316677216335,
+       0.5697150436698667
+      ]
+     },
+     "mac_m": 0.3141988144216411,
+     "x_cg_m": 0.44350408850408857,
+     "message": "Static margin 50 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 52 and 59 cm from the nose (ideal 57 cm; now 44 cm). For a 10 % margin, move the battery 83 cm aft (to 88 cm from the nose; inside the fuselage). Check the input: a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": 53.699038225123054,
+     "stable": true,
+     "minus_team": null,
+     "minus_physics": 1.8311224035307703,
+     "warnings": [
+      "a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.05,
+      "x_for_target_m": 0.9465766282175183,
+      "move_m": 0.8965766282175183,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.158252239227295,
+      "low_m": 1.8599563969231063,
+      "high_m": 2.504388132880625,
+      "z": 1.5945672530766755,
+      "threshold": 2.2928454869341937,
+      "agrees": true,
+      "margin_with_implied_span": 0.35848920119955563,
+      "margin_range": [
+       0.10249753304834851,
+       0.5790998101371468
+      ]
+     },
+     "mac_m": 0.31283858135252784,
+     "x_cg_m": 0.44350408850408857,
+     "message": "Static margin 54 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 53 and 60 cm from the nose (ideal 58 cm; now 44 cm). For a 10 % margin, move the battery 90 cm aft (to 95 cm from the nose; inside the fuselage). Check the input: a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": 50.900208236682964,
+     "stable": true,
+     "minus_team": null,
+     "minus_physics": -0.96770758490932,
+     "warnings": [
+      "a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.05,
+      "x_for_target_m": 0.8827179753649425,
+      "move_m": 0.8327179753649424,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.1694507598876953,
+      "low_m": 1.873562559821723,
+      "high_m": 2.5120680251131526,
+      "z": 1.5469610554635789,
+      "threshold": 2.4416493290583055,
+      "agrees": true,
+      "margin_with_implied_span": 0.33742453796346794,
+      "margin_range": [
+       0.08470643229378194,
+       0.5556747926944415
+      ]
+     },
+     "mac_m": 0.310439655870279,
+     "x_cg_m": 0.44350408850408857,
+     "message": "Static margin 51 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 52 and 59 cm from the nose (ideal 57 cm; now 44 cm). For a 10 % margin, move the battery 83 cm aft (to 88 cm from the nose; inside the fuselage). Check the input: a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer."
+    }
+   },
+   "low_tail": {
+    "multimodal_final_seed0": {
+     "margin_pct": 48.59739081997392,
+     "stable": true,
+     "minus_team": null,
+     "minus_physics": -3.270525001618367,
+     "warnings": [
+      "a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.05,
+      "x_for_target_m": 0.8453489580822091,
+      "move_m": 0.7953489580822091,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.1814980506896973,
+      "low_m": 1.865420711950044,
+      "high_m": 2.551131610513818,
+      "z": 1.378428914401344,
+      "threshold": 2.3346542153243477,
+      "agrees": true,
+      "margin_with_implied_span": 0.32518056823833547,
+      "margin_range": [
+       0.05876408219605568,
+       0.5529959590937591
+      ]
+     },
+     "mac_m": 0.3141988144216411,
+     "x_cg_m": 0.44350408850408857,
+     "message": "Static margin 49 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 52 and 58 cm from the nose (ideal 56 cm; now 44 cm). For a 10 % margin, move the battery 80 cm aft (to 85 cm from the nose; inside the fuselage). Check the input: a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written. Note: the tail's height follows the text (low tail)."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": 51.97997352106539,
+     "stable": true,
+     "minus_team": null,
+     "minus_physics": 0.11205769947310529,
+     "warnings": [
+      "a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.05,
+      "x_for_target_m": 0.9113064415348815,
+      "move_m": 0.8613064415348815,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.158252239227295,
+      "low_m": 1.8599563969231063,
+      "high_m": 2.504388132880625,
+      "z": 1.5945672530766755,
+      "threshold": 2.2928454869341937,
+      "agrees": true,
+      "margin_with_implied_span": 0.3412985541589787,
+      "margin_range": [
+       0.08530688600777207,
+       0.5619091630965704
+      ]
+     },
+     "mac_m": 0.31283858135252784,
+     "x_cg_m": 0.44350408850408857,
+     "message": "Static margin 52 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 53 and 59 cm from the nose (ideal 57 cm; now 44 cm). For a 10 % margin, move the battery 86 cm aft (to 91 cm from the nose; inside the fuselage). Check the input: a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written. Note: the tail's height follows the text (low tail)."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": 49.2275533940588,
+     "stable": true,
+     "minus_team": null,
+     "minus_physics": -2.640362427533482,
+     "warnings": [
+      "a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.05,
+      "x_for_target_m": 0.8486631425392963,
+      "move_m": 0.7986631425392963,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.1694507598876953,
+      "low_m": 1.873562559821723,
+      "high_m": 2.5120680251131526,
+      "z": 1.5469610554635789,
+      "threshold": 2.4416493290583055,
+      "agrees": true,
+      "margin_with_implied_span": 0.32069798953722645,
+      "margin_range": [
+       0.06797988386754027,
+       0.5389482442681999
+      ]
+     },
+     "mac_m": 0.310439655870279,
+     "x_cg_m": 0.44350408850408857,
+     "message": "Static margin 49 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 52 and 58 cm from the nose (ideal 57 cm; now 44 cm). For a 10 % margin, move the battery 80 cm aft (to 85 cm from the nose; inside the fuselage). Check the input: a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written. Note: the tail's height follows the text (low tail)."
+    }
+   }
+  },
+  "UNSW BRICK M1": {
+   "source": "University of New South Wales, AIAA DBF 2024-25 top-3 design reports",
+   "text": "Wingspan 183 cm. Structure: wing 2595 g at 50 cm from the nose, horizontal tail 399 g at 166 cm from the nose, fin 127 g at 166 cm from the nose, fuselage 1048 g at 63 cm from the nose. Equipment: propellers 172 g at 31 cm from the nose; winglets 408 g at 64 cm from the nose; battery 957 g at 25 cm from the nose.",
+   "drawing": "results/real_aircraft_v1/inputs/unsw_brick.png",
+   "team_margin_pct": [
+    17.4,
+    17.4
+   ],
+   "team_cg_minus_list_pct_mac": 0.009337068160607878,
+   "physics": {
+    "margin_pct": 18.931943537947735,
+    "margin_typical_height_pct": 22.00299323267711,
+    "margin_low_tail_pct": 19.587288004170887,
+    "np_pct_mac": 47.99483918399526,
+    "tail_height_over_arm": -0.04020313161235717,
+    "aspect_ratio": 3.8095238095238098,
+    "team_np_pct_mac": 46.613756613756614
+   },
+   "as_written": {
+    "multimodal_final_seed0": {
+     "margin_pct": 22.544188648259798,
+     "stable": true,
+     "minus_team": 5.144188648259799,
+     "minus_physics": 3.612245110312063,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 310 cm (259-370 cm), which would give a margin of about 72 % (58 to 84 %). Check the wingspan, or whether the list belongs to this drawing",
+      "a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.25,
+      "x_for_target_m": 0.5873807816832011,
+      "move_m": 0.33738078168320107,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 3.0963027477264404,
+      "low_m": 2.589983231457107,
+      "high_m": 3.7016033884453665,
+      "z": -5.890463888344987,
+      "threshold": 2.3346542153243477,
+      "agrees": false,
+      "margin_with_implied_span": 0.721739022270165,
+      "margin_range": [
+       0.5815277194387548,
+       0.8390224253420246
+      ]
+     },
+     "mac_m": 0.48582263738589787,
+     "x_cg_m": 0.589556436391091,
+     "message": "Static margin 23 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 58 and 67 cm from the nose (ideal 65 cm; now 59 cm). For a 10 % margin, move the battery 34 cm aft (to 59 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 310 cm (259-370 cm), which would give a margin of about 72 % (58 to 84 %). Check the wingspan, or whether the list belongs to this drawing; a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the motor"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 3.1290957927703857,
+      "low_m": 2.671798602865965,
+      "high_m": 3.6646626245820078,
+      "z": -6.790564534769715,
+      "threshold": 2.2928454869341937,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the motor. From the drawing: the neutral point is at 51 % of the mean chord behind its leading edge. Balance the aircraft at 66 cm from the nose for a 10 % margin; keep the centre of gravity between 58 and 68 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the motor"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 2.9572997093200684,
+      "low_m": 2.5245694066833275,
+      "high_m": 3.4642032607985174,
+      "z": -6.067537209943476,
+      "threshold": 2.4416493290583055,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the motor. From the drawing: the neutral point is at 51 % of the mean chord behind its leading edge. Balance the aircraft at 65 cm from the nose for a 10 % margin; keep the centre of gravity between 58 and 68 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    }
+   },
+   "low_tail": {
+    "multimodal_final_seed0": {
+     "margin_pct": 19.971693996814672,
+     "stable": true,
+     "minus_team": 2.5716939968146733,
+     "minus_physics": 1.039750458866937,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 310 cm (259-370 cm), which would give a margin of about 70 % (56 to 81 %). Check the wingspan, or whether the list belongs to this drawing",
+      "a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.25,
+      "x_for_target_m": 0.5181925479347546,
+      "move_m": 0.26819254793475455,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 3.0963027477264404,
+      "low_m": 2.589983231457107,
+      "high_m": 3.7016033884453665,
+      "z": -5.890463888344987,
+      "threshold": 2.3346542153243477,
+      "agrees": false,
+      "margin_with_implied_span": 0.6960140757557136,
+      "margin_range": [
+       0.5558027729243036,
+       0.8132974788275733
+      ]
+     },
+     "mac_m": 0.48582263738589787,
+     "x_cg_m": 0.589556436391091,
+     "message": "Static margin 20 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 57 and 66 cm from the nose (ideal 64 cm; now 59 cm). For a 10 % margin, move the battery 27 cm aft (to 52 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 310 cm (259-370 cm), which would give a margin of about 70 % (56 to 81 %). Check the wingspan, or whether the list belongs to this drawing; a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written. Note: the tail's height follows the text (low tail)."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the motor"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 3.1290957927703857,
+      "low_m": 2.671798602865965,
+      "high_m": 3.6646626245820078,
+      "z": -6.790564534769715,
+      "threshold": 2.2928454869341937,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the motor. From the drawing: the neutral point is at 49 % of the mean chord behind its leading edge. Balance the aircraft at 64 cm from the nose for a 10 % margin; keep the centre of gravity between 57 and 67 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the motor"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 2.9572997093200684,
+      "low_m": 2.5245694066833275,
+      "high_m": 3.4642032607985174,
+      "z": -6.067537209943476,
+      "threshold": 2.4416493290583055,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the motor. From the drawing: the neutral point is at 49 % of the mean chord behind its leading edge. Balance the aircraft at 64 cm from the nose for a 10 % margin; keep the centre of gravity between 57 and 66 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    }
+   }
+  },
+  "UNSW BRICK M2": {
+   "source": "University of New South Wales, AIAA DBF 2024-25 top-3 design reports",
+   "text": "Wingspan 183 cm. Structure: wing 2595 g at 50 cm from the nose, horizontal tail 399 g at 166 cm from the nose, fin 127 g at 166 cm from the nose, fuselage 1048 g at 63 cm from the nose. Equipment: propellers 172 g at 31 cm from the nose; winglets 408 g at 64 cm from the nose; battery 957 g at 25 cm from the nose; external tanks 5996 g at 54 cm from the nose; X-1 glider 54 g at 85 cm from the nose; internal fuel tank 10414 g at 57 cm from the nose.",
+   "drawing": "results/real_aircraft_v1/inputs/unsw_brick.png",
+   "team_margin_pct": [
+    22.4,
+    22.4
+   ],
+   "team_cg_minus_list_pct_mac": 0.019310870374710472,
+   "physics": {
+    "margin_pct": 24.06324823923835,
+    "margin_typical_height_pct": 27.134297933967726,
+    "margin_low_tail_pct": 24.718592705461507,
+    "np_pct_mac": 47.99483918399526,
+    "tail_height_over_arm": -0.04020313161235717,
+    "aspect_ratio": 3.8095238095238098,
+    "team_np_pct_mac": 46.613756613756614
+   },
+   "as_written": {
+    "multimodal_final_seed0": {
+     "margin_pct": 27.14800465206227,
+     "stable": true,
+     "minus_team": 4.748004652062271,
+     "minus_physics": 3.0847564128239178,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 272 cm (237-313 cm), which would give a margin of about 65 % (54 to 76 %). Check the wingspan, or whether the list belongs to this drawing",
+      "a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.25,
+      "x_for_target_m": 2.144428454190291,
+      "move_m": 1.8944284541902912,
+      "fits_in_fuselage": false
+     },
+     "size_check": {
+      "implied_span_m": 2.719878911972046,
+      "low_m": 2.366660973068842,
+      "high_m": 3.1258137012322518,
+      "z": -5.697349808195614,
+      "threshold": 2.3346542153243477,
+      "agrees": false,
+      "margin_with_implied_span": 0.6534526424549466,
+      "margin_range": [
+       0.5362171576787704,
+       0.7554633037595018
+      ]
+     },
+     "mac_m": 0.48582263738589787,
+     "x_cg_m": 0.5671900560610238,
+     "message": "Static margin 27 % of the mean chord (stable, above the 5-25 % band). Keep the centre of gravity between 58 and 67 cm from the nose (ideal 65 cm; now 57 cm). For a 10 % margin, move the battery 189 cm aft (to 214 cm from the nose; NOT inside the fuselage: change another mass). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 272 cm (237-313 cm), which would give a margin of about 65 % (54 to 76 %). Check the wingspan, or whether the list belongs to this drawing; a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the motor"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 3.1290957927703857,
+      "low_m": 2.671798602865965,
+      "high_m": 3.6646626245820078,
+      "z": -6.790564534769715,
+      "threshold": 2.2928454869341937,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the motor. From the drawing: the neutral point is at 51 % of the mean chord behind its leading edge. Balance the aircraft at 66 cm from the nose for a 10 % margin; keep the centre of gravity between 58 and 68 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the motor",
+      "the position of the part"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 2.9572997093200684,
+      "low_m": 2.5245694066833275,
+      "high_m": 3.4642032607985174,
+      "z": -6.067537209943476,
+      "threshold": 2.4416493290583055,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the motor, the position of the part. From the drawing: the neutral point is at 51 % of the mean chord behind its leading edge. Balance the aircraft at 65 cm from the nose for a 10 % margin; keep the centre of gravity between 58 and 68 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    }
+   },
+   "low_tail": {
+    "multimodal_final_seed0": {
+     "margin_pct": 24.575510000617143,
+     "stable": true,
+     "minus_team": 2.1755100006171446,
+     "minus_physics": 0.5122617613787916,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 272 cm (237-313 cm), which would give a margin of about 63 % (51 to 73 %). Check the wingspan, or whether the list belongs to this drawing",
+      "a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.25,
+      "x_for_target_m": 1.8602317114885747,
+      "move_m": 1.6102317114885747,
+      "fits_in_fuselage": false
+     },
+     "size_check": {
+      "implied_span_m": 2.719878911972046,
+      "low_m": 2.366660973068842,
+      "high_m": 3.1258137012322518,
+      "z": -5.697349808195614,
+      "threshold": 2.3346542153243477,
+      "agrees": false,
+      "margin_with_implied_span": 0.6277276959404952,
+      "margin_range": [
+       0.5104922111643191,
+       0.7297383572450505
+      ]
+     },
+     "mac_m": 0.48582263738589787,
+     "x_cg_m": 0.5671900560610238,
+     "message": "Static margin 25 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 57 and 66 cm from the nose (ideal 64 cm; now 57 cm). For a 10 % margin, move the battery 161 cm aft (to 186 cm from the nose; NOT inside the fuselage: change another mass). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 272 cm (237-313 cm), which would give a margin of about 63 % (51 to 73 %). Check the wingspan, or whether the list belongs to this drawing; a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written. Note: the tail's height follows the text (low tail)."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the motor"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 3.1290957927703857,
+      "low_m": 2.671798602865965,
+      "high_m": 3.6646626245820078,
+      "z": -6.790564534769715,
+      "threshold": 2.2928454869341937,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the motor. From the drawing: the neutral point is at 49 % of the mean chord behind its leading edge. Balance the aircraft at 64 cm from the nose for a 10 % margin; keep the centre of gravity between 57 and 67 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the motor",
+      "the position of the part"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 2.9572997093200684,
+      "low_m": 2.5245694066833275,
+      "high_m": 3.4642032607985174,
+      "z": -6.067537209943476,
+      "threshold": 2.4416493290583055,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the motor, the position of the part. From the drawing: the neutral point is at 49 % of the mean chord behind its leading edge. Balance the aircraft at 64 cm from the nose for a 10 % margin; keep the centre of gravity between 57 and 66 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    }
+   }
+  },
+  "UNSW BRICK M3": {
+   "source": "University of New South Wales, AIAA DBF 2024-25 top-3 design reports",
+   "text": "Wingspan 183 cm. Structure: wing 2595 g at 50 cm from the nose, horizontal tail 399 g at 166 cm from the nose, fin 127 g at 166 cm from the nose, fuselage 1048 g at 63 cm from the nose. Equipment: propellers 172 g at 31 cm from the nose; winglets 408 g at 64 cm from the nose; battery 957 g at 25 cm from the nose; external tanks 45 g at 54 cm from the nose; X-1 glider 54 g at 85 cm from the nose.",
+   "drawing": "results/real_aircraft_v1/inputs/unsw_brick.png",
+   "team_margin_pct": [
+    17.0,
+    17.0
+   ],
+   "team_cg_minus_list_pct_mac": 0.020171957671950607,
+   "physics": {
+    "margin_pct": 18.5201076483198,
+    "margin_typical_height_pct": 21.591157343049176,
+    "margin_low_tail_pct": 19.175452114542956,
+    "np_pct_mac": 47.99483918399526,
+    "tail_height_over_arm": -0.04020313161235717,
+    "aspect_ratio": 3.8095238095238098,
+    "team_np_pct_mac": 46.613756613756614
+   },
+   "as_written": {
+    "multimodal_final_seed0": {
+     "margin_pct": 22.09285449427248,
+     "stable": true,
+     "minus_team": 5.09285449427248,
+     "minus_physics": 3.572746845952679,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 272 cm (237-313 cm), which would give a margin of about 62 % (50 to 73 %). Check the wingspan, or whether the list belongs to this drawing",
+      "a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.25,
+      "x_for_target_m": 0.581319543969045,
+      "move_m": 0.33131954396904495,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.719878911972046,
+      "low_m": 2.366660973068842,
+      "high_m": 3.1258137012322518,
+      "z": -5.697349808195614,
+      "threshold": 2.3346542153243477,
+      "agrees": false,
+      "margin_with_implied_span": 0.6194403754086613,
+      "margin_range": [
+       0.4971286490413897,
+       0.7258680505775593
+      ]
+     },
+     "mac_m": 0.48582263738589787,
+     "x_cg_m": 0.5917491198814155,
+     "message": "Static margin 22 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 58 and 67 cm from the nose (ideal 65 cm; now 59 cm). For a 10 % margin, move the battery 33 cm aft (to 58 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 272 cm (237-313 cm), which would give a margin of about 62 % (50 to 73 %). Check the wingspan, or whether the list belongs to this drawing; a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the motor"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 3.1290957927703857,
+      "low_m": 2.671798602865965,
+      "high_m": 3.6646626245820078,
+      "z": -6.790564534769715,
+      "threshold": 2.2928454869341937,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the motor. From the drawing: the neutral point is at 51 % of the mean chord behind its leading edge. Balance the aircraft at 66 cm from the nose for a 10 % margin; keep the centre of gravity between 58 and 68 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the motor",
+      "the position of the motor"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 2.9572997093200684,
+      "low_m": 2.5245694066833275,
+      "high_m": 3.4642032607985174,
+      "z": -6.067537209943476,
+      "threshold": 2.4416493290583055,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the motor, the position of the motor. From the drawing: the neutral point is at 51 % of the mean chord behind its leading edge. Balance the aircraft at 65 cm from the nose for a 10 % margin; keep the centre of gravity between 58 and 68 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    }
+   },
+   "low_tail": {
+    "multimodal_final_seed0": {
+     "margin_pct": 19.52035984282735,
+     "stable": true,
+     "minus_team": 2.52035984282735,
+     "minus_physics": 1.0002521945075493,
+     "warnings": [
+      "the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 272 cm (237-313 cm), which would give a margin of about 59 % (47 to 70 %). Check the wingspan, or whether the list belongs to this drawing",
+      "a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written"
+     ],
+     "missing": null,
+     "gate_failed": null,
+     "battery": {
+      "x_now_m": 0.25,
+      "x_for_target_m": 0.5108384383555364,
+      "move_m": 0.26083843835553644,
+      "fits_in_fuselage": true
+     },
+     "size_check": {
+      "implied_span_m": 2.719878911972046,
+      "low_m": 2.366660973068842,
+      "high_m": 3.1258137012322518,
+      "z": -5.697349808195614,
+      "threshold": 2.3346542153243477,
+      "agrees": false,
+      "margin_with_implied_span": 0.5937154288942099,
+      "margin_range": [
+       0.4714037025269385,
+       0.700143104063108
+      ]
+     },
+     "mac_m": 0.48582263738589787,
+     "x_cg_m": 0.5917491198814155,
+     "message": "Static margin 20 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 57 and 66 cm from the nose (ideal 64 cm; now 59 cm). For a 10 % margin, move the battery 26 cm aft (to 51 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 272 cm (237-313 cm), which would give a margin of about 59 % (47 to 70 %). Check the wingspan, or whether the list belongs to this drawing; a second, rule-based reader of the text reads the equipment's masses or positions differently: check how the list is written. Note: the tail's height follows the text (low tail)."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the motor"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 3.1290957927703857,
+      "low_m": 2.671798602865965,
+      "high_m": 3.6646626245820078,
+      "z": -6.790564534769715,
+      "threshold": 2.2928454869341937,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the motor. From the drawing: the neutral point is at 49 % of the mean chord behind its leading edge. Balance the aircraft at 64 cm from the nose for a 10 % margin; keep the centre of gravity between 57 and 67 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the motor",
+      "the position of the motor"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 2.9572997093200684,
+      "low_m": 2.5245694066833275,
+      "high_m": 3.4642032607985174,
+      "z": -6.067537209943476,
+      "threshold": 2.4416493290583055,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the motor, the position of the motor. From the drawing: the neutral point is at 49 % of the mean chord behind its leading edge. Balance the aircraft at 64 cm from the nose for a 10 % margin; keep the centre of gravity between 57 and 66 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    }
+   }
+  },
+  "UCLA Bell-Air M1": {
+   "source": "University of California, Los Angeles, AIAA DBF 2024-25 top-3 design reports",
+   "text": "Wingspan 183 cm. Structure: wing 680 g at 30 cm from the nose, horizontal tail 113 g at 115 cm from the nose, fin 64 g at 115 cm from the nose, fuselage 295 g at 71 cm from the nose. Equipment: landing gear 513 g at 34 cm from the nose; X-1 and release mechanism 45 g at 36 cm from the nose; motor and propeller 680 g at 3 cm from the nose; battery 680 g at 22 cm from the nose; speed controller 118 g at 22 cm from the nose; avionics battery 59 g at 106 cm from the nose.",
+   "drawing": "results/real_aircraft_v1/inputs/ucla_bell_air.png",
+   "team_margin_pct": [
+    15.0,
+    15.0
+   ],
+   "team_cg_minus_list_pct_mac": 4.683512076596283,
+   "physics": {
+    "margin_pct": 19.364847907625933,
+    "margin_typical_height_pct": 20.329862431358606,
+    "margin_low_tail_pct": 19.57053427117564,
+    "np_pct_mac": 43.938136910753855,
+    "tail_height_over_arm": -0.04836905428255156,
+    "aspect_ratio": 6.811731315042573,
+    "team_np_pct_mac": 43.67430897257147
+   },
+   "as_written": {
+    "multimodal_final_seed0": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the flight controller and receiver"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 2.5191736221313477,
+      "low_m": 2.3873500409150568,
+      "high_m": 2.6582761763791876,
+      "z": -11.893326796374984,
+      "threshold": 2.3346542153243477,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the flight controller and receiver. From the drawing: the neutral point is at 44 % of the mean chord behind its leading edge. Balance the aircraft at 36 cm from the nose for a 10 % margin; keep the centre of gravity between 32 and 38 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the flight controller and receiver"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 2.3712031841278076,
+      "low_m": 1.966834538758403,
+      "high_m": 2.858707445704719,
+      "z": -2.7713392266633434,
+      "threshold": 2.2928454869341937,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the flight controller and receiver. From the drawing: the neutral point is at 45 % of the mean chord behind its leading edge. Balance the aircraft at 37 cm from the nose for a 10 % margin; keep the centre of gravity between 33 and 38 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the part"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 2.3227689266204834,
+      "low_m": 2.188403727438354,
+      "high_m": 2.46538397774944,
+      "z": -8.003143219383858,
+      "threshold": 2.4416493290583055,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the part. From the drawing: the neutral point is at 45 % of the mean chord behind its leading edge. Balance the aircraft at 36 cm from the nose for a 10 % margin; keep the centre of gravity between 32 and 38 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    }
+   },
+   "low_tail": {
+    "multimodal_final_seed0": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the flight controller and receiver"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 2.5191736221313477,
+      "low_m": 2.3873500409150568,
+      "high_m": 2.6582761763791876,
+      "z": -11.893326796374984,
+      "threshold": 2.3346542153243477,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the flight controller and receiver. From the drawing: the neutral point is at 44 % of the mean chord behind its leading edge. Balance the aircraft at 36 cm from the nose for a 10 % margin; keep the centre of gravity between 32 and 37 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the flight controller and receiver"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 2.3712031841278076,
+      "low_m": 1.966834538758403,
+      "high_m": 2.858707445704719,
+      "z": -2.7713392266633434,
+      "threshold": 2.2928454869341937,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the flight controller and receiver. From the drawing: the neutral point is at 44 % of the mean chord behind its leading edge. Balance the aircraft at 37 cm from the nose for a 10 % margin; keep the centre of gravity between 32 and 38 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the part"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 2.3227689266204834,
+      "low_m": 2.188403727438354,
+      "high_m": 2.46538397774944,
+      "z": -8.003143219383858,
+      "threshold": 2.4416493290583055,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the part. From the drawing: the neutral point is at 44 % of the mean chord behind its leading edge. Balance the aircraft at 36 cm from the nose for a 10 % margin; keep the centre of gravity between 32 and 38 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    }
+   }
+  },
+  "UCLA Bell-Air M2": {
+   "source": "University of California, Los Angeles, AIAA DBF 2024-25 top-3 design reports",
+   "text": "Wingspan 183 cm. Structure: wing 680 g at 30 cm from the nose, horizontal tail 113 g at 115 cm from the nose, fin 64 g at 115 cm from the nose, fuselage 295 g at 71 cm from the nose. Equipment: landing gear 513 g at 34 cm from the nose; pylons and bottles 4232 g at 36 cm from the nose; X-1 and release mechanism 132 g at 36 cm from the nose; motor and propeller 680 g at 3 cm from the nose; battery 680 g at 22 cm from the nose; speed controller 118 g at 22 cm from the nose; avionics battery 59 g at 106 cm from the nose.",
+   "drawing": "results/real_aircraft_v1/inputs/ucla_bell_air.png",
+   "team_margin_pct": [
+    15.0,
+    15.0
+   ],
+   "team_cg_minus_list_pct_mac": -4.5112384236524505,
+   "physics": {
+    "margin_pct": 12.647378672473954,
+    "margin_typical_height_pct": 13.612393196206625,
+    "margin_low_tail_pct": 12.853065036023658,
+    "np_pct_mac": 43.938136910753855,
+    "tail_height_over_arm": -0.04836905428255156,
+    "aspect_ratio": 6.811731315042573,
+    "team_np_pct_mac": 42.16377084336294
+   },
+   "as_written": {
+    "multimodal_final_seed0": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the flight controller and receiver"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 2.5191736221313477,
+      "low_m": 2.3873500409150568,
+      "high_m": 2.6582761763791876,
+      "z": -11.893326796374984,
+      "threshold": 2.3346542153243477,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the flight controller and receiver. From the drawing: the neutral point is at 44 % of the mean chord behind its leading edge. Balance the aircraft at 36 cm from the nose for a 10 % margin; keep the centre of gravity between 32 and 38 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the flight controller and receiver"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 2.3712031841278076,
+      "low_m": 1.966834538758403,
+      "high_m": 2.858707445704719,
+      "z": -2.7713392266633434,
+      "threshold": 2.2928454869341937,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the flight controller and receiver. From the drawing: the neutral point is at 45 % of the mean chord behind its leading edge. Balance the aircraft at 37 cm from the nose for a 10 % margin; keep the centre of gravity between 33 and 38 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the part"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 2.3227689266204834,
+      "low_m": 2.188403727438354,
+      "high_m": 2.46538397774944,
+      "z": -8.003143219383858,
+      "threshold": 2.4416493290583055,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the part. From the drawing: the neutral point is at 45 % of the mean chord behind its leading edge. Balance the aircraft at 36 cm from the nose for a 10 % margin; keep the centre of gravity between 32 and 38 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    }
+   },
+   "low_tail": {
+    "multimodal_final_seed0": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the flight controller and receiver"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 2.5191736221313477,
+      "low_m": 2.3873500409150568,
+      "high_m": 2.6582761763791876,
+      "z": -11.893326796374984,
+      "threshold": 2.3346542153243477,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the flight controller and receiver. From the drawing: the neutral point is at 44 % of the mean chord behind its leading edge. Balance the aircraft at 36 cm from the nose for a 10 % margin; keep the centre of gravity between 32 and 37 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the flight controller and receiver"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 2.3712031841278076,
+      "low_m": 1.966834538758403,
+      "high_m": 2.858707445704719,
+      "z": -2.7713392266633434,
+      "threshold": 2.2928454869341937,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the flight controller and receiver. From the drawing: the neutral point is at 44 % of the mean chord behind its leading edge. Balance the aircraft at 37 cm from the nose for a 10 % margin; keep the centre of gravity between 32 and 38 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the part"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 2.3227689266204834,
+      "low_m": 2.188403727438354,
+      "high_m": 2.46538397774944,
+      "z": -8.003143219383858,
+      "threshold": 2.4416493290583055,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the part. From the drawing: the neutral point is at 44 % of the mean chord behind its leading edge. Balance the aircraft at 36 cm from the nose for a 10 % margin; keep the centre of gravity between 32 and 38 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    }
+   }
+  },
+  "UCLA Bell-Air M3": {
+   "source": "University of California, Los Angeles, AIAA DBF 2024-25 top-3 design reports",
+   "text": "Wingspan 183 cm. Structure: wing 680 g at 30 cm from the nose, horizontal tail 113 g at 115 cm from the nose, fin 64 g at 115 cm from the nose, fuselage 295 g at 71 cm from the nose. Equipment: landing gear 513 g at 34 cm from the nose; pylons and bottles 32 g at 36 cm from the nose; X-1 and release mechanism 132 g at 36 cm from the nose; motor and propeller 680 g at 3 cm from the nose; battery 680 g at 22 cm from the nose; speed controller 118 g at 22 cm from the nose; avionics battery 59 g at 106 cm from the nose.",
+   "drawing": "results/real_aircraft_v1/inputs/ucla_bell_air.png",
+   "team_margin_pct": [
+    15.0,
+    15.0
+   ],
+   "team_cg_minus_list_pct_mac": 2.7012065770802685,
+   "physics": {
+    "margin_pct": 18.948820762322327,
+    "margin_typical_height_pct": 19.913835286054997,
+    "margin_low_tail_pct": 19.15450712587203,
+    "np_pct_mac": 43.938136910753855,
+    "tail_height_over_arm": -0.04836905428255156,
+    "aspect_ratio": 6.811731315042573,
+    "team_np_pct_mac": 42.16377084336294
+   },
+   "as_written": {
+    "multimodal_final_seed0": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the part",
+      "the position of the flight controller and receiver"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 2.5191736221313477,
+      "low_m": 2.3873500409150568,
+      "high_m": 2.6582761763791876,
+      "z": -11.893326796374984,
+      "threshold": 2.3346542153243477,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the part, the position of the flight controller and receiver. From the drawing: the neutral point is at 44 % of the mean chord behind its leading edge. Balance the aircraft at 36 cm from the nose for a 10 % margin; keep the centre of gravity between 32 and 38 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the flight controller and receiver"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 2.3712031841278076,
+      "low_m": 1.966834538758403,
+      "high_m": 2.858707445704719,
+      "z": -2.7713392266633434,
+      "threshold": 2.2928454869341937,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the flight controller and receiver. From the drawing: the neutral point is at 45 % of the mean chord behind its leading edge. Balance the aircraft at 37 cm from the nose for a 10 % margin; keep the centre of gravity between 33 and 38 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the battery",
+      "the position of the part"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 2.3227689266204834,
+      "low_m": 2.188403727438354,
+      "high_m": 2.46538397774944,
+      "z": -8.003143219383858,
+      "threshold": 2.4416493290583055,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the battery, the position of the part. From the drawing: the neutral point is at 45 % of the mean chord behind its leading edge. Balance the aircraft at 36 cm from the nose for a 10 % margin; keep the centre of gravity between 32 and 38 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    }
+   },
+   "low_tail": {
+    "multimodal_final_seed0": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the part",
+      "the position of the flight controller and receiver"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 2.5191736221313477,
+      "low_m": 2.3873500409150568,
+      "high_m": 2.6582761763791876,
+      "z": -11.893326796374984,
+      "threshold": 2.3346542153243477,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the part, the position of the flight controller and receiver. From the drawing: the neutral point is at 44 % of the mean chord behind its leading edge. Balance the aircraft at 36 cm from the nose for a 10 % margin; keep the centre of gravity between 32 and 37 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    },
+    "multimodal_final_seed1": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the flight controller and receiver"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 2.3712031841278076,
+      "low_m": 1.966834538758403,
+      "high_m": 2.858707445704719,
+      "z": -2.7713392266633434,
+      "threshold": 2.2928454869341937,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the flight controller and receiver. From the drawing: the neutral point is at 44 % of the mean chord behind its leading edge. Balance the aircraft at 37 cm from the nose for a 10 % margin; keep the centre of gravity between 32 and 38 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    },
+    "multimodal_final_seed2": {
+     "margin_pct": null,
+     "stable": null,
+     "minus_team": null,
+     "minus_physics": null,
+     "warnings": null,
+     "missing": [
+      "the position of the battery",
+      "the position of the part"
+     ],
+     "gate_failed": null,
+     "battery": null,
+     "size_check": {
+      "implied_span_m": 2.3227689266204834,
+      "low_m": 2.188403727438354,
+      "high_m": 2.46538397774944,
+      "z": -8.003143219383858,
+      "threshold": 2.4416493290583055,
+      "agrees": false
+     },
+     "mac_m": null,
+     "x_cg_m": null,
+     "message": "Cannot check the stability: the text does not give the position of the battery, the position of the part. From the drawing: the neutral point is at 44 % of the mean chord behind its leading edge. Balance the aircraft at 36 cm from the nose for a 10 % margin; keep the centre of gravity between 32 and 38 cm (5-25 % margin). Send each part's mass and distance from the nose to check the present centre of gravity and get battery advice."
+    }
+   }
+  }
+ }
+}

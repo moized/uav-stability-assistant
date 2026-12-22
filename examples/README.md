@@ -27,13 +27,13 @@ Before answering, a reading-quality gate scores the drawing (its limits were set
 refused with the reason instead of a margin. The answer also names every assumption it made, such as the fuselage's centre of mass at 45 %
 of its length, which fails on pod-and-boom aircraft.
 
-## Demo: eleven scenes
+## Demo: twelve scenes
 
 ```bash
 python -m iha.demo
 ```
 
-The model reads one aircraft in nine ways and a new shape in two, in about 15-30 s on a CPU
+The model reads one aircraft in nine ways, a new shape in two, and a real aircraft, in about 15-30 s on a CPU
 (`results/multimodal_v1/demo_scenes.json`). For each full answer the demo also draws the planform it used, with the centre of gravity, the
 neutral point, the allowed range and the battery advice (`examples/demo_out/sceneN.png`; `--plot` in `iha.assistant`). The two altered
 drawings are written there too.
@@ -51,6 +51,7 @@ drawings are written there too.
 | 9 | The list only, with the planform typed in cm (`uav_planform.txt`), no drawing | Margin -8 %, battery to 49 cm: typed numbers are more exact than a drawing |
 | 10 | A new shape, unlike any in training (`ood/`, T-tail) | Margin 19 % (true: 21.0 %), battery to 24 cm (true answer: 27 cm) |
 | 11 | The same new shape, and the list also says "T-tail" | Margin 21 %, battery to 27 cm: a word tells the height of the tail, which the drawing cannot show |
+| 12 | A real aircraft (`real/`): UNSW's BRICK, its published sizes drawn by us, its team's own weight table | Margin 22 %, stable and inside the band; the team's own is 17.4 %. With "low tail" in the list: 19 %. One false alarm: the team weighs the wing with its motors, so the check doubts the right wingspan (183 cm; it says 310 cm) |
 
 The answers above were made with ordinary 32-bit numbers (`IHA_NO_BF16=1`); a processor that computes in 16-bit bfloat is faster and can
 differ by one in the last digit.
@@ -64,3 +65,8 @@ drawing, and its answer for the hidden nose is wrong too (-76 %).
 The new shape is record o00141_l1 of the unseen-shape split. It was chosen for an earlier demo by a rule fixed before looking at the
 results: among the 600 records, the errors of two earlier readers on it are together the nearest to their medians, and the U-Net's gate
 passes it (`ood/uav_truth.json`).
+
+The real aircraft is BRICK of the University of New South Wales, one of the top three design reports of the AIAA Design/Build/Fly competition
+2024-25. It was found after every model was finished. The team's drawing may not be redistributed, so we drew the aircraft from its published
+sizes; the list is the team's weight table in grams and centimetres. It is the one with the middle error of the three real aircraft whose
+lists place every part, by a rule written before any result (`real/uav_truth.json`; all eleven lists: `results/real_aircraft_v1/`).

@@ -292,7 +292,8 @@ class _FakeModel:
 
 def test_the_assistant_uses_both_inputs(tmp_path):
     """A right list gives the margin of the true aircraft. A wrong or a missing wingspan is answered with the size that
-    masses and drawing imply together and the margin it would mean; a disagreeing second reader is reported."""
+    masses and drawing imply together and the margin it would mean. Where the model misreads a list in the documented form the
+    exact reader's numbers are used and named; in any other list the disagreement is a warning."""
     from iha.assistant import assess
     from iha.physics import neutral_point, realistic_layout
     u = _uav(3)
@@ -312,7 +313,11 @@ def test_the_assistant_uses_both_inputs(tmp_path):
     assert missing["size_check"]["margin_with_implied_span"] == pytest.approx(right["static_margin"], abs=0.01)
     lo, hi = missing["size_check"]["margin_range"]
     assert lo < missing["size_check"]["margin_with_implied_span"] < hi
-    second = assess(tmp_path / "any.png", text, reader=_FakeModel(u, wrong_list=True))
+    second = assess(tmp_path / "any.png", text, reader=_FakeModel(u, wrong_list=True))       # misread, but the form is exact
+    assert second["static_margin"] == pytest.approx(right["static_margin"], abs=1e-9) and not second["conflicts"]
+    assert "the model did not read the mass of the wing as written" in second["message"]
+    dropped = text.replace("; battery", "; spare 0.05 kg at 1 m; battery")                      # an item that the rules do not read
+    second = assess(tmp_path / "any.png", dropped, reader=_FakeModel(u, wrong_list=True))
     assert any("second, rule-based reader" in c and "wing" in c for c in second["conflicts"])
     absurd = {**comps, "battery": (3.0, 0.95 * u.fus_len)}
     far = assess(tmp_path / "any.png", describe(u.span, st, absurd), reader=_FakeModel(u))
@@ -355,3 +360,82 @@ def test_one_word_in_the_list_tells_the_height_of_the_tail(tmp_path):
     assert low["static_margin"] < plain["static_margin"] < t["static_margin"]             # a high tail stands in weaker downwash
     assert "write 'T-tail' or 'low tail'" in plain["message"] and "follows the text (T-tail)" in t["message"]
     assert t["x_cg_m"] == plain["x_cg_m"] and not t["conflicts"]
+
+
+def test_real_aircraft_lists_give_the_teams_own_centre_of_gravity():
+    """The published lists, as typed in, balance where each team says: within rounding for BRICK, whose table places every
+    part. Bell-Air's leaves 2.05 of 9.21 lb without a position, so its list alone balances up to 5 % MAC away."""
+    from iha.eval_real_aircraft import TEAM_MARGIN, cases
+    rows = {r["name"]: r for r in cases()}
+    assert len(rows) == 11 and set(TEAM_MARGIN) == {n for n in rows if not n.startswith("Cornell")}
+    assert all(abs(rows[f"UNSW BRICK M{m}"]["team_cg_minus_list_pct_mac"]) < 0.05 for m in (1, 2, 3))
+    assert all(2 < abs(rows[f"UCLA Bell-Air M{m}"]["team_cg_minus_list_pct_mac"]) < 5 for m in (1, 2, 3))
+    for r in rows.values():                                  # every part ends up behind the nose, and the list is complete
+        p = parse(r["text"])
+        assert not p["missing"] and set(p["struct_x"]) == {"wing", "htail", "vtail", "fuselage"}
+        assert all(x > 0 for _, x in p["comps"].values()) and "battery" in p["comps"]
+
+
+def test_real_aircraft_tail_arms_match_the_reports():
+    """Quarter chord to quarter chord: 3.94 ft for BRICK (Table 5.1) and 33.12 in for Bell-Air (three-view)."""
+    from iha.eval_real_aircraft import BELL_AIR, BRICK
+    from iha.real_examples import IN, uav_from_report
+    assert abs(uav_from_report(BRICK).params["l_t"] / IN - 12 * 3.94) < 0.1
+    assert abs(uav_from_report(BELL_AIR).params["l_t"] / IN - 33.12) < 0.1
+
+
+def test_the_demo_shows_the_real_aircraft_with_the_middle_error():
+    from iha.eval_real_aircraft import DEMO_CANDIDATES, off, summary
+    assert off(18.0, (17.8, 18.4)) == 0.0 and abs(off(20.0, (17.8, 18.4)) - 1.6) < 1e-9 and abs(off(10.0, (17.8, 18.4)) + 7.8) < 1e-9
+    def run(e):
+        return {"margin_pct": 10.0 + e, "stable": True, "minus_team": e, "minus_physics": e, "warnings": []}
+    rows = {n: {"as_written": {"m": run(e)}, "low_tail": {"m": run(e)}} for n, e in zip(DEMO_CANDIDATES, (6.0, -4.0, 0.5))}
+    s = summary(rows)
+    assert s["demo_aircraft"]["chosen"] == DEMO_CANDIDATES[1] and s["as_written"]["m"]["median_abs_minus_team"] == 4.0
+    rows[DEMO_CANDIDATES[2]]["as_written"]["m"] = {**run(0.0), "margin_pct": None, "stable": None, "minus_team": None}
+    assert summary(rows)["demo_aircraft"]["chosen"] == DEMO_CANDIDATES[0]          # no answer: the largest error
+
+
+def test_a_list_in_the_documented_form_is_never_misread():
+    """In a list of the documented form, what the model leaves out or misplaces comes from the rule-based reader, which is exact
+    there, and the answer names it. In any other form nothing is replaced: the assistant asks or warns."""
+    from iha.assistant import _model_reads_list, _read_text
+    text = ("Wingspan 183 cm. Structure: wing 2595 g at 50 cm from the nose, horizontal tail 399 g, fin 127 g, fuselage 1048 g. "
+            "Equipment: receiver 23 g at 24 cm from the nose; gyroscope 23 g at 24 cm from the nose; winglets 408 g at 64 cm from "
+            "the nose; battery 957 g at 25 cm from the nose.")
+    rules = _read_text(text)
+    full = {"avionics": (0.023, 0.24), "other": (0.023, 0.24), "battery": (0.957, 0.25), "other (2)": (0.408, 0.64)}
+    base = {"span": 1.83, "struct": dict(rules["struct"]), "struct_x": {"wing": 0.5}, "cg_x": None, "unplaced": [], "comps": full}
+
+    class Reader:
+        def __init__(self, **change):
+            self.got = {**base, **change}
+
+        def read(self, text, seen=None):
+            return {**self.got, "comps": dict(self.got["comps"])}
+
+    read = lambda text, **change: _model_reads_list(Reader(**change), text, None, _read_text(text))
+    r = read(text)                                            # all read as written: the model's own reading stays
+    assert not r["corrected"] and not r["missing"] and not r["differs"] and set(r["comps"]) == {"avionics", "gyroscope", "battery", "winglets"}
+    some = {k: full[k] for k in ("avionics", "battery")}                              # one of two equal parts is missing too
+    for change, said in ((dict(comps=some, unplaced=["other"]), ["gyroscope (23 g at 24 cm)", "winglets (408 g at 64 cm)"]),
+                         (dict(comps={**full, "battery": (0.957, 0.64)}), ["battery (957 g at 25 cm)", "a number that belongs to no part"]),
+                         (dict(span=1.38), ["the wingspan"]), (dict(struct_x={"htail": 0.5}), ["the position of the wing"])):
+        r = read(text, **change)
+        assert r["corrected"] == said and not r["missing"] and not r["differs"]
+        assert all(r[k] == rules[k] for k in ("span", "struct", "struct_x", "comps"))
+    free = text.replace("winglets 408 g at 64 cm from the nose", "and 408 g of winglets, 64 cm behind the nose")
+    r = read(free, comps=some, unplaced=["other"])
+    assert not r["corrected"] and r["missing"]
+
+
+def test_the_exact_reader_is_trusted_only_when_it_read_every_item():
+    from iha.assistant import _read_text
+    from iha.eval_real_aircraft import cases
+    good = ("Wingspan 183.5 cm. Structure: wing 2595.5 g at 50.5 cm from the nose, horizontal tail 399 g, fin 127 g, fuselage 1048 g. "
+            "Equipment: camera 80.5 g at 24.5 cm from the nose; battery 957 g at 25 cm from the nose.")
+    assert _read_text(good)["listed"] and _read_text(good + " T-tail.")["listed"]
+    assert all(_read_text(r["text"])["listed"] for r in cases())
+    for bad in (good.replace("camera 80.5 g", "camera 0.08 kg"), good.replace("camera 80.5 g at", "battery 80.5 g at"),
+                good.replace("fin 127 g,", "fin 127 g, tail boom 200 g,"), good.replace("80.5 g at 24.5 cm", "80.5g at 24.5cm")):
+        assert not _read_text(bad).get("listed"), bad

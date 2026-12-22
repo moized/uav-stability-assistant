@@ -17,5 +17,6 @@ Every number of the report comes from these files. "v2", "v3" mark the version o
 | `clip_landmarks_v1/`, `clip_two_readers_v1/`, `clip_readers_diagnosis_v1/`, `clip_multimodal_v1/` | Readers rejected on the exam, why they failed, and the first two-tower attempt | Section 6 |
 | `freetext_v1/` | The rule-based reader of the lists, the typed planform, real aircraft from text alone | Section 6 |
 | `real_v2/`, `real_v3/`, `real_v4/`, `seg_tech_v1/`, `gate_tech_v1/`, `baselines_tech_v1/` | Real aircraft: neutral points, centres of gravity, drawings; a U-Net trained on a technical drawing style | Section 6 |
+| **`real_aircraft_v1/`** | **The whole assistant on five real aircraft**: their published shapes drawn by us, their teams' eleven parts lists (`inputs/`), and every answer next to the margin the team reports | Section 6 |
 | `leakage_v1/`, `leakage_x2_v1/` | No geometry, drawing or text in two splits | Section 5 |
 | `aero_verification.json`, `dataset_v1_summary.json` | Checks of the physics; the dataset | Section 3 |

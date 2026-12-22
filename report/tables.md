@@ -151,6 +151,14 @@ Split `ood`, style `sketch`, n = 600, seed 0. Errors in % of the mean aerodynami
 | IJSRED glider (2026 paper) | XFLR5 (no fuselage) | 59.3 | 51.2 | 46.9 |
 | Ursa Major (Cornell, 2023-24) | XFLR5 (no fuselage) | 57.8 | 49.3 (53.1 with the table's tail arm) | 48.8 |
 
+| Real aircraft (missions) | Static margin, the team's | Our physics on the published sizes | The assistant | With "low tail" in the list | Wingspan check |
+|---|---|---|---|---|---|
+| VIPER (M2) | 17.8-18.4 | 18.5 | refused by the gate | refused by the gate | - |
+| Duck Force One (M1 / M2) | 21.8 / 20.0 | 22.6 / 22.5 | 25.4 | 23.5 | false alarm (178 cm) |
+| Cornell 2021-22 (M1 / M2) | - | 55.0 / 51.9 | 54.2 / 51.1 | 52.6 / 49.4 | agrees |
+| UNSW BRICK (M1 / M2 / M3) | 17.4 / 22.4 / 17.0 | 18.9 / 24.1 / 18.5 | 21.8 / 26.9 / 21.4 | 19.2 / 24.3 / 18.8 | false alarm (310 cm) |
+| UCLA Bell-Air (M1 / M2 / M3) | 15.0 | 19.4 / 12.6 / 18.9 | 22.2 / 15.7 / 21.8 | 21.4 / 14.9 / 21.0 | false alarm (263 cm) |
+
 ## More tables of the earlier experiments (static-margin errors in % MAC)
 
 Every method of the claim on familiar shapes (test split), seed 0:

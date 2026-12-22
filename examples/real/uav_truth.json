@@ -1,0 +1,20 @@
+{
+  "name": "UNSW BRICK M1",
+  "source": "University of New South Wales, AIAA DBF 2024-25 top-3 design reports",
+  "team_static_margin_pct": [
+    17.4,
+    17.4
+  ],
+  "our_physics_on_the_published_dimensions_pct": 18.931943537947735,
+  "drawing": "made by us from the published dimensions (sketch style, seed 0); the team's own drawing is not redistributed",
+  "list": "the team's weight table, converted to grams and centimetres from the nose",
+  "wingspan_check": "The team weighs the wing together with its two motors (Table 5.6), so it looks like a much larger wing.",
+  "selection": {
+    "rule": "of the three aircraft whose lists place every part, the one with the middle error against the team's margin; written before any result; one without an answer counts as the largest error",
+    "errors_points": {
+      "VIPER M2": null,
+      "Duck Force One M1": 3.6187917766438353,
+      "UNSW BRICK M1": 4.401757116717214
+    }
+  }
+}

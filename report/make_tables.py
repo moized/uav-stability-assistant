@@ -654,6 +654,29 @@ def t_mm_real():
             "U-Net: MAC, NP error |"), rows
 
 
+def t_real_aircraft():
+    """The whole assistant (seed 0) on five real aircraft: the published sizes drawn by us, their teams' eleven parts lists."""
+    rows, groups = [], {}
+    for name, r in _load("results/real_aircraft_v1/results.json")["aircraft"].items():
+        groups.setdefault(name.rsplit(" ", 1)[0], []).append((name.rsplit(" ", 1)[1], r))
+    first = lambda r, key: next(iter(r[key].values()))
+    def cells(rs, f):
+        v = [f(r) for _, r in rs]
+        return v[0] if len(set(v)) == 1 else " / ".join(v)
+    answer = lambda key: lambda r: "refused by the gate" if first(r, key)["gate_failed"] else (
+        "asks" if first(r, key)["margin_pct"] is None else f"{first(r, key)['margin_pct']:.1f}")
+    def span(r):
+        c = first(r, "as_written")["size_check"]
+        return "-" if c is None else "agrees" if c["agrees"] else f"false alarm ({100 * c['implied_span_m']:.0f} cm)"
+    for name, rs in groups.items():
+        team = lambda r: "-" if r["team_margin_pct"] is None else f"{r['team_margin_pct'][0]:.1f}" + (
+            "" if r["team_margin_pct"][0] == r["team_margin_pct"][1] else f"-{r['team_margin_pct'][1]:.1f}")
+        rows.append([f"{name} ({' / '.join(m for m, _ in rs)})", cells(rs, team), cells(rs, lambda r: f"{r['physics']['margin_pct']:.1f}"),
+                     cells(rs, answer("as_written")), cells(rs, answer("low_tail")), cells(rs, span)])
+    return ("| Real aircraft (missions) | Static margin, the team's | Our physics on the published sizes | The assistant | With \"low tail\" "
+            "in the list | Wingspan check |"), rows
+
+
 def t_mm_items():
     """The course's other evaluation items for the assistant's model beside the two earlier readers (test split, seed
     0); the conflict items are in t_mm_check."""
@@ -677,7 +700,7 @@ def t_mm_items():
 
 # in the report, and only in report/tables.md (the earlier experiments in full)
 REPORT_TABLES = (t_mm_exam, t_mm_main, t_mm_ablation, t_mm_check, t_mm_text, t_mm_drawings, t_mm_real, t_mm_items, t_mm_sources,
-                 t_claim, t_physics)
+                 t_claim, t_physics, t_real_aircraft)
 MORE_TABLES = ((t_test_split, "Every method of the claim on familiar shapes (test split), seed 0"),
                (t_ood_split, "Every method of the claim on unseen shapes (out-of-distribution split), seed 0"),
                (t_mapping, "Perception and last step swapped one at a time: median error, three seeds for the learned steps"),

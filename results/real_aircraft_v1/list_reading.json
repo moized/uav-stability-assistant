@@ -1,0 +1,372 @@
+{
+ "multimodal_final_seed0": {
+  "VIPER M2": {
+   "wingspan_right": true,
+   "left_out": [
+    "tail boom",
+    "x-1 vehicle"
+   ],
+   "parts": 9,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": true
+  },
+  "Duck Force One M1": {
+   "wingspan_right": true,
+   "left_out": [
+    "nose cone",
+    "tail boom"
+   ],
+   "parts": 9,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": true
+  },
+  "Duck Force One M2": {
+   "wingspan_right": true,
+   "left_out": [
+    "nose cone",
+    "tail boom"
+   ],
+   "parts": 11,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": true
+  },
+  "Cornell 2021-22 M1": {
+   "wingspan_right": true,
+   "left_out": [
+    "propellers",
+    "dropping mechanism"
+   ],
+   "parts": 11,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": true
+  },
+  "Cornell 2021-22 M2": {
+   "wingspan_right": true,
+   "left_out": [
+    "propellers",
+    "dropping mechanism"
+   ],
+   "parts": 12,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": true
+  },
+  "UNSW BRICK M1": {
+   "wingspan_right": true,
+   "left_out": [
+    "winglets"
+   ],
+   "parts": 3,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": true
+  },
+  "UNSW BRICK M2": {
+   "wingspan_right": true,
+   "left_out": [
+    "winglets"
+   ],
+   "parts": 6,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": true
+  },
+  "UNSW BRICK M3": {
+   "wingspan_right": true,
+   "left_out": [
+    "winglets"
+   ],
+   "parts": 5,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": true
+  },
+  "UCLA Bell-Air M1": {
+   "wingspan_right": true,
+   "left_out": [
+    "x-1 and release mechanism"
+   ],
+   "parts": 6,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": true
+  },
+  "UCLA Bell-Air M2": {
+   "wingspan_right": true,
+   "left_out": [
+    "x-1 and release mechanism"
+   ],
+   "parts": 7,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": true
+  },
+  "UCLA Bell-Air M3": {
+   "wingspan_right": true,
+   "left_out": [
+    "pylons and bottles",
+    "x-1 and release mechanism"
+   ],
+   "parts": 7,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": true
+  }
+ },
+ "multimodal_final_seed1": {
+  "VIPER M2": {
+   "wingspan_right": true,
+   "left_out": [
+    "tail boom",
+    "x-1 vehicle"
+   ],
+   "parts": 9,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": true
+  },
+  "Duck Force One M1": {
+   "wingspan_right": true,
+   "left_out": [
+    "servo battery",
+    "gyroscope",
+    "tail boom"
+   ],
+   "parts": 9,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": true
+  },
+  "Duck Force One M2": {
+   "wingspan_right": true,
+   "left_out": [
+    "servo battery",
+    "gyroscope",
+    "tail boom",
+    "passenger"
+   ],
+   "parts": 11,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": true
+  },
+  "Cornell 2021-22 M1": {
+   "wingspan_right": true,
+   "left_out": [
+    "propellers",
+    "dropping mechanism"
+   ],
+   "parts": 11,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": true
+  },
+  "Cornell 2021-22 M2": {
+   "wingspan_right": true,
+   "left_out": [
+    "propellers",
+    "dropping mechanism"
+   ],
+   "parts": 12,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": true
+  },
+  "UNSW BRICK M1": {
+   "wingspan_right": true,
+   "left_out": [
+    "propellers",
+    "winglets"
+   ],
+   "parts": 3,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": false
+  },
+  "UNSW BRICK M2": {
+   "wingspan_right": true,
+   "left_out": [
+    "propellers",
+    "winglets",
+    "x-1 glider"
+   ],
+   "parts": 6,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": false
+  },
+  "UNSW BRICK M3": {
+   "wingspan_right": true,
+   "left_out": [
+    "propellers",
+    "winglets",
+    "x-1 glider"
+   ],
+   "parts": 5,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": false
+  },
+  "UCLA Bell-Air M1": {
+   "wingspan_right": true,
+   "left_out": [
+    "avionics battery"
+   ],
+   "parts": 6,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": false
+  },
+  "UCLA Bell-Air M2": {
+   "wingspan_right": true,
+   "left_out": [
+    "avionics battery"
+   ],
+   "parts": 7,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": false
+  },
+  "UCLA Bell-Air M3": {
+   "wingspan_right": true,
+   "left_out": [
+    "avionics battery"
+   ],
+   "parts": 7,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": false
+  }
+ },
+ "multimodal_final_seed2": {
+  "VIPER M2": {
+   "wingspan_right": true,
+   "left_out": [
+    "tail boom",
+    "x-1 vehicle"
+   ],
+   "parts": 9,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": false
+  },
+  "Duck Force One M1": {
+   "wingspan_right": true,
+   "left_out": [
+    "servo battery",
+    "gyroscope",
+    "tail boom"
+   ],
+   "parts": 9,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": false
+  },
+  "Duck Force One M2": {
+   "wingspan_right": true,
+   "left_out": [
+    "servo battery",
+    "gyroscope",
+    "tail boom"
+   ],
+   "parts": 11,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": false
+  },
+  "Cornell 2021-22 M1": {
+   "wingspan_right": true,
+   "left_out": [
+    "propellers",
+    "dropping mechanism"
+   ],
+   "parts": 11,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": true
+  },
+  "Cornell 2021-22 M2": {
+   "wingspan_right": true,
+   "left_out": [
+    "propellers",
+    "dropping mechanism"
+   ],
+   "parts": 12,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": true
+  },
+  "UNSW BRICK M1": {
+   "wingspan_right": true,
+   "left_out": [
+    "propellers",
+    "winglets"
+   ],
+   "parts": 3,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": false
+  },
+  "UNSW BRICK M2": {
+   "wingspan_right": true,
+   "left_out": [
+    "propellers",
+    "winglets",
+    "external tanks",
+    "x-1 glider"
+   ],
+   "parts": 6,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": false
+  },
+  "UNSW BRICK M3": {
+   "wingspan_right": true,
+   "left_out": [
+    "propellers",
+    "winglets",
+    "external tanks",
+    "x-1 glider"
+   ],
+   "parts": 5,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": false
+  },
+  "UCLA Bell-Air M1": {
+   "wingspan_right": true,
+   "left_out": [
+    "x-1 and release mechanism"
+   ],
+   "parts": 6,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": false
+  },
+  "UCLA Bell-Air M2": {
+   "wingspan_right": true,
+   "left_out": [
+    "x-1 and release mechanism"
+   ],
+   "parts": 7,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": false
+  },
+  "UCLA Bell-Air M3": {
+   "wingspan_right": true,
+   "left_out": [
+    "pylons and bottles",
+    "x-1 and release mechanism"
+   ],
+   "parts": 7,
+   "numbers_added": 0,
+   "structural_masses_right": true,
+   "structural_positions_right": false
+  }
+ }
+}

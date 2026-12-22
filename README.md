@@ -36,9 +36,11 @@ assistant says where to balance the aircraft; with only text that gives the plan
 
 **What to send it:** clean drawings and sketches in the style of `examples/`. All training data are synthetic. Of nine real technical
 drawings (CAD three-views with ribs, dimension lines and labels) the model read six within 15 % of the chord, but its gate passed only
-two; for such a drawing, type the planform into the text (`examples/uav_planform.txt`). Part names the model has never seen are often
+two; for such a drawing, type the planform into the text (`examples/uav_planform.txt`). Write the list in the form of
+`examples/uav_text.txt`: in that form every part is read, whatever its name. In other wordings, names the model has never seen are often
 misread, so check any warning about the text. Say "T-tail" or "low tail" in the list: a top view does not show it, and the answer gets
-better.
+better. The warning about the wingspan is a question, not a verdict: it was wrong for three of four real aircraft (`results/real_aircraft_v1/`),
+whose structures are heavier for their area than any in the training data.
 
 **Scope:** first-order, 2D planform, longitudinal static stability. Not covered: lateral and dynamic stability, the pitching moment of
 the fuselage and of camber, configurations other than conventional and T-tails, photographs. It is a design aid, not a proof of flight
@@ -56,9 +58,9 @@ python report/make_tables.py --check report/report.md
 
 - **Example:** the assistant finds the aircraft unstable (margin -5 %; the true margin is -7.9 %) and advises moving the battery from
   90 to 57 cm from the nose (the true answer is 50 cm). The first run joins the model's weights from their four parts.
-- **Demonstration:** eleven scenes in about 15-30 s on a CPU: the battery advice, the same list in free Turkish, a wrong and a missing
-  wingspan, a noisy drawing, a hidden nose (a failure), one input only, and a shape beyond the training ranges. Pictures go to
-  `examples/demo_out/`; `examples/README.md` explains each scene. `--reader unet` runs seven scenes with the U-Net.
+- **Demonstration:** twelve scenes in about 15-30 s on a CPU: the battery advice, the same list in free Turkish, a wrong and a missing
+  wingspan, a noisy drawing, a hidden nose (a failure), one input only, a shape beyond the training ranges, and a real aircraft. Pictures go to
+  `examples/demo_out/`; `examples/README.md` explains each scene, and `examples/demo_recording.mp4` is a captioned recording of the run. `--reader unet` runs seven scenes with the U-Net.
 - **Check:** rebuilds the report's numeric tables from the saved results and compares them with the report.
 
 None of the three needs the dataset, any training or a download. The report is `report/report.md`; more tables of the earlier
@@ -145,6 +147,8 @@ python -m iha.eval_fresh --data data/iha_v1 --fresh data/iha_fresh --out results
 for w in tokens gate text robustness advice sources failures; do python -m iha.eval_multimodal --data data/iha_v1 --what $w; done
 python -m iha.eval_multimodal --what real --real-drawings EARLIER_DIR DRAWINGS_DIR                # nine real drawings (not redistributed)
 python -m iha.eval_resources --data data/iha_v1 --paths clip_multimodal --out results/multimodal_v1
+python -m iha.eval_real_aircraft --models weights/multimodal_final_seed{0,1,2}.pt                  # five real aircraft, eleven parts lists
+python -m iha.eval_real_aircraft --lists --models weights/multimodal_final_seed{0,1,2}.pt && python -m iha.eval_real_aircraft --example
 python -m iha.demo --save results/multimodal_v1/demo_scenes.json --out report/figures/demo        # the scenes and Figure 3
 python report/make_figures.py                                                                     # Figures 1 and 2
 python -m iha.eval_leakage --data data/iha_v1 --out results/leakage_v1                            # nothing of the evaluation data in training
