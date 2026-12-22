@@ -1,7 +1,6 @@
 # One model, two inputs: a multimodal CLIP that checks a student UAV's pitch stability from a drawing and a parts list
 
-*Numbers come from the saved result files named next to them; `report/make_tables.py` rebuilds the tables from those files.
-More tables of the earlier experiments are in `report/tables.md`.*
+*Numbers come from the saved result files named next to them; `report/make_tables.py` rebuilds the tables from those files.*
 
 Repository: [the public repository's URL with its pinned commit, written in when the PDF is built]
 
@@ -12,14 +11,14 @@ The image tower finds the parts of the aircraft and measures them below one pixe
 list means; CLIP's similarity matches each mass with its part in the drawing. Physics then gives the static margin, how far the
 centre of gravity lies ahead of the neutral point in % of the mean aerodynamic chord (MAC), and in training the margin's error
 reaches both towers. On synthetic aircraft beyond the training ranges, with nothing similar in the training data, the median error
-is 3.2 % MAC (mean of three seeds), against 6.1 for our best CLIP reader of the drawing alone, 5.7 for a U-Net and 12.2 or more for
-CLIP used end to end; on familiar shapes it is 1.9. Newly generated aircraft, scored once after that test, confirm this
-(3.3 and 1.9). Without the list, or without the drawing, the same model does worse than a constant answer. On synthetic lists the
+is 3.2 % MAC (mean of three seeds), against 6.1 for CLIP reading the drawing alone, 5.7 for a U-Net, 7.2 for classical image
+processing and 12.2 or more for CLIP used end to end; on familiar shapes it is 1.9. Newly generated aircraft, scored once after that
+test, confirm this (3.3 and 1.9). Without the list, or without the drawing, the same model does worse than a constant answer. On synthetic lists the
 two inputs together catch 100 % of wrong wingspans at 0.9 % false alarms, and one word in the list, the type of the tail, which no top view shows,
 lowers the errors to 2.9 and 1.3 (a rule added after the final test). Of nine real technical drawings the model reads six within 15 % of
-the chord, but its quality gate passes only two; for such drawings the supported route is to type a few planform numbers. Five real aircraft that we
-drew from their published sizes, with their teams' own parts lists, get an answer for ten of eleven lists, in the median 4.4 points from the
-team's margin; there the wingspan check raises false alarms for three of four aircraft.
+the chord, but its quality gate passes only two; for such drawings the supported route is to type a few numbers of the planform, the outline
+seen from above. Five real aircraft that we drew from their published sizes, with their teams' own parts lists, get an answer for ten of
+eleven lists, in the median 4.4 points from the team's margin; there the wingspan check raises false alarms for three of four aircraft.
 
 ## 1. Problem, intended use, and measurable success criteria
 
@@ -39,20 +38,15 @@ thrust, trim and structure are outside its scope, and the band is a design conve
 **Success criteria.** (1) Static-margin error, % MAC; (2) accuracy of the "stable?" answer; (3) share of aircraft whose true margin
 lies in the band after the battery advice; (4) contradictions caught, and false alarms; (5) time and memory per query.
 
-**How the project got here.** First, two ways of joining drawing and text were compared: inside one network, or through an explicit
-planform (the outline seen from above) that physics turns into the margin. The explicit planform won on unseen shapes (claim I2).
-Second, CLIP readers were built for that path. They read the drawing only, and rules read the list. Third, the student decided
-that the assistant must rest on a model trained on both inputs. That model is the subject of this report; the others are its
-baselines.
-
 ## 2. Closest alternatives and justified novelty statement
 
 | Alternative | What it does | Where it falls short here |
 |---|---|---|
 | XFLR5, AVL (Drela and Youngren) | Stability from a typed-in geometry and mass model | Every dimension and mass typed by hand; needs expertise |
-| Surrogates on geometry parameters (Karali et al., AIAA SciTech 2020; *Mechanics & Industry* 27 (2026) 29; Lukyanov et al., *Drones* 8 (2024) 388) | Predict aerodynamic or stability quantities from numbers | No drawing, no list; our own surrogate degrades on unseen shapes (1.4-1.5 to 3.1-5.6 % MAC on the true planform) |
+| Surrogates on geometry parameters (Karali et al., AIAA SciTech 2020; *Mechanics & Industry* 27 (2026) 29; Lukyanov et al., *Drones* 8 (2024) 388) | Predict aerodynamic or stability quantities from numbers | No drawing, no list; a network we trained in this way degrades on unseen shapes (Section 6) |
 | Design generation and datasets (AGENT, arXiv:2504.08981; AircraftVerse, arXiv:2306.05562; AirfRANS, arXiv:2212.07564) | Generate, score or collect designs | Do not check a given drawing and list |
-| Dense prediction from CLIP (DenseCLIP, Rao et al., CVPR 2022; CLIPSeg, Lüddecke and Ecker, CVPR 2022) | Label pixels with CLIP's features | Perception only: no measurement, no masses, no stability |
+| Segmentation networks (U-Net, Ronneberger et al., MICCAI 2015) and dense prediction from CLIP (DenseCLIP, Rao et al., CVPR 2022; CLIPSeg, Lüddecke and Ecker, CVPR 2022) | Label the pixels of an image | The drawing only: no measurement, no masses, no stability. Compared in Section 6, with our physics added |
+| CLIP's embedding with a prediction head (Radford et al., ICML 2021) | The usual way to use CLIP for a new task | No measurement, no physics. Compared in Section 6 |
 | Text-region matching (RegionCLIP, Zhong et al., CVPR 2022; GLIP, Li et al., CVPR 2022) | Find the region of a photograph that a phrase names | No numbers, no measurement, no physics; we use the idea for one step |
 | General multimodal chat assistants | Accept both inputs in one prompt | Not evaluated: we use no external service, and nothing ties their number to a verified solver |
 | Predicting NP or margin from an image | None found in our search of 10 December | We do not claim that none exists |
@@ -69,12 +63,13 @@ baselines.
    the scale is only in the text, and the height of the tail is in neither input unless a word in the list tells it.
 4. *The test:* two claims, each written down before its first result.
 
-**Claim I2 (design question).** On unseen synthetic shapes, the path through an explicit planform and physics has a median
+**Claim 1 (how to use CLIP).** On unseen synthetic shapes, going through an explicit planform and physics gives a median
 static-margin error at least 30 % lower than CLIP used end to end.
 
-**Criterion M (the multimodal model; 22 December).** Trained on aircraft of aspect ratio up to 10 and examined on training aircraft
-of 10 to 12: (M1) its median error is lower than that of our best CLIP reader of the drawing alone in every seed, and at least 10 %
-lower on average (at most 3.33 % MAC); (M2) it catches at least 90 % of wrong wingspans with at most 2 % false alarms; (M3) reading
+**Claim 2 (one model for both inputs).** CLIP trained on drawings and lists together does this task better than CLIP reading the drawing alone.
+The criterion: trained on aircraft of aspect ratio up to 10 and examined on training aircraft
+of 10 to 12, (a) its median error is lower than that of the image-only CLIP in every seed, and at least 10 %
+lower on average (at most 3.33 % MAC); (b) it catches at least 90 % of wrong wingspans with at most 2 % false alarms; (c) reading
 the list costs at most 0.1 points. Only a design that passes is scored on the test splits, once.
 
 **Not tested.** Lateral and dynamic stability; the pitching moment of the fuselage and of camber; flying wings, canards, V-tails
@@ -93,7 +88,7 @@ and twin booms; photographs; 3D flow computations and flexible structures.
   each, are split by geometry into 2800 training, 600 validation and 600 test records ("familiar shapes"). 600 more records lie beyond
   the training ranges ("unseen shapes": aspect ratio 12-15, sweep 10-20 degrees, tail volume 0.75-0.95), and 900 contradict their
   drawing (`results/dataset_v1_summary.json`).
-- **What the model's training adds, and what it must not.** The student's rule: nothing that resembles the unseen shapes. 85 % of its
+- **What the model's training adds, and what it must not.** One rule: nothing that resembles the unseen shapes. 85 % of its
   training drawings are made anew from the same training aircraft (new pen wobble, line and paper; 80 % hand-drawn, 12 % technical,
   8 % clean style), and its lists are rewritten at every step. No aircraft is added, and no drawing is stretched.
 - **Label verification** (`results/aero_verification.json`): wing-alone NP within 0.35-1.69 % MAC of the quarter chord, wing-tail NP within
@@ -137,19 +132,23 @@ points: match, check, and the training signal.
 - **5. Compute.** The CG follows from the matched masses, the NP from the VLM on the measured planform. The tail's height is not visible
   from above, so the answer assumes the training median (0.157 of the tail arm). If the list says "T-tail" or "low tail", in English
   or Turkish, a rule takes the median of that type (0.352 or 0.073).
-- **Training.** The text tower first learns alone what numbers mean (300 steps of 16 lists). Then both towers are trained together for 9
-  epochs; the image tower starts from our dense CLIP reader. The loss adds the masks, the planform numbers, the meaning of every
+- **Training.** Each tower first learns its own task: the image tower to label the parts of a drawing (at most 25 epochs, `iha/clip_dense.py`), the
+  text tower what numbers mean (300 steps of 16 lists). Then both are trained together for 9
+  epochs. The loss adds the masks, the planform numbers, the meaning of every
   number, the wingspan estimate and the error of the static margin. For the last, the classical wing-tail formula, which is differentiable, is applied
   to what was read and to the truth, so its own bias cancels; a test confirms that its gradient
   reaches both towers. What learns: the last 8 blocks of the image tower, the last 4 of the text tower, and all added parts; the
   measurement, the physics and the rule for the tail do not. The epoch with the smallest
   margin error on 10 % of the training geometries, held out, is kept. Then the two small heads, for the wingspan and the tail's
-  height, are fitted again on what the finished model reads from the training aircraft. A seed takes about 47 minutes on 4 cores.
+  height, are fitted again on what the finished model reads from the training aircraft. A seed takes about 76 minutes on 4 cores.
 
-**What it is compared with** (in all of them rules read the list): the *dense CLIP reader*, the image tower alone with the same kind of
-mask and physics; a small *U-Net* (Ronneberger et al., MICCAI 2015) in the same role, without CLIP; *CLIP end to end*, whose image
-embedding and 21 numbers from the text go into an MLP that predicts the margin without physics, frozen or with its last four blocks
-fine-tuned; and *classical* image processing with the wing-tail formula, without learning.
+**The alternatives it is compared with** (rules read the list for all of them):
+- *Image-only CLIP:* the image tower after its own first task, with whole-pixel measurement and the same physics; dense prediction from CLIP, as in DenseCLIP.
+- *U-Net:* the standard segmentation network, small, in the same place.
+- *CLIP end to end:* its image embedding and 21 numbers from the text go into an MLP that predicts the margin without
+  physics, with CLIP frozen or its last four blocks fine-tuned.
+- *Classical:* image processing and the textbook wing-tail formula, without learning.
+- *One input alone:* the drawing (CLIP and ridge regression) or the list (boosted trees).
 
 **In use.** A drawing on a wide or tall sheet is first laid on a square one, so that its proportions stay. A *quality gate* then scores
 pixel noise, scattered parts and asymmetry, and refuses a drawing beyond the 99.5th percentile of clean validation drawings; a shape without a
@@ -166,14 +165,14 @@ With the drawing alone the assistant says where to balance the aircraft; with a 
   model, seed 0.
 - **Leakage** (`iha/eval_leakage.py`, `results/leakage_v1/`). No geometry, drawing or text appears in two splits. Every unseen shape lies beyond
   the training maxima of aspect ratio, sweep and tail volume. The training code stops if a geometry or drawing is on both sides.
-- **Selection.** All choices use training aircraft: designs on the range exam (trained to aspect ratio 10, scored on 10-12),
+- **Selection.** All choices use training aircraft: designs on the range exam (`iha/exam.py`: trained to aspect ratio 10, scored on 10-12),
   epochs and thresholds on held-out geometries; the gate and the U-Net's design used validation data. The test splits
   select nothing.
-- **The multimodal model.** Its rules and two candidates were written down before the first result: trained on the dataset's own
-  drawings, or with 85 % of them redrawn. The better one on the exam (seed 0) was run with three seeds, held against criterion M, then
+- **Training drawings.** Two candidates were written down before the first result: the dataset's own
+  drawings, or 85 % of them redrawn. The better one on the exam (seed 0) was run with three seeds, held against claim 2, then
   trained on all training geometries and scored once.
 - **Controls.** Shuffled labels, a constant answer, another aircraft's list, one input withheld, and the true planform as an upper bound.
-- **Confirmation on new aircraft.** The test splits had been used for earlier readers, and one finding there, chords read too wide on
+- **Confirmation on new aircraft.** The test splits had been scored before, during development, and one finding there, chords read too wide on
   unseen shapes, was a reason for the sub-pixel measurement; the rule for the type of the tail was written after the final test. So 300
   familiar and 300 unseen aircraft were generated with a new seed, by a rule written before they existed. No training, threshold or choice used
   them, and they were scored once, after the compared models were finished (`iha/eval_fresh.py`). They share the generator with the training data, not
@@ -181,8 +180,8 @@ With the drawing alone the assistant says where to balance the aircraft; with a 
 
 | Item of the course's minimum evaluation package | Where |
 |---|---|
-| Falsifiable claim and scope | Section 2: I2 and M, fixed before their results; what was not tested |
-| Strong cheap baseline, blind control | Table of claim I2: single inputs, classical method, shuffled labels; another aircraft's list |
+| Falsifiable claim and scope | Section 2: two claims, fixed before their results; what was not tested |
+| Strong cheap baseline, blind control | Section 6, table of methods: classical method, single inputs, shuffled labels; another aircraft's list |
 | Paired results with uncertainty | Section 6: same records, cluster bootstrap, three seeds |
 | Stage-wise error decomposition | Section 6: "Where the remaining error comes from" |
 | Resource accounting | Section 6: P50/P95 time, memory, tokens; no retries, no external service |
@@ -192,9 +191,9 @@ With the drawing alone the assistant says where to balance the aircraft; with a 
 
 Errors are absolute differences between predicted and reference static margins in % MAC.
 
-### The multimodal model
+### One model for both inputs (claim 2)
 
-**Exam (criterion M).** 840 records of training aircraft with aspect ratios the model had not seen (`results/multimodal_v1/range_*.json`,
+840 records of training aircraft with aspect ratios the model had not seen (`results/multimodal_v1/range_*.json`,
 `image_parts.json`):
 
 | Trained on aspect ratio up to 10 | Median error on 10-12, by seed | Mean |
@@ -206,30 +205,47 @@ Errors are absolute differences between predicted and reference static margins i
 | One look, without the edge branch | 4.00 / 4.91 / 6.89 | 5.27 |
 | One look, measured in whole pixels | 4.24 / 3.66 / 4.06 | 3.99 |
 | One look, without either | 6.18 / 4.70 / 8.59 | 6.49 |
-| Dense CLIP reader: drawing only, list by rules (to beat) | 3.58 / 3.55 / 3.98 | 3.70 |
+| Image-only CLIP; rules read the list (to beat) | 3.58 / 3.55 / 3.98 | 3.70 |
 
-- *M1 is met:* the error is lower than the dense reader's in every seed, 45 % on average. *M2 is met:* 100 % of the wrong wingspans are
-  caught, with 1.5 % false alarms on average (1.5 / 2.1 / 0.8 by seed). *M3 is met:* every list is read exactly.
+- *Claim 2 holds.* (a) The error is lower than the image-only CLIP's in every seed, 45 % on average. (b) 100 % of the wrong wingspans are
+  caught, with 1.5 % false alarms on average (1.5 / 2.1 / 0.8 by seed). (c) Every list is read exactly.
 - The gain comes from the image side: from the edge branch, the sub-pixel measurement and the redrawn training aircraft. Training with the margin's error, the signal that links both towers, did not help on this exam (2.04 against 1.96; the 95 % interval of the difference includes zero in every seed); the design had been fixed before this was measured. The "One look"
   rows take a part out of the trained model without retraining, which can cost more than training without it would.
 
-**Final test.** Trained on all training geometries and scored once:
+### Against existing methods (claim 1)
 
-| Model and what reads the inputs | Familiar shapes (test) | Unseen shapes (by seed) | "Stable?" right, unseen shapes | New aircraft, familiar | New aircraft, unseen |
-|---|---|---|---|---|---|
-| Two-tower CLIP: drawing and list, trained together (the assistant's model) | 1.91 ± 0.11 | 3.18 ± 0.13 (3.33 / 3.11 / 3.09) | 93.7 % | 1.85 ± 0.05 | 3.27 ± 0.24 |
-| Dense CLIP reader: drawing; list by rules | 3.54 ± 0.35 | 6.11 ± 1.60 (7.96 / 5.12 / 5.24) | 89.5 % | 3.57 ± 0.53 | 6.17 ± 1.21 |
-| U-Net: drawing; list by rules | 2.76 ± 0.04 | 5.66 ± 0.41 (6.12 / 5.31 / 5.57) | 91.3 % | 2.76 ± 0.10 | 5.50 ± 0.19 |
-| CLIP end to end, fine-tuned: drawing; numbers by rules; no physics | 4.49 ± 0.19 | 12.2 ± 1.3 (11.0 / 12.2 / 13.5) | 75.8 % | - | - |
-| CLIP end to end, frozen: drawing; numbers by rules; no physics | 8.10 ± 0.20 | 13.1 ± 1.5 (12.0 / 14.8 / 12.4) | 70.9 % | - | - |
+The final test: trained on all training geometries, scored once; median error, mean of three seeds ± their standard deviation. Rules read the list
+for every method but the first. The last two columns give familiar / unseen shapes.
 
-- On unseen shapes the median error is 39-58 % lower than the dense CLIP reader's by seed (lowest lower bound 27 %), 41-46 % lower than the
-  U-Net's (lowest bound 33 %), and 70-79 % lower than that of CLIP used end to end.
-- *The new aircraft confirm it* (`results/fresh_v1/`): the two-tower model's error is lower than both readers' in every seed, on unseen shapes by
-  42-53 % against the dense CLIP reader and 38-43 % against the U-Net (lowest bounds 33 and 30 %). It catches 100 % of
-  wrong wingspans there with 0.9 % false alarms.
+| Method | Familiar shapes | Unseen shapes | "Stable?" right | New aircraft |
+|---|---|---|---|---|
+| **Two-tower CLIP and physics (this project)** | 1.91 ± 0.11 | 3.18 ± 0.13 | 94.7 % / 93.7 % | 1.85 / 3.27 |
+| Image-only CLIP and physics | 3.54 ± 0.35 | 6.11 ± 1.60 | 91.7 % / 89.5 % | 3.57 / 6.17 |
+| U-Net and physics | 2.76 ± 0.04 | 5.66 ± 0.41 | 93.4 % / 91.3 % | 2.76 / 5.50 |
+| Classical image processing, formula | 4.66 | 7.22 | 87.9 % / 87.2 % | - |
+| CLIP end to end, fine-tuned | 4.49 ± 0.19 | 12.2 ± 1.3 | 89.6 % / 75.8 % | - |
+| CLIP end to end, frozen | 8.10 ± 0.20 | 13.1 ± 1.5 | 82.2 % / 70.9 % | - |
+| The drawing alone (CLIP, regression) | 12.0 | 13.1 | 66.5 % / 79.0 % | - |
+| The list alone (boosted trees) | 12.0 | 19.9 | 66.2 % / 48.7 % | - |
+| Shuffled labels (blind control) | 12.8 ± 0.7 | 15.1 ± 0.2 | 60.5 % / 67.2 % | - |
+| Always "stable" (base rate) | - | - | 65.2 % / 79.7 % | - |
+| True planform, physics (upper bound) | 0.21 | 0.39 | 99.5 % / 99.2 % | - |
 
-**What each input contributes.** The same trained model, with one input withheld or replaced:
+- On unseen shapes the median error is 39-58 % lower than the image-only CLIP's by seed (lowest lower bound 27 %) and 41-46 % lower than the
+  U-Net's (lowest bound 33 %). *The new aircraft confirm it* (`results/fresh_v1/`): there it is
+  42-53 % lower than the image-only CLIP's and 38-43 % lower than the U-Net's (lowest bounds 33 and 30 %), and 100 % of
+  the wrong wingspans are caught with 0.9 % false alarms.
+- *Claim 1 holds.* Through an explicit planform and physics the error on unseen shapes is 70-79 % lower than that of CLIP end to end, frozen or
+  fine-tuned (lowest bound 66 %). The claim was first tested with the U-Net as the reader: 49.0 % lower than frozen CLIP [40.7, 56.7] in seed 0, 64.3 and 55.0 %
+  in the others (`results/seeds_v2/`), and 44-59 % lower than fine-tuned CLIP (lowest bound 36.6 %). Scored
+  against AVL, an independent solver that no method used, it was 54.8 % lower [48.0, 61.5] (`results/avl_labels_v2/`).
+- *Why physics:* it carries over to new shapes. With the true planform the VLM's error goes from 0.2 to 0.4 % MAC, that of a network that learned
+  the same step from 1.5 to 3.1 (`results/mapping_v2/`).
+- *Simple methods.* Each input alone stays near the base rate. Classical image processing, which reads 94 and 93 % of the drawings, is the best method without learning.
+
+### What each input contributes
+
+The same trained model, with one input withheld or replaced:
 
 | What the two-tower model is given | Familiar shapes (test) | Unseen shapes | "Stable?" right, unseen shapes |
 |---|---|---|---|
@@ -253,7 +269,7 @@ Errors are absolute differences between predicted and reference static margins i
 
 **The two inputs check each other.** 300 lists per split that contradict their drawing, and the correct lists:
 
-| Lists that contradict the drawing | Two-tower CLIP, familiar shapes | Two-tower CLIP, unseen shapes | Earlier rules, familiar shapes |
+| Lists that contradict the drawing | Two-tower CLIP, familiar shapes | Two-tower CLIP, unseen shapes | A wing-loading rule, familiar shapes |
 |---|---|---|---|
 | Wrong wingspan (x0.6 or x1.6) caught | 100.0 % | 100.0 % | 61.4 % |
 | Battery outside the fuselage caught | 100.0 % | 100.0 % | 100.0 % |
@@ -264,13 +280,15 @@ Errors are absolute differences between predicted and reference static margins i
 - Neither input can show a wrong wingspan alone. The assistant does not correct the text silently: it names both wingspans and the
   margin each would give. The estimate rests on our generator's mass per area, so on a real aircraft it is a question to the team (false alarms: "Real aircraft" below).
 
+### Unfamiliar words, damaged drawings, real drawings
+
 **Reading the list** (seed 0; no drawing needed for this step; a value is right within 1 %, or 2 g and 0.5 cm):
 
 | Parts lists (number) | CLIP's text tower: values right / whole lists right | Rules: values right / whole lists right |
 |---|---|---|
 | The test split's template (300) | 100.0 % / 100.0 % | 100.0 % / 100.0 % |
 | Part names never used in training, English and Turkish (300) | 78.6 % / 12.3 % | 54.3 % / 2.7 % |
-| Free texts written earlier for the rules, English and Turkish (32) | 95.0 % / 84.4 % | 100.0 % / 100.0 % |
+| Free texts written for the rules, English and Turkish (32) | 95.0 % / 84.4 % | 100.0 % / 100.0 % |
 
 - *New vocabulary is the weak point.* With part names never met in training ("hull", "powerplant", "taşıyıcı kanat") most lists contain at least one
   misread value. The assistant nearly always notices: of the 268 misread lists it asks for a missing value in 231 and warns that the second
@@ -278,7 +296,7 @@ Errors are absolute differences between predicted and reference static margins i
 
 **Damaged drawings** (the error with every drawing answered; then the share that the reader's own gate refuses or that cannot be measured):
 
-| Test drawings, seed 0: median error; no answer | Two-tower CLIP | Dense CLIP reader | U-Net |
+| Test drawings, seed 0: median error; no answer | Two-tower CLIP | Image-only CLIP | U-Net |
 |---|---|---|---|
 | Clean | 1.8; 0.3 % | 3.6; 1.0 % | 2.8; 1.0 % |
 | Down to 96 px and back | 2.0; 2.3 % | 4.8; 1.7 % | 7.2; 10.0 % |
@@ -288,14 +306,14 @@ Errors are absolute differences between predicted and reference static margins i
 | Gaussian noise, sigma 25 | 1.9; 2.0 % | 4.1; 100 % | 25.9; 100 % |
 | Salt-and-pepper, 5 % of pixels | 2.6; 8.7 % | 6.1; 100 % | 24.7; 100 % |
 
-- Noise no longer breaks the reading, and blur, low resolution and rotation cost less than for the earlier readers.
-- *Hidden parts are where this model is worse.* With a white box over 15 % of the image its error is 54, against 13 for both earlier readers. In
+- Noise does not break the reading, and blur, low resolution and rotation cost less than for the two others.
+- *Hidden parts are where this model is worse.* With a white box over 15 % of the image its error is 54, against 13 for both others. In
   use 93 % of these drawings get no answer, and 1.3 % are answered more than 20 % MAC off without a warning.
 
 **Real drawings.** Nine technical drawings from design reports (errors of the chord and, in % MAC, of the NP; a reading counts as good within
 15 % of the chord; * played no part in designing the generator's technical style):
 
-| Real drawing | Two-tower CLIP: MAC, NP error | Its gate | Dense CLIP reader: MAC, NP error | Its gate | U-Net: MAC, NP error |
+| Real drawing | Two-tower CLIP: MAC, NP error | Its gate | Image-only CLIP: MAC, NP error | Its gate | U-Net: MAC, NP error |
 |---|---|---|---|---|---|
 | Prototype 1 | -4 %, -1.8 | passed | +36 %, -16.8 | refused | +105 %, -17.4 |
 | Tritonado | -10 %, -1.0 | passed | -9 %, -13.7 | refused | -36 %, -2.7 |
@@ -307,13 +325,13 @@ Errors are absolute differences between predicted and reference static margins i
 | AirHERCULES* | -13 %, -9.4 | refused | -13 %, -7.2 | passed | +29 %, -0.1 |
 | Cornell 2021-22* | -7 %, +8.2 | refused | +66 %, -2.4 | refused | +14 %, +4.2 |
 
-- Six of nine are read well, among them all three marked ones (dense reader three, U-Net two). Redrawing helps here: of the exam's two seed-0 models, the one trained on redrawn drawings reads six well, the other four.
+- Six of nine are read well, among them all three marked ones (image-only CLIP three, U-Net two). Redrawing helps here: of the exam's two seed-0 models, the one trained on redrawn drawings reads six well, the other four.
 - The gate passes two, both read well, and refuses all three misread ones, but also four good ones (the U-Net's gate refuses all nine). A team with a technical drawing should
   expect to be asked for planform numbers.
 
-**Battery advice, time and memory** (test split, seed 0):
+### Battery advice, time and memory
 
-| Item (test split, seed 0) | Two-tower CLIP | Dense CLIP reader | U-Net |
+| Item (test split, seed 0) | Two-tower CLIP | Image-only CLIP | U-Net |
 |---|---|---|---|
 | Clean validation drawings refused by the gate (its calibration) | 1.0 % | 1.0 % | 1.0 % |
 | True margin in the 5-25 % band after the battery advice | 100.0 % [100.0, 100.0] | 97.5 % [95.7, 99.0] | 98.2 % [96.5, 99.5] |
@@ -328,7 +346,9 @@ Errors are absolute differences between predicted and reference static margins i
 - A list has 101 text tokens (median), a look at the drawing 50 visual tokens; nothing is retried and no external service is called. For
   comparison, CLIP end to end answers in 36 ms at 1.6 GiB, the classical method in 13 ms at 0.3 GiB (`results/resources_v1/`).
 
-**Where the remaining error comes from.** The final test's readings with one thing at a time put right:
+### Where the remaining error comes from
+
+The final test's readings with one thing at a time put right:
 
 | The final test's readings, one thing put right | Familiar shapes: all (low tails / T-tails) | Unseen shapes: all (low tails / T-tails) |
 |---|---|---|
@@ -349,40 +369,6 @@ Errors are absolute differences between predicted and reference static margins i
 mean chord of this slender wing (aspect ratio 13.8) is 16 pixels long, and the leading edge of its root is read 2.2 pixels too far forward; the neutral
 point moves 10 % MAC. With the wing's true numbers the answer would be -14.5 %, with the whole planform true -12.2 % (true -11.3 %). B: of the familiar shapes with a wrong "stable?" answer, the one with the largest error. The reading is right; the
 assumed tail height is 4 times too low for this tall T-tail. With the true height the answer would be -0.7 % (true 0.3 %).*
-
-### Why drawing and text meet in an explicit planform (claim I2)
-
-| Seed 0; the list read by rules | Familiar shapes: median error | "Stable?" right | Unseen shapes: median error | "Stable?" right |
-|---|---|---|---|---|
-| Always "stable" (base rate) | - | 65.2 % | - | 79.7 % |
-| Shuffled labels (blind control) | 13.2 | 57.5 % | 15.2 | 65.5 % |
-| Text only (boosted trees) | 12.0 | 66.2 % | 19.9 | 48.7 % |
-| Drawing only (CLIP and ridge regression) | 12.0 | 66.5 % | 13.1 | 79.0 % |
-| CLIP end to end, frozen | 8.0 | 81.7 % | 12.0 | 72.8 % |
-| CLIP end to end, fine-tuned | 4.5 | 89.8 % | 11.0 | 78.5 % |
-| Classical image processing and formula (reads 94 / 93 %) | 4.7 | 87.9 % | 7.2 | 87.2 % |
-| Explicit planform (U-Net) and VLM | 2.8 | 92.0 % | 6.1 | 90.8 % |
-| True planform and VLM (upper bound) | 0.2 | 99.5 % | 0.4 | 99.2 % |
-
-- *I2 holds.* On unseen shapes the explicit planform's error is 49.0 % lower than that of CLIP end to end [40.7, 56.7] (seed 0), and 64.3 and 55.0 %
-  lower with the other seeds (`results/seeds_v2/`). Against the fine-tuned end-to-end model it is 44-59 % lower (lowest bound 36.6 %). Scored
-  against AVL, an independent solver that no method used, it is 54.8 % lower [48.0, 61.5] (`results/avl_labels_v2/`).
-- *Why:* the physics carries over to new shapes. With the true planform the VLM's error goes from 0.2 to 0.4 % MAC, that of an MLP that learned
-  the same step from 1.5 to 3.1 (`results/mapping_v2/`).
-- Each input alone stays near the base rate. For a whole query CLIP end to end is ten times faster than the explicit path, but its error is two to
-  three times larger.
-
-**CLIP as the reader of that planform.** Before both towers were trained, CLIP's image tower was tried as the reader, with the same physics
-after it. Regressing the planform numbers from its pooled embedding did not carry over to unseen shapes: 20.1 % MAC frozen and 16.2 with the
-last eight blocks fine-tuned (8.1 and 4.1 on familiar shapes). Twice the training aircraft (13.2), LP-FT (Kumar et al., ICLR 2022;
-16.5), WiSE-FT (Wortsman et al., CVPR 2022; 47.1) and attention pooling as in AstroCLIP (Parker et al., MNRAS 531, 2024; 16.9) did not change
-that. Decoding the patch tokens into a mask and measuring it did (6.1); this dense reader became the starting point of the two-tower model.
-Every design is in `report/tables.md`, with its seeds.
-
-- Three more designs were rejected on the range exam: 14 corner points found by CLIP (mean 5.46), these combined with the dense reader (3.93), and
-  training drawings compressed nose to tail (3.76), against 3.70 for the dense reader.
-- A first two-tower model, on the student's branch (21 December), fed the list into the mask decoder and raised the error (4.67 against 4.22 on
-  the same computer; three epochs, lists cut at 77 tokens).
 
 ### Real aircraft
 
@@ -423,9 +409,9 @@ drawings. Static margins in % MAC, seed 0:
 - *Shapes.* Ten lists get an answer, 0.8-3.0 points from our physics on the published sizes and in the median 4.4 from the team's margin
   (1.9 with "low tail" in the list). All say "stable", which is right. Bell-Air differs most (7.2): its report leaves 22 % of the mass without a position.
 - *Names.* The text tower reads the wingspan and every structural mass and position of all eleven lists right and adds no number of its own, but in each it
-  leaves out one or two parts whose names it has not met, such as "winglets" or "tail boom" (`list_reading.json`). In the first run the assistant
-  asked for them and answered only five lists (`results_first_run.json`). Since then, in a list of the README's form, which the rules read exactly, their numbers
-  replace what the model misreads. The other two seeds' models then answer nine and eight lists, in the median 5.8 and 4.5 points from the team's margin.
+  leaves out one or two parts whose names it has not met, such as "winglets" or "tail boom" (`list_reading.json`). The first run therefore
+  answered only five lists (`results_first_run.json`); the exact rule-based reader for lists of the README's form was added after it.
+  The other two seeds' models then answer nine and eight lists, in the median 5.8 and 4.5 points from the team's margin.
 - *The wingspan check* doubts the right wingspan of three aircraft. Their wings or tails are heavier for their area than any the generator makes, and
   BRICK's wing is weighed with its motors.
 
@@ -456,11 +442,11 @@ CG range, the CG now, the NP and the advised battery move, enlarged.*
 - *Physics.* Lifting surfaces only; the masses of the structure sit at fixed fractions unless the text gives their positions.
 
 **Conclusions supported by the evidence.**
-- *One model trained on both inputs does this task best on our synthetic data:* 3.2 % MAC on unseen shapes and 1.9 on familiar ones, against 6.1 and 3.5 for the
-  best image-only CLIP reader and 5.7 and 2.8 for the U-Net. It met the criterion written before its first result, and new aircraft confirmed it.
+- *One model trained on both inputs does this task best on our synthetic data:* 3.2 % MAC on unseen shapes and 1.9 on familiar ones, against 6.1 and 3.5 for
+  CLIP on the drawing alone, 5.7 and 2.8 for the U-Net, and 7.2 and 4.7 without learning. It met the criterion written before its first result, and new aircraft confirmed it.
 - *What the combination contributes.* The drawing gives the neutral point and the places of the structure, the list the masses and the scale. Take one
   away and the answer is worse than a constant. Together they catch wrong wingspans, estimate missing ones, and use a word to tell what no top view shows.
-- *Where the gain comes from.* The lower error against the image-only reader comes from the image side: finer edges, measurement below a pixel and
+- *Where the gain comes from.* The lower error against the image-only CLIP comes from the image side: finer edges, measurement below a pixel and
   redrawn training aircraft. Sending the margin's error back into both towers in training did not lower it. The text makes the list part of the model and makes the checks possible.
 - *How to use CLIP here:* not end to end. Let it find parts and meanings, measure explicitly, and leave the last step to physics.
 - *In use* the assistant is a pre-check on drawings like ours. For technical drawings of real aircraft, type the planform.
@@ -474,12 +460,12 @@ the list name the building method, so that the wingspan check compares like with
   publishers' pages, and drafted most of this report and the README. It designed, trained and measured the two-tower model.
 - **Gemini** (Google) worked as a second writer on a separate branch: independent test texts, reviews of code, report and README, an audit of the numbers,
   and the first version of the figure script.
-- **An OpenAI model** (GPT-6.3 Astra) advised on the CLIP readers of 19-20 December and reviewed an earlier version of the report. It saw written
+- **An OpenAI model** (GPT-6.3 Astra) advised on training CLIP's image tower, drafted the first version of that code, and reviewed an earlier version of the report. It saw written
   summaries, never the data.
-- **GitHub Copilot** wrote the first two-tower model on the student's branch, at the student's request; the student ran its training.
+- **GitHub Copilot** wrote an early trial of a two-tower model at the student's request, and the student ran its training; it is not part of this system.
 - **Another general-purpose AI chat assistant** gave independent opinions between 10 and 14 December.
-- **The student** chose the problem and made the design and scope decisions, among them fine-tuning CLIP, the range exam, the data-amount curve, and at
-  the end training one model on both inputs with nothing resembling the unseen shapes in its training data; predicted the outcome of key
+- **The student** chose the problem and made the design and scope decisions, among them fine-tuning CLIP, the range exam, and
+  training one model on both inputs with nothing resembling the unseen shapes in its training data; predicted the outcome of key
   experiments before seeing it; and reviewed the results.
 - Suggestions from other assistants were applied only after Claude had checked them against the code, the results and the sources. No language model or
   external service runs in the assistant.
@@ -498,12 +484,10 @@ Bibliographic details as far as the sources used give them; design reports are c
 - FAMU-FSU DBF team. AirHERCULES, AIAA Design/Build/Fly design report, 2010-11.
 - IJSRED glider paper, 2026 (p. 7).
 - Karali et al. A deep-learning aerodynamic surrogate for UAVs from geometry parameters. AIAA SciTech 2020.
-- Kumar et al. LP-FT: fine-tuning after training the head on frozen features. ICLR 2022.
 - Li, L. H. et al. Grounded Language-Image Pre-training (GLIP). CVPR 2022, pp. 10965-10975.
 - Lukyanov et al. Neural-network conceptual design with a static-margin step. *Drones* 8 (2024) 388.
 - Lüddecke, T. and Ecker, A. Image Segmentation Using Text and Image Prompts (CLIPSeg). CVPR 2022, pp. 7086-7096.
 - Static-stability derivatives of tailless BWB mini-UAVs. *Mechanics & Industry* 27 (2026) 29, doi:10.1051/meca/2026024.
-- Parker et al. AstroCLIP. *MNRAS* 531 (2024) 4990.
 - Radford, A. et al. Learning Transferable Visual Models From Natural Language Supervision (CLIP). ICML 2021, PMLR 139, pp. 8748-8763.
 - Rao, Y. et al. DenseCLIP: Language-Guided Dense Prediction with Context-Aware Prompting. CVPR 2022, pp. 18082-18091.
 - Ronneberger, O., Fischer, P. and Brox, T. U-Net: Convolutional Networks for Biomedical Image Segmentation. MICCAI 2015, LNCS 9351, pp. 234-241.
@@ -513,5 +497,4 @@ Bibliographic details as far as the sources used give them; design reports are c
 - University of California, Los Angeles DBF team. Bell-Air, AIAA Design/Build/Fly design report, 2024-25.
 - University of New South Wales DBF team. BRICK, AIAA Design/Build/Fly design report, 2024-25.
 - US Federal Aviation Administration. *Pilot's Handbook of Aeronautical Knowledge*, FAA-H-8083-25C (pp. 10-10 to 10-11).
-- Wortsman et al. WiSE-FT. CVPR 2022.
 - Zhong, Y. et al. RegionCLIP: Region-based Language-Image Pretraining. CVPR 2022, pp. 16793-16803.

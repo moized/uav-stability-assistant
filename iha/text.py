@@ -1,6 +1,6 @@
 """Text side of the stability assistant: what a student team writes about its aircraft, and a parser for it.
 
-Content (decision 14): one real length for scale (the wing span), the masses of the structural parts WITHOUT
+Content: one real length for scale (the wing span), the masses of the structural parts WITHOUT
 their positions (those come from the image), and the payload parts with mass and distance from the nose.
 """
 from __future__ import annotations
@@ -39,7 +39,7 @@ def parse(text: str) -> dict:
     Equipment lines with other part names ("main landing gear 254 g at 67 cm from the nose") are kept too, so a
     real parts list can be used; the end-to-end model's 21 fixed features ignore them, the physics does not.
 
-    A structural part may carry its own centre of mass ("fuselage 1052 g at 56 cm from the nose", decision 21);
+    A structural part may carry its own centre of mass ("fuselage 1052 g at 56 cm from the nose");
     "struct_x" holds those positions, and the physics uses them instead of the shape-based estimate.
 
     "missing" lists what the text leaves out that the physics needs: the wingspan (the scale), a structural mass,

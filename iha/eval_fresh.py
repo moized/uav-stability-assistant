@@ -1,6 +1,6 @@
-"""A confirmation on aircraft nobody had looked at (decision 58): the finished models on newly generated ones, once.
+"""A confirmation on aircraft nobody had looked at: the finished models on newly generated ones, once.
 
-The test and out-of-distribution splits of data/iha_v1 had been scored for earlier readers, and one finding there helped to
+The test and out-of-distribution splits of data/iha_v1 had been scored before, during development, and one finding there helped to
 shape the two-tower model. A second dataset, from the same generator and the same ranges with a seed used for nothing else
 (3), gives new aircraft. Only its test and out-of-distribution splits and their contradictory lists are read. Everything that
 comes from training (weights, thresholds, the assumed tail height, what a missing input falls back on) comes from
@@ -51,12 +51,12 @@ def disjoint(data: Path, fresh: Path) -> dict:
 
 
 def _margins(job) -> np.ndarray:
-    from iha.clip_hybrid import margins
+    from iha.planform import margins
     return margins(*job)["vlm"]
 
 
 def reader_margins(recs: list, reads: dict, z_ratio: float, workers: int = 4) -> np.ndarray:
-    """Static margin (%) of every record from its drawing's planform, the path of the two older readers (iha.clip_hybrid.
+    """Static margin (%) of every record from its drawing's planform, the path of the two older readers (iha.planform.
     margins): rules read the list, the vortex-lattice method gives the neutral point. nan when the planform is unreadable."""
     ok = [i for i, r in enumerate(recs) if reads[r["images"][STYLE]] is not None]
     out = np.full(len(recs), np.nan)
@@ -86,7 +86,7 @@ def dense_reads(root: Path, names: list, seed: int) -> dict:
 
 
 def unet_reads(root: Path, names: list, seed: int) -> dict:
-    from iha.clip_hybrid import to_vector
+    from iha.planform import to_vector
     from iha.segment import geometry_from_classes, load_unet, predict_classes
     net, out = load_unet(Path(UNET[seed])), {}
     for n in names:

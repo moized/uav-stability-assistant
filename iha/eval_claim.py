@@ -1,9 +1,9 @@
-"""Main claim I2 (decision 17), tested with a paired bootstrap on the saved per-item predictions.
+"""Claim 1, tested with a paired bootstrap on the saved per-item predictions.
 
-I2: on the out-of-distribution split, the hybrid path's median static-margin error (% MAC) is at least 30 % lower
-than the end-to-end model's. The same reduction is reported on the in-distribution test split for comparison.
+On the out-of-distribution split, the median static-margin error (% MAC) of the path through an explicit planform and physics
+(here with the U-Net as its reader) is at least 30 % lower than that of CLIP used end to end. The same reduction is reported on the in-distribution test split for comparison.
 Records are resampled together for both methods (paired), and whole geometries are drawn because the two records
-of a geometry share the drawing (cluster bootstrap, decision 27); 5000 resamples, seed 0.
+of a geometry share the drawing (cluster bootstrap); 5000 resamples, seed 0.
 
 Run: python -m iha.eval_claim --pred-dir results/baselines_v3 --style sketch
 """
@@ -43,7 +43,7 @@ def run(pred_dir: Path, style: str = "sketch", seed: int = 0, n: int = 5000) -> 
             h = np.abs(np.array([float(r[hyb]) for r in rows]) - y) * 100
             out[f"{split}:{hyb}"] = reduction(h, e2e, rng, n, groups)
     main = out["ood:hybrid_unet_vlm"]
-    res = {"claim": "I2: on the OOD split the hybrid path's median static-margin error is at least 30 % lower than "
+    res = {"claim": "Claim 1: on the OOD split the explicit path's median static-margin error is at least 30 % lower than "
                     "the end-to-end model's", "threshold": THRESHOLD, "paired_bootstrap_resamples": n, "bootstrap": "paired, clustered by geometry_id",
            "seed": seed,
            "holds": bool(main["ci95"][0] > THRESHOLD), "results": out}

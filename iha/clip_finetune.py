@@ -1,5 +1,5 @@
-"""Fine-tuned CLIP end-to-end model (decision 38): the end-to-end path with its image encoder trained on our
-drawings instead of frozen, to give the main comparison a stronger baseline.
+"""CLIP end to end, fine-tuned: the usual way to use CLIP for a task, its image embedding and the numbers of the text into
+one network that predicts the margin, with the image encoder trained on our drawings instead of frozen.
 
 Model: CLIP ViT-B/32 image tower (OpenAI weights) -> L2-normalised 512-d embedding, joined with the 21 standardised
 text numbers (iha.baselines.text_features) -> MLP head (as iha.end2end.MLP, 256 hidden) -> static margin. Trainable:
@@ -8,9 +8,8 @@ earlier blocks stay frozen (a fixed choice, made before any result, to fit the C
 training drawings with small random affine changes, AdamW (encoder 1e-5, head 1e-3), MSE, up to 30 epochs with early
 stopping (patience 5) on 10 % of the training geometries held out (grouped, as iha.end2end). A first run capped at
 12 epochs was still improving on those held-out geometries at its last epoch, so the cap was raised; that run had
-already computed its test and out-of-distribution errors (results/clip_ft_v1, seed 0: 4.59 and 10.53), which the
-report states. Evaluation on the test and out-of-distribution splits,
-paired with the hybrid path and the frozen end-to-end model of the same seed (results/baselines_v3*), and the
+already computed its test and out-of-distribution errors (4.59 and 10.53 % MAC, seed 0). Evaluation on the test and out-of-distribution splits,
+paired with the U-Net and physics and with the frozen end-to-end model of the same seed (results/baselines_v3*), and the
 main-claim reduction against this stronger baseline (paired cluster bootstrap).
 
 Run: python -m iha.clip_finetune --data data/iha_v1 --out results/clip_ft_v2 --seed 0
@@ -29,6 +28,20 @@ from torch import nn
 
 # Frozen end-to-end and hybrid predictions of the same seed, with CLIP loaded correctly (QuickGELU; v3).
 PRED_DIRS = {0: "results/baselines_v3", 1: "results/baselines_v3_seed1", 2: "results/baselines_v3_seed2"}
+FT_E2E = "results/clip_ft_v2/predictions_sketch_seed{seed}.csv"          # this model's own saved predictions
+
+
+def _column(path: str, col: str, split: str, seed: int | None = None) -> dict:
+    """id -> prediction from a saved CSV that has split (and seed) columns."""
+    out = {}
+    p = Path(path)
+    if not p.exists():
+        return out
+    with open(p, encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            if r["split"] == split and (seed is None or int(r["seed"]) == seed):
+                out[r["id"]] = float(r[col])
+    return out
 
 
 def trainable_tail(visual: nn.Module, blocks: int) -> list:
@@ -69,7 +82,7 @@ def _batches(idx, size, rng):
 
 
 def compare(recs: list, p_ft: np.ndarray, seed: int, split: str, style: str = "sketch") -> dict:
-    """The fine-tuned model against the frozen end-to-end model and the hybrid path of the same seed, record by
+    """The fine-tuned model against the frozen end-to-end model and the U-Net with physics of the same seed, record by
     record, with the main-claim reduction against the fine-tuned model (paired cluster bootstrap)."""
     from iha.eval_claim import reduction
     yt = np.array([r["static_margin"] for r in recs])

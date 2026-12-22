@@ -1,4 +1,4 @@
-"""Parts lists in many wordings, with a label for every number (decision 58): training text for the CLIP text tower.
+"""Parts lists in many wordings, with a label for every number: training text for the CLIP text tower.
 
 A list is written for a training aircraft only. The masses and positions are drawn again by the same rules as the
 dataset (iha.physics.realistic_layout), so one drawing meets many lists; no new shape is ever added. Each number

@@ -1,4 +1,4 @@
-"""Hybrid path, perception stage: a small U-Net segments the top view into fuselage / wing / tail / fin.
+"""The U-Net of the comparison: a small network segments the top view into fuselage / wing / tail / fin.
 
 Geometry is then read from the predicted class masks (trapezoid fits, as in iha/classical.py) and passed to the
 physics (analytic formula or VLM). Trained on CPU, at 256 x 256 pixels in the final version.
@@ -159,7 +159,7 @@ def geometry_from_classes(cls: np.ndarray) -> dict | None:
 
 def train(data: Path, out: Path, epochs: int, seed: int, batch: int = 16, lr: float = 2e-3, size: int = 128,
           base: int = 16, styles=("drawing", "sketch"), only: set | None = None) -> dict:
-    """only: train on these training geometries alone (iha.eval_range_split); validation is unchanged."""
+    """only: train on these training geometries alone (the range exam, iha.exam); validation is unchanged."""
     set_size(size)
     torch.manual_seed(seed)
     np.random.seed(seed)
@@ -212,7 +212,7 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--size", type=int, default=128)
     ap.add_argument("--base", type=int, default=16)
-    ap.add_argument("--styles", default="drawing,sketch", help="image styles to train on (decision 36 adds technical)")
+    ap.add_argument("--styles", default="drawing,sketch", help="image styles to train on (also: technical)")
     a = ap.parse_args()
     train(Path(a.data), Path(a.out), a.epochs, a.seed, size=a.size, base=a.base, styles=tuple(a.styles.split(",")))
 

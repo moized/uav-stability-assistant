@@ -1,4 +1,4 @@
-"""The two-tower model (iha.multimodal, decision 58) on the evaluation items beyond the static-margin error.
+"""The two-tower model (iha.multimodal) on the evaluation items beyond the static-margin error.
 
   text        how well the text tower reads parts lists, against the rule-based readers (iha.text.parse for the
               template, iha.freetext.parse_free for anything else), on lists it was not trained on:
@@ -130,7 +130,7 @@ def compare(out: Path, n: int = 5000) -> dict:
     import csv
     import statistics as st
 
-    from iha.clip_ft_hybrid import FT_E2E, _column
+    from iha.clip_finetune import FT_E2E, _column
     from iha.eval_claim import reduction
     from iha.multimodal import UNREADABLE
     from iha.stats import resample_indices
@@ -303,7 +303,7 @@ def real(reader, earlier_dir: Path, heldout_dir: Path, out: Path) -> dict:
 
     from iha import real_examples as rx
     from iha.clip_dense import REAL_GOOD_MAC
-    from iha.clip_hybrid import from_vector
+    from iha.planform import from_vector
     from iha.gate import load_thresholds
     thr = load_thresholds(out / "gate_thresholds.json")
     saved = json.loads(Path("results/real_v4/perception_dr.json").read_text(encoding="utf-8"))
@@ -343,8 +343,8 @@ def parts(data: Path, out: Path, weights: str = RANGE_WEIGHTS, seeds=(0, 1, 2)) 
     The last three also look once. The lists are read by rules here (the model reads them all right on this exam)."""
     import torch
 
-    from iha.clip_hybrid import to_vector
-    from iha.eval_range_split import _parts
+    from iha.exam import _parts
+    from iha.planform import to_vector
     from iha.multimodal import UNREADABLE, MultimodalReader, centre_of_gravity, look, neutral_point, vlm_neutral_points
     from iha.segment import geometry_from_classes
     from iha.text import parse
@@ -444,6 +444,28 @@ def sources(data: Path, out: Path, seeds=(0, 1, 2)) -> dict:
     return res
 
 
+def panel(img: Path, cls: np.ndarray, true_mask: Path, title: str, out: Path, reading: str = "reading"):
+    """The drawing, what was read from it, and the true parts, side by side."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import ListedColormap
+    from PIL import Image
+    cmap = ListedColormap(["white", "0.55", "tab:blue", "tab:orange", "tab:green"])
+    true = np.array(Image.open(true_mask).resize(cls.shape[::-1], Image.NEAREST))
+    fig, ax = plt.subplots(1, 3, figsize=(9, 3.4))
+    ax[0].imshow(Image.open(img).convert("L"), cmap="gray")
+    ax[1].imshow(cls, cmap=cmap, vmin=0, vmax=4, interpolation="nearest")
+    ax[2].imshow(true, cmap=cmap, vmin=0, vmax=4, interpolation="nearest")
+    for a, t in zip(ax, ("drawing (input)", reading, "true parts")):
+        a.set_title(t, fontsize=9)
+        a.axis("off")
+    fig.suptitle(title, fontsize=9)
+    fig.tight_layout()
+    fig.savefig(out, dpi=90)
+    plt.close(fig)
+
+
 FAILURE_RULES = {
     "unseen_95th": "out-of-distribution split, seed 0: the record nearest the 95th percentile of the static-margin error",
     "familiar_wrong_call": "test split, seed 0: of the records whose \"stable?\" answer is wrong, the one with the largest error"}
@@ -456,7 +478,6 @@ def failures(data: Path, reader, out: Path, seeds=(0, 1, 2)) -> dict:
     import torch
 
     from iha.assistant import Z_BY_TYPE
-    from iha.error_examples import panel
     from iha.multimodal import centre_of_gravity, exact_vector, neutral_point, vlm_neutral_points
     from iha.soft_measure import FIELDS_11
     from iha.text import parse

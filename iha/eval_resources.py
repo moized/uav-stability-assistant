@@ -1,4 +1,4 @@
-"""Resource accounting (rubric item 5, K3): memory per path, model sizes, image and text inputs, time per query.
+"""Resource accounting: memory per path, model sizes, image and text inputs, time per query.
 
 Each path runs in its own Python process, so its peak resident memory (ru_maxrss) is not mixed with another path's:
   classical  silhouette reading + wing-tail formula (no learned model; `assess(..., unet=None, solver="analytic")`)
@@ -31,7 +31,7 @@ except ImportError:                                        # Windows: this measu
     resource = None
 
 PATHS = ("classical", "hybrid", "end2end")
-# decision 56: the dense CLIP reader with its own gate (iha.eval_clip_path); decision 58: the two-tower model, which
+# the image-only CLIP with its own gate (iha.eval_clip_path); the two-tower model, which
 # reads the drawing and the list, with its own gate (iha.eval_multimodal)
 EXTRA_PATHS = ("clip_dense", "clip_multimodal")
 

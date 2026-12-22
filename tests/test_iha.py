@@ -192,7 +192,7 @@ def test_assistant_end_to_end_on_a_known_design(tmp_path):
     assert "ideal" in r["message"]
     far = dict(comps, camera=(0.1, 3.0 * u.fus_len))                    # a part placed behind the tail
     assert assess(tmp_path / "d.png", describe(u.span, struct, far), solver="analytic")["conflicts"]
-    # Decision 32: without the fuselage's own position the assistant says what it assumed, and stops saying it
+    # Without the fuselage's own position the assistant says what it assumed, and stops saying it
     # once the text gives the position.
     assert r["notes"] and "45 % of its length" in r["message"]
     text_x = describe(u.span, struct, comps).replace(
@@ -212,20 +212,6 @@ def test_system_evaluation_known_case(tmp_path):
     res = run(tmp_path, None, "train", tmp_path / "sys", style="drawing", solver="analytic")
     assert 0.0 <= res["success_in_band"] <= 1.0 and res["n"] == len(load(tmp_path, "train"))
     assert (tmp_path / "sys" / "system_train_drawing_classical_analytic.json").exists()
-
-
-def test_report_tables_from_saved_results():
-    """Tables are built from a saved summary only; every method present becomes one row."""
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("make_tables", Path(__file__).parents[1] / "report" / "make_tables.py")
-    mt = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mt)
-    r = {"coverage": 1.0, "sm_mae_pct_mac": 2.0, "sm_mae_95ci": [1.5, 2.5], "sm_medae_pct_mac": 1.0,
-         "stable_acc": 0.9, "stable_acc_95ci": [0.85, 0.95], "band_acc": 0.8, "band_acc_95ci": [0.7, 0.9],
-         "latency_ms_p50": 1.0, "latency_ms_p95": 2.0}
-    t = mt.baselines_table({"split": "val", "style": "sketch", "n": 10, "seed": 0,
-                            "methods": {"text_only": r, "oracle_geom": r}})
-    assert t.count("\n| ") == 3 and "| 90.0 [85.0, 95.0] |" in t
 
 
 def test_template_text_keeps_non_ascii_and_battery_names():
@@ -254,41 +240,8 @@ def test_answer_picture(tmp_path):
         draw_answer(assess(None, text), tmp_path / "b.png")      # no planform and no drawing: no full answer
 
 
-def test_clip_ft_hybrid_head_and_columns(tmp_path):
-    """Decision 47: the planform head maps a 512-d embedding to the 11 planform numbers; saved predictions are
-    read by split and seed."""
-    import torch
-    from torch import nn
-    from iha.clip_ft_hybrid import PlanformCLIP, _column
-    from iha.clip_hybrid import FIELDS
-
-    class Fake(nn.Module):
-        def forward(self, x):
-            return x.flatten(1)[:, :512]
-    assert PlanformCLIP(Fake(), len(FIELDS))(torch.rand(3, 3, 16, 16)).shape == (3, len(FIELDS))
-
-    class FakeTokens(nn.Module):              # the tower's (embedding, patch tokens) output, as with output_tokens
-        output_tokens, grid_size = False, (7, 7)
-        transformer = type("T", (), {"width": 768})()
-
-        def forward(self, x):
-            e = x.flatten(1)[:, :512]
-            return (e, torch.ones(x.shape[0], 49, 768)) if self.output_tokens else e
-    for head in ("tokens", "attn"):            # decisions 48 and 51
-        m = PlanformCLIP(FakeTokens(), len(FIELDS), head=head)
-        assert m(torch.rand(3, 3, 16, 16)).shape == (3, len(FIELDS)) and m.head_parameters()
-    from iha.clip_ft_hybrid import interpolate   # WiSE-FT (decision 51): the halfway point of two weight sets
-    a, b = {"w": torch.zeros(2), "n": torch.tensor([3])}, {"w": torch.ones(2), "n": torch.tensor([5])}
-    mid = interpolate(a, b, 0.5)
-    assert torch.allclose(mid["w"], torch.full((2,), 0.5)) and int(mid["n"]) == 5
-    f = tmp_path / "p.csv"
-    f.write_text("split,seed,id,x\ntest,0,a,1.5\nood,0,a,2.5\ntest,1,a,3.5\n", encoding="utf-8")
-    assert _column(str(f), "x", "test", 0) == {"a": 1.5}
-    assert _column(str(tmp_path / "missing.csv"), "x", "test") == {}
-
-
 def test_leakage_check_finds_a_planted_leak(tmp_path):
-    """Decision 48: a clean dataset shares nothing between splits; a training record copied into test is caught."""
+    """A clean dataset shares nothing between splits; a training record copied into test is caught."""
     from iha.dataset import build
     from iha.eval_leakage import check
     build(tmp_path, n=12, n_ood=2, layouts=2, seed=4, workers=2)
@@ -304,18 +257,14 @@ def test_leakage_check_finds_a_planted_leak(tmp_path):
     assert r["checks"]["texts_shared"]["train-test"] == 1
 
 
-def test_formula_bias_and_tail_height_diagnostics(tmp_path):
-    """The two diagnostics behind report sentences (review R4): the formula's signed bias on the true planform and
-    the effect of the assumed tail height, both in % MAC and finite on a small dataset."""
+def test_formula_bias(tmp_path):
+    """The formula's signed bias on the true planform, in % MAC, is finite on a small dataset."""
     from iha.dataset import build
     from iha.eval_mapping import formula_bias
-    from iha.eval_sensitivity import tail_height
     build(tmp_path / "d", n=12, n_ood=2, layouts=2, seed=4, workers=2)
     fb = formula_bias(tmp_path / "d", tmp_path / "out")
     assert (tmp_path / "out" / "formula_np_bias.json").exists()
     assert all(fb[s]["n"] > 0 and np.isfinite(fb[s]["median"]) and fb[s]["median_abs"] >= 0 for s in ("test", "ood"))
-    th = tail_height(tmp_path / "d", tmp_path / "out", split="val")
-    assert th and all(np.isfinite(v) for v in _numbers(th))
 
 
 def _numbers(x):
@@ -327,25 +276,11 @@ def _numbers(x):
     return [x] if isinstance(x, (int, float)) and not isinstance(x, bool) else []
 
 
-def test_leakage_check_on_a_combined_folder(tmp_path):
-    """Decision 50 (review R4): with a second dataset's training records added under x2_/, the check still reads every
-    drawing, finds nothing shared, and no training aircraft is a copy of another."""
-    from iha.dataset import build
-    from iha.eval_leakage import check
-    from iha.eval_range_split import combined_data
-    build(tmp_path / "a", n=12, n_ood=2, layouts=2, seed=4, workers=2)
-    build(tmp_path / "b", n=12, n_ood=2, layouts=2, seed=5, workers=2)
-    out, n = combined_data(tmp_path / "a", tmp_path / "b", tmp_path / "ab")
-    r = check(out)
-    assert n > 0 and r["no_shared_data"]
-    assert r["checks"]["nearest_training_geometry"]["train-train (leave one out)"]["min"] > 0
-
-
-def test_range_split_shape_numbers_and_parts(tmp_path):
-    """Decision 49: the shape numbers match the generator's, and the split puts the highest aspect ratios outside."""
+def test_range_exam_shape_numbers_and_parts(tmp_path):
+    """The range exam: the shape numbers match the generator's, and the split puts the highest aspect ratios outside."""
     from dataclasses import asdict
     from iha.dataset import build
-    from iha.eval_range_split import shape_numbers, split
+    from iha.exam import shape_numbers, split
     rng = np.random.default_rng(7)
     for fam in ("classic", "t_tail") * 5:
         u = sample_uav(rng, fam)
@@ -368,15 +303,12 @@ def test_report_numeric_tables_match_saved_results():
     spec.loader.exec_module(mt)
     report = Path(__file__).parents[1] / "report" / "report.md"
     numeric = {head for head, _ in mt.report_tables()}
-    assert len(numeric) == len(mt.REPORT_TABLES) == 12
+    assert len(numeric) == len(mt.REPORT_TABLES) == 11
     # the only other tables of the report are in words: the alternatives and the course's evaluation package
     assert sorted(h.split("|")[1].strip() for h in mt.tables_in(report) if h not in numeric) == [
         "Alternative", "Item of the course's minimum evaluation package"]
     problems = mt.check(report)
     assert problems == [], "\n".join(problems)
-    # report/tables.md (the full generated tables the report points to) holds the same tables (review R4)
-    problems = mt.check(Path(__file__).parents[1] / "report" / "tables.md")
-    assert problems == [], "report/tables.md is stale; rerun make_tables.py --report-tables\n" + "\n".join(problems)
 
 
 def test_assistant_abstains_on_missing_text(tmp_path):
@@ -412,21 +344,6 @@ def test_corruptions_and_corrupted_view(tmp_path):
     train = next(r for r in recs if r["split"] == "train")
     assert not (v / val["images"]["sketch"]).is_symlink() and (v / train["images"]["sketch"]).is_symlink()
     assert (v / val["masks"]["sketch"]).is_symlink()          # ground-truth masks are never corrupted
-
-
-def test_stage_decomposition_known_errors():
-    """A method whose only error is a neutral point 0.02 m aft (MAC 0.2 m) shows +10 % MAC in the NP stage and in
-    the static margin, nothing in the CG and MAC stages."""
-    from iha.eval_stages import decompose
-    rows = []
-    for i in range(5):
-        x_np, x_cg, mac = 0.30 + 0.01 * i, 0.28, 0.2
-        rows.append({"x_np": x_np, "x_cg": x_cg, "mac": mac, "hybrid_unet:x_np": x_np + 0.02,
-                     "hybrid_unet:x_cg": x_cg, "hybrid_unet:mac": mac})
-    d = decompose(rows, "hybrid_unet")
-    assert abs(d["np_error"]["median"] - 10.0) < 1e-9 and abs(d["sm_error_only_np"]["median"] - 10.0) < 1e-9
-    assert d["cg_error"]["median_abs"] == 0.0 and d["sm_error_only_mac"]["median_abs"] == 0.0
-    assert d["decision_flip_rate"] == 0.0
 
 
 def test_runnable_example_with_pinned_weights():
@@ -472,7 +389,7 @@ def test_claim_reduction_known_case():
 
 
 def test_structural_positions_from_text_override_the_estimate():
-    """Decision 21: a structural part's centre of mass written in the text replaces the shape-based estimate."""
+    """A structural part's centre of mass written in the text replaces the shape-based estimate."""
     from iha.baselines import _cg
     from iha.text import parse
     base = ("Wingspan 200 cm. Structure: wing 400 g, horizontal tail 50 g, fin 20 g, fuselage 300 g. "
@@ -484,22 +401,8 @@ def test_structural_positions_from_text_override_the_estimate():
     assert abs((_cg(p0, pos) - _cg(p1, pos)) - 0.300 * (0.45 - 0.30) / 1.17) < 1e-12      # total mass 1.17 kg
 
 
-def test_sensitivity_zero_shift_and_direction(tmp_path):
-    """The sensitivity script reproduces the labels with the labels' own assumptions, and moving the fuselage's
-    centre of mass forward raises the static margin."""
-    from iha.baselines import load
-    from iha.dataset import build
-    from iha.eval_sensitivity import margin, shifted_positions
-    from iha.geometry import UAV, structural_cg_positions
-    build(tmp_path, n=6, n_ood=0, layouts=1, seed=5, workers=2)
-    r = load(tmp_path, "train")[0]
-    u = UAV.from_dict(r["geometry"])
-    assert abs(margin(r, structural_cg_positions(u)) - r["static_margin"]) < 1e-9
-    assert margin(r, shifted_positions(u, "fuselage", 0.35)) > r["static_margin"]
-
-
 def test_cluster_bootstrap_widens_interval_for_duplicated_records():
-    """Decision 27: two records per geometry are not independent. If every value appears twice, resampling whole
+    """Two records per geometry are not independent. If every value appears twice, resampling whole
     geometries gives an interval about sqrt(2) wider than resampling records, and draws whole groups."""
     from iha.stats import boot_ci, geometry_of, resample_indices
     rng = np.random.default_rng(1)
@@ -519,7 +422,7 @@ def test_cluster_bootstrap_widens_interval_for_duplicated_records():
 
 
 def test_avl_label_scoring_known_case(tmp_path):
-    """Decision 30: predictions are scored against (x_np_avl - x_cg) / MAC; a method that predicts exactly the AVL
+    """Predictions are scored against (x_np_avl - x_cg) / MAC; a method that predicts exactly the AVL
     margin has zero error and the end-to-end model's error is kept, so the claim reduction is 100 %."""
     import csv as _csv
     from iha.eval_avl_labels import METHODS, run
@@ -552,7 +455,7 @@ def test_avl_label_scoring_known_case(tmp_path):
 
 
 def test_gate_scores_flag_noise_scatter_and_asymmetry(uavs):
-    """Decision 25: the gate's scores separate a clean drawing from a noisy one, a scattered class map from a
+    """The gate's scores separate a clean drawing from a noisy one, a scattered class map from a
     whole one, and a lopsided planform from a symmetric one; failing scores give an abstention message."""
     from PIL import Image as _Image
     from iha.gate import check, mask_scores, message, noise_level
@@ -579,7 +482,7 @@ def test_gate_scores_flag_noise_scatter_and_asymmetry(uavs):
 
 
 def test_mapping_planform_numbers_are_scale_free(uavs):
-    """Decision 31: the learned neutral-point model sees dimensionless planform numbers, so the same shape at
+    """The learned neutral-point model sees dimensionless planform numbers, so the same shape at
     twice the size gives the same input (the neutral point in MAC does not depend on size)."""
     from dataclasses import replace
     from iha.eval_mapping import planform
@@ -592,7 +495,7 @@ def test_mapping_planform_numbers_are_scale_free(uavs):
 
 
 def test_cg_stage_with_table_positions_reproduces_the_table():
-    """Decision 26: written as a team would (g, cm, rounded), a parts list with every position gives the table's
+    """Written as a team would (g, cm, rounded), a parts list with every position gives the table's
     centre of gravity within half a percent of the MAC for each real aircraft in the CG stage."""
     from iha.real_examples import cg_stage
     for name, r in cg_stage().items():
@@ -657,26 +560,10 @@ def test_peak_memory_sees_a_known_allocation():
     assert peak >= r1 - 1             # the peak is never below the memory held now
 
 
-def test_error_example_rules_pick_the_expected_records():
-    from iha.error_examples import right, select
-
-    def row(i, sm, h, e):
-        return {"id": i, "static_margin": sm, "hybrid_unet_vlm": h, "end2end": e, "oracle_geom": sm}
-    ood = [row("a", 0.10, 0.09, 0.08), row("b", 0.20, 0.05, 0.10), row("c", 0.30, 0.25, -0.10),
-           row("d", 0.10, 0.10, 0.10)]
-    test = [row("e", 0.01, -0.10, 0.02), row("f", -0.001, 0.001, 0.05), row("g", 0.10, 0.10, 0.10)]
-    s = select(test, ood)
-    assert s["perception_ood"] == "b"        # nearest the 95th percentile of the hybrid's error
-    assert s["hybrid_wins_ood"] == "c"       # end-to-end calls it unstable, the hybrid stable, truth stable
-    assert s["e2e_wins_test"] == "e"         # the reverse
-    assert s["small_error_wrong"] == "f"     # 0.2 % MAC off, but on the other side of zero
-    assert not right({"static_margin": 0.1, "x": "nan"}, "x")
-
-
-def test_clip_hybrid_planform_round_trip_and_a_learnable_map(uavs):
-    """Decision 35: the planform vector loses nothing, and the planform MLP recovers a known linear map."""
+def test_planform_round_trip(uavs):
+    """A planform written as 11 numbers and read back is the same planform."""
     from iha.classical import scale_geometry
-    from iha.clip_hybrid import PlanformMLP, from_vector, to_vector
+    from iha.planform import from_vector, to_vector
     from iha.segment import geometry_from_classes
     _, mask = render(uavs[0], "sketch", rng=np.random.default_rng(4))
     g = geometry_from_classes(np.array(mask))
@@ -684,12 +571,6 @@ def test_clip_hybrid_planform_round_trip_and_a_learnable_map(uavs):
     for k in ("wing", "htail"):
         assert abs(a[k].mac() - b[k].mac()) < 1e-12 and abs(a[k].x_le_root - b[k].x_le_root) < 1e-12
     assert abs(a["fus_len"] - b["fus_len"]) < 1e-12
-    rng = np.random.default_rng(0)
-    E = rng.normal(size=(400, 16))
-    Y = E @ rng.normal(size=(16, 11))
-    m = PlanformMLP(seed=0, epochs=300, patience=30, grid=[dict(hidden=64, dropout=0.0, wd=1e-4, pca=None)])
-    m.fit(E[:300], Y[:300], [f"g{i // 2}" for i in range(300)])
-    assert np.abs(m.predict(E[300:]) - Y[300:]).mean() / np.abs(Y[300:]).mean() < 0.2
 
 
 def test_band_shares_count_the_stated_target_ranges(tmp_path):
@@ -703,7 +584,7 @@ def test_band_shares_count_the_stated_target_ranges(tmp_path):
 
 
 def test_technical_style_is_seeded_and_leaves_the_mask_to_the_parts(uavs):
-    """Decision 36: the randomised technical drawing is reproducible, differs from the clean drawing, and its mask
+    """The randomised technical drawing is reproducible, differs from the clean drawing, and its mask
     holds only the part classes (propeller, dimensions and labels are background)."""
     a, ma = render(uavs[0], "technical", rng=np.random.default_rng(3))
     b, mb = render(uavs[0], "technical", rng=np.random.default_rng(3))
@@ -719,7 +600,7 @@ def test_technical_style_is_seeded_and_leaves_the_mask_to_the_parts(uavs):
 
 
 def test_clip_finetune_trains_only_the_tail_of_the_image_tower():
-    """Decision 38: only the last blocks, the final norm and the projection of the image tower are trainable."""
+    """Only the last blocks, the final norm and the projection of the image tower are trainable."""
     import torch
     from torch import nn
 
@@ -759,7 +640,7 @@ def test_demo_text_edits():
 
 
 def test_demo_scenes(tmp_path):
-    """The five demo scenes on the example aircraft (decision 29); scene 5 is a documented failure, only run."""
+    """The five demo scenes on the example aircraft; scene 5 is a documented failure, only run."""
     from iha.assistant import GATE_FILE
     from iha.demo import scenes
     from iha.gate import load_thresholds
@@ -777,84 +658,12 @@ def test_demo_scenes(tmp_path):
     assert abs(r[7]["static_margin"] - (-0.0789)) < 0.03
 
 
-def _mean_planform_reader():
-    """A stand-in for the CLIP reader (its weights are 352 MB): it always reads the mean training planform."""
-    from iha.clip_hybrid import from_vector
-    s = json.loads(Path("results/clip_ft_hybrid_v1/variants/pooled_blocks8_epochs30_seed0_scaling.json").read_text())
-
-    class Mean:
-        def read(self, path):
-            return from_vector(np.asarray(s["y_mu"], dtype=float))
-    return Mean()
-
-
 def test_true_margin_after_move_matches_eval_system():
     """The CLIP demo's linear rule gives the true margin that iha.eval_system saved for the U-Net's advice."""
     from iha.demo import true_margin_after_move
     truth = json.loads(Path("examples/uav_truth.json").read_text())
     assert abs(true_margin_after_move(truth, 0.5674499589493986) - 0.07109092017962432) < 1e-9
     assert abs(true_margin_after_move(truth, truth["battery_x_now_m"]) - truth["true_static_margin"]) < 1e-12
-
-
-def test_assess_with_a_planform_reader():
-    """A reader replaces the U-Net (the CLIP demo); it has no reading-quality gate, so a gate given is not used."""
-    from iha.assistant import GATE_FILE, assess
-    from iha.gate import load_thresholds
-    text = Path("examples/uav_text.txt").read_text().strip()
-    r = assess(Path("examples/uav_sketch.png"), text, gate=load_thresholds(Path(GATE_FILE)),
-               reader=_mean_planform_reader())
-    assert r["ok"] and r["perception"] == "clip" and "abstained" not in r and "battery" in r
-    assert any("CLIP" in n for n in r["notes"])
-
-
-def test_demo_clip_scenes(tmp_path):
-    """The CLIP demo's seven scenes run; the U-Net appears only next to CLIP's failures, and its gate refuses the noisy
-    drawing that the CLIP reader answers."""
-    from iha.assistant import GATE_FILE
-    from iha.demo import clip_scenes
-    from iha.gate import load_thresholds
-    from iha.segment import load_unet
-    rows = clip_scenes(_mean_planform_reader(), load_unet(Path("results/seg_v3/unet.pt")),
-                       load_thresholds(Path(GATE_FILE)), tmp_path)
-    r = {row["scene"]: row["result"] for row in rows}
-    assert sorted(r) == list(range(1, 8))
-    assert all(r[k]["perception"] == "clip" for k in (1, 2, 3, 4, 6)) and r[5]["perception"] == "unet"
-    assert r[3].get("partial") and r[7].get("abstained") and "noise" in r[7]["gate_failed"]
-
-
-def test_typical_order():
-    """The CLIP demo's rule for its new shape: nearest to both medians first, ties by id, only ids in both."""
-    from iha.demo import typical_order
-    order, med_c, med_u = typical_order({"a": 1.0, "b": 5.0, "c": 9.0}, {"a": 2.0, "b": 3.0, "c": 10.0, "d": 0.0})
-    assert (order, med_c, med_u) == (["b", "a", "c"], 5.0, 3.0)
-
-
-def test_ood_example_follows_the_rule():
-    """The committed new shape (examples/ood/) is the first record of the fixed rule on the saved predictions; the
-    gate passed it, so no record was skipped."""
-    from iha.demo import saved_errors, typical_order
-    order, med_c, _ = typical_order(*saved_errors())
-    truth = json.loads(Path("examples/ood/uav_truth.json").read_text())
-    assert truth["selection"]["skipped_by_the_gate"] == [] and len(order) == truth["selection"]["n_records"]
-    assert truth["source"].split("record ")[1].startswith(order[0] + ",")
-    assert abs(med_c - truth["selection"]["median_error_clip_pct_mac"]) < 1e-9
-
-
-@pytest.mark.skipif(not Path("weights/clip_reader_seed0.pt").exists(),
-                    reason="the CLIP reader's weights (352 MB) are not in the repository; see the README")
-def test_clip_reader_reproduces_saved_predictions():
-    """The saved CLIP reader in the assistant gives the margins saved by iha.clip_ft_hybrid (seed 0) for both demo
-    aircraft; the assistant's tail-height ratio is rounded to three digits, hence the tolerance."""
-    import csv
-    from iha.assistant import assess
-    from iha.clip_ft_hybrid import ClipReader
-    with open("results/clip_ft_hybrid_v1/predictions_sketch_seed0_pooled_blocks8_epochs30.csv") as f:
-        saved = {r["id"]: float(r["clip_ft_hybrid_vlm"]) for r in csv.DictReader(f)}
-    reader = ClipReader()
-    for d in (Path("examples"), Path("examples/ood")):
-        record = json.loads((d / "uav_truth.json").read_text())["source"].split("record ")[1].split(",")[0]
-        r = assess(d / "uav_sketch.png", (d / "uav_text.txt").read_text().strip(), reader=reader)
-        assert abs(r["static_margin"] - saved[record]) < 1e-4
 
 
 def test_freetext_frozen_cases():
@@ -876,7 +685,7 @@ def test_freetext_turkish_and_units():
 
 
 def test_freetext_three_digit_decimal_comma():
-    """A Turkish decimal comma before three digits is not read as an English thousands separator (review R3)."""
+    """A Turkish decimal comma before three digits is not read as an English thousands separator."""
     from iha.freetext import parse_free
     r = parse_free("Kanat açıklığı 1,830 m. Pil 0,470 kg burundan 90 cm. Motor 1,150 kg burundan 5 cm.")
     assert abs(r["span"] - 1.83) < 1e-9
@@ -922,7 +731,7 @@ def test_assistant_explains_a_wrong_drawing_file(tmp_path):
     bad.write_text("not an image", encoding="utf-8")
     buf = io.BytesIO()
     Image.new("RGB", (64, 64), "white").save(buf, "JPEG")
-    cut = tmp_path / "cut.jpg"                          # a truncated JPEG passes Image.verify() (review R4)
+    cut = tmp_path / "cut.jpg"                          # a truncated JPEG passes Image.verify()
     cut.write_bytes(buf.getvalue()[:-200])
     for path, words in ((tmp_path / "missing.png", "drawing not found"), (bad, "cannot read"), (cut, "cannot read")):
         r = subprocess.run([sys.executable, "-m", "iha.assistant", "--image", str(path), "--text", "Wingspan 2 m."],
@@ -935,8 +744,8 @@ TEXT_ONLY_TR = ("Kanat açıklığı 183 cm. Kanat kök veteri 43 cm, uç veteri
 
 
 def test_text_only_answer_says_what_it_used(tmp_path):
-    """Text only: no drawing was read, no mass was given, and the assumed fuselage end is named (review R3);
-    the U-Net file is not needed (review R4)."""
+    """Text only: no drawing was read, no mass was given, and the assumed fuselage end is named;
+    the U-Net file is not needed."""
     import subprocess
     import sys
     from iha.assistant import assess
@@ -950,7 +759,7 @@ def test_text_only_answer_says_what_it_used(tmp_path):
 
 
 def test_template_with_other_units_keeps_every_part():
-    """A template edited by hand ("0.9 m", "0.942 kg") falls back to the free-text reading (review R3)."""
+    """A template edited by hand ("0.9 m", "0.942 kg") falls back to the free-text reading."""
     from iha.assistant import _read_text
     t = (Path(__file__).parents[1] / "examples" / "uav_text.txt").read_text(encoding="utf-8")
     p = _read_text(t.replace("battery 470 g at 90 cm", "battery 470 g at 0.9 m").replace("wing 942 g", "wing 0.942 kg"))
@@ -958,43 +767,6 @@ def test_template_with_other_units_keeps_every_part():
     assert abs(p["comps"]["battery"][0] - 0.47) < 1e-9 and abs(p["comps"]["battery"][1] - 0.9) < 1e-9
     assert _read_text(t)["missing"] == [] and np.allclose(_read_text(t)["comps"]["battery"], p["comps"]["battery"])
 
-
-
-def test_data_curve_subsets_are_nested_and_the_exam_is_fixed(tmp_path):
-    """Decision 50: smaller training sets lie inside larger ones, and the exam never changes."""
-    from iha.eval_range_split import curve_split
-    base = {"inner": [f"g{i:05d}" for i in range(40)], "outer": ["o1", "o2"], "z_cut": 10.0}
-    small, large = curve_split(tmp_path, base, 10), curve_split(tmp_path, base, 30)
-    assert small["inner"] == large["inner"][:10] and len(set(large["inner"])) == 30
-    assert small["outer"] == large["outer"] == base["outer"] and not set(large["inner"]) & set(base["outer"])
-    with pytest.raises(ValueError):            # no second dataset here: 41 aircraft cannot be had (review R4)
-        (tmp_path / "records.jsonl").write_text("", encoding="utf-8")
-        curve_split(tmp_path, base, 41)
-
-
-def test_combined_data_takes_only_training_records_of_the_second_dataset(tmp_path):
-    """Decision 50: the combined folder keeps every base record and adds only the second dataset's clean training
-    records, prefixed; re-running with another second dataset relinks its images (review R4)."""
-    from iha.eval_range_split import EXTRA, combined_data
-
-    def dataset(root, tag):
-        (root / "img").mkdir(parents=True)
-        recs = [{"id": f"{tag}{i}", "geometry_id": f"g{i}", "split": sp, "conflict": cf,
-                 "images": {"sketch": f"img/{tag}{i}.png"}, "masks": {"sketch": f"img/{tag}{i}_m.png"}}
-                for i, (sp, cf) in enumerate((("train", None), ("train", "span"), ("test", None), ("ood", None)))]
-        (root / "records.jsonl").write_text("\n".join(json.dumps(r) for r in recs) + "\n", encoding="utf-8")
-        return root
-
-    base, extra, other = dataset(tmp_path / "a", "a"), dataset(tmp_path / "b", "b"), dataset(tmp_path / "c", "c")
-    out, n = combined_data(base, extra, tmp_path / "ab")
-    recs = [json.loads(line) for line in (out / "records.jsonl").read_text(encoding="utf-8").splitlines()]
-    added = [r for r in recs if r["id"].startswith(EXTRA)]
-    assert n == 1 and len(recs) == 5 and added[0]["split"] == "train" and added[0]["conflict"] is None
-    assert added[0]["geometry_id"] == EXTRA + "g0" and added[0]["images"]["sketch"] == "x2_/img/b0.png"
-    combined_data(base, other, out)
-    assert (out / "x2_").resolve() == other.resolve()
-    with pytest.raises(ValueError):
-        combined_data(base, extra, base)
 
 
 def test_mesh_refinement(tmp_path):
@@ -1011,7 +783,7 @@ def test_mesh_refinement(tmp_path):
 
 
 def _unet_class_reader():
-    """A stand-in for the dense CLIP reader (its weights are 353 MB): a reader with classes() that returns the pinned
+    """A stand-in for the image-only CLIP (its weights are 353 MB): a reader with classes() that returns the pinned
     U-Net's class map, so the dense path must give exactly the U-Net path's answers."""
     from iha.segment import load_unet, predict_classes
     unet = load_unet(Path("results/seg_v3/unet.pt"))
@@ -1023,7 +795,7 @@ def _unet_class_reader():
 
 
 def test_assess_with_a_class_map_reader():
-    """Decision 54: a reader with classes() goes through the U-Net's measurement and reading-quality gate."""
+    """A reader with classes() goes through the U-Net's measurement and reading-quality gate."""
     from iha.assistant import GATE_FILE, assess
     from iha.gate import load_thresholds
     reader, unet = _unet_class_reader()
@@ -1032,26 +804,11 @@ def test_assess_with_a_class_map_reader():
     r_d, r_u = assess(img, text, gate=gate, reader=reader), assess(img, text, unet, gate=gate)
     assert r_d["ok"] and r_d["perception"] == "clip_dense" and r_u["perception"] == "unet"
     assert r_d["static_margin"] == r_u["static_margin"]
-    assert any("dense CLIP" in n for n in r_d["notes"])
-
-
-def test_demo_dense_scenes(tmp_path):
-    """The dense CLIP demo: the U-Net demo's seven scenes with the reader in the U-Net's place (its gate refuses the
-    noisy drawing), then the new shape."""
-    from iha.assistant import GATE_FILE
-    from iha.demo import dense_scenes
-    from iha.gate import load_thresholds
-    reader, _ = _unet_class_reader()
-    rows = dense_scenes(reader, load_thresholds(Path(GATE_FILE)), tmp_path)
-    r = {row["scene"]: row["result"] for row in rows}
-    assert sorted(r) == list(range(1, 9))
-    assert all(r[k]["perception"] == "clip_dense" for k in (1, 2, 5, 8)) and r[7]["perception"] == "none"
-    assert r[3].get("partial") and r[4].get("abstained") and "noise" in r[4]["gate_failed"]
-    assert "x_battery_m" in rows[1]
+    assert any("image-only CLIP" in n for n in r_d["notes"])
 
 
 def test_weight_parts_join_and_check(tmp_path):
-    """The dense CLIP reader's weights are stored in parts (iha.weights, decision 56): the parts join into the original
+    """A model's weights are stored in parts (iha.weights): the parts join into the original
     file, a damaged part is refused and nothing is written, and without file or parts the answer is False."""
     import hashlib
     import pytest
@@ -1074,7 +831,7 @@ def test_weight_parts_join_and_check(tmp_path):
 
 
 def test_assistant_refuses_a_missing_gate_file():
-    """A --gate path that does not exist is an error, not a silent "no gate" (Gemini's G8 review, 21 December)."""
+    """A --gate path that does not exist is an error, not a silent "no gate" ."""
     import subprocess
     import sys
     r = subprocess.run([sys.executable, "-m", "iha.assistant", "--image", "examples/uav_sketch.png", "--text",

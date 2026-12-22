@@ -1,4 +1,4 @@
-"""Leakage check (decision 48): is anything of the evaluation data in the training data?
+"""Leakage check: is anything of the evaluation data in the training data?
 
 Data-level checks on the generated dataset, all splits against each other:
   1. Splits are by geometry: no geometry has records in two splits.
@@ -23,55 +23,38 @@ from pathlib import Path
 import numpy as np
 
 SPLITS = ("train", "val", "test", "ood")
-# What is fitted, on which data, and where (read from the code on 17-18 December 2026).
+# What is fitted, on which data, and where (read from the code).
 FITTED = [
+    ("CLIP's image tower, first training stage (also the image-only CLIP of the comparison)", "train drawings; the epoch chosen on 10 % of "
+     "the training geometries held out", "iha/clip_dense.py"),
+    ("Two-tower model: both towers, the matching, the two small heads", "train geometries only: their drawings (85 % drawn anew) and newly "
+     "written lists; the epoch, the number of looks and the threshold of the wingspan warning on the held-out 10 %", "iha/multimodal.py"),
+    ("Two-tower model: its design", "the range exam: trained on training aircraft of aspect ratio up to 10, scored on training aircraft of "
+     "10 to 12; test and ood not read", "iha/exam.py, iha/multimodal.py"),
+    ("Sub-pixel measurement", "constants from exact masks of training drawings. It was written after the image-only CLIP's test errors had "
+     "shown chords read too wide on unseen shapes, a reason for the confirmation on new aircraft", "iha/soft_measure.py, iha/eval_fresh.py"),
+    ("Tail height when the list names the type of the tail", "medians over the training aircraft of each type; the rule was added after the "
+     "final test", "iha/assistant.py"),
+    ("Style of the technical drawings (12 % of the redrawn ones)", "designed after looking at six real drawings; three other real drawings held "
+     "out from the design", "iha/render.py, iha/real_examples.py"),
     ("U-Net weights", "train drawings; a fixed 10 epochs, the last one kept; val drawings monitored", "iha/segment.py"),
-    ("U-Net design and mask clean-up", "chosen on val drawings after the first U-Net's val errors: 128 to 256 px, "
-     "6 to 10 epochs, masks upsampled and deskewed (results/perception_v1-v3)", "iha/segment.py"),
-    ("Technical-style U-Net (decision 36)", "train drawings of three styles, the same settings; val drawings monitored",
-     "iha/segment.py, results/seg_tech_v1"),
-    ("Technical drawing style (decision 36)", "designed after looking at six real drawings; three other real drawings "
-     "held out from the design", "iha/render.py, iha/real_examples.py"),
+    ("U-Net design and mask clean-up", "chosen on val drawings: 128 to 256 px, 6 to 10 epochs, masks upsampled and deskewed", "iha/segment.py"),
     ("Text-only, image-only and end-to-end models; their hyperparameters",
      "train records; choices on 10 % of the training geometries held out", "iha/baselines.py, iha/end2end.py"),
-    ("Fine-tuned CLIP (end-to-end and planform reader)", "train records; early stopping on 10 % of the training "
-     "geometries held out; the end-to-end model's text numbers standardised on all train records (the held-out 10 % "
-     "included); its epoch cap raised from 12 to 30 because its best held-out epoch was the last one, after the 12-epoch "
-     "run had computed its test and OOD errors (seed 0: 4.59 and 10.53, results/clip_ft_v1, reported)",
-     "iha/clip_finetune.py, iha/clip_ft_hybrid.py"),
-    ("CLIP planform-reader variants (decision 48)", "chosen by the planform error on the 10 % of training geometries "
-     "held out (--select-only reads no other split)", "iha/clip_ft_hybrid.py"),
-    ("Range-held-out validation (decision 49)", "training geometries split by aspect ratio (top 30 % outer); "
-     "everything fitted on the inner part, scored on the outer part; test and ood not read; val not read by the CLIP "
-     "readers, monitored each epoch by the U-Net reference (no early stopping, no selection)",
-     "iha/eval_range_split.py"),
-    ("Data-amount curve (decision 50, --design curve)", "nested subsets of the inner training geometries of decision 49, then "
-     "training geometries of a second dataset (another seed, the same ranges) inside the inner aspect-ratio range; "
-     "scored on the outer part; val, test and ood of both datasets not read", "iha/eval_range_split.py"),
-    ("Assumed tail height alone (decision 50, --design oracle)", "nothing fitted: the true planform scored with the "
-     "physics on the outer part and on test and ood", "iha/eval_range_split.py"),
-    ("CLIP planform reader with twice the training data (decision 50, final test)", "train records of both datasets "
-     "(the second generated in the training ranges); early stopping on 10 % of their geometries held out; the assumed "
-     "tail height taken over both; the second dataset's val, test and ood records not read",
-     "iha/clip_ft_hybrid.py on the combined folder"),
-    ("CLIP-reader techniques from the literature (decision 51)", "the inner training geometries of decision 49; "
-     "the LP head and the fine-tuning early-stopped on 10 % of them; the WiSE-FT alpha fixed before any result; "
-     "scored on the outer part; val, test and ood not read; afterwards, at the student's request, trained on all train "
-     "records and measured once on test and ood as a description (nothing chosen on them)",
-     "iha/eval_range_split.py, iha/clip_ft_hybrid.py"),
-    ("CLIP-perception MLP, learned NP and margin surrogates", "train records (true planforms or masks)",
-     "iha/clip_hybrid.py, iha/eval_mapping.py"),
+    ("CLIP end to end, fine-tuned", "train records; early stopping on 10 % of the training geometries held out; the text numbers standardised on "
+     "all train records (the held-out 10 % included); the epoch cap raised from 12 to 30 because the best held-out epoch was the last "
+     "one, after the 12-epoch run had computed its test and OOD errors (seed 0: 4.59 and 10.53)", "iha/clip_finetune.py"),
+    ("Learned neutral-point and margin surrogates", "train records (true planforms)", "iha/eval_mapping.py"),
     ("Reading-quality gate thresholds", "clean val drawings (99.5th percentile, a fixed floor of 0.005 for the "
-     "fragment score; the noise score's form refined on them; the technical-style gate on clean val drawings of three "
-     "styles)", "iha/gate.py"),
+     "fragment score; the noise score's form refined on them); the two-tower model's noise threshold on noisy val drawings",
+     "iha/gate.py, iha/eval_multimodal.py"),
     ("Reading-quality gate design (which scores)", "made after the six corruptions of the robustness check on test "
-     "drawings were seen (Gaussian noise broke the U-Net); noise at sigma 15 and 40 and salt-and-pepper noise "
-     "scored only after the design", "iha/gate.py, report Section 6"),
+     "drawings were seen (Gaussian noise broke the U-Net)", "iha/gate.py"),
     ("Assumed tail height (0.157 x tail arm)", "median over the train records", "iha/baselines.py"),
     ("Wing-loading range of the conflict check", "train aircraft (0.5-99.5 %)", "iha/eval_conflict.py"),
     ("Free-text reader rules", "written after its 20 test texts were frozen; not changed for them",
      "iha/freetext.py, tests/freetext_cases.json"),
-    ("Main-claim threshold (30 %)", "fixed before any result", "report Section 2"),
+    ("Claim 1's threshold (30 %) and claim 2's criterion", "fixed before any of their results", "report Section 2"),
 ]
 
 

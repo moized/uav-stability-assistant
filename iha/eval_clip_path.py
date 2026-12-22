@@ -1,7 +1,5 @@
-"""The CLIP path of the assistant on the course's evaluation items that the reader comparison does not cover
-(decision 56): the dense CLIP reader (iha.clip_dense.DenseReader, the final test's seed-0 weights) as the
-assistant's perception. Measured after the experiment freeze, as a description: nothing here is selected or tuned on
-the test split, and the reader is not retrained.
+"""The image-only CLIP of the comparison (iha.clip_dense.DenseReader, the final test's seed-0 weights) in the assistant's place, on
+the evaluation items beyond the static-margin error. A description: nothing here is selected or tuned on the test split.
 
   gate        the reading-quality gate recalibrated on the dense reader's class maps of the clean validation
               drawings (both styles) with the U-Net's rule (iha.gate: 99.5th percentile, the same floors)
@@ -55,7 +53,7 @@ def gate(data: Path, reader, out: Path = OUT, split: str = "val", styles=("sketc
 def _condition(view: Path, recs: list, reader, thr: dict, z_ratio: float) -> dict:
     """One test condition: the dense reader on every drawing, with and without the gate."""
     from iha.clip_dense import UNREADABLE, _read
-    from iha.clip_hybrid import margins
+    from iha.planform import margins
     from iha.gate import check, scores
     cache = {}
     for r in recs:

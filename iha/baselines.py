@@ -13,7 +13,7 @@ Methods (each returns a static-margin prediction per record; "stable" = margin >
                      the rounding of the text)
   shuffled         : text_only trained on shuffled targets (blind control)
 Per-item predictions, metrics with bootstrap CIs (static-margin error, stability and band accuracy; whole
-geometries are resampled, decision 27), P50/P95
+geometries are resampled), P50/P95
 latencies, training times and the configuration are saved.
 
 Run:
@@ -98,7 +98,7 @@ def uav_from_perceived(G: dict, z_ratio: float):
 
 
 def method_cis(p: np.ndarray, y: np.ndarray, groups: np.ndarray, rng: np.random.Generator, n: int = 2000) -> dict:
-    """95 % intervals of the three metrics, resampling whole geometries (cluster bootstrap, decision 27)."""
+    """95 % intervals of the three metrics, resampling whole geometries (cluster bootstrap)."""
     ok = ~np.isnan(p)
     err = np.abs(p[ok] - y[ok]) * 100
     acc = ((p[ok] > 0) == (y[ok] > 0)).astype(float)

@@ -1,4 +1,4 @@
-"""Bootstrap helpers shared by the evaluations (decision 27).
+"""Bootstrap helpers shared by the evaluations.
 
 Records that come from the same geometry share one drawing (only the parts placement differs), so their errors are
 not independent. With `groups` (the geometry id of each record), whole geometries are resampled: a cluster

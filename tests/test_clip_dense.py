@@ -4,7 +4,7 @@ import torch
 from torch import nn
 
 from iha.clip_dense import DenseCLIP, segmentation_loss
-from iha.clip_hybrid import to_vector
+from iha.planform import to_vector
 from iha.render import CLASSES
 from iha.segment import geometry_from_classes
 
@@ -77,7 +77,6 @@ def test_trapezoid_geometry():
     assert v.shape == (11,) and np.isfinite(v).all()
 
 
-# Checks asked for by the model's review (round E), added by Claude; offline, a few seconds.
 def test_selection_and_stopping():
     from iha.clip_dense import selection_key, should_stop
     assert selection_key(0.0, None, 1.0) < selection_key(0.0, None, 2.0)      # nothing readable: the loss decides
@@ -85,7 +84,7 @@ def test_selection_and_stopping():
     assert selection_key(1.0, 0.05, 1.0) < selection_key(1.0, 0.06, 0.5)      # then the MAC error
     assert selection_key(1.0, 0.05, 0.4) < selection_key(1.0, 0.05, 0.5)      # ties: the loss
     assert not should_stop(ep=8, best_ep=0, min_epochs=10, patience=6)       # no patience before epoch 10
-    assert not should_stop(ep=9, best_ep=3, min_epochs=10, patience=6)       # round F: counting starts at epoch 10
+    assert not should_stop(ep=9, best_ep=3, min_epochs=10, patience=6)       # counting starts at epoch 10
     assert not should_stop(ep=14, best_ep=3, min_epochs=10, patience=6)
     assert should_stop(ep=15, best_ep=3, min_epochs=10, patience=6)
     assert not should_stop(ep=12, best_ep=8, min_epochs=10, patience=6)
@@ -126,7 +125,7 @@ def test_resolution_112_to_256():
         le, ch = round(185 + 10 * f), round(22 - 10 * f)
         cls[le:le + ch, 128 + dx] = CLASSES["htail"]
     cls[20:231, 123:134] = CLASSES["fuselage"]
-    small = Image.fromarray(cls).resize((112, 112), Image.NEAREST)     # round F: the network's path, logits
+    small = Image.fromarray(cls).resize((112, 112), Image.NEAREST)     # the network's path, logits
     labels = torch.tensor(np.asarray(small), dtype=torch.long)
     logits = torch.nn.functional.one_hot(labels, 5).permute(2, 0, 1)[None].float()
     up = torch.nn.functional.interpolate(logits, (256, 256), mode="bilinear", align_corners=False)
@@ -148,7 +147,7 @@ def test_split_disjoint():
 def test_mac_rel_errors():
     from iha.clip_dense import mac_rel_errors
     y = np.array([[1.0, .2, .3, .2, .25, .5, .8, .1, .85, .08, .2]])
-    from iha.clip_hybrid import from_vector
+    from iha.planform import from_vector
     r = {"span": 2.0, "mac": 2 * from_vector(y[0])["wing"].mac()}
     assert mac_rel_errors([y[0], None], [r, r]).tolist() == [0.0]
     assert np.isclose(mac_rel_errors([y[0]], [dict(r, mac=r["mac"] / 2)])[0], 100.0)
@@ -164,37 +163,31 @@ class _FixedRng:
         return self.values.pop(0)
 
 
-def test_longitudinal_compression():
-    """Round 2: the nose-to-tail axis (rows) shrinks by the factor about the centre, the span (columns) does not."""
+def test_augmentation_keeps_the_drawing_and_its_mask_together():
+    """Without rotation, scale and shift the map is the identity: the mask stays where it was, so no aircraft is stretched."""
     from PIL import Image
 
     from iha.clip_dense import _paired_affine
     mask = np.zeros((256, 256), np.uint8)
     mask[64:192, 32:224] = 2
     image = Image.fromarray(np.stack([255 - 100 * mask] * 3, -1).astype(np.uint8))
-    for factor in (1.0, 0.75):
-        _, m = _paired_affine(image, Image.fromarray(mask), _FixedRng(), longitudinal=factor)
-        rows, cols = np.nonzero(np.asarray(m) == 2)
-        assert abs((rows.max() - rows.min() + 1) - 128 * factor) <= 2
-        assert abs((rows.max() + rows.min()) / 2 - 127.5) <= 1.5
-        assert cols.min() == 32 and cols.max() == 223
+    im, m = _paired_affine(image, Image.fromarray(mask), _FixedRng())
+    assert np.array_equal(np.asarray(m), mask) and np.array_equal(np.asarray(im), np.asarray(image))
 
 
 def test_final_test_is_all_or_nothing():
-    """Decision 54 (3) and Astra G: no partial look at the protected splits."""
+    """No partial look at the test splits."""
     from pathlib import Path
 
     import pytest
 
-    from iha.clip_dense import design_name, final_test
+    from iha.clip_dense import final_test
     with pytest.raises(ValueError, match="all or nothing"):
         final_test(Path("no_such_dataset"), limit=8)
-    assert design_name(None) == "clip_dense_blocks8"
-    assert design_name(0.75) == "clip_dense_blocks8_compress0.75"
 
 
 def test_real_perception_check_scores_a_class_map(tmp_path):
-    """Decision 54: another reader's class map is scored like the U-Net's on the real aircraft; a perfect mask of
+    """Another reader's class map is scored like the U-Net's on the real aircraft; a perfect mask of
     the published geometry reads the MAC and the neutral point closely."""
     from iha import real_examples as rx
     from iha.render import render

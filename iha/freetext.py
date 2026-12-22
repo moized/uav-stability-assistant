@@ -1,4 +1,4 @@
-"""Free-form text for the assistant (decision 40).
+"""Free-form text for the assistant.
 
 A team may write its parts list, and optionally its planform or its centre of gravity, in ordinary English or Turkish
 sentences, in any order, with g / kg / oz / lb and mm / cm / m / in / ft. `parse_free()` returns the fields of
@@ -14,7 +14,7 @@ Rules, no learning (a stated limitation; the test set tests/freetext_cases.json 
    quantities to the last entry of the same sentence ("Motor 94 g, burundan 3 cm").
 4. Inside an entry: the first mass is the part's mass; a length marked "root chord", "leading edge", "span",
    "length", "above the wing" ... is planform; an unmarked length is a position measured from the nose (for a
-   structural part, its own centre of mass, decision 21).
+   structural part, its own centre of mass).
 5. A chunk with a mass and a position but no known part name is kept as a part with the words before the first number
    as its name ("internal fuel tank 6804 g at 60 cm from the nose").
 Positions are taken as measured from the nose; a planform without a stated sweep has an unswept quarter-chord line
@@ -82,7 +82,7 @@ def _normalise(text: str) -> str:
     t = text.lower().replace("’", "'").replace("´", "'").replace("i̇", "i")
     # A comma before three digits is ambiguous: English thousands (1,830 mm) or a Turkish decimal comma (1,830 m).
     # It is a decimal comma after a lone 0 (0,470 kg) and before metres or kilograms, since 1830 m or 1470 kg are
-    # not small-UAV values; before mm, cm, g and the imperial units it groups thousands (review R3, 18 December).
+    # not small-UAV values; before mm, cm, g and the imperial units it groups thousands.
     t = re.sub(r"(?<![\d.,])0,(\d{3})(?!\d)", r"0.\1", t)                                        # 0,470 kg
     t = re.sub(rf"(\d),(\d{{3}})(?=\s*(?:kg|kilograms?|kilo|m|metres?|meters?)(?![{_L}]))", r"\1.\2", t)  # 1,830 m
     t = re.sub(r"(\d),(\d{3})(?!\d)", r"\1\2", t)        # 1,234 g (thousands)

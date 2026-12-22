@@ -1,8 +1,8 @@
-"""Evaluation of the reading-quality gate (decision 25).
+"""Evaluation of the reading-quality gate.
 
 For each condition of the test split (clean, the six corruptions of iha.eval_robustness, and the extra kinds
 noise15, noise40, saltpepper), every drawing is scored by the gate (thresholds from clean validation drawings,
-iha.gate) and the hybrid path's saved per-record predictions are split into accepted and rejected records.
+iha.gate) and the saved per-record predictions of the U-Net with physics are split into accepted and rejected records.
 Reported per condition: share rejected, median static-margin error and "stable?" accuracy on all, accepted and
 rejected records. A good gate rejects few clean drawings, rejects many unreadable ones, and the accepted records
 keep a low error.

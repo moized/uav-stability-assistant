@@ -1,4 +1,4 @@
-"""Seed spread (K3, decision 31): how much the headline numbers move when the learned parts are retrained.
+"""Seed spread: how much the headline numbers move when the learned parts are retrained.
 
 A seed retrains the U-Net (results/seg_v3, seg_v3_seed1, seg_v3_seed2: another initialisation and data order) and,
 inside iha.baselines, the end-to-end model and the boosted-tree baselines. The physics on the true geometry
@@ -61,7 +61,7 @@ def run(dirs, style: str = "sketch") -> dict:
                       "median_hybrid": spread([x["median_hybrid"] for x in rs]),
                       "median_end2end": spread([x["median_end2end"] for x in rs])}
     thr = runs[0]["claim"]["threshold"]
-    return {"what": "spread of the baselines and of claim I2 across training seeds (U-Net, end-to-end model, "
+    return {"what": "spread of the baselines and of claim 1 across training seeds (U-Net, end-to-end model, "
                     "boosted trees); std is the sample standard deviation over seeds",
             "seeds": seeds, "runs": [r["dir"] for r in runs], "style": style, "checks": checks,
             "claim": {"threshold": thr,

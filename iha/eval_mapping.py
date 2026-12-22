@@ -1,4 +1,4 @@
-"""Why does the hybrid path win? Perception x mapping decomposition (decision 31, ideas #43 and #45).
+"""Why physics and not a learned last step? Perception x mapping decomposition.
 
 Perception (two rows): the TRUE planform of the record, or the planform the U-Net reads from the hand drawing.
 Mapping from planform (+ text) to static margin (four columns):

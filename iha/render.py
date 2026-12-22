@@ -1,7 +1,7 @@
 """Top-view images of a UAV and the matching segmentation mask.
 
 Styles: "drawing" (clean three-view style: grey fill, black outline), "sketch" (hand-drawn style:
-wobbly pencil outlines, no fill, slight rotation and shift, paper noise) and "technical" (decision 36: the look of
+wobbly pencil outlines, no fill, slight rotation and shift, paper noise) and "technical" (the look of
 a real design-report drawing, randomised: no fill, grey fill or hatching; ribs, spar and hinge lines; a battery
 bay; a propeller ahead of the nose; dimension lines, labels and sometimes graph paper). Everything outside the
 parts' outlines (propeller, dimensions, labels) is background in the mask. The nose points up. The image carries
@@ -112,7 +112,7 @@ def _font(rng: np.random.Generator):
 
 
 def _technical(uav: UAV, polys: dict, to_px, size: int, rng: np.random.Generator) -> Image.Image:
-    """A randomised design-report drawing (domain randomisation, decision 36)."""
+    """A randomised design-report drawing (domain randomisation)."""
     paper = int(rng.integers(238, 256))
     img = Image.new("RGB", (size, size), (paper, paper, paper))
     d = ImageDraw.Draw(img)

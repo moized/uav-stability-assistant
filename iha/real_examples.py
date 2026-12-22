@@ -77,7 +77,7 @@ FAMU_FSU_2011 = {
 }
 
 
-# --- Physics stage, more aircraft (decision 26; candidates from the second AI, every number re-read by Claude from the
+# --- Physics stage, more aircraft (candidates from a second AI, every number re-read by Claude from the
 # team-hosted PDFs on 14 December 2026; drawings measured on the PDF page with the stated dimensions as the scale).
 # "x" positions are from the nose (or the stated datum); only differences matter for the neutral point.
 
@@ -278,7 +278,7 @@ VIPER_TEXT_M2 = ("Wingspan 183 cm. Structure: wing 1869 g, horizontal tail 136 g
                  "6804 g at 60 cm from the nose; external fuel tanks 4536 g at 68 cm from the nose; X-1 vehicle 73 g "
                  "at 67 cm from the nose.")
 
-# The same list with the structural parts' own centres of mass from Table 5-4 (decision 21)
+# The same list with the structural parts' own centres of mass from Table 5-4
 VIPER_TEXT_M2_STRUCT_X = VIPER_TEXT_M2.replace(
     "wing 1869 g, horizontal tail 136 g, fin 163 g, fuselage 1052 g",
     "wing 1869 g at 66 cm from the nose, horizontal tail 136 g at 160 cm from the nose, fin 163 g at 156 cm from "
@@ -382,8 +382,8 @@ def perception_check(image: Path, d: dict, unet=None, gate: dict | None = None,
     """Perception stage on a real drawing: the planform read by the U-Net (or the classical method), scaled with
     the true span, against the drawing's own geometry. Neutral points from the VLM, both with the same assumed
     tail height ratio (so the difference is perception only), in % of each MAC from each MAC leading edge.
-    classes: a class map from another reader (the dense CLIP reader, decision 54), scored in the "unet" slot.
-    planform: with classes, the planform that reader measured itself (span 1; the two-tower model, decision 58)."""
+    classes: a class map from another reader (the dense CLIP reader), scored in the "unet" slot.
+    planform: with classes, the planform that reader measured itself (span 1; the two-tower model)."""
     from dataclasses import replace
 
     from PIL import Image
@@ -445,7 +445,7 @@ def assistant_on_viper(image: Path, unet_path: Path | None) -> dict:
     return out
 
 
-# --- Centre-of-gravity stage, more aircraft (decision 26). Tables re-read from the team PDFs on 14 December 2026.
+# --- Centre-of-gravity stage, more aircraft. Tables re-read from the team PDFs on 14 December 2026.
 # Each spec: the geometry (positions from the nose), the frame shift that turns the table's datum into "from the
 # nose", the structural parts and the other items in the table's own units, and the team's total for the mission.
 LBF_G, OZ_G = 453.592, 28.3495
@@ -551,7 +551,7 @@ def cg_stage(specs=CG_SPECS) -> dict:
     return res
 
 
-# --- Text only (decision 40): the assistant with no drawing, from the planform as
+# --- Text only: the assistant with no drawing, from the planform as
 # the team would type it from its own report (inches) and, where the report has one, its parts list (g, cm, as in the
 # CG stage). Reported static margins: VIPER Table/text as above; Duck Force One XFLR5 Table 4.4.2 p. 23 (21.8 % M1,
 # 20.0 % M2); XE-23 15.6-16.4 % (M1-M3); Ursa Major about 15 %; AirHERCULES 18 % (Tornado), as recorded above.
@@ -609,7 +609,7 @@ def text_only_stage() -> dict:
     return res
 
 
-# --- Perception on real drawings after domain randomisation (decision 36). The three drawings below were cut from
+# --- Perception on real drawings after domain randomisation. The three drawings below were cut from
 # their reports (same steps as the six earlier ones) before the retrained U-Net was evaluated, and none of them was
 # looked at while the technical style was designed; their geometry was extracted earlier for the physics and CG
 # stages. The six earlier drawings (Section 6 of the report) are a secondary set: they were seen during the design.
@@ -677,7 +677,7 @@ def main():
                     help="only the neutral point with 12x6 and 40x14 panels on every real aircraft")
     ap.add_argument("--stage-b", action="store_true", help="only the centre-of-gravity stage on the newer aircraft")
     ap.add_argument("--stage-c-dr", nargs=3, metavar=("PDF_DIR", "DRAWINGS_DIR", "EARLIER_DIR"),
-                    help="only perception on real drawings with the old and the retrained U-Net (decision 36)")
+                    help="only perception on real drawings with the old and the retrained U-Net")
     ap.add_argument("--unet-new", default=None)
     ap.add_argument("--gate-old", default="results/gate_v1/thresholds.json")
     ap.add_argument("--gate-new", default=None)

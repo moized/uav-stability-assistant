@@ -1,4 +1,4 @@
-"""Two-tower CLIP for the stability assistant (decision 58): the drawing and the parts list go in together, both CLIP
+"""Two-tower CLIP for the stability assistant: the drawing and the parts list go in together, both CLIP
 towers are trained together, and the static margin comes out.
 
   see      the image tower's patch tokens (blocks 3, 6, 9, 12) are decoded into a mask of the parts, as in the dense
@@ -16,7 +16,7 @@ towers are trained together, and the static margin comes out.
 Training: one loss for both towers. Masks and planform numbers teach the image side, number classes teach the text
 side, and the error of the static margin, computed from both through a differentiable formula, reaches both.
 
-Data (the student's rule): training aircraft only. New parts lists are written for the same training aircraft; no shape
+Data: training aircraft only. New parts lists are written for the same training aircraft; no shape
 like the unseen ones is added.
 
 Run (one seed; the image tower starts from the dense reader trained on the same aircraft, 85 % of the training drawings are
@@ -39,7 +39,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from torch import nn
 
 from iha.clip_dense import SIZE, TAPS, DenseCLIP, _conv, _image
-from iha.eval_range_split import STYLE
+from iha.exam import STYLE
 from iha.partslist import CLASSES, STRUCT, assemble, find_numbers, group_items, sentences, write_list
 from iha.soft_measure import measure
 
@@ -316,7 +316,7 @@ class Lists:
 # ---- training drawings -------------------------------------------------------------------------------------------------
 
 def exact_vector(rec: dict) -> np.ndarray:
-    from iha.clip_landmarks import physical_vector
+    from iha.planform import physical_vector
     from iha.geometry import UAV
     return physical_vector(UAV.from_dict(rec["geometry"]))
 
@@ -631,7 +631,7 @@ def vlm_neutral_points(V: np.ndarray, heights: np.ndarray, workers: int = 4) -> 
 
 def _vlm_job(job) -> float:
     from iha.baselines import uav_from_perceived
-    from iha.clip_hybrid import from_vector
+    from iha.planform import from_vector
     from iha.classical import scale_geometry
     from iha.physics import neutral_point as vlm
     v, span, z = job
@@ -650,8 +650,8 @@ def split_records(data: Path, part: str, seed: int) -> tuple[list, list, dict]:
     """Training drawings, held-out drawings (10 % of the training geometries, the same draw as the dense reader's, so
     the starting weights have not seen them) and the evaluation records. No geometry or drawing may appear twice."""
     from iha.baselines import load
-    from iha.clip_hybrid import targets
-    from iha.eval_range_split import _parts
+    from iha.exam import _parts
+    from iha.planform import targets
     if part == "range":
         sp = json.loads(Path("results/range_split_v1/split.json").read_text(encoding="utf-8"))
         fit, outer = _parts(data, sp, None)

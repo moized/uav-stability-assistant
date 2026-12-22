@@ -1,4 +1,4 @@
-"""Conflict detection (decision 14): does the text contradict the image?
+"""Conflict detection: does the text contradict the image?
 
 Rules (no learning):
   outside      : a component placed outside the fuselage seen in the image (x > 1.02 L or x < -0.02 L, with L read
@@ -73,7 +73,7 @@ def detect(rec: dict, data: Path, source: str, style: str, band: list | None = N
 
 def run(data: Path, split: str, out: Path, style: str = "sketch", unet_path: Path | None = None,
         reader=None) -> dict:
-    """reader: the dense CLIP reader as the only learned source (decision 56); the classical reading and the true
+    """reader: the dense CLIP reader as the only learned source; the classical reading and the true
     shape are scored again alongside it."""
     conf, clean = load(data, split, conflicts=True), load(data, split)
     clean = [r for r in clean if r["id"].endswith("_l0")][: len(conf)]

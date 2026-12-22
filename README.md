@@ -28,8 +28,9 @@ assistant says where to balance the aircraft; with only text that gives the plan
 | This model on newly generated aircraft, scored once after the final test | 1.9 | 3.3 |
 | The same model without the list | 22.9 | 44.2 |
 | The same model without the drawing | 20.2 | 30.3 |
-| Our earlier CLIP reader of the drawing alone; rules read the list | 3.5 | 6.1 |
+| CLIP reading the drawing alone; rules read the list | 3.5 | 6.1 |
 | U-Net in its place | 2.8 | 5.7 |
+| Classical image processing and the textbook formula | 4.7 | 7.2 |
 | CLIP end to end without physics, fine-tuned / frozen | 4.5 / 8.1 | 12.2 / 13.1 |
 
 "Unseen" means wings and tails beyond the training ranges; nothing similar was added to the training data.
@@ -68,8 +69,7 @@ python report/make_tables.py --check report/report.md
   `examples/demo_out/`; `examples/README.md` explains each scene, and `examples/demo_recording.mp4` is a captioned recording of the run. `--reader unet` runs seven scenes with the U-Net.
 - **Check:** rebuilds the report's numeric tables from the saved results and compares them with the report.
 
-None of the three needs the dataset, any training or a download. The report is `report/report.md`; more tables of the earlier
-experiments are in `report/tables.md`.
+None of the three needs the dataset, any training or a download. The report is `report/report.md`.
 
 ## Setup
 
@@ -77,7 +77,7 @@ Needs Python 3.12 or newer (the pinned NumPy, SciPy and scikit-learn require it)
 Windows, CPU only. The library versions are pinned in `requirements.txt`.
 
 ```bash
-# without the history, which also holds an earlier model's weights (about 350 MB, most of it the model)
+# without the history (about 350 MB, most of it the model)
 git clone --depth 1 https://github.com/moized/uav-stability-assistant
 cd uav-stability-assistant
 # a virtual environment (system Python on e.g. Ubuntu 24.04 refuses pip installs; needs the python3-venv package)
@@ -118,9 +118,9 @@ it states no separate terms for the weights), so the assistant does not download
 
 ## Reproducing the results
 
-**Without the dataset or training, about a minute in all:** the table check above; the final test against the earlier readers, from the saved
-predictions; the older main claim (the path through an explicit planform and physics against CLIP end to end, on unseen shapes); and
-the assistant on five real aircraft with their teams' eleven parts lists:
+**Without the dataset or training, about a minute in all:** the table check above; the final test against the other methods, from the
+saved predictions; claim 1 as first tested (the path through an explicit planform and physics, with the U-Net as its reader, against
+CLIP end to end, on unseen shapes); and the assistant on five real aircraft with their teams' eleven parts lists:
 
 ```bash
 python -m iha.eval_multimodal --what compare                   # means, spreads and paired intervals over three seeds
@@ -129,19 +129,20 @@ python -m iha.eval_real_aircraft --out build/real_aircraft     # 10 of 11 lists 
 ```
 
 **From scratch.** The commands below write to the original output paths and can overwrite the saved results and the pinned weights; use a
-separate copy of the repository to compare. They are written for Bash and grouped by experiment, not one unattended script. Comments in the
-code that say "decision N" refer to the project's internal decision log, which is not published.
+separate copy of the repository to compare. They are written for Bash and grouped by experiment, not one unattended script.
 
-### Data and the multimodal model
+### Data and the model
 
 ```bash
 # synthetic data with physics labels (about 3 min on 4 CPU cores; seeded)
 python -m iha.dataset --out data/iha_v1 --n 2000 --n-ood 300 --layouts 2 --seed 1
-# the starting point of the image tower: the dense CLIP reader of the drawing alone (25-35 min per run)
+# the range exam's split: training aircraft of aspect ratio up to 10 to learn from, 10-12 to be examined on
+python -m iha.exam --data data/iha_v1 --out results/range_split_v1
+# the image tower's first training stage: CLIP learns to read the drawing alone (25-35 min per run); also one of the methods compared
 for s in 0 1 2; do python -m iha.clip_dense --data data/iha_v1 --out results/clip_dense_v1 --seed $s \
   --model-out weights/clip_dense_range_seed$s.pt; done
 for s in 0 1 2; do python -m iha.clip_dense --data data/iha_v1 --out results/clip_dense_final_v1 --seed $s --final; done
-# the exam (criterion M): trained on aspect ratios up to 10, scored on 10-12, training aircraft only (45-50 min per run)
+# the exam (claim 2): trained on aspect ratios up to 10, scored on 10-12, training aircraft only (45-50 min per run)
 for s in 0 1 2; do python -m iha.multimodal --data data/iha_v1 --part range --seed $s --redraw 0.85 --tag _redraw; done
 python -m iha.multimodal --data data/iha_v1 --part range --seed 0                                 # the other candidate: the dataset's own drawings
 for s in 0 1 2; do python -m iha.multimodal --data data/iha_v1 --part range --seed $s --redraw 0.85 --no-margin-loss --tag _redraw_nomargin; done  # ablation
@@ -149,7 +150,7 @@ python -m iha.eval_multimodal --data data/iha_v1 --what parts                   
 # the final test: trained on all training aircraft, the test and unseen-shape splits scored once
 for s in 0 1 2; do python -m iha.multimodal --data data/iha_v1 --part final --seed $s --redraw 0.85; done
 python -m iha.soft_measure --data data/iha_v1                                                     # the measurement alone, on exact masks
-# the confirmation: new aircraft from another seed, the finished models (all seeds, with the dense reader and the U-Net), scored once
+# the confirmation: new aircraft from another seed, the finished models (all seeds, with the image-only CLIP and the U-Net), scored once
 python -m iha.dataset --out data/iha_fresh --n 2000 --n-ood 300 --layouts 2 --seed 3
 python -m iha.eval_fresh --data data/iha_v1 --fresh data/iha_fresh --out results/fresh_v1
 for w in tokens gate text robustness advice sources failures; do python -m iha.eval_multimodal --data data/iha_v1 --what $w; done
@@ -165,15 +166,16 @@ python -m iha.eval_leakage --data data/iha_v1 --out results/leakage_v1          
 A run that stops goes on from its last finished epoch when the command is given again. A retrained model will be close to ours but not
 identical: how parallel sums are rounded depends on the machine and its load, and such small differences grow during training.
 
-### The comparison with CLIP end to end (claim I2), controls and the U-Net
+### The existing methods it is compared with
 
 ```bash
 U=results/seg_v3/unet.pt
-python -m iha.segment --data data/iha_v1 --out results/seg_v3 --epochs 10 --seed 0 --size 256 --base 12      # the U-Net, about 50 min
-# all methods on one split, paired: text only, image only, end to end (and ablations), classical, explicit planform with the formula
-# and with the VLM, true planform, shuffled labels; per-item predictions, bootstrap intervals, P50/P95
+for s in 0 1 2; do python -m iha.clip_finetune --data data/iha_v1 --out results/clip_ft_v2 --seed $s --threads 4; done       # CLIP end to end, fine-tuned
+python -m iha.segment --data data/iha_v1 --out results/seg_v3 --epochs 10 --seed 0 --size 256 --base 12                      # the U-Net, about 50 min
+# the others on one split, paired: one input alone, CLIP end to end (frozen), classical, U-Net with the formula and with the VLM,
+# true planform, shuffled labels; per-item predictions, bootstrap intervals, P50/P95
 for sp in test ood; do python -m iha.baselines --data data/iha_v1 --unet $U --split $sp --style sketch --out results/baselines_v3; done
-python -m iha.eval_claim --pred-dir results/baselines_v3
+python -m iha.eval_claim --pred-dir results/baselines_v3                                                                     # claim 1
 # three training seeds; seed 0 is the run above
 for s in 1 2; do
   python -m iha.segment --data data/iha_v1 --out results/seg_v3_seed$s --epochs 10 --size 256 --base 12 --seed $s
@@ -183,77 +185,27 @@ for s in 1 2; do
 done
 python -m iha.eval_seeds --runs results/baselines_v3 results/baselines_v3_seed1 results/baselines_v3_seed2 \
   --out results/seeds_v2/seed_spread.json
-for s in 0 1 2; do python -m iha.clip_finetune --data data/iha_v1 --out results/clip_ft_v2 --seed $s --threads 4; done  # end to end, fine-tuned
-python -m iha.eval_mapping --data data/iha_v1 --unet $U --pred results/baselines_v3 --out results/mapping_v2  # why physics carries over
-python -m iha.eval_mapping --data data/iha_v1 --out results/mapping_v2 --formula-bias
-python -m iha.eval_learning_curve --data data/iha_v1 --out results/learning_curve_v2           # more data for the end-to-end model?
-python -m iha.eval_stages --pred results/baselines_v3/predictions_test_sketch.csv --out results/stages_v2
-python -m iha.eval_perception --data data/iha_v1 --model $U --split val --out results/perception_v3
-python -m iha.eval_system --data data/iha_v1 --unet $U --split test --out results/system_v2     # follow the battery advice
+python -m iha.eval_mapping --data data/iha_v1 --unet $U --pred results/baselines_v3 --out results/mapping_v2                  # why physics
+# the image-only CLIP in the assistant's place: its gate, damaged drawings, battery advice, contradictions, resources, real drawings
+for w in gate robustness advice conflicts; do python -m iha.eval_clip_path --data data/iha_v1 --what $w; done
+python -m iha.eval_resources --data data/iha_v1 --paths clip_dense --out results/clip_path_v1
+python -m iha.eval_clip_path --what real --real-drawings EARLIER_DIR DRAWINGS_DIR
+python -m iha.clip_dense --out results/clip_dense_final_v1 --seed 0 --real-drawings EARLIER_DIR DRAWINGS_DIR
+# the U-Net in the assistant's place (data/iha_v1_corrupt is written by iha.eval_robustness)
+python -m iha.eval_system --data data/iha_v1 --unet $U --split test --out results/system_v2                                  # follow the battery advice
 python -m iha.eval_conflict --data data/iha_v1 --split test --style sketch --unet $U --out results/conflict_v2
 python -m iha.eval_robustness --data data/iha_v1 --unet $U --split test --out results/robustness_v2
-python -m iha.eval_resources --data data/iha_v1 --unet $U --out results/resources_v1
-python -m iha.eval_sensitivity --data data/iha_v1 --split test --out results/sensitivity_v1
-python -m iha.eval_sensitivity --data data/iha_v1 --split val --out results/sensitivity_v1 --tail-height
-# the U-Net's reading-quality gate (data/iha_v1_corrupt is written by iha.eval_robustness)
-python -m iha.gate --data data/iha_v1 --unet $U --out results/gate_v1
 python -m iha.eval_robustness --data data/iha_v1 --unet $U --split test --kinds noise15 noise40 saltpepper --out results/robustness_gate_v1
+python -m iha.gate --data data/iha_v1 --unet $U --out results/gate_v1
 python -m iha.eval_gate --data data/iha_v1 --corrupt-root data/iha_v1_corrupt --unet $U --pred results/baselines_v3 \
   --pred-corrupt results/robustness_v2 --pred-extra results/robustness_gate_v1 --out results/gate_v1
-python -m iha.error_examples --data data/iha_v1 --corrupt-root data/iha_v1_corrupt --unet $U --pred results/baselines_v3 \
-  --pred-corrupt results/robustness_v2 --out results/error_examples_v2
+python -m iha.eval_resources --data data/iha_v1 --unet $U --out results/resources_v1
 python -m iha.demo --reader unet --save results/demo_v1/scenes.json
 # the rule-based reader of the lists: 20 frozen texts by Claude, 20 by a second author, the typed planform, real aircraft
 python -m iha.eval_freetext --part parse --label first_run
 python -m iha.eval_freetext --part parse --cases tests/freetext_cases_gemini.json --label gemini_first_run
 python -m iha.eval_freetext --part typed --data data/iha_v1
 python -m iha.eval_freetext --part real
-```
-
-### Earlier CLIP readers of the drawing alone
-
-```bash
-python -m iha.clip_hybrid --data data/iha_v1 --out results/clip_hybrid_v2                       # frozen CLIP reads the planform
-# fine-tuned, and its variants (23-45 min per run)
-for s in 0 1 2; do python -m iha.clip_ft_hybrid --data data/iha_v1 --out results/clip_ft_hybrid_v1 --seed $s --threads 4; done
-python -m iha.clip_ft_hybrid --data data/iha_v1 --out results/clip_ft_hybrid_v1 --seed 0 --head tokens --select-only
-python -m iha.clip_ft_hybrid --data data/iha_v1 --out results/clip_ft_hybrid_v1 --seed 0 --blocks 8 --select-only --model-out b8_seed0.pt
-python -m iha.clip_ft_hybrid --data data/iha_v1 --out results/clip_ft_hybrid_v1 --seed 0 --blocks 8 --from-model b8_seed0.pt
-for s in 1 2; do python -m iha.clip_ft_hybrid --data data/iha_v1 --out results/clip_ft_hybrid_v1 --seed $s --blocks 8 --threads 4; done
-# the range exam (trained on aspect ratios up to 10, scored on 10-12, training aircraft only)
-python -m iha.eval_range_split --data data/iha_v1 --out results/range_split_v1 --design split
-for d in "--head pooled --blocks 4" "--head tokens --blocks 4" "--head pooled --blocks 8"; do
-  python -m iha.eval_range_split --data data/iha_v1 --out results/range_split_v1 --design clip $d; done
-python -m iha.eval_range_split --data data/iha_v1 --out results/range_split_v1 --design unet
-# more training aircraft, the range fixed; then twice the aircraft on the final splits
-python -m iha.dataset --out data/iha_s2 --n 2000 --n-ood 300 --layouts 2 --seed 2
-python -m iha.eval_range_split --design combine --data data/iha_v1 --extra data/iha_s2 --out data/iha_curve
-for n in 245 490 980 1960; do for s in 0 1 2; do python -m iha.eval_range_split --data data/iha_curve \
-  --out results/data_curve_v1 --design curve --size $n --blocks 8 --seed $s; done; done
-python -m iha.eval_range_split --data data/iha_curve --out results/data_curve_v1 --design oracle --blocks 8
-for s in 0 1 2; do python -m iha.clip_ft_hybrid --data data/iha_curve --out results/clip_ft_hybrid_x2_v1 --seed $s --blocks 8 --threads 4; done
-python -m iha.eval_leakage --data data/iha_curve --out results/leakage_x2_v1
-# LP-FT, WiSE-FT and attention pooling: the range exam, then the final splits (a description, not a selection)
-for s in 0 1 2; do
-  python -m iha.eval_range_split --data data/iha_v1 --out results/clip_methods_v1 --design clip --head pooled --blocks 8 --lpft --seed $s
-  python -m iha.eval_range_split --data data/iha_v1 --out results/clip_methods_v1 --design clip --head attn --blocks 8 --seed $s
-  python -m iha.clip_ft_hybrid --data data/iha_v1 --out results/clip_methods_v1 --seed $s --blocks 8 --threads 4 --lpft --wise-extra 0.5
-  python -m iha.clip_ft_hybrid --data data/iha_v1 --out results/clip_methods_v1 --seed $s --blocks 8 --threads 4 --head attn
-done
-# the dense reader's other candidate, two further readers (all rejected on the exam) and why they failed
-for s in 0 1 2; do python -m iha.clip_dense --data data/iha_v1 --out results/clip_dense_v2 --seed $s --compress 0.75; done
-for s in 0 1 2; do python -m iha.clip_landmarks --data data/iha_v1 --out results/clip_landmarks_v1 --seed $s; done
-python -m iha.clip_two_readers --data data/iha_v1 --check-true-inputs inner
-for s in 0 1 2; do python -m iha.clip_two_readers --data data/iha_v1 --seed $s; done
-python -m iha.eval_clip_readers --data data/iha_v1 --what components
-for s in 0 1 2; do for w in np_cg oracle; do python -m iha.eval_clip_readers --data data/iha_v1 --what $w --seed $s; done; done
-# the dense reader on the other items: its gate, damaged drawings, battery advice, contradictions, resources, real drawings
-for w in gate robustness advice conflicts; do python -m iha.eval_clip_path --data data/iha_v1 --what $w; done
-python -m iha.eval_resources --data data/iha_v1 --paths clip_dense --out results/clip_path_v1
-python -m iha.eval_clip_path --what real --real-drawings EARLIER_DIR DRAWINGS_DIR
-python -m iha.clip_dense --out results/clip_dense_final_v1 --seed 0 --real-drawings EARLIER_DIR DRAWINGS_DIR
-# a first two-tower attempt (the student's branch): the list's embedding conditions the mask decoder; it raised the error
-python -m iha.clip_multimodal --data data/iha_v1 --dense-checkpoint weights/clip_dense_range_seed0.pt
 ```
 
 ### Physics and real aircraft
@@ -267,21 +219,18 @@ python -m iha.eval_avl_labels --data data/iha_v1 --pred-dir results/baselines_v3
 python -m iha.real_examples --out results/real_v2
 python -m iha.real_examples --out results/real_v3 --stage-a --stage-b
 python -m iha.real_examples --out results/real_v3 --mesh-refinement
-# a randomised technical-drawing style and real drawings (PDF_DIR: the teams' reports, which are not redistributed)
+# the U-Net on nine real drawings, beside a second one trained on technical drawings too (PDF_DIR: the teams' reports, not redistributed)
 python -m iha.dataset --out data/iha_v1 --add-style technical --seed 1
 python -m iha.segment --data data/iha_v1 --out results/seg_tech_v1 --epochs 10 --seed 0 --size 256 --base 12 --styles drawing,sketch,technical
 python -m iha.gate --data data/iha_v1 --unet results/seg_tech_v1/unet.pt --out results/gate_tech_v1 --styles sketch,drawing,technical
 python -m iha.real_examples --out results/real_v4 --stage-c-dr PDF_DIR DRAWINGS_DIR EARLIER_DIR --unet results/seg_v3/unet.pt \
   --unet-new results/seg_tech_v1/unet.pt --gate-new results/gate_tech_v1/thresholds.json
-for sp in test ood; do python -m iha.baselines --data data/iha_v1 --unet results/seg_tech_v1/unet.pt \
-  --split $sp --style sketch --seed 0 --out results/baselines_tech_v1; done
 ```
 
 ### Tables and tests
 
 ```bash
-python report/make_tables.py --baselines results/baselines_v3/summary_test_sketch.json results/baselines_v3/summary_ood_sketch.json \
-  --system results/system_v2/system_test_sketch_unet_vlm.json --clip-ft results/clip_ft_v2/summary_sketch_seed0.json --report-tables
+python report/make_tables.py                            # the report's numeric tables, from the saved results
 python report/make_tables.py --check report/report.md
 python -m pytest -q         # all tests (the AVL test runs when AVL_BIN points to the AVL binary)
 ```
@@ -296,7 +245,7 @@ python -m pytest -q         # all tests (the AVL test runs when AVL_BIN points t
   SHA-256 `e6d1bd7789aa45192b3bf90570a789b478bae1b74ebcce7eddd908e83a2b7c31`; the code does not pin that revision), and the AVL source from
   web.mit.edu. Nothing calls an external service at run time: no API, no language model.
 - **Not in the repository.** The synthetic dataset (`python -m iha.dataset` regenerates it from its seed; two runs gave byte-identical
-  records and drawings on a small set), the weights of the other seeds and of the earlier CLIP readers, and the teams' design reports and
+  records and drawings on a small set), the weights of the other seeds and of the image-only CLIP, and the teams' design reports and
   drawings (the numbers taken from them are in `iha/real_examples.py` and `iha/eval_real_aircraft.py`; the drawings are identified by their
   SHA-256).
 
@@ -304,7 +253,7 @@ python -m pytest -q         # all tests (the AVL test runs when AVL_BIN points t
 
 | Path | Content |
 |---|---|
-| `iha/` | the assistant (`assistant.py`), the demo (`demo.py`), the model (`multimodal.py`, `soft_measure.py`, `partslist.py`), geometry sampler, drawings, dataset, physics labels, baselines, earlier CLIP readers, evaluation scripts |
+| `iha/` | the assistant (`assistant.py`), the demo (`demo.py`), the model (`multimodal.py`, `soft_measure.py`, `partslist.py`), geometry sampler, drawings, dataset, physics labels, the methods compared, evaluation scripts |
 | `weights/` | the model's weights in four parts (`iha/weights.py` joins and checks them) |
 | `aero/` | verification of the stability physics (VLM against analytic results), AVL wrapper |
 | `results/` | saved results (JSON, CSV), listed in `results/README.md`; the model's are in `results/multimodal_v1/` and `results/fresh_v1/` |

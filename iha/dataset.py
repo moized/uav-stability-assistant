@@ -138,7 +138,7 @@ def build(out: Path, n: int, n_ood: int, layouts: int, seed: int, workers: int =
 
 
 def add_style(out: Path, style: str, seed: int) -> dict:
-    """Render one more image style for every geometry of an existing dataset (decision 36: "technical") and add
+    """Render one more image style for every geometry of an existing dataset ("technical") and add
     its image and mask to each record. The other styles, the labels and the splits do not change."""
     recs = [json.loads(line) for line in open(out / "records.jsonl", encoding="utf-8")]
     done = set()

@@ -8,7 +8,7 @@ Image corruptions, applied to every image of one split (all other files are link
   rotate  : 15 degrees, sign random per image, white fill (training sketches rotate up to 6 degrees)
   occlude : a white rectangle over 15 % of the image at a random place (may hide part of the aircraft)
   jpeg    : JPEG quality 10
-Extra kinds for the reading-quality gate (decision 25; not part of KINDS):
+Extra kinds for the reading-quality gate (not part of KINDS):
   noise15, noise40 : Gaussian pixel noise with sigma 15/255 and 40/255
   saltpepper       : 5 % of the pixels set to black or white
 Each corrupted split goes through the same harness as the clean one (iha.baselines.run), so all methods stay

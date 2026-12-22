@@ -1,4 +1,4 @@
-"""Sub-pixel, differentiable measurement of the planform from class probabilities (decision 58).
+"""Sub-pixel, differentiable measurement of the planform from class probabilities.
 
 iha.segment.geometry_from_classes takes the most likely class of every pixel, turns the map upright and fits
 straight edges to the first and last pixel of each column. That loses everything below one pixel, and on a thin wing
@@ -12,7 +12,7 @@ one pixel is 5-6 % of the mean chord. Here nothing is rounded:
   tips      the last station is found from the area beyond a reference station divided by the fitted chord
   nose, end the edge of the body on the centre line, from the probabilities in a window around it
 
-The result is the 11 numbers of iha.clip_hybrid.to_vector (lengths divided by the wingspan) and the wingspan in
+The result is the 11 numbers of iha.planform.to_vector (lengths divided by the wingspan) and the wingspan in
 pixels. Gradients flow into the probabilities, so an error in the static margin can train the reader; the frame, the
 windows and the station choice are held fixed during back-propagation.
 
@@ -194,7 +194,7 @@ def check(data: Path, splits=("test", "ood")) -> dict:
     from PIL import Image
 
     from iha.baselines import load
-    from iha.clip_hybrid import to_vector
+    from iha.planform import to_vector
     from iha.geometry import UAV
     from iha.multimodal import drawing_seed, exact_vector, formula_margin, soft_mask
     from iha.segment import geometry_from_classes

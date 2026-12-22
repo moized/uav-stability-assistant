@@ -1,15 +1,14 @@
-"""Dense CLIP planform reader: multilayer ViT tokens -> mask -> existing physics.
+"""CLIP reads the drawing alone: its image tower with a dense decoder that labels every pixel as wing, tail, fin or fuselage
+(dense prediction from CLIP's patch tokens, the idea of DenseCLIP, Rao et al., CVPR 2022, and CLIPSeg, Lueddecke and Ecker,
+CVPR 2022). The planform is measured on the labels and the same physics follows; rules read the parts list.
 
-Draft by GPT-6.3 Astra (19 Dec 2026), revised by Claude after the model's review (rounds E and F): ln_post and proj
-frozen, at most 25 epochs with patience counted from epoch 10, checkpoint key = (unreadable share, median |MAC
-error|, held-out segmentation loss), per-class IoU and MAC errors logged, per-record outer predictions kept.
-Decision 54 (19 Dec): run during the submission week as the Astra loop's first round. clip_reader trains on the
-range split's inner part and scores the outer part (training data only); final_test, only for a method that passes
-the range-split criterion, trains once on all training geometries (10 % held out for checkpoint selection, as the
-scalar reader's final test) and scores the test and out-of-distribution splits once.
+It has two uses here. It is the first training stage of the assistant's model: the image tower of iha.multimodal starts from these
+weights. And it is the one-input alternative the model is compared with. The last 8 of the 12 transformer blocks and the decoder
+learn, for at most 25 epochs; the epoch with the fewest unreadable drawings and then the smallest chord error on 10 % of the
+training geometries, held out, is kept. (First draft of this module by GPT-6.3 Astra, revised by Claude.)
 
-Run: python -m iha.clip_dense --data data/iha_v1 --out results/clip_dense_v1 --seed 0
-     python -m iha.clip_dense --data data/iha_v1 --out results/clip_dense_final_v1 --seed 0 --final
+Run: python -m iha.clip_dense --data data/iha_v1 --out results/clip_dense_v1 --seed 0               # the range exam
+     python -m iha.clip_dense --data data/iha_v1 --out results/clip_dense_final_v1 --seed 0 --final  # all training aircraft; test once
 """
 from __future__ import annotations
 
@@ -27,8 +26,8 @@ from torch import nn
 
 from iha import segment
 from iha.clip_finetune import _batches, trainable_tail
-from iha.clip_hybrid import from_vector, targets, to_vector
-from iha.eval_range_split import STYLE, _parts, _score
+from iha.exam import STYLE, _parts, _score
+from iha.planform import from_vector, targets, to_vector
 from iha.render import CLASSES
 
 SIZE = 256
@@ -133,12 +132,12 @@ def selection_key(coverage: float, mac_err: float | None, val_loss: float) -> tu
 
 
 def should_stop(ep: int, best_ep: int, min_epochs: int, patience: int) -> bool:
-    """Patience counts only from the minimum number of epochs on (round F)."""
+    """Patience counts only from the minimum number of epochs on."""
     return ep - max(best_ep, min_epochs - 1) >= patience
 
 
 def mac_rel_errors(pred: list, records: list) -> np.ndarray:
-    """Absolute relative MAC error in percent against the record's physical MAC, as in _score (round F)."""
+    """Absolute relative MAC error in percent against the record's physical MAC, as in _score."""
     return np.array([100 * abs(from_vector(v)["wing"].mac() * r["span"] / r["mac"] - 1)
                      for v, r in zip(pred, records) if v is not None])
 
@@ -165,21 +164,16 @@ def segmentation_loss(logits, y):
     return ce + 1 - dice.mean()
 
 
-def _paired_affine(image, mask, rng, longitudinal: float = 1.0):
-    """One inverse affine map for both PIL images, on the same 256 px canvas. longitudinal < 1 compresses the
-    nose-to-tail axis (rows) before the rotation, the span kept (round 2, Astra G): a thinner, higher aspect-ratio
-    drawing made from a training drawing. PIL maps output to input coordinates, so the second row is divided."""
+def _paired_affine(image, mask, rng):
+    """One small random rotation, scale and shift for a drawing and its mask, on the same 256 px canvas (PIL maps output to
+    input coordinates). Proportions never change: no aircraft is made that the training set does not hold."""
     angle = np.deg2rad(rng.uniform(-5, 5))
     scale = rng.uniform(0.9, 1.05)
     dx, dy = rng.uniform(-0.03, 0.03, 2) * SIZE
     a, b = np.cos(angle) / scale, np.sin(angle) / scale
     c = SIZE / 2
-    if longitudinal == 1.0:                       # round 1's matrix, bit for bit
-        matrix = (a, b, c - a * (c + dx) - b * (c + dy),
-                  -b, a, c + b * (c + dx) - a * (c + dy))
-    else:
-        matrix = (a, b, c - a * (c + dx) - b * (c + dy),
-                  -b / longitudinal, a / longitudinal, c + (b * (c + dx) - a * (c + dy)) / longitudinal)
+    matrix = (a, b, c - a * (c + dx) - b * (c + dy),
+              -b, a, c + b * (c + dx) - a * (c + dy))
     im = image.transform(image.size, Image.AFFINE, matrix, Image.BILINEAR,
                          fillcolor=(255, 255, 255))
     m = mask.transform(mask.size, Image.AFFINE, matrix, Image.NEAREST, fillcolor=0)
@@ -247,10 +241,8 @@ def _validate(model, pairs, idx, prep, batch):
 
 
 def _fit(data: Path, fit: list, seed: int, epochs: int, min_epochs: int, patience: int, batch: int,
-         threads: int, budget_minutes: float, t0: float, compress: float | None = None):
+         threads: int, budget_minutes: float, t0: float):
     """Train on the readable drawings of `fit`, 10 % of its geometries held out for checkpoint selection.
-    compress (round 2): half of the training drawings are compressed along the nose-to-tail axis by a factor drawn
-    from [compress, 1], from a separate random stream so that batches and affine draws pair with round 1.
     Returns the model at the selected epoch, CLIP's preprocessing and the training record."""
     from iha.baselines import tail_height_ratio
     from iha.end2end import clip_model
@@ -258,7 +250,6 @@ def _fit(data: Path, fit: list, seed: int, epochs: int, min_epochs: int, patienc
     torch.set_num_threads(threads)
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
-    shape_rng = np.random.default_rng([seed, 54, 2])
     z_ratio = tail_height_ratio(fit)
     first = {}
     for r in fit:
@@ -292,12 +283,7 @@ def _fit(data: Path, fit: list, seed: int, epochs: int, min_epochs: int, patienc
         model.train()
         total = 0.0
         for b in _batches(tr_idx, batch, rng):
-            aug = []
-            for i in b:
-                f = 1.0
-                if compress is not None and shape_rng.random() < 0.5:
-                    f = shape_rng.uniform(compress, 1.0)
-                aug.append(_paired_affine(*pairs[i], rng, longitudinal=f))
+            aug = [_paired_affine(*pairs[i], rng) for i in b]
             x = torch.stack([prep(im) for im, _ in aug])
             y = torch.from_numpy(np.stack([np.asarray(m) for _, m in aug])).long()
             opt.zero_grad(set_to_none=True)
@@ -347,14 +333,13 @@ def _check(epochs, patience, batch, threads):
         raise ValueError("epochs, patience, batch and threads must be positive")
 
 
-def design_name(compress: float | None) -> str:
-    return "clip_dense_blocks8" + ("" if compress is None else f"_compress{compress:g}")
+DESIGN = "clip_dense_blocks8"
 
 
 def clip_reader(data: Path, sp: dict, seed: int = 0, epochs: int = 25, min_epochs: int = 10,
                 patience: int = 6, batch: int = 8, threads: int = 4,
-                limit: int | None = None, budget_minutes: float = 60, compress: float | None = None,
-                model_out: Path | None = None) -> dict:
+                limit: int | None = None, budget_minutes: float = 60, model_out: Path | None = None) -> dict:
+    """The range exam: trained on the inner part of the training aircraft, scored on the outer part."""
     _check(epochs, patience, batch, threads)
     t0 = time.perf_counter()
     fit, ev = _parts(data, sp, limit)
@@ -364,8 +349,7 @@ def clip_reader(data: Path, sp: dict, seed: int = 0, epochs: int = 25, min_epoch
         raise ValueError("Overlapping drawing paths")
     if not fit or not ev:
         raise ValueError("Empty inner or outer split")
-    model, prep, tr = _fit(data, fit, seed, epochs, min_epochs, patience, batch, threads, budget_minutes, t0,
-                           compress)
+    model, prep, tr = _fit(data, fit, seed, epochs, min_epochs, patience, batch, threads, budget_minutes, t0)
     if model_out is not None:
         model_out.parent.mkdir(parents=True, exist_ok=True)
         torch.save(model.state_dict(), model_out)
@@ -376,14 +360,13 @@ def clip_reader(data: Path, sp: dict, seed: int = 0, epochs: int = 25, min_epoch
     outer_predictions = [{"id": r["id"], "geometry_id": r["geometry_id"],
                           "planform": None if reads[r["images"][STYLE]] is None
                           else [float(x) for x in reads[r["images"][STYLE]]]} for r in ev]
-    res = {"design": design_name(compress), "seed": seed, "best_epoch": best_ep,
+    res = {"design": DESIGN, "seed": seed, "best_epoch": best_ep,
            "inner_holdout_planform_mae_standardised": log[best_ep]["holdout_planform_mae_standardised"],
            "train_seconds": time.perf_counter() - t0, "tail_height_ratio_inner": z_ratio,
            "log": log, "coverage": len(kept) / len(ev), "outer": None, "stop_reason": tr["stop_reason"],
            "outer_predictions": outer_predictions,
            "config": {"epochs_max": epochs, "min_epochs": min_epochs, "patience": patience, "batch": batch,
-                      "budget_minutes": budget_minutes, "taps": list(TAPS), "trainable_blocks": 8,
-                      "compress": compress}}
+                      "budget_minutes": budget_minutes, "taps": list(TAPS), "trainable_blocks": 8}}
     if kept:
         V = np.stack([reads[r["images"][STYLE]] for r in kept])
         res["outer"] = _score(kept, V, targets(data, kept, STYLE), y_sd, z_ratio)
@@ -391,17 +374,14 @@ def clip_reader(data: Path, sp: dict, seed: int = 0, epochs: int = 25, min_epoch
 
 
 UNREADABLE = 1e6        # % MAC: an unreadable drawing counts as the largest error in median-based statistics
-SCALAR = "results/clip_ft_hybrid_v1/predictions_sketch_seed{seed}_pooled_blocks8_epochs30.csv"
 FIELD_NAMES = ["fus_len"] + [f"{p}.{a}" for p in ("wing", "htail")
                              for a in ("x_le_root", "chord_root", "x_le_tip", "chord_tip", "semi_span")]
 
 
 def _comparators(recs: list, seed: int) -> tuple[str, dict]:
     """The saved static margins of the other methods for these records, same seed: the frozen end-to-end model and
-    the U-Net hybrid (always), the scalar CLIP reader (required, complete and finite), the fine-tuned end-to-end
-    model (when complete)."""
-    from iha.clip_finetune import PRED_DIRS
-    from iha.clip_ft_hybrid import FT_E2E, _column
+    the U-Net with the same physics (always), the fine-tuned end-to-end model (when complete)."""
+    from iha.clip_finetune import FT_E2E, PRED_DIRS, _column
     split = recs[0]["split"]
     base = Path(PRED_DIRS[seed]) / f"predictions_{split}_{STYLE}.csv"
     cols = {}
@@ -410,26 +390,20 @@ def _comparators(recs: list, seed: int) -> tuple[str, dict]:
             cols[r["id"]] = (float(r["end2end"]), float(r["hybrid_unet_vlm"]))
     preds = {"end2end_frozen": np.array([cols[r["id"]][0] for r in recs]),
              "hybrid_unet_vlm": np.array([cols[r["id"]][1] for r in recs])}
-    for name, path, col in (("clip_scalar_reader_vlm", SCALAR.format(seed=seed), "clip_ft_hybrid_vlm"),
-                            ("end2end_finetuned", FT_E2E.format(seed=seed), "clip_finetuned")):
-        c = _column(path, col, split)
-        if name == "clip_scalar_reader_vlm" and not all(r["id"] in c and np.isfinite(c[r["id"]]) for r in recs):
-            raise ValueError(f"Missing or non-finite scalar-reader predictions: {path}, {split}")
-        if all(r["id"] in c for r in recs):
-            preds[name] = np.array([c[r["id"]] for r in recs])
+    c = _column(FT_E2E.format(seed=seed), "clip_finetuned", split)
+    if all(r["id"] in c for r in recs):
+        preds["end2end_finetuned"] = np.array([c[r["id"]] for r in recs])
     return str(base), preds
 
 
 def final_test(data: Path, seed: int = 0, epochs: int = 25, min_epochs: int = 10, patience: int = 6,
                batch: int = 8, threads: int = 4, limit: int | None = None, budget_minutes: float = 60,
-               n_boot: int = 5000, compress: float | None = None,
-               model_out: Path | None = None) -> tuple[dict, list]:
-    """Decision 54 (3): train once on all training geometries and score the test and out-of-distribution splits
-    once, paired record by record with the scalar CLIP reader, the U-Net hybrid and the end-to-end models of the
-    same seed. Returns the summary and the per-record rows."""
+               n_boot: int = 5000, model_out: Path | None = None) -> tuple[dict, list]:
+    """Train once on all training geometries and score the test and out-of-distribution splits once, paired record by record
+    with the U-Net and the end-to-end models of the same seed. Returns the summary and the per-record rows."""
     from iha.baselines import load
-    from iha.clip_hybrid import margins
     from iha.eval_claim import reduction
+    from iha.planform import margins
     from iha.stats import boot_ci, boot_ci_median
 
     _check(epochs, patience, batch, threads)
@@ -444,18 +418,17 @@ def final_test(data: Path, seed: int = 0, epochs: int = 25, min_epochs: int = 10
         if {r["images"][STYLE] for r in train} & {r["images"][STYLE] for r in recs}:
             raise ValueError(f"Training and {split} drawings overlap")
     others = {split: _comparators(recs, seed) for split, recs in evals.items()}   # fail before training
-    model, prep, tr = _fit(data, train, seed, epochs, min_epochs, patience, batch, threads, budget_minutes, t0,
-                           compress)
+    model, prep, tr = _fit(data, train, seed, epochs, min_epochs, patience, batch, threads, budget_minutes, t0)
     train_seconds = time.perf_counter() - t0
     if model_out is not None:                  # the trained reader, for the assistant and the demo
         model_out.parent.mkdir(parents=True, exist_ok=True)
         torch.save(model.state_dict(), model_out)
     z_ratio = tr["tail_height_ratio"]
-    res = {"what": "Dense CLIP reader, final test (decision 54): trained on all training geometries, scored once",
-           "design": design_name(compress), "seed": seed, "style": STYLE,
+    res = {"what": "Dense CLIP reader, final test: trained on all training geometries, scored once",
+           "design": DESIGN, "seed": seed, "style": STYLE,
            "config": {"data": str(data), "epochs_max": epochs, "min_epochs": min_epochs, "patience": patience,
                       "batch": batch, "budget_minutes": budget_minutes, "taps": list(TAPS), "trainable_blocks": 8,
-                      "compress": compress, "model_out": None if model_out is None else str(model_out),
+                      "model_out": None if model_out is None else str(model_out),
                       "best_epoch": tr["best_epoch"], "stop_reason": tr["stop_reason"],
                       "n_fit_drawings": tr["n_fit_drawings"], "n_holdout_drawings": tr["n_holdout_drawings"],
                       "n_unreadable_true_masks": tr["n_unreadable_true_masks"], "train_seconds": train_seconds,
@@ -519,9 +492,9 @@ DENSE_WEIGHTS = Path("weights/clip_dense_blocks8_final_seed0.pt")
 
 
 class DenseReader:
-    """The dense CLIP reader as the assistant's perception (decision 54): the reader of the final test (seed 0,
-    trained on all training geometries; 353 MB, not in git, written by --final). It gives a class map like the
-    U-Net's, so the same measurement (segment.geometry_from_classes) and the same reading-quality gate apply."""
+    """The trained reader (seed 0, all training geometries; 353 MB, not in git, written by --final) in the assistant's place for
+    the comparison. It gives a class map like the U-Net's, so the same measurement (segment.geometry_from_classes) and the same
+    reading-quality gate apply."""
 
     def __init__(self, weights: Path = DENSE_WEIGHTS, threads: int = 4):
         import logging
@@ -558,7 +531,7 @@ REAL_GOOD_MAC = 15.0   # % : a reading counts as right when the MAC is within 15
 
 
 def real_drawings(weights: Path, earlier_dir: Path, heldout_dir: Path, threads: int = 4) -> dict:
-    """The dense reader on the nine real top views of the perception stage (decisions 22, 26 and 36): the three
+    """The dense reader on the nine real top views of the perception stage: the three
     held-out drawings and the six earlier ones, scored by iha.real_examples.perception_check exactly as the U-Net
     was (MAC and neutral-point errors against each drawing's published geometry). The drawings must be the ones
     scored before: their hashes are checked against results/real_v4/perception_dr.json."""
@@ -612,28 +585,26 @@ def main():
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--budget-minutes", type=float, default=60, help="Soft training budget; 0 disables")
-    ap.add_argument("--compress", type=float, default=None,
-                    help="round 2: compress half of the training drawings nose to tail by a factor in [x, 1]")
     ap.add_argument("--model-out", type=Path, default=None,
                     help="where to save the trained reader (final test default: weights/<design>_final_seed<S>.pt; "
                          "range split: not saved unless given)")
     ap.add_argument("--real-drawings", nargs=2, type=Path, metavar=("EARLIER_DIR", "HELDOUT_DIR"),
                     help="score the reader saved by the final test (--model-out or its default) on the real drawings")
     ap.add_argument("--final", action="store_true",
-                    help="decision 54 (3): train on all training geometries, score test and OOD once")
+                    help="train on all training geometries, score test and OOD once")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     if a.real_drawings:
-        weights = a.model_out or Path("weights") / f"{design_name(a.compress)}_final_seed{a.seed}.pt"
+        weights = a.model_out or Path("weights") / f"{DESIGN}_final_seed{a.seed}.pt"
         r = real_drawings(weights, *a.real_drawings, threads=a.threads)
         (a.out / f"real_drawings_seed{a.seed}.json").write_text(json.dumps(r, indent=1), encoding="utf-8")
         print(json.dumps({k: v["_summary"] for k, v in r.items() if k != "_about"}, indent=1))
         return
     if a.final:
-        model_out = a.model_out or Path("weights") / f"{design_name(a.compress)}_final_seed{a.seed}.pt"
+        model_out = a.model_out or Path("weights") / f"{DESIGN}_final_seed{a.seed}.pt"
         r, rows = final_test(a.data, a.seed, a.epochs, a.min_epochs, a.patience, a.batch, a.threads, a.limit,
-                             a.budget_minutes, compress=a.compress, model_out=model_out)
-        tag = f"seed{a.seed}" + ("" if a.compress is None else f"_compress{a.compress:g}")
+                             a.budget_minutes, model_out=model_out)
+        tag = f"seed{a.seed}"
         (a.out / f"summary_{STYLE}_{tag}.json").write_text(json.dumps(r, indent=1), encoding="utf-8")
         with open(a.out / f"predictions_{STYLE}_{tag}.csv", "w", newline="", encoding="utf-8") as fh:
             w = csv.writer(fh)
@@ -646,7 +617,7 @@ def main():
         return
     sp = json.loads(a.split.read_text(encoding="utf-8"))
     r = clip_reader(a.data, sp, a.seed, a.epochs, a.min_epochs, a.patience, a.batch, a.threads,
-                    a.limit, a.budget_minutes, a.compress, a.model_out)
+                    a.limit, a.budget_minutes, a.model_out)
     name = f"{r['design']}_seed{a.seed}" + ("_limit" if a.limit else "")
     (a.out / f"{name}.json").write_text(json.dumps(r, indent=1), encoding="utf-8")
     print(json.dumps({"design": r["design"], "coverage": r["coverage"],

@@ -1,6 +1,6 @@
 """The trained models' weights in the repository.
 
-The assistant's model is the two-tower CLIP (iha.multimodal, decision 58; the final test's seed-0 model). Its file is
+The assistant's model is the two-tower CLIP (iha.multimodal; the final test's seed-0 model). Its file is
 larger than GitHub's limit of 100 MB per file, so the repository stores it in four parts
 (weights/multimodal_final_seed0.pt.part1 to .part4). The assistant and the demo join them on first use and check the
 joined file's SHA-256 against the file the training run wrote. The earlier dense CLIP reader (iha.clip_dense), which

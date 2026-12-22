@@ -1,4 +1,4 @@
-"""Reading-quality gate (decision 25): the assistant abstains when the drawing cannot be read reliably.
+"""Reading-quality gate: the assistant abstains when the drawing cannot be read reliably.
 
 Three scores per drawing:
   noise      : pixel noise on the paper (grey residual against a 3x3 median, away from the pen lines)
@@ -108,7 +108,7 @@ def main():
     ap.add_argument("--data", default="data/iha_v1")
     ap.add_argument("--unet", default="results/seg_v3/unet.pt")
     ap.add_argument("--out", default="results/gate_v1")
-    ap.add_argument("--styles", default="sketch,drawing", help="clean styles to calibrate on (decision 36 adds technical)")
+    ap.add_argument("--styles", default="sketch,drawing", help="clean styles to calibrate on (also: technical)")
     a = ap.parse_args()
     print(json.dumps(calibrate(Path(a.data), Path(a.unet), Path(a.out), styles=tuple(a.styles.split(","))), indent=2))
 

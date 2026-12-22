@@ -1,4 +1,4 @@
-"""Tests of the two-tower model's parts (decision 58). No trained weights and no download are needed: the network tests
+"""Tests of the two-tower model's parts. No trained weights and no download are needed: the network tests
 build CLIP's architecture with random weights."""
 from __future__ import annotations
 
@@ -44,7 +44,7 @@ def _masks(uavs, rot: float = 4.0, ss: int = 4) -> "torch.Tensor":
 
 @pytest.mark.parametrize("ood", [False, True])
 def test_measurement_is_below_a_pixel(ood):
-    from iha.clip_landmarks import physical_vector
+    from iha.planform import physical_vector
     uavs = [_uav(s, ood) for s in range(12)]
     v, span, ok, fin = measure(_masks(uavs), with_fin=True)
     assert bool(ok.all())
@@ -165,7 +165,7 @@ def test_training_starts_from_the_dense_reader(model):
 def test_scale_check_follows_the_size(model):
     """The implied wingspan is equivariant: an aircraft twice as long, with areas' masses four times and lengths'
     masses twice as large, gives twice the wingspan. The written wingspan plays no part."""
-    from iha.clip_landmarks import physical_vector
+    from iha.planform import physical_vector
     from iha.multimodal import implied_span
     u = _uav(5)
     rng = np.random.default_rng(3)
@@ -189,8 +189,8 @@ def test_a_tail_that_measures_zero_does_not_stop_training():
 def test_differentiable_physics_matches_the_formula():
     from iha.baselines import _cg, perceived_positions
     from iha.classical import analytic_neutral_point, scale_geometry
-    from iha.clip_hybrid import from_vector
-    from iha.clip_landmarks import physical_vector
+    from iha.planform import from_vector
+    from iha.planform import physical_vector
     from iha.multimodal import formula_margin
     rng = np.random.default_rng(4)
     for s in range(5):

@@ -1,8 +1,8 @@
-"""Scoring against labels from a second, independent solver (decision 30, defence against circular labels).
+"""Scoring against labels from a second, independent solver (so that the labels are not judged by the solver that made them).
 
-The labels of the benchmark come from AeroSandbox VLM, and the hybrid path also computes its neutral point with
+The labels of the benchmark come from AeroSandbox VLM, and the path through an explicit planform also computes its neutral point with
 the VLM. Here every method's saved prediction is scored instead against the static margin computed with the AVL
-neutral point of the same true geometry, (x_np_avl - x_cg) / MAC. No method used AVL. The main claim I2 is
+neutral point of the same true geometry, (x_np_avl - x_cg) / MAC. No method used AVL. Claim 1 is
 re-tested on these labels with the same paired cluster bootstrap as iha.eval_claim.
 
 Run: python -m iha.eval_avl_labels --data data/iha_v1 --pred-dir results/baselines_v3 --out results/avl_labels_v2
@@ -31,7 +31,7 @@ def run(data: Path, pred_dir: Path, out: Path, style: str = "sketch", seed: int 
         avl = {r["id"]: r["x_np_avl"] for r in load(data, split)}
         rows = [r for r in csv.DictReader(open(pred_dir / f"predictions_{split}_{style}.csv", encoding="utf-8"))
                 if avl.get(r["id"]) is not None]
-        if not rows:       # the dataset was made without AVL_BIN: say so instead of writing NaN (review R3)
+        if not rows:       # the dataset was made without AVL_BIN: say so instead of writing NaN
             raise SystemExit(f"no AVL labels in {data} ({split}): build AVL 3.52 (aero/build_avl.sh), set AVL_BIN "
                              "and generate the dataset again")
         x_cg = np.array([float(r["x_cg"]) for r in rows])
@@ -80,8 +80,8 @@ def main():
             print(f"  {k:16s} medae(AVL) {m['sm_medae_pct_mac']:.2f}  medae(VLM) {m['sm_medae_vs_vlm_labels_pct_mac']:.2f}"
                   f"  acc {100 * m['stable_acc']:.1f}")
         for h, c in s["claim_I2"].items():
-            print(f"  I2 {h}: {100 * c['reduction']:.1f} % [{100 * c['ci95'][0]:.1f}, {100 * c['ci95'][1]:.1f}]")
-    print("I2 holds on AVL labels:", r["claim_I2_holds_on_avl_labels"])
+            print(f"  claim 1, {h}: {100 * c['reduction']:.1f} % [{100 * c['ci95'][0]:.1f}, {100 * c['ci95'][1]:.1f}]")
+    print("Claim 1 holds on AVL labels:", r["claim_I2_holds_on_avl_labels"])
 
 
 if __name__ == "__main__":

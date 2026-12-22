@@ -1,6 +1,6 @@
 """System-level evaluation of the assistant's advice: does following it work on the true aircraft?
 
-For each clean record of a split, the assistant (hybrid path) suggests a battery position for a 10 % margin from
+For each clean record of a split, the assistant suggests a battery position for a 10 % margin from
 the drawing and the text. The battery is then moved there on the TRUE geometry, and the true static margin after
 the move is computed with the label physics (VLM neutral point, true structural positions). Reported:
   - success rate: true margin after the move inside the 5-25 % band (bootstrap CI)
@@ -37,7 +37,7 @@ def true_margin_after(rec: dict, x_battery: float) -> float:
 
 def run(data: Path, unet_path: Path | None, split: str, out: Path, style: str = "sketch", solver: str = "vlm",
         seed: int = 0, reader=None) -> dict:
-    """reader: a perception that replaces the U-Net (iha.clip_dense.DenseReader, decision 56); no gate here either."""
+    """reader: a perception that replaces the U-Net (iha.clip_dense.DenseReader); no gate here either."""
     unet = None
     if unet_path is not None:
         from iha.segment import load_unet

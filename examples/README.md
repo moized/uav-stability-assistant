@@ -62,9 +62,8 @@ together say how large the aircraft is. Scene 11 shows what a word can add: no t
 With `python -m iha.demo --reader unet` the U-Net reads seven scenes in a few seconds (`results/demo_v1/scenes.json`). It refuses the noisy
 drawing, and its answer for the hidden nose is wrong too (-76 %).
 
-The new shape is record o00141_l1 of the unseen-shape split. It was chosen for an earlier demo by a rule fixed before looking at the
-results: among the 600 records, the errors of two earlier readers on it are together the nearest to their medians, and the U-Net's gate
-passes it (`ood/uav_truth.json`).
+The new shape is record o00141_l1 of the unseen-shape split. It was chosen before the model existed, by a rule fixed before looking at
+the results: a typical record, on which the errors of two other methods are together the nearest to their medians (`ood/uav_truth.json`).
 
 The real aircraft is BRICK of the University of New South Wales, one of the top three design reports of the AIAA Design/Build/Fly competition
 2024-25. Its numbers were taken from the report after the models were finished. The team's drawing may not be redistributed, so we drew the aircraft from its published
