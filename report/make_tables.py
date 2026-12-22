@@ -493,10 +493,11 @@ def _nd(v: list[float]) -> int:
 
 
 def _pm(v: list[float]) -> str:
-    """Mean ± standard deviation over the seeds; a value that no seed changes stands alone."""
+    """Mean ± standard deviation over the seeds; a value that no seed changes (at the printed decimals) stands alone."""
     import statistics as st
     nd = _nd(v)
-    return f"{st.mean(v):.{nd}f}" + (f" ± {st.stdev(v):.{nd}f}" if max(v) > min(v) else "")
+    spread = f"{st.stdev(v):.{nd}f}"
+    return f"{st.mean(v):.{nd}f}" + (f" ± {spread}" if float(spread) else "")
 
 
 def _by_seed(v: list[float]) -> str:
@@ -642,15 +643,15 @@ def t_mm_real():
     err = lambda r: "not read" if r is None else f"{r['mac_error_pct']:+.0f} %, {r['np_error_pct_mac']:+.1f}"
     gate = lambda r: "refused" if r["gate_failed"] else "passed"
     rows = []
-    for group, note in (("earlier", ""), ("heldout", " (held out)")):
+    for group, note in (("earlier", ""), ("heldout", "*")):                    # *: played no part in designing the technical style
         for name, r in two[group].items():
             if name.startswith("_"):
                 continue
             d = dense[group][name]
             rows.append([name.replace("UCSD ", "") + note, err(r["clip_multimodal"]), gate(r), err(d["clip_dense"]), gate(d),
                          err(unet[group][name]["unet_old"]["unet"])])
-    return ("| Real drawing | Two-tower CLIP: MAC error, NP error | Its gate | Dense CLIP reader: MAC error, NP error | Its gate | "
-            "U-Net: MAC error, NP error |"), rows
+    return ("| Real drawing | Two-tower CLIP: MAC, NP error | Its gate | Dense CLIP reader: MAC, NP error | Its gate | "
+            "U-Net: MAC, NP error |"), rows
 
 
 def t_mm_items():

@@ -16,17 +16,19 @@ towers are trained together, and the static margin comes out.
 Training: one loss for both towers. Masks and planform numbers teach the image side, number classes teach the text
 side, and the error of the static margin, computed from both through a differentiable formula, reaches both.
 
-Data (the user's rule): training aircraft only. New parts lists are written for the same training aircraft; no shape
+Data (the student's rule): training aircraft only. New parts lists are written for the same training aircraft; no shape
 like the unseen ones is added.
 
-Run (one seed; the image tower starts from the dense reader trained on the same aircraft):
-  python -m iha.multimodal --data data/iha_v1 --seed 0 --part range    # trained up to aspect ratio 10, exam 10-12
-  python -m iha.multimodal --data data/iha_v1 --seed 0 --part final    # all training aircraft; test and OOD once
+Run (one seed; the image tower starts from the dense reader trained on the same aircraft, 85 % of the training drawings are
+made anew from the same aircraft):
+  python -m iha.multimodal --data data/iha_v1 --seed 0 --part range --redraw 0.85 --tag _redraw    # trained up to aspect ratio 10, exam 10-12
+  python -m iha.multimodal --data data/iha_v1 --seed 0 --part final --redraw 0.85                  # all training aircraft; test and OOD once
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import time
 from pathlib import Path
 
@@ -53,7 +55,10 @@ WORD_PROMPTS = {"battery": "a battery pack", "motor": "an electric motor", "avio
 
 def _has_bf16() -> bool:
     """Does this processor compute in 16-bit bfloat? There the towers run about three times faster; elsewhere PyTorch
-    would only imitate it, slowly, so ordinary 32-bit numbers are used."""
+    would only imitate it, slowly, so ordinary 32-bit numbers are used (answers differ by a few hundredths of a % MAC).
+    IHA_NO_BF16=1 asks for 32-bit numbers everywhere: the demo's saved answers were made so, as on an ordinary computer."""
+    if os.environ.get("IHA_NO_BF16"):
+        return False
     try:
         return bool(torch.cpu._is_avx512_bf16_supported() or torch.cpu._is_amx_tile_supported())
     except Exception:                                      # another processor or another version of PyTorch

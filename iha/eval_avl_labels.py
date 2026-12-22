@@ -5,7 +5,7 @@ the VLM. Here every method's saved prediction is scored instead against the stat
 neutral point of the same true geometry, (x_np_avl - x_cg) / MAC. No method used AVL. The main claim I2 is
 re-tested on these labels with the same paired cluster bootstrap as iha.eval_claim.
 
-Run: python -m iha.eval_avl_labels --data data/iha_v1 --pred-dir results/baselines_v2 --out results/avl_labels_v1
+Run: python -m iha.eval_avl_labels --data data/iha_v1 --pred-dir results/baselines_v3 --out results/avl_labels_v2
 """
 from __future__ import annotations
 
@@ -69,8 +69,8 @@ def run(data: Path, pred_dir: Path, out: Path, style: str = "sketch", seed: int 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="data/iha_v1")
-    ap.add_argument("--pred-dir", default="results/baselines_v2")
-    ap.add_argument("--out", default="results/avl_labels_v1")
+    ap.add_argument("--pred-dir", default="results/baselines_v3")
+    ap.add_argument("--out", default="results/avl_labels_v2")
     ap.add_argument("--style", default="sketch")
     a = ap.parse_args()
     r = run(Path(a.data), Path(a.pred_dir), Path(a.out), a.style)

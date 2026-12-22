@@ -5,7 +5,7 @@ inside iha.baselines, the end-to-end model and the boosted-tree baselines. The p
 (oracle_geom) and the classical reader have no seed, so their errors must not move; the script checks this.
 The claim test's bootstrap uses seed 0 in every run, so the spread reported here comes from the models only.
 
-Run: python -m iha.eval_seeds --runs results/baselines_v2 results/baselines_v2_seed1 results/baselines_v2_seed2
+Run: python -m iha.eval_seeds --runs results/baselines_v3 results/baselines_v3_seed1 results/baselines_v3_seed2
 """
 from __future__ import annotations
 
@@ -75,9 +75,9 @@ def run(dirs, style: str = "sketch") -> dict:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", nargs="+",
-                    default=["results/baselines_v2", "results/baselines_v2_seed1", "results/baselines_v2_seed2"])
+                    default=["results/baselines_v3", "results/baselines_v3_seed1", "results/baselines_v3_seed2"])
     ap.add_argument("--style", default="sketch")
-    ap.add_argument("--out", default="results/seeds_v1/seed_spread.json")
+    ap.add_argument("--out", default="results/seeds_v2/seed_spread.json")
     a = ap.parse_args()
     r = run([Path(d) for d in a.runs], a.style)
     out = Path(a.out)

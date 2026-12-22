@@ -15,7 +15,7 @@ Each corrupted split goes through the same harness as the clean one (iha.baselin
 paired with the clean run. Missing text is handled by the assistant, which abstains and says what is missing
 (iha.text.parse, iha.assistant); conflicting inputs are in iha.eval_conflict.
 
-Run: python -m iha.eval_robustness --data data/iha_v1 --unet results/seg_v2/unet.pt --split test --kinds noise blur
+Run: python -m iha.eval_robustness --data data/iha_v1 --unet results/seg_v3/unet.pt --split test --kinds noise blur
 """
 from __future__ import annotations
 
@@ -118,7 +118,7 @@ def main():
     ap.add_argument("--split", default="test")
     ap.add_argument("--style", default="sketch")
     ap.add_argument("--kinds", nargs="*", default=list(KINDS))
-    ap.add_argument("--out", default="results/robustness_v1")
+    ap.add_argument("--out", default="results/robustness_v2")
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
     run(Path(a.data), Path(a.unet) if a.unet else None, a.split, Path(a.out), a.kinds, a.style, a.seed)

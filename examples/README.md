@@ -1,89 +1,66 @@
 # Small runnable example
 
-One synthetic UAV from the test split (never used in training): a hand-drawn-style top view and its text.
+One synthetic UAV from the test split (never used in training): a hand-drawn-style top view and its parts list.
 
 ```bash
-python -m iha.assistant --image examples/uav_sketch.png --text "$(cat examples/uav_text.txt)"
+python -m iha.assistant --image examples/uav_sketch.png --text-file examples/uav_text.txt
 ```
 
-The drawing is read by the dense CLIP reader (`weights/`; the first run joins its four parts and checks them, see the
-main README). Runs on a CPU in about 6-8 s (8 s on the first run in a fresh copy, which joins the parts), most of
-it building and loading CLIP; no dataset and no download are needed.
+The assistant's model, a CLIP whose image and text towers were trained together, reads the drawing and the list (`weights/`; the first
+run joins its four parts and checks them, see the main README). It takes about 10-25 s on a CPU, most of it building and loading the
+model; no dataset and no download are needed.
 
 Expected output (the first line; the full JSON answer follows it):
 
 ```
-Static margin -7 % of the mean chord (unstable). Keep the centre of gravity between 64 and 71 cm from the nose
-(ideal 69 cm; now 75 cm). For a 10 % margin, move the battery 39 cm forward (to 51 cm from the nose; inside the
-fuselage). Note: the drawing was read by the dense CLIP reader; the fuselage's centre of mass was taken at 45 % of
-its length (79 cm from the nose); ...
+Static margin -5 % of the mean chord (unstable). Keep the centre of gravity between 66 and 73 cm from the nose (ideal 71 cm; now 76 cm). For a 10 % margin, move the battery 33 cm forward (to 57 cm from the nose; inside the fuselage). Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the fuselage's centre of mass was taken at 45 % of its length (80 cm from the nose); for a short pod with a tail boom, write its position, e.g. 'fuselage 950 g at 43 cm from the nose'.
 ```
 
-Against `uav_truth.json`: the true margin is -7.9 %, and the battery position for a 10 % margin is 50 cm from the
-nose (the assistant says 51 cm).
+`uav_truth.json` holds the physics answer: the true margin is -7.9 %, and the battery position for a 10 % margin is 50 cm from the nose
+(the assistant says 57 cm).
 
-With `--unet results/seg_v3/unet.pt` the pinned U-Net reads the drawing instead (10 epochs; training log in
-`results/seg_v3/train_log.json`; about 3 s): margin -5 % (it reads -4.6 %), battery to 57 cm. Both readers call the
-aircraft unstable and move the battery forward from 90 cm. `--unet none` uses the classical silhouette method
-(without the reading-quality gate).
+With `--unet results/seg_v3/unet.pt` a small U-Net reads the drawing and rules read the list instead: margin -5 % (it reads -4.6 %), battery
+to 57 cm.
 
-The physics answer for this aircraft is in `uav_truth.json` (static margin, neutral point, centre of gravity, and
-the battery position that gives a 10 % margin), so the assistant's output can be checked.
+Before answering, a reading-quality gate scores the drawing (its limits were set for each reader on clean validation drawings:
+`results/multimodal_v1/gate_thresholds.json` for the model, `results/gate_v1/thresholds.json` for the U-Net). A drawing it cannot trust is
+refused with the reason instead of a margin. The answer also names every assumption it made, such as the fuselage's centre of mass at 45 %
+of its length, which fails on pod-and-boom aircraft.
 
-The assistant runs a reading-quality gate first (calibrated for each reader: `results/clip_path_v1/gate_thresholds.json`
-for the dense CLIP reader, `results/gate_v1/thresholds.json` for the U-Net; `--gate none` switches it off):
-a noisy or unreadable drawing is refused with the reason instead of a margin. It also says which assumption it
-made when the text does not give a structural part's position (the fuselage at 45 % of its length), because that
-assumption fails on pod-and-boom aircraft.
-
-## Demo: eight scenes
+## Demo: eleven scenes
 
 ```bash
 python -m iha.demo
 ```
 
-The same aircraft read by the dense CLIP reader, about 30 s on a CPU (`results/clip_path_v1/demo_scenes.json`).
-Scenes 6 and 7 show the other inputs a team may send:
-only the drawing, or only text with the planform typed in it, in English or Turkish sentences. For each full answer
-the demo also draws the planform it used, with the centre of gravity, the neutral point, the allowed range and the
-battery advice (`examples/demo_out/sceneN.png`; `--plot` in `iha.assistant`). The two altered drawings are written to
-`examples/demo_out/` so they can be shown.
+The model reads one aircraft in nine ways and a new shape in two, in about 15-30 s on a CPU
+(`results/multimodal_v1/demo_scenes.json`). For each full answer the demo also draws the planform it used, with the centre of gravity, the
+neutral point, the allowed range and the battery advice (`examples/demo_out/sceneN.png`; `--plot` in `iha.assistant`). The two altered
+drawings are written there too.
 
 | Scene | Input | What the assistant does |
 |---|---|---|
-| 1 | As given | Margin -7 % (truth -7.9 %): unstable; move the battery from 90 to 51 cm from the nose (truth 50 cm) |
-| 2 | Battery at 51 cm, as advised | Margin 10 %, inside the 5-25 % band; on the true aircraft the same move gives 9.7 % |
-| 3 | Text without the wingspan | Refuses: the text does not give the wingspan |
-| 4 | Pixel noise (sigma 25/255) | The reading-quality gate refuses the drawing |
-| 5 | Nose hidden under a white square | The gate refuses it (the parts read are scattered) |
-| 6 | The drawing only, no text | Where to balance it: at 40 % of the fuselage length from the nose (37-41 % for a 5-25 % margin); asks for the wingspan and the parts list |
-| 7 | The text only: parts list + planform typed in cm (`uav_planform.txt`), no drawing | Margin -8 % (truth -7.9 %): unstable; move the battery to 49 cm (truth 50 cm) |
-| 8 | A new shape never seen in training (`ood/`, T-tail) | Margin 17 % (truth 21.0 %): stable; move the battery aft to 22 cm (truth 27 cm) |
+| 1 | As given: one drawing, one list | Margin -5 % (true: -7.9 %), unstable; battery from 90 to 57 cm (true answer: 50 cm) |
+| 2 | Battery at 57 cm, as advised | Margin 10 %, inside the band; on the true aircraft this move gives 7.0 % |
+| 3 | The same list in a student's own Turkish words (`uav_text_tr.txt`) | The same answer: margin -5 %, battery to 57 cm |
+| 4 | A wrong wingspan in the list (173 instead of 288 cm) | Warns: the written 173 cm does not fit the masses and the drawing, which together imply about 272 cm (241-307 cm). Believed, it gives -48 %; the implied one gives about -9 % |
+| 5 | The list without the wingspan | Asks for the wingspan; offers the estimate from both inputs (about 272 cm, margin about -9 %) and the balance point as a share of the fuselage length |
+| 6 | Pixel noise (sigma 25/255) | Still reads it: margin -5 %, battery to 56 cm |
+| 7 | Nose hidden under a white square | A failure: the gate passes the drawing and the margin is -77 %, because every distance is measured from the nose; the answer says that no sensible design has such a margin |
+| 8 | The drawing only, no list | Says where to balance the aircraft (40 % of the fuselage length, 37-41 %) and asks for the list; it cannot say whether the aircraft is stable now |
+| 9 | The list only, with the planform typed in cm (`uav_planform.txt`), no drawing | Margin -8 %, battery to 49 cm: typed numbers are more exact than a drawing |
+| 10 | A new shape, unlike any in training (`ood/`, T-tail) | Margin 19 % (true: 21.0 %), battery to 24 cm (true answer: 27 cm) |
+| 11 | The same new shape, and the list also says "T-tail" | Margin 21 %, battery to 27 cm: a word tells the height of the tail, which the drawing cannot show |
 
-With `python -m iha.demo --reader unet` the pinned U-Net reads the first seven scenes, in a few seconds
-(`results/demo_v1/scenes.json`): margin -5 % and the battery to 57 cm in scene 1 (7.1 % on the true aircraft after
-the move), and in scene 5 its gate lets the hidden nose through and the margin is wrong (-76 %), a known failure.
+The answers above were made with ordinary 32-bit numbers (`IHA_NO_BF16=1`); a processor that computes in 16-bit bfloat is faster and can
+differ by one in the last digit.
 
-## Demo with the earlier scalar CLIP reader
+Scenes 4 and 5 need both inputs together: the drawing has no scale and the list has no shape, but the masses and the drawn proportions
+together say how large the aircraft is. Scene 11 shows what a word can add: no top view shows how high the tail sits.
 
-```bash
-python -m iha.demo --reader clip --out examples/demo_out_clip
-```
+With `python -m iha.demo --reader unet` the U-Net reads seven scenes in a few seconds (`results/demo_v1/scenes.json`). It refuses the noisy
+drawing, and its answer for the hidden nose is wrong too (-76 %).
 
-It needs the CLIP reader's weights (`weights/clip_reader_seed0.pt`, 352 MB, not in the repository; the main README
-says how to make them) and takes about 35 s on a CPU, most of it loading CLIP. The fine-tuned CLIP reads the
-drawings; the physics, the centre of gravity and the advice are the same as with the U-Net.
-
-| Scene | Input | Who reads the drawing |
-|---|---|---|
-| 1 | As given | CLIP |
-| 2 | The battery moved where CLIP's answer said; the true margin after the move is printed | CLIP |
-| 3 | Text without the wingspan | CLIP |
-| 4 | A new shape never seen in training (`ood/`, T-tail, true margin 21.0 %) | CLIP |
-| 5 | The same new shape | U-Net |
-| 6 | Pixel noise (sigma 25/255) | CLIP, which has no reading-quality gate |
-| 7 | The same noisy drawing | U-Net, with its gate |
-
-The new shape is record o00141_l1 of the out-of-distribution split, chosen by a rule fixed before looking at the
-results: among the 600 records, its CLIP and U-Net errors are together the nearest to their medians (13.4 and
-6.4 % MAC, against medians of 13.4 and 6.1), and the reading-quality gate passes it (`ood/uav_truth.json`).
+The new shape is record o00141_l1 of the unseen-shape split. It was chosen for an earlier demo by a rule fixed before looking at the
+results: among the 600 records, the errors of two earlier readers on it are together the nearest to their medians, and the U-Net's gate
+passes it (`ood/uav_truth.json`).

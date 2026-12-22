@@ -10,10 +10,10 @@ stopping (patience 5) on 10 % of the training geometries held out (grouped, as i
 12 epochs was still improving on those held-out geometries at its last epoch, so the cap was raised; that run had
 already computed its test and out-of-distribution errors (results/clip_ft_v1, seed 0: 4.59 and 10.53), which the
 report states. Evaluation on the test and out-of-distribution splits,
-paired with the hybrid path and the frozen end-to-end model of the same seed (results/baselines_v2*), and the
+paired with the hybrid path and the frozen end-to-end model of the same seed (results/baselines_v3*), and the
 main-claim reduction against this stronger baseline (paired cluster bootstrap).
 
-Run: python -m iha.clip_finetune --data data/iha_v1 --out results/clip_ft_v1 --seed 0
+Run: python -m iha.clip_finetune --data data/iha_v1 --out results/clip_ft_v2 --seed 0
 """
 from __future__ import annotations
 
@@ -201,7 +201,7 @@ def run(data: Path, out: Path, seed: int = 0, blocks: int = 4, epochs: int = 30,
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="data/iha_v1")
-    ap.add_argument("--out", default="results/clip_ft_v1")
+    ap.add_argument("--out", default="results/clip_ft_v2")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--blocks", type=int, default=4)
     ap.add_argument("--epochs", type=int, default=30)

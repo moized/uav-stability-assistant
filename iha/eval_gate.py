@@ -8,7 +8,7 @@ rejected records. A good gate rejects few clean drawings, rejects many unreadabl
 keep a low error.
 
 Run: python -m iha.eval_gate --data data/iha_v1 --corrupt-root data/iha_v1_corrupt --unet results/seg_v3/unet.pt \
-        --gate results/gate_v1/thresholds.json --pred results/baselines_v2 --pred-corrupt results/robustness_v1 \
+        --gate results/gate_v1/thresholds.json --pred results/baselines_v3 --pred-corrupt results/robustness_v2 \
         --pred-extra results/robustness_gate_v1 --out results/gate_v1
 """
 from __future__ import annotations
@@ -82,8 +82,8 @@ def main():
     ap.add_argument("--corrupt-root", default="data/iha_v1_corrupt")
     ap.add_argument("--unet", default="results/seg_v3/unet.pt")
     ap.add_argument("--gate", default="results/gate_v1/thresholds.json")
-    ap.add_argument("--pred", default="results/baselines_v2")
-    ap.add_argument("--pred-corrupt", default="results/robustness_v1")
+    ap.add_argument("--pred", default="results/baselines_v3")
+    ap.add_argument("--pred-corrupt", default="results/robustness_v2")
     ap.add_argument("--pred-extra", default="results/robustness_gate_v1")
     ap.add_argument("--out", default="results/gate_v1")
     a = ap.parse_args()

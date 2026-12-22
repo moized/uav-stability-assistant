@@ -6,7 +6,7 @@ subset and the model seed change together). Recorded per run: error on its own t
 underfits or overfits), on the held-out training geometries used for early stopping, on the test split and on the
 out-of-distribution split. The 100 % run with seed 0 reproduces the harness's end-to-end model.
 
-Run: python -m iha.eval_learning_curve --data data/iha_v1 --out results/learning_curve_v1
+Run: python -m iha.eval_learning_curve --data data/iha_v1 --out results/learning_curve_v2
 """
 from __future__ import annotations
 
@@ -67,7 +67,7 @@ def run(data: Path, out: Path, style: str = "sketch") -> dict:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="data/iha_v1")
-    ap.add_argument("--out", default="results/learning_curve_v1")
+    ap.add_argument("--out", default="results/learning_curve_v2")
     a = ap.parse_args()
     run(Path(a.data), Path(a.out))
 

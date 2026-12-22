@@ -7,9 +7,9 @@ wingspan in pixels (11 dimensionless numbers: fuselage length; for the wing and 
 edge at root and tip, the root and tip chords and the semi-span). The MLP follows the end-to-end model's procedure
 (iha.end2end): standardised inputs and targets, AdamW, early stopping and the choice among the same regularisation
 grid on 10 % of the training geometries held out; seeds 0, 1 and 2. Each seed is compared, record by record, with
-the end-to-end model trained with the same seed (results/baselines_v2, _seed1, _seed2).
+the end-to-end model trained with the same seed (results/baselines_v3, _seed1, _seed2).
 
-Run: python -m iha.clip_hybrid --data data/iha_v1 --out results/clip_hybrid_v1
+Run: python -m iha.clip_hybrid --data data/iha_v1 --out results/clip_hybrid_v2
 """
 from __future__ import annotations
 
@@ -297,7 +297,7 @@ def relabel_intervals(out: Path, style: str = "sketch") -> dict:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="data/iha_v1")
-    ap.add_argument("--out", default="results/clip_hybrid_v1")
+    ap.add_argument("--out", default="results/clip_hybrid_v2")
     ap.add_argument("--style", default="sketch")
     ap.add_argument("--add-mask-oracle", action="store_true", help="only add the true-mask check to a saved summary")
     ap.add_argument("--relabel-intervals", action="store_true", help="only correct the intervals of a saved summary")

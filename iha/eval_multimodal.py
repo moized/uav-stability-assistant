@@ -373,6 +373,7 @@ def failures(data: Path, reader, out: Path, seeds=(0, 1, 2)) -> dict:
     from iha.assistant import Z_BY_TYPE
     from iha.error_examples import panel
     from iha.multimodal import centre_of_gravity, exact_vector, neutral_point, vlm_neutral_points
+    from iha.soft_measure import FIELDS_11
     from iha.text import parse
     recs = {r["id"]: r for s in ("test", "ood") for r in load(data, s)}
     res = {"rules": FAILURE_RULES, "splits": {}, "cases": {}}
@@ -424,11 +425,14 @@ def failures(data: Path, reader, out: Path, seeds=(0, 1, 2)) -> dict:
         answers = {k: float(100 * (x - centre_of_gravity(w, parse(r["text"]))) / float(neutral_point(torch.from_numpy(w)[None])[1][0]))
                    for k, x, w in zip(SOURCES, x_np, W)}
         img = data / r["images"][STYLE]
+        seen = reader.look(img)
+        px = float(seen["span_px"])                                                # wingspan in pixels of the drawing
         c = {"id": r["id"], "family": r["family"], "aspect_ratio": r["span"] ** 2 / r["geometry"]["params"]["S"], "text": r["text"],
              "true_margin": float(q["truth"][i]), "answer": float(q["answer"][i]), "chord_error_pct": float(q["chord"][i]),
              "np_error_pct_mac": float(q["np"][i]), "cg_error_pct_mac": float(q["cg"][i]), "png": f"failure_{name}.png",
-             "true_height_ratio": z_true, "answers": answers}
-        panel(img, reader.look(img)["classes"], data / r["masks"][STYLE],
+             "true_height_ratio": z_true, "answers": answers, "mean_chord_px": round(r["mac"] / r["span"] * px, 1),
+             "read_minus_true_px": {f: round(float(d), 2) for f, d in zip(FIELDS_11, (v - true_v) * px)}}
+        panel(img, seen["classes"], data / r["masks"][STYLE],
               f"{name}: true margin {c['true_margin']:.1f} %, answer {c['answer']:.1f} %; chord {c['chord_error_pct']:+.0f} %, neutral "
               f"point {c['np_error_pct_mac']:+.1f}, centre of gravity {c['cg_error_pct_mac']:+.1f} % MAC", out / c["png"],
               reading="two-tower model's reading")

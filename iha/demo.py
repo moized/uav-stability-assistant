@@ -310,14 +310,14 @@ def main():
             from iha.clip_ft_hybrid import READER_WEIGHTS, ClipReader
             cw = Path(a.clip_weights) if a.clip_weights else READER_WEIGHTS
             if not cw.is_file():
-                ap.error(f"CLIP reader weights not found: {cw} (README: 'Optional demonstration: the fine-tuned scalar CLIP reader')")
+                ap.error(f"CLIP reader weights not found: {cw} (python -m iha.clip_ft_hybrid --select-only --model-out trains them)")
             scalar = ClipReader(cw)
         rows = dense_scenes(DenseReader(weights), gate, Path(a.out), scalar=scalar)
     elif a.reader == "clip":
         from iha.clip_ft_hybrid import READER_WEIGHTS, ClipReader
         weights = Path(a.clip_weights) if a.clip_weights else READER_WEIGHTS
         if not weights.is_file():
-            ap.error(f"CLIP reader weights not found: {weights} (README: 'Optional demonstration: the fine-tuned scalar CLIP reader')")
+            ap.error(f"CLIP reader weights not found: {weights} (python -m iha.clip_ft_hybrid --select-only --model-out trains them)")
         rows = clip_scenes(ClipReader(weights), unet, gate, Path(a.out))
     else:
         rows = scenes(unet, gate, Path(a.out))

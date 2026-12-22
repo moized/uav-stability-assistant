@@ -44,35 +44,101 @@ Split `ood`, style `sketch`, n = 600, seed 0. Errors in % of the mean aerodynami
 
 ## The numeric tables of report.md, rebuilt from the saved results
 
-| Method | SM error, mean | SM error, median | "Stable?" accuracy | Latency P50 |
-|---|---|---|---|---|
-| Shuffled control | 15.7 | 13.2 | 57.5 % | - |
-| Text only | 13.8 | 12.0 | 66.2 % | - |
-| Image only | 14.3 | 12.0 | 66.5 % | 70 ms |
-| End-to-end (image + text) | 9.5 [8.8, 10.3] | 8.0 | 81.7 % [78.3, 84.8] | 70 ms |
-| End-to-end, fine-tuned encoder | 5.3 | 4.5 | 89.8 % | - |
-| Classical + formula (coverage 93.7 %) | 6.2 | 4.7 | 87.9 % | 15 ms |
-| Hybrid U-Net + formula | 3.5 [3.2, 3.8] | 2.9 | 92.0 % [89.7, 94.2] | 50 ms |
-| Hybrid U-Net + VLM | 3.7 [3.4, 4.0] | 2.8 | 92.0 % [89.7, 94.2] | 229 ms |
-| Oracle geometry + VLM | 0.3 | 0.2 | 99.5 % | 178 ms |
-
-| Method | SM error, median | "Stable?" accuracy |
+| Trained on aspect ratio up to 10 | Median error on 10-12, by seed | Mean |
 |---|---|---|
-| Base rate (always "stable") | - | 79.7 % |
-| Text only | 19.9 | 48.7 % |
-| Image only | 13.1 | 79.0 % |
-| End-to-end | 12.0 | 72.8 % [68.8, 76.8] |
-| End-to-end, fine-tuned encoder | 11.0 | 78.5 % |
-| Hybrid U-Net + VLM | 6.1 | 90.8 % [88.2, 93.2] |
-| Hybrid U-Net + formula | 4.9 | 92.3 % [90.2, 94.3] |
-| Oracle geometry + VLM | 0.4 | 99.2 % |
+| **Two-tower CLIP: drawing and list, trained together** | 2.00 / 1.90 / 2.22 | 2.04 |
+| Trained on the dataset's own drawings only (seed 0; not chosen) | 2.26 | - |
+| One look at the drawing | 2.06 / 1.98 / 2.22 | 2.08 |
+| One look, without the edge branch | 4.00 / 4.91 / 6.89 | 5.27 |
+| One look, measured in whole pixels | 4.24 / 3.66 / 4.06 | 3.99 |
+| One look, without either | 6.18 / 4.70 / 8.59 | 6.49 |
+| Dense CLIP reader: drawing only, list by rules (to beat) | 3.58 / 3.55 / 3.98 | 3.70 |
 
-| Perception, split | VLM | Formula | Learned NP | Learned margin |
+| Model and what reads the inputs | Familiar shapes (test) | Unseen shapes (by seed) | "Stable?" right, unseen shapes | New aircraft, familiar | New aircraft, unseen |
+|---|---|---|---|---|---|
+| Two-tower CLIP: drawing and list, trained together (the assistant's model) | 1.91 ± 0.11 | 3.18 ± 0.13 (3.33 / 3.11 / 3.09) | 93.7 % | 1.85 ± 0.05 | 3.27 ± 0.24 |
+| Dense CLIP reader: drawing; list by rules | 3.54 ± 0.35 | 6.11 ± 1.60 (7.96 / 5.12 / 5.24) | 89.5 % | 3.57 ± 0.53 | 6.17 ± 1.21 |
+| U-Net: drawing; list by rules | 2.76 ± 0.04 | 5.66 ± 0.41 (6.12 / 5.31 / 5.57) | 91.3 % | 2.76 ± 0.10 | 5.50 ± 0.19 |
+| CLIP end to end, fine-tuned: drawing; numbers by rules; no physics | 4.49 ± 0.19 | 12.2 ± 1.3 (11.0 / 12.2 / 13.5) | 75.8 % | - | - |
+| CLIP end to end, frozen: drawing; numbers by rules; no physics | 8.10 ± 0.20 | 13.1 ± 1.5 (12.0 / 14.8 / 12.4) | 70.9 % | - | - |
+
+| What the two-tower model is given | Familiar shapes (test) | Unseen shapes | "Stable?" right, unseen shapes |
+|---|---|---|---|
+| Drawing and list | 1.91 ± 0.11 | 3.18 ± 0.13 | 93.7 % |
+| Both, the list naming the tail's type (added after the final test) | 1.31 ± 0.11 | 2.94 ± 0.03 | 94.3 % |
+| Both, the wingspan missing (inferred from both) | 3.37 ± 0.09 | 6.81 ± 0.22 | 84.1 % |
+| Both, the tail height inferred, not assumed | 1.61 ± 0.15 | 3.13 ± 0.07 | 93.7 % |
+| The drawing with another aircraft's list | 26.2 | 41.6 ± 0.8 | 58.3 % |
+| The drawing alone (a typical centre of gravity) | 22.9 ± 0.1 | 44.2 ± 0.3 | 72.2 % |
+| The list alone (a typical planform) | 20.2 | 30.3 | 43.0 % |
+| Neither: always the training median margin | 11.6 | 13.4 | 79.7 % |
+
+| Lists that contradict the drawing | Two-tower CLIP, familiar shapes | Two-tower CLIP, unseen shapes | Earlier rules, familiar shapes |
+|---|---|---|---|
+| Wrong wingspan (x0.6 or x1.6) caught | 100.0 % | 100.0 % | 61.4 % |
+| Battery outside the fuselage caught | 100.0 % | 100.0 % | 100.0 % |
+| False alarms on correct lists | 0.2 % | 1.6 % | 1.0 % |
+| Median error if the wrong wingspan is believed (% MAC) | 32.2 | 71.9 | - |
+| Median error with the wingspan inferred instead (% MAC) | 3.4 | 6.3 | - |
+
+| Parts lists (number) | CLIP's text tower: values right / whole lists right | Rules: values right / whole lists right |
+|---|---|---|
+| The test split's template (300) | 100.0 % / 100.0 % | 100.0 % / 100.0 % |
+| Part names never used in training, English and Turkish (300) | 78.6 % / 12.3 % | 54.3 % / 2.7 % |
+| Free texts written earlier for the rules, English and Turkish (32) | 95.0 % / 84.4 % | 100.0 % / 100.0 % |
+
+| Test drawings, seed 0: median error; no answer | Two-tower CLIP | Dense CLIP reader | U-Net |
+|---|---|---|---|
+| Clean | 1.8; 0.3 % | 3.6; 1.0 % | 2.8; 1.0 % |
+| Down to 96 px and back | 2.0; 2.3 % | 4.8; 1.7 % | 7.2; 10.0 % |
+| Rotation 15 degrees | 3.5; 22.0 % | 9.0; 19.3 % | 7.1; 26.3 % |
+| Blur, radius 2 px | 2.4; 2.3 % | 6.0; 2.7 % | 10.6; 45.7 % |
+| 15 % occluded | 53.8; 93.0 % | 13.2; 91.3 % | 12.5; 88.3 % |
+| Gaussian noise, sigma 25 | 1.9; 2.0 % | 4.1; 100 % | 25.9; 100 % |
+| Salt-and-pepper, 5 % of pixels | 2.6; 8.7 % | 6.1; 100 % | 24.7; 100 % |
+
+| Real drawing | Two-tower CLIP: MAC, NP error | Its gate | Dense CLIP reader: MAC, NP error | Its gate | U-Net: MAC, NP error |
+|---|---|---|---|---|---|
+| Prototype 1 | -4 %, -1.8 | passed | +36 %, -16.8 | refused | +105 %, -17.4 |
+| Tritonado | -10 %, -1.0 | passed | -9 %, -13.7 | refused | -36 %, -2.7 |
+| TLAR | -39 %, +88.1 | refused | +167 %, -23.0 | refused | +139 %, +13.1 |
+| Duck Force One | -39 %, +13.1 | refused | -36 %, +30.3 | passed | +65 %, -5.2 |
+| Ursa Major | -7 %, +5.2 | refused | -15 %, +12.2 | passed | +117 %, -18.5 |
+| VIPER | -30 %, +19.1 | refused | +50 %, +2.8 | refused | +154 %, -21.0 |
+| XE-23* | -7 %, +0.8 | refused | +7 %, +5.2 | refused | -11 %, +13.5 |
+| AirHERCULES* | -13 %, -9.4 | refused | -13 %, -7.2 | passed | +29 %, -0.1 |
+| Cornell 2021-22* | -7 %, +8.2 | refused | +66 %, -2.4 | refused | +14 %, +4.2 |
+
+| Item (test split, seed 0) | Two-tower CLIP | Dense CLIP reader | U-Net |
+|---|---|---|---|
+| Clean validation drawings refused by the gate (its calibration) | 1.0 % | 1.0 % | 1.0 % |
+| True margin in the 5-25 % band after the battery advice | 100.0 % [100.0, 100.0] | 97.5 % [95.7, 99.0] | 98.2 % [96.5, 99.5] |
+| Distance to the 10 % target, median / P90 (% MAC) | 1.8 / 5.2 | 3.5 / 9.2 | 2.7 / 8.6 |
+| "Fits in the fuselage" answer right | 99.8 % | 99.3 % | 99.7 % |
+| Reader parameters (weights file) | 154.1 M (294 MiB) | 88.3 M (337 MiB) | 0.28 M (1.1 MiB) |
+| Peak memory of the whole assistant (MiB) | 1949 | 1149 | 396 |
+| Time per query, P50 / P95 (ms) | 529 / 686 | 423 / 508 | 380 / 426 |
+
+| The final test's readings, one thing put right | Familiar shapes: all (low tails / T-tails) | Unseen shapes: all (low tails / T-tails) |
+|---|---|---|
+| As answered (a typical tail height) | 1.91 (1.38 / 2.89) | 3.18 (2.66 / 3.86) |
+| The list names the type of the tail | 1.31 (0.97 / 1.80) | 2.94 (2.81 / 3.04) |
+| The tail's true height | 1.09 (1.01 / 1.20) | 2.89 (2.80 / 3.01) |
+| The wing's true numbers | 1.48 (0.93 / 2.59) | 1.50 (1.12 / 2.17) |
+| The horizontal tail's true numbers | 1.74 (1.20 / 2.85) | 3.08 (2.37 / 4.11) |
+| The whole planform true, the typical tail height | 1.16 (0.71 / 2.12) | 0.87 (0.58 / 1.26) |
+
+| Seed 0; the list read by rules | Familiar shapes: median error | "Stable?" right | Unseen shapes: median error | "Stable?" right |
 |---|---|---|---|---|
-| True planform, test | 0.21 | 1.53 | 1.39 ± 0.12 | 1.52 ± 0.07 |
-| True planform, out of distribution | 0.39 | 1.21 | 5.58 ± 0.48 | 3.11 ± 0.28 |
-| U-Net planform, test | 2.80 | 2.93 | 4.71 ± 0.40 | 3.63 ± 0.32 |
-| U-Net planform, out of distribution | 6.12 | 4.89 | 12.90 ± 0.31 | 8.19 ± 0.86 |
+| Always "stable" (base rate) | - | 65.2 % | - | 79.7 % |
+| Shuffled labels (blind control) | 13.2 | 57.5 % | 15.2 | 65.5 % |
+| Text only (boosted trees) | 12.0 | 66.2 % | 19.9 | 48.7 % |
+| Drawing only (CLIP and ridge regression) | 12.0 | 66.5 % | 13.1 | 79.0 % |
+| CLIP end to end, frozen | 8.0 | 81.7 % | 12.0 | 72.8 % |
+| CLIP end to end, fine-tuned | 4.5 | 89.8 % | 11.0 | 78.5 % |
+| Classical image processing and formula (reads 94 / 93 %) | 4.7 | 87.9 % | 7.2 | 87.2 % |
+| Explicit planform (U-Net) and VLM | 2.8 | 92.0 % | 6.1 | 90.8 % |
+| True planform and VLM (upper bound) | 0.2 | 99.5 % | 0.4 | 99.2 % |
 
 | Aircraft (team, DBF year) | Team's tool | Team | Ours, VLM | Ours, AVL |
 |---|---|---|---|---|
@@ -85,20 +151,45 @@ Split `ood`, style `sketch`, n = 600, seed 0. Errors in % of the mean aerodynami
 | IJSRED glider (2026 paper) | XFLR5 (no fuselage) | 59.3 | 51.2 | 46.9 |
 | Ursa Major (Cornell, 2023-24) | XFLR5 (no fuselage) | 57.8 | 49.3 (53.1 with the table's tail arm) | 48.8 |
 
-| Aircraft, mission | Positions from the table | Structural positions estimated from the shape |
-|---|---|---|
-| VIPER, M2 | -0.72 | +2.9 |
-| Duck Force One, M1 / M2 | +0.25 / +0.15 | +10.7 / +9.6 |
-| Cornell 2021-22, M1 / M2 | -0.04 / -0.04 | +45.7 / +38.0 |
+## More tables of the earlier experiments (static-margin errors in % MAC)
 
-| Drawing | U-Net: MAC error, NP error | Classical: MAC error, NP error | Gate on the U-Net reading |
-|---|---|---|---|
-| Prototype 1 (grey fill, no ribs) | +105 %, -17.4 | -21 %, -16.4 | rejected |
-| Tritonado (grey fill, no ribs) | -36 %, -2.7 | -8 %, +1.2 | rejected |
-| TLAR (outline, no ribs) | +139 %, +13.1 | failed | rejected |
-| Duck Force One (ribs) | +65 %, -5.2 | -4 %, -1.3 | rejected |
-| Ursa Major (ribs, dimension lines left) | +117 %, -18.5 | failed | rejected |
-| VIPER (ribs) | +154 %, -21.0 | +14 %, +3.6 | rejected |
+Every method of the claim on familiar shapes (test split), seed 0:
+
+| Method | SM error, mean | SM error, median | "Stable?" accuracy | Latency P50 |
+|---|---|---|---|---|
+| Shuffled control | 15.7 | 13.2 | 57.5 % | - |
+| Text only | 13.8 | 12.0 | 66.2 % | - |
+| Image only | 14.3 | 12.0 | 66.5 % | 70 ms |
+| End-to-end (image + text) | 9.5 [8.8, 10.3] | 8.0 | 81.7 % [78.3, 84.8] | 70 ms |
+| End-to-end, fine-tuned encoder | 5.3 | 4.5 | 89.8 % | - |
+| Classical + formula (coverage 93.7 %) | 6.2 | 4.7 | 87.9 % | 15 ms |
+| Hybrid U-Net + formula | 3.5 [3.2, 3.8] | 2.9 | 92.0 % [89.7, 94.2] | 50 ms |
+| Hybrid U-Net + VLM | 3.7 [3.4, 4.0] | 2.8 | 92.0 % [89.7, 94.2] | 229 ms |
+| Oracle geometry + VLM | 0.3 | 0.2 | 99.5 % | 178 ms |
+
+Every method of the claim on unseen shapes (out-of-distribution split), seed 0:
+
+| Method | SM error, median | "Stable?" accuracy |
+|---|---|---|
+| Base rate (always "stable") | - | 79.7 % |
+| Text only | 19.9 | 48.7 % |
+| Image only | 13.1 | 79.0 % |
+| End-to-end | 12.0 | 72.8 % [68.8, 76.8] |
+| End-to-end, fine-tuned encoder | 11.0 | 78.5 % |
+| Hybrid U-Net + VLM | 6.1 | 90.8 % [88.2, 93.2] |
+| Hybrid U-Net + formula | 4.9 | 92.3 % [90.2, 94.3] |
+| Oracle geometry + VLM | 0.4 | 99.2 % |
+
+Perception and last step swapped one at a time: median error, three seeds for the learned steps:
+
+| Perception, split | VLM | Formula | Learned NP | Learned margin |
+|---|---|---|---|---|
+| True planform, test | 0.21 | 1.53 | 1.39 ± 0.12 | 1.52 ± 0.07 |
+| True planform, out of distribution | 0.39 | 1.21 | 5.58 ± 0.48 | 3.11 ± 0.28 |
+| U-Net planform, test | 2.80 | 2.93 | 4.71 ± 0.40 | 3.63 ± 0.32 |
+| U-Net planform, out of distribution | 6.12 | 4.89 | 12.90 ± 0.31 | 8.19 ± 0.86 |
+
+Corrupted test drawings, the earlier methods: median error ("stable?" right):
 
 | Corruption | Image only | End-to-end | Classical (coverage) | Hybrid U-Net + formula | Hybrid U-Net + VLM |
 |---|---|---|---|---|---|
@@ -109,6 +200,8 @@ Split `ood`, style `sketch`, n = 600, seed 0. Errors in % of the mean aerodynami
 | Rotation 15 degrees | 12.7 (61.5 %) | 9.0 (76.2 %) | 5.2 (87.2 %, 87 %) | 5.7 (83.5 %) | 7.1 (82.5 %) |
 | 15 % of the image occluded | 13.3 (58.8 %) | 12.9 (62.5 %) | 31.4 (75.6 %, 44 %) | 11.4 (71.4 %) | 12.5 (69.6 %) |
 | JPEG quality 10 | 12.7 (63.2 %) | 9.3 (77.2 %) | 6.2 (85.1 %, 90 %) | 3.1 (91.8 %) | 3.4 (92.0 %) |
+
+The U-Net's reading-quality gate on the test split:
 
 | Drawing | Refused | Error, answered | Error, refused |
 |---|---|---|---|
@@ -121,13 +214,26 @@ Split `ood`, style `sketch`, n = 600, seed 0. Errors in % of the mean aerodynami
 | Gaussian noise, sigma 15 / 25 / 40 | 100 % | - | 26.7 / 25.9 / 22.4 |
 | Salt-and-pepper, 5 % of pixels (not seen in design) | 100 % | - | 24.7 |
 
-| Planform reader, the same physics after it | Familiar shapes (test), 3 seeds | Unseen shapes, 3 seeds (by seed) |
+Six real drawings read by the U-Net and by classical image processing, with the U-Net's gate:
+
+| Drawing | U-Net: MAC error, NP error | Classical: MAC error, NP error | Gate on the U-Net reading |
+|---|---|---|---|
+| Prototype 1 (grey fill, no ribs) | +105 %, -17.4 | -21 %, -16.4 | rejected |
+| Tritonado (grey fill, no ribs) | -36 %, -2.7 | -8 %, +1.2 | rejected |
+| TLAR (outline, no ribs) | +139 %, +13.1 | failed | rejected |
+| Duck Force One (ribs) | +65 %, -5.2 | -4 %, -1.3 | rejected |
+| Ursa Major (ribs, dimension lines left) | +117 %, -18.5 | failed | rejected |
+| VIPER (ribs) | +154 %, -21.0 | +14 %, +3.6 | rejected |
+
+Centre of gravity of real aircraft from their parts lists: error against the team's table, % MAC:
+
+| Aircraft, mission | Positions from the table | Structural positions estimated from the shape |
 |---|---|---|
-| Frozen CLIP and an MLP | 8.09 ± 0.23 | 20.07 ± 1.70 (21.39 / 20.66 / 18.15) |
-| CLIP, last 8 blocks fine-tuned (chosen) | 4.11 ± 0.53 | 16.16 ± 5.04 (13.44 / 21.98 / 13.07) |
-| The same, twice the training aircraft | 3.17 ± 0.08 | 13.20 ± 5.10 (18.40 / 8.20 / 13.00) |
-| Dense CLIP reader (the assistant's; after the experiment freeze) | 3.54 ± 0.35 | 6.11 ± 1.60 (7.96 / 5.12 / 5.24) |
-| U-Net (reference reader without CLIP) | 2.76 ± 0.04 | 5.66 ± 0.41 (6.12 / 5.31 / 5.57) |
+| VIPER, M2 | -0.72 | +2.9 |
+| Duck Force One, M1 / M2 | +0.25 / +0.15 | +10.7 / +9.6 |
+| Cornell 2021-22, M1 / M2 | -0.04 / -0.04 | +45.7 / +38.0 |
+
+CLIP's image tower as the planform reader: every design tried, the same physics after each:
 
 | Planform reader of the hybrid path | Familiar shapes (test), 3 seeds | Unseen shapes, 3 seeds (by seed) | Aspect ratio 10-12, seed 0 |
 |---|---|---|---|
@@ -139,8 +245,10 @@ Split `ood`, style `sketch`, n = 600, seed 0. Errors in % of the mean aerodynami
 | LP-FT (measured after the selection) | 4.44 ± 0.56 | 16.48 ± 0.47 (16.55 / 15.99 / 16.92) | 5.89 |
 | WiSE-FT, alpha 0.5 (measured after the selection) | 11.27 ± 0.50 | 47.07 ± 10.16 (42.03 / 58.77 / 40.41) | 12.94 |
 | Attention pooling head (measured after the selection) | 4.29 ± 0.86 | 16.91 ± 1.30 (17.99 / 15.47 / 17.27) | 6.67 |
-| Dense CLIP reader (the assistant's; after the experiment freeze) | 3.54 ± 0.35 | 6.11 ± 1.60 (7.96 / 5.12 / 5.24) | 3.58 |
+| Dense CLIP reader (after the experiment freeze) | 3.54 ± 0.35 | 6.11 ± 1.60 (7.96 / 5.12 / 5.24) | 3.58 |
 | U-Net (reference reader without CLIP) | 2.76 ± 0.04 | 5.66 ± 0.41 (6.12 / 5.31 / 5.57) | 3.64 |
+
+The pooled CLIP reader with more training aircraft, the range fixed:
 
 | Training aircraft, aspect ratio up to 10 | Error on aspect ratio 10-12, by seed | Mean ± SD | Chord (MAC) error, mean of seeds |
 |---|---|---|---|
@@ -148,6 +256,8 @@ Split `ood`, style `sketch`, n = 600, seed 0. Errors in % of the mean aerodynami
 | 490 | 6.80 / 6.22 / 6.27 | 6.43 ± 0.32 | 14.3 % |
 | 980 | 5.38 / 5.63 / 6.76 | 5.92 ± 0.73 | 8.9 % |
 | 1960 (980 of them new, same range) | 4.90 / 4.28 / 4.06 | 4.41 ± 0.44 | 7.0 % |
+
+The pooled CLIP reader with techniques from the literature, range exam:
 
 | CLIP reader, trained on aspect ratio up to 10 | Error on aspect ratio 10-12, by seed | Mean ± SD | Lower than the chosen reader in every seed? |
 |---|---|---|---|
@@ -157,11 +267,15 @@ Split `ood`, style `sketch`, n = 600, seed 0. Errors in % of the mean aerodynami
 | Attention pooling over the patch tokens (as in AstroCLIP) | 6.67 / 5.23 / 6.81 | 6.23 ± 0.88 | no (1 of 3) |
 | For reference: the head alone on the frozen tower (alpha 0) | 11.72 / 11.65 / 11.13 | 11.50 ± 0.32 | - |
 
+Planform readers on the final synthetic test, by seed:
+
 | Reader, final synthetic test | Familiar shapes (test), by seed | Unseen shapes, by seed |
 |---|---|---|
 | Scalar CLIP reader (last 8 blocks) | 3.64 / 4.68 / 4.00 | 13.44 / 21.98 / 13.07 |
 | Dense CLIP reader | 3.59 / 3.16 / 3.86 | 7.96 / 5.12 / 5.24 |
 | U-Net | 2.80 / 2.76 / 2.72 | 6.12 / 5.31 / 5.57 |
+
+Planform readers on the range exam, by seed:
 
 | Reader, trained on aspect ratio up to 10 | Error on aspect ratio 10-12, by seed | Mean |
 |---|---|---|
@@ -171,29 +285,3 @@ Split `ood`, style `sketch`, n = 600, seed 0. Errors in % of the mean aerodynami
 | Landmark reader (14 corner points) | 4.14 / 3.58 / 8.66 | 5.46 |
 | Dense and landmark readers combined, no training | 3.37 / 3.68 / 4.75 | 3.93 |
 | U-Net (reference, seed 0 only) | 3.64 | - |
-
-| Test drawings, seed 0 | Dense CLIP reader: error ("stable?") | No answer | U-Net: error ("stable?") | No answer |
-|---|---|---|---|---|
-| Clean | 3.6 (91.2 %) | 1.0 % | 2.8 (92.0 %) | 1.0 % |
-| JPEG quality 10 | 3.7 (91.3 %) | 0.0 % | 3.4 (92.0 %) | 1.3 % |
-| Down to 96 px and back | 4.8 (88.7 %) | 1.7 % | 7.2 (81.8 %) | 10.0 % |
-| Rotation 15 degrees | 9.0 (76.0 %) | 19.3 % | 7.1 (82.5 %) | 26.3 % |
-| Blur, radius 2 px | 6.0 (87.5 %) | 2.7 % | 10.6 (72.3 %) | 45.7 % |
-| 15 % occluded | 13.2 (73.0 %, 91 % read) | 91.3 % | 12.5 (69.6 %) | 88.3 % |
-| Gaussian noise, sigma 15 | 3.9 (90.7 %) | 100 % | 26.7 (34.8 %) | 100 % |
-| Gaussian noise, sigma 25 | 4.1 (91.7 %) | 100 % | 25.9 (35.3 %) | 100 % |
-| Gaussian noise, sigma 40 | 4.0 (89.8 %) | 100 % | 22.4 (35.2 %) | 100 % |
-| Salt-and-pepper, 5 % of pixels | 6.1 (85.0 %) | 100 % | 24.7 (35.7 %) | 100 % |
-
-| Item (test split, seed 0) | Dense CLIP reader | U-Net |
-|---|---|---|
-| Clean validation drawings refused by the gate (its calibration) | 1.0 % | 1.0 % |
-| True margin in the 5-25 % band after the battery advice | 97.5 % [95.7, 99.0] | 98.2 % [96.5, 99.5] |
-| Distance to the 10 % target, median / P90 (% MAC) | 3.5 / 9.2 | 2.7 / 8.6 |
-| "Fits in the fuselage" answer right | 99.3 % | 99.7 % |
-| Battery outside the fuselage caught | 100.0 % | 100.0 % |
-| Wrong wingspan caught | 61.4 % | 61.4 % |
-| False alarms on clean records | 1.0 % | 1.0 % |
-| Reader parameters (weights file) | 88.3 M (337 MiB) | 0.28 M (1.1 MiB) |
-| Peak memory of the whole assistant (MiB) | 1149 | 396 |
-| Time per query, P50 / P95 (ms) | 423 / 508 | 380 / 426 |

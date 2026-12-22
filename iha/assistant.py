@@ -461,6 +461,7 @@ def main():
                          "weights/clip_dense_blocks8_final_seed0.pt; not in the repository) and the list with rules")
     ap.add_argument("--plot", default=None, metavar="PNG",
                     help="also draw the planform with the CG, the neutral point and the allowed CG range")
+    ap.add_argument("--brief", action="store_true", help="print only the answer in words, without the full result as JSON")
     a = ap.parse_args()
     if a.text_file:
         if a.text:
@@ -494,7 +495,7 @@ def main():
         reader, gate_file = DenseReader(dense), DENSE_GATE_FILE
     elif a.image and a.clip_reader:             # the scalar CLIP reader, without a gate
         if not Path(a.clip_reader).is_file():
-            ap.error(f"CLIP reader weights not found: {a.clip_reader} (README: 'Optional demonstration: the fine-tuned scalar CLIP reader')")
+            ap.error(f"CLIP reader weights not found: {a.clip_reader} (python -m iha.clip_ft_hybrid --select-only --model-out trains them)")
         from iha.clip_ft_hybrid import ClipReader
         reader = ClipReader(Path(a.clip_reader))
     elif a.image and a.unet is None:            # the two-tower model
@@ -524,7 +525,8 @@ def main():
     if a.plot:
         print(f"Drawing: {draw_answer(r, Path(a.plot))}" if r.get("ok") else
               "No drawing: only a full answer (planform, wingspan and parts list) can be drawn.")
-    print(json.dumps(r, indent=2))
+    if not a.brief:
+        print(json.dumps(r, indent=2))
 
 
 if __name__ == "__main__":

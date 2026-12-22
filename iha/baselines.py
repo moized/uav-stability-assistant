@@ -17,7 +17,7 @@ geometries are resampled, decision 27), P50/P95
 latencies, training times and the configuration are saved.
 
 Run (only after the user's prediction is logged):
-  python -m iha.baselines --data data/iha_v1 --unet results/seg_v1/unet.pt --split test --out results/baselines_v1
+  python -m iha.baselines --data data/iha_v1 --unet results/seg_v3/unet.pt --split test --out results/baselines_v3
 """
 from __future__ import annotations
 
@@ -284,7 +284,7 @@ def main():
     ap.add_argument("--unet", default=None)
     ap.add_argument("--split", default="test")
     ap.add_argument("--style", default="sketch")
-    ap.add_argument("--out", default="results/baselines_v1")
+    ap.add_argument("--out", default="results/baselines_v3")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--recompute-cis", action="store_true",
                     help="only recompute the intervals of a saved summary from its CSV (in --out, for --split/--style)")

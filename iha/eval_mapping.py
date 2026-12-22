@@ -14,8 +14,8 @@ the TRUE planforms of the training split, and see only 2D planform numbers that 
 height). Three seeds. The CLIP end-to-end model is the reference row. vlm/formula with U-Net perception and vlm
 with the true planform are the saved harness predictions (hybrid_unet_vlm, hybrid_unet, oracle_geom).
 
-Run: python -m iha.eval_mapping --data data/iha_v1 --unet results/seg_v3/unet.pt --pred results/baselines_v2 \
-        --out results/mapping_v1
+Run: python -m iha.eval_mapping --data data/iha_v1 --unet results/seg_v3/unet.pt --pred results/baselines_v3 \
+        --out results/mapping_v2
 """
 from __future__ import annotations
 
@@ -151,8 +151,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="data/iha_v1")
     ap.add_argument("--unet", default="results/seg_v3/unet.pt")
-    ap.add_argument("--pred", default="results/baselines_v2")
-    ap.add_argument("--out", default="results/mapping_v1")
+    ap.add_argument("--pred", default="results/baselines_v3")
+    ap.add_argument("--out", default="results/mapping_v2")
     ap.add_argument("--formula-bias", action="store_true",
                     help="only the formula's neutral-point bias on the true planform (no networks, seconds)")
     a = ap.parse_args()

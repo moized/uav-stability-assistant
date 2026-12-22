@@ -1,10 +1,10 @@
 """Hybrid path, perception stage: a small U-Net segments the top view into fuselage / wing / tail / fin.
 
 Geometry is then read from the predicted class masks (trapezoid fits, as in iha/classical.py) and passed to the
-physics (analytic formula or VLM). Trained on CPU; v0 at 128 x 128 pixels, v1 at a higher resolution.
+physics (analytic formula or VLM). Trained on CPU, at 256 x 256 pixels in the final version.
 The input size and width are saved next to the weights (unet.json) and read back by load_unet().
 
-Run: python -m iha.segment --data data/iha_v1 --out results/seg_v1 --epochs 8 --seed 0 [--size 192]
+Run: python -m iha.segment --data data/iha_v1 --out results/seg_v3 --epochs 10 --seed 0 --size 256 --base 12
 """
 from __future__ import annotations
 
@@ -207,7 +207,7 @@ def train(data: Path, out: Path, epochs: int, seed: int, batch: int = 16, lr: fl
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="data/iha_v1")
-    ap.add_argument("--out", default="results/seg_v1")
+    ap.add_argument("--out", default="results/seg_v3")
     ap.add_argument("--epochs", type=int, default=8)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--size", type=int, default=128)

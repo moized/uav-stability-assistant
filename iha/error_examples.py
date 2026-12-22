@@ -12,7 +12,7 @@ saved per-record predictions (seed 0, hand-drawn style):
 For each case: the drawing, the U-Net reading and the true mask side by side (PNG) and the numbers (JSON).
 
 Run: python -m iha.error_examples --data data/iha_v1 --corrupt-root data/iha_v1_corrupt --unet results/seg_v3/unet.pt \
-       --pred results/baselines_v2 --pred-corrupt results/robustness_v1 --out results/error_examples_v1
+       --pred results/baselines_v3 --pred-corrupt results/robustness_v2 --out results/error_examples_v2
 """
 from __future__ import annotations
 
@@ -141,9 +141,9 @@ def main():
     ap.add_argument("--data", default="data/iha_v1")
     ap.add_argument("--corrupt-root", default="data/iha_v1_corrupt")
     ap.add_argument("--unet", default="results/seg_v3/unet.pt")
-    ap.add_argument("--pred", default="results/baselines_v2")
-    ap.add_argument("--pred-corrupt", default="results/robustness_v1")
-    ap.add_argument("--out", default="results/error_examples_v1")
+    ap.add_argument("--pred", default="results/baselines_v3")
+    ap.add_argument("--pred-corrupt", default="results/robustness_v2")
+    ap.add_argument("--out", default="results/error_examples_v2")
     ap.add_argument("--style", default="sketch")
     a = ap.parse_args()
     r = run(Path(a.data), Path(a.corrupt_root), Path(a.unet), Path(a.pred), Path(a.pred_corrupt), Path(a.out), a.style)

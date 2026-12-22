@@ -324,8 +324,13 @@ def test_report_numeric_tables_match_saved_results():
     spec = importlib.util.spec_from_file_location("make_tables", Path(__file__).parents[1] / "report" / "make_tables.py")
     mt = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mt)
-    assert len(mt.REPORT_TABLES) == 16
-    problems = mt.check(Path(__file__).parents[1] / "report" / "report.md")
+    report = Path(__file__).parents[1] / "report" / "report.md"
+    numeric = {head for head, _ in mt.report_tables()}
+    assert len(numeric) == len(mt.REPORT_TABLES) == 11
+    # the only other tables of the report are in words: the alternatives and the course's evaluation package
+    assert sorted(h.split("|")[1].strip() for h in mt.tables_in(report) if h not in numeric) == [
+        "Alternative", "Item of the course's minimum evaluation package"]
+    problems = mt.check(report)
     assert problems == [], "\n".join(problems)
     # report/tables.md (the full generated tables the report points to) holds the same tables (review R4)
     problems = mt.check(Path(__file__).parents[1] / "report" / "tables.md")
@@ -897,8 +902,9 @@ def test_text_only_answer_says_what_it_used(tmp_path):
     assert r["ok"] and r["perception"] == "none" and r["mass_kg"] is None
     assert any("fuselage length was not given" in n for n in r["notes"])
     p = subprocess.run([sys.executable, "-m", "iha.assistant", "--text", TEXT_ONLY_TR, "--unet",
-                        str(tmp_path / "no_unet.pt")], capture_output=True, text=True, timeout=120)
-    assert p.returncode == 0 and "Static margin" in p.stdout
+                        str(tmp_path / "no_unet.pt"), "--brief"], capture_output=True, text=True, timeout=120)
+    assert p.returncode == 0 and p.stdout.startswith("Static margin")
+    assert "\n" not in p.stdout.strip()                       # --brief: the sentence for a person, no JSON after it
 
 
 def test_template_with_other_units_keeps_every_part():

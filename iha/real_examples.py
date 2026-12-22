@@ -11,8 +11,8 @@ VIPER (Embry-Riddle Aeronautical University, AIAA DBF 2024-2025, "Top 3 design r
         17.8 % and 18.4 % at the mission-2 centre of gravity, 23.30 in behind the nose (Tables 4-11, 5-4)
 Only our extracted numbers are kept here; the report itself is not redistributed.
 
-Run: python -m iha.real_examples --out results/real_v1     (AVL is added when AVL_BIN is set)
-     python -m iha.real_examples --out results/real_v1 --pdf top3_2025.pdf --unet results/seg_v2/unet.pt
+Run: python -m iha.real_examples --out results/real_v2     (AVL is added when AVL_BIN is set)
+     python -m iha.real_examples --out results/real_v2 --pdf top3_2025.pdf --unet results/seg_v3/unet.pt
      (the second form also runs the assistant on the three-view; the PDF is downloaded by the user from AIAA DBF and
       is not part of the repository; pdftoppm from poppler-utils is needed)
 """
@@ -669,7 +669,7 @@ def perception_dr(pdf_dir: Path, drawings_dir: Path, earlier_dir: Path, unets: d
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="results/real_v1")
+    ap.add_argument("--out", default="results/real_v2")
     ap.add_argument("--pdf", default=None)
     ap.add_argument("--unet", default=None)
     ap.add_argument("--stage-a", action="store_true", help="only the physics stage on the newer aircraft")

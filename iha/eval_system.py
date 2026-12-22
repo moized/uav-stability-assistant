@@ -8,7 +8,7 @@ the move is computed with the label physics (VLM neutral point, true structural 
   - agreement of "fits in the fuselage" with the truth
 Records whose suggestion cannot be computed (perception failed) count as failures in the success rate.
 
-Run: python -m iha.eval_system --data data/iha_v1 --unet results/seg_v2/unet.pt --split test --style sketch --out results/system_v1
+Run: python -m iha.eval_system --data data/iha_v1 --unet results/seg_v3/unet.pt --split test --style sketch --out results/system_v2
 """
 from __future__ import annotations
 
@@ -127,7 +127,7 @@ def main():
     ap.add_argument("--split", default="test")
     ap.add_argument("--style", default="sketch")
     ap.add_argument("--solver", default="vlm", choices=("vlm", "analytic"))
-    ap.add_argument("--out", default="results/system_v1")
+    ap.add_argument("--out", default="results/system_v2")
     ap.add_argument("--recompute-ci", action="store_true", help="only recompute the interval of a saved run in --out")
     ap.add_argument("--band-shares", action="store_true", help="only the shares inside each stated target range")
     a = ap.parse_args()

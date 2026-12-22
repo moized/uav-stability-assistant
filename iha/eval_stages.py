@@ -10,7 +10,7 @@ Counterfactual swaps attribute the static-margin error to one stage at a time: o
 (true CG and MAC), only the CG perceived, only the MAC perceived. The decision error is the share of records
 whose "stable?" answer flips.
 
-Run: python -m iha.eval_stages --pred results/baselines_v1/predictions_test_sketch.csv --out results/stages_v1
+Run: python -m iha.eval_stages --pred results/baselines_v3/predictions_test_sketch.csv --out results/stages_v2
 """
 from __future__ import annotations
 
@@ -63,7 +63,7 @@ def run(pred_csv: Path, out: Path) -> dict:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pred", required=True)
-    ap.add_argument("--out", default="results/stages_v1")
+    ap.add_argument("--out", default="results/stages_v2")
     a = ap.parse_args()
     run(Path(a.pred), Path(a.out))
     print(f"wrote {a.out}")

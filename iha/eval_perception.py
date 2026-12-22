@@ -5,7 +5,7 @@ For each validation/test geometry and image style, the neutral point is computed
 All three use the same trapezoid fits and the analytic neutral-point formula, so differences come from perception.
 Error is reported against the VLM label in % of the wing's mean aerodynamic chord. Per-item rows are saved.
 
-Run: python -m iha.eval_perception --data data/iha_v1 --model results/seg_v1/unet.pt --split val --out results/perception_v1
+Run: python -m iha.eval_perception --data data/iha_v1 --model results/seg_v3/unet.pt --split val --out results/perception_v3
 """
 from __future__ import annotations
 
@@ -72,9 +72,9 @@ def evaluate(data: Path, model_path: Path, split: str, out: Path) -> dict:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="data/iha_v1")
-    ap.add_argument("--model", default="results/seg_v1/unet.pt")
+    ap.add_argument("--model", default="results/seg_v3/unet.pt")
     ap.add_argument("--split", default="val")
-    ap.add_argument("--out", default="results/perception_v1")
+    ap.add_argument("--out", default="results/perception_v3")
     a = ap.parse_args()
     print(json.dumps(evaluate(Path(a.data), Path(a.model), a.split, Path(a.out)), indent=2))
 

@@ -1,0 +1,160 @@
+{
+  "rules": {
+    "unseen_95th": "out-of-distribution split, seed 0: the record nearest the 95th percentile of the static-margin error",
+    "familiar_wrong_call": "test split, seed 0: of the records whose \"stable?\" answer is wrong, the one with the largest error"
+  },
+  "splits": {
+    "test": {
+      "stages_mean_of_seed_medians": {
+        "margin": {
+          "abs": 1.908783293269493,
+          "signed": -0.5362937492138332
+        },
+        "chord": {
+          "abs": 1.047871997706303,
+          "signed": -0.10494264353710925
+        },
+        "np": {
+          "abs": 2.324061665138364,
+          "signed": -0.5281449828381916
+        },
+        "cg": {
+          "abs": 0.9933688918668735,
+          "signed": 0.15465122275387433
+        }
+      },
+      "margin_p90": 5.245468792199766,
+      "flips": 0.05333333333333334,
+      "groups": {
+        "classic tail": {
+          "records": 292,
+          "margin_abs_median": 1.3813518280832637
+        },
+        "T-tail": {
+          "records": 308,
+          "margin_abs_median": 2.890304587882746
+        },
+        "aspect ratio below 7.4": {
+          "records": 200,
+          "margin_abs_median": 2.2387360752154284
+        },
+        "aspect ratio above 9.7": {
+          "records": 200,
+          "margin_abs_median": 1.6756325292105785
+        }
+      }
+    },
+    "ood": {
+      "stages_mean_of_seed_medians": {
+        "margin": {
+          "abs": 3.176469767611625,
+          "signed": -2.5031411377976753
+        },
+        "chord": {
+          "abs": 3.7424036575700996,
+          "signed": 3.704196197586
+        },
+        "np": {
+          "abs": 3.865490854724783,
+          "signed": -1.0346643325810303
+        },
+        "cg": {
+          "abs": 1.996694472477909,
+          "signed": 0.8505048711787483
+        }
+      },
+      "margin_p90": 7.9784029307344015,
+      "flips": 0.06333333333333334,
+      "groups": {
+        "classic tail": {
+          "records": 286,
+          "margin_abs_median": 2.6597180353932184
+        },
+        "T-tail": {
+          "records": 314,
+          "margin_abs_median": 3.8576950649468222
+        },
+        "aspect ratio below 13.0": {
+          "records": 200,
+          "margin_abs_median": 2.9757645743009817
+        },
+        "aspect ratio above 13.9": {
+          "records": 200,
+          "margin_abs_median": 3.076942070166723
+        }
+      }
+    }
+  },
+  "cases": {
+    "unseen_95th": {
+      "id": "o00120_l0",
+      "family": "t_tail",
+      "aspect_ratio": 13.840960744897588,
+      "text": "Wingspan 270 cm. Structure: wing 666 g, horizontal tail 62 g, fin 43 g, fuselage 1373 g. Equipment: motor 185 g at 1 cm from the nose; battery 817 g at 158 cm from the nose; flight controller and receiver 93 g at 50 cm from the nose.",
+      "true_margin": -11.313631294681068,
+      "answer": -21.09049983372163,
+      "chord_error_pct": 2.8642429992260743,
+      "np_error_pct_mac": -10.424228330118115,
+      "cg_error_pct_mac": -0.043276626088375174,
+      "png": "failure_unseen_95th.png",
+      "true_height_ratio": 0.26075326513077246,
+      "answers": {
+        "as_read": -21.090499833411602,
+        "tail_named": -19.455433169917686,
+        "true_height": -20.27248157946539,
+        "true_wing": -14.454690787920562,
+        "true_tailplane": -20.71394667770177,
+        "true_planform": -12.202949257911376
+      },
+      "mean_chord_px": 16.4,
+      "read_minus_true_px": {
+        "fus_len": 1.59,
+        "wing.x_le_root": -2.22,
+        "wing.chord_root": 0.85,
+        "wing.x_le_tip": -0.53,
+        "wing.chord_tip": -0.02,
+        "wing.semi_span": 0.0,
+        "htail.x_le_root": -0.36,
+        "htail.chord_root": -1.99,
+        "htail.x_le_tip": -1.3,
+        "htail.chord_tip": -0.31,
+        "htail.semi_span": 0.84
+      }
+    },
+    "familiar_wrong_call": {
+      "id": "g01322_l1",
+      "family": "t_tail",
+      "aspect_ratio": 5.998108362088041,
+      "text": "Wingspan 201 cm. Structure: wing 861 g, horizontal tail 176 g, fin 55 g, fuselage 856 g. Equipment: motor 136 g at 2 cm from the nose; battery 808 g at 77 cm from the nose; flight controller and receiver 51 g at 66 cm from the nose.",
+      "true_margin": 0.3139321772948716,
+      "answer": -8.422698705787012,
+      "chord_error_pct": -0.840925925989322,
+      "np_error_pct_mac": -8.598688963862893,
+      "cg_error_pct_mac": 0.06711326213407065,
+      "png": "failure_familiar_wrong_call.png",
+      "true_height_ratio": 0.6702380584356158,
+      "answers": {
+        "as_read": -8.422698705681896,
+        "tail_named": -5.527478612537133,
+        "true_height": -0.7092941573753819,
+        "true_wing": -8.087723961097046,
+        "true_tailplane": -8.26203788058047,
+        "true_planform": -7.474694211264074
+      },
+      "mean_chord_px": 35.4,
+      "read_minus_true_px": {
+        "fus_len": 1.23,
+        "wing.x_le_root": -0.97,
+        "wing.chord_root": -0.09,
+        "wing.x_le_tip": 0.46,
+        "wing.chord_tip": -0.57,
+        "wing.semi_span": 0.0,
+        "htail.x_le_root": -0.48,
+        "htail.chord_root": 1.27,
+        "htail.x_le_tip": -0.92,
+        "htail.chord_tip": -0.75,
+        "htail.semi_span": -0.22
+      }
+    }
+  }
+}
