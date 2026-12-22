@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+from PIL import Image
 
 torch = pytest.importorskip("torch")
 
@@ -290,6 +291,35 @@ class _FakeModel:
         return out
 
 
+def test_a_shape_that_is_no_aircraft_is_refused(tmp_path, monkeypatch):
+    """An upside-down drawing is read as an aircraft with its tail ahead of the wing, with next to no tail, or with a wingspan
+    that could be anything. The assistant asks whether the nose is up instead of answering (or dividing by zero)."""
+    import iha.multimodal as mm
+    from iha.assistant import assess
+    from iha.physics import neutral_point, realistic_layout
+    u = _uav(3)
+    st, comps, _ = realistic_layout(u, neutral_point(u), np.random.default_rng(0))
+    text, img = describe(u.span, st, comps), Image.new("RGB", (256, 256), "white")
+    good = _FakeModel(u).look(img)
+    assert assess(img, text, reader=_FakeModel(u))["ok"]
+    ahead, tiny = good["v"].copy(), good["v"].copy()
+    ahead[[6, 8]] = ahead[1] - 0.3
+    tiny[[7, 9]] = 0.005
+    for v, list_ in ((ahead, text), (ahead, None), (tiny, text)):
+        model = _FakeModel(u)
+        model.look = lambda image, v=v: {**good, "v": v}
+        r = assess(img, list_, reader=model)
+        assert not r["ok"] and "Is the nose up" in r["message"]
+    reader = object.__new__(mm.MultimodalReader)
+    reader.model, reader.meta = None, {"z_threshold": 3.0}
+    monkeypatch.setattr(mm, "implied_span", lambda model, v, items: (2.0, 3e5))
+    out = reader.check(good, {"struct": {"wing": 1.0}, "span": 2.0})
+    assert 0 < out["low_m"] < out["high_m"] < float("inf")
+    lost = _FakeModel(u)
+    lost.check = lambda seen, items: out
+    assert "Is the nose up" in assess(img, text, reader=lost)["message"]
+
+
 def test_the_assistant_uses_both_inputs(tmp_path):
     """A right list gives the margin of the true aircraft. A wrong or a missing wingspan is answered with the size that
     masses and drawing imply together and the margin it would mean. Where the model misreads a list in the documented form the
@@ -299,6 +329,7 @@ def test_the_assistant_uses_both_inputs(tmp_path):
     u = _uav(3)
     st, comps, _ = realistic_layout(u, neutral_point(u), np.random.default_rng(0))
     text = describe(u.span, st, comps)
+    Image.new("RGB", (256, 256), "white").save(tmp_path / "any.png")                    # the fake model does not look at it
     right = assess(tmp_path / "any.png", text, reader=_FakeModel(u))
     assert right["ok"] and not right["conflicts"] and right["perception"] == "clip_multimodal"
     json.dumps(right)                                                          # the command line prints the answer as JSON
@@ -355,6 +386,7 @@ def test_one_word_in_the_list_tells_the_height_of_the_tail(tmp_path):
     u = _uav(3)
     st, comps, _ = realistic_layout(u, neutral_point(u), np.random.default_rng(0))
     text, model = describe(u.span, st, comps), _FakeModel(u)
+    Image.new("RGB", (256, 256), "white").save(tmp_path / "any.png")
     model.height = lambda seen, items: 0.157
     plain, t, low = (assess(tmp_path / "any.png", text + w, reader=model) for w in ("", " It has a T-tail.", " Alçak kuyruk."))
     assert low["static_margin"] < plain["static_margin"] < t["static_margin"]             # a high tail stands in weaker downwash

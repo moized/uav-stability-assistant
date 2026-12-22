@@ -48,9 +48,6 @@ WORDS = CLASSES[N_REGION:]
 SPAN, CG, NONE = CLASSES.index("span"), CLASSES.index("cg"), CLASSES.index("none")
 MASK_OF = {"fuselage": 1, "wing": 2, "htail": 3, "vtail": 4}
 SEG_WEIGHTS = (0.2, 1.0, 1.0, 1.5, 2.0)                   # iha.clip_dense.segmentation_loss
-WORD_PROMPTS = {"battery": "a battery pack", "motor": "an electric motor", "avionics": "a flight controller and receiver",
-                "camera": "a camera", "other": "another part of the equipment", "span": "the wingspan",
-                "cg": "the centre of gravity", "none": "a number that does not matter"}
 
 
 def _has_bf16() -> bool:
@@ -1249,6 +1246,7 @@ class MultimodalReader:
         if "wing" not in items["struct"]:
             return None
         b, sd = implied_span(self.model, seen["v"], items)
+        sd = min(sd, 1.0)                              # a shape that is no aircraft can give any number, also an infinite one
         out = {"implied_span_m": b, "low_m": b * float(np.exp(-2 * sd)), "high_m": b * float(np.exp(2 * sd))}
         if items.get("span"):
             z = float((np.log(items["span"]) - np.log(b)) / sd)

@@ -123,6 +123,48 @@ def test_baselines_harness_runs(tmp_path):
                          "Equipment: motor 100 g at 2 cm from the nose; battery 300 g at 20 cm from the nose.").shape == (21,)
 
 
+def test_a_drawing_on_any_sheet_keeps_its_proportions(tmp_path):
+    """The readers shrink every picture to a square, which used to squeeze a wide or a tall one: an unstable aircraft on a 4:3
+    sheet was called stable. The assistant now lays the drawing on a square sheet first. A transparent background becomes
+    white, a phone's rotation mark is applied, and square drawings, those of all evaluations among them, pass untouched."""
+    from PIL import Image
+
+    from iha.assistant import READER, SHEET, UNET_FILE, assess, drawn_box, sheet
+    from iha.geometry import sample_uav
+    from iha.physics import payload, structural_masses
+    from iha.render import render
+    from iha.segment import load_unet
+    from iha.text import describe
+    for f in (Path(__file__).resolve().parents[1] / "examples").glob("**/uav_sketch.png"):
+        assert sheet(f) is f
+    rng = np.random.default_rng(5)
+    u = sample_uav(rng, "classic")
+    img = render(u, "drawing", rng=rng)[0].convert("RGB")
+    img.save(tmp_path / "d.png")
+    text, unet, w = describe(u.span, structural_masses(u, rng), payload(u, rng)), load_unet(UNET_FILE), img.size[0]
+    size = lambda b: (b[2] - b[0], b[3] - b[1])
+    (a, b), square = size(drawn_box(img)), assess(tmp_path / "d.png", text, unet)["static_margin"]
+    assert sheet(tmp_path / "d.png") == tmp_path / "d.png"
+    for fw, fh in ((1.5, 1.0), (1.0, 1.4), (2.0, 2.0)):                 # landscape, portrait, a small drawing on a large sheet
+        other = Image.new("RGB", (round(fw * w), round(fh * w)), "white")
+        other.paste(img, ((other.size[0] - w) // 2, (other.size[1] - w) // 3))
+        s = sheet(other)
+        assert s.size == (READER, READER) and size(drawn_box(s)) == (a, b)                  # the same pixels, moved
+        assert assess(other, text, unet)["static_margin"] == pytest.approx(square, abs=0.04)
+        large = sheet(other.resize((3 * other.size[0], 3 * other.size[1]), Image.BILINEAR))
+        p, q = size(drawn_box(large))
+        assert large.size[0] == large.size[1] and p / q == pytest.approx(a / b, rel=0.02) and max(p, q) / large.size[0] == pytest.approx(1 / SHEET, rel=0.02)
+    gray = np.asarray(img.convert("L"))
+    ink = Image.fromarray(np.dstack([0 * gray] * 3 + [255 - gray]), "RGBA")                    # black lines, nothing behind them
+    ink.save(tmp_path / "clear.png")
+    assert np.abs(np.asarray(sheet(tmp_path / "clear.png").convert("L"), float) - gray).max() <= 2
+    mark = Image.Exif()
+    mark[0x0112] = 6                                                                # "turn me by 90 degrees to see me upright"
+    img.rotate(90, expand=True).save(tmp_path / "phone.jpg", exif=mark, quality=95)
+    assert np.abs(np.asarray(sheet(tmp_path / "phone.jpg").convert("L"), float) - gray).mean() < 3
+    assert drawn_box(Image.new("RGB", (300, 200), "white")) is None and sheet(Image.new("RGB", (300, 200), "white")).size[0] >= 300
+
+
 def test_assistant_end_to_end_on_a_known_design(tmp_path):
     """The user-facing assistant on a rendered design with known physics: the static margin is close to the
     label, and moving the battery where it says brings the true margin close to the 10 % target."""

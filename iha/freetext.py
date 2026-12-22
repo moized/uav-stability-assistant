@@ -1,4 +1,4 @@
-"""Free-form text for the assistant (decision 40, draft awaiting the user's approval).
+"""Free-form text for the assistant (decision 40).
 
 A team may write its parts list, and optionally its planform or its centre of gravity, in ordinary English or Turkish
 sentences, in any order, with g / kg / oz / lb and mm / cm / m / in / ft. `parse_free()` returns the fields of

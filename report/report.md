@@ -133,41 +133,41 @@ points: match, check, and the training signal.
   takes its place from the region it matches, a payload mass from the text.
 - **4. Check.** A wing's mass over its drawn area grows with the square of the span. A small head estimates the wingspan from the masses
   and the drawn proportions, without looking at the written one; the threshold for a warning is set for 1 % false alarms on held-out
-  training aircraft. When the text gives no wingspan, the estimate is offered with its range.
+  training aircraft. If none is written, the estimate is offered with its range.
 - **5. Compute.** The CG follows from the matched masses, the NP from the VLM on the measured planform. The tail's height is not visible
   from above, so the answer assumes the training median (0.157 of the tail arm). If the list says "T-tail" or "low tail", in English
   or Turkish, a rule takes the median of that type (0.352 or 0.073).
 - **Training.** The text tower first learns alone what numbers mean (300 steps of 16 lists). Then both towers are trained together for 9
   epochs; the image tower starts from our dense CLIP reader. The loss adds the masks, the planform numbers, the meaning of every
-  number, the wingspan estimate and the error of the static margin. For the last, the classical wing-tail formula, which is
-  differentiable, is applied to what was read and to the truth, so the formula's own bias cancels; a test confirms that its gradient
+  number, the wingspan estimate and the error of the static margin. For the last, the classical wing-tail formula, which is differentiable, is applied
+  to what was read and to the truth, so its own bias cancels; a test confirms that its gradient
   reaches both towers. What learns: the last 8 blocks of the image tower, the last 4 of the text tower, and all added parts; the
   measurement, the physics and the rule for the tail do not. The epoch with the smallest
   margin error on 10 % of the training geometries, held out, is kept. Then the two small heads, for the wingspan and the tail's
-  height, are fitted again on what the finished model reads from the training aircraft. One seed takes about 47 minutes on a
-  4-core CPU.
+  height, are fitted again on what the finished model reads from the training aircraft. A seed takes about 47 minutes on 4 cores.
 
 **What it is compared with** (in all of them rules read the list): the *dense CLIP reader*, the image tower alone with the same kind of
 mask and physics; a small *U-Net* (Ronneberger et al., MICCAI 2015) in the same role, without CLIP; *CLIP end to end*, whose image
 embedding and 21 numbers from the text go into an MLP that predicts the margin without physics, frozen or with its last four blocks
 fine-tuned; and *classical* image processing with the wing-tail formula, without learning.
 
-**In use.** Before answering, a *quality gate* scores pixel noise, scattered parts and asymmetry, and refuses a drawing beyond the 99.5th
-percentile of clean validation drawings. The model reads through noise, so its noise threshold is higher: the strongest
-noise that costs at most 0.5 % MAC on validation drawings (sigma 50 of 255). A rule-based *second reader* of the list reports where it disagrees with the model. It reads a
-list in the README's form exactly, so there its numbers replace what the model misreads, and the answer says so (added after the test on real
-lists, Section 6).
+**In use.** A drawing on a wide or tall sheet is first laid on a square one, so that its proportions stay. A *quality gate* then scores
+pixel noise, scattered parts and asymmetry, and refuses a drawing beyond the 99.5th percentile of clean validation drawings; a shape without a
+tail behind the wing (an upside-down drawing) is refused too. The model reads through noise, so its noise threshold is higher: the strongest
+noise that costs at most 0.5 % MAC on validation drawings (sigma 50 of 255). A rule-based *second reader* of the list reports where it disagrees with the model; in a list of the README's form, which it reads exactly, its
+numbers replace what the model misreads, and the answer says so (added after the test on real lists, Section 6).
 With the drawing alone the assistant says where to balance the aircraft; with a typed planform it needs no drawing.
 
 ## 5. Experimental protocol, baselines, and controls
 
 - **Same records, paired.** All methods run on the same test records with per-item predictions saved. Brackets give 95 % intervals from a
   bootstrap over whole geometries, because the two records of an aircraft share its drawing. Three training seeds; unless stated
-  otherwise, values are means of the seeds' medians.
+  otherwise, values are means of the seeds' medians. Tests of the delivered assistant itself use its own
+  model, seed 0.
 - **Leakage** (`iha/eval_leakage.py`, `results/leakage_v1/`). No geometry, drawing or text appears in two splits. Every unseen shape lies beyond
   the training maxima of aspect ratio, sweep and tail volume. The training code stops if a geometry or drawing is on both sides.
-- **Selection.** Everything is chosen on training aircraft: designs on the range exam (trained up to aspect ratio 10, scored on 10 to 12),
-  epochs and thresholds on held-out training geometries; the gate and the U-Net's design used the validation split. The test splits
+- **Selection.** All choices use training aircraft: designs on the range exam (trained to aspect ratio 10, scored on 10-12),
+  epochs and thresholds on held-out geometries; the gate and the U-Net's design used validation data. The test splits
   select nothing.
 - **The multimodal model.** Its rules and two candidates were written down before the first result: trained on the dataset's own
   drawings, or with 85 % of them redrawn. The better one on the exam (seed 0) was run with three seeds, held against criterion M, then
@@ -451,7 +451,7 @@ CG range, the CG now, the NP and the advised battery move, enlarged.*
 - *Real drawings.* Nine are few, and three are misread badly (chord 30-39 % off).
 - *Hidden parts* defeat the reading, and the gate does not notice a clean white area.
 - *The wingspan check* rests on our generator's mass per area. It doubts the right wingspan of three of the four real aircraft it checked, whose structures are heavier for their area. There it is a question to the team, no more.
-- *Lists* were tested on generated texts, on 40 written by us and a second AI, and on eleven real weight tables that we typed in our form; not on
+- *Lists* were tested on generated texts, on 32 written by us and a second AI, and on eleven real weight tables that we typed in our form; not on
   a real team's own wording.
 - *Physics.* Lifting surfaces only; the masses of the structure sit at fixed fractions unless the text gives their positions.
 

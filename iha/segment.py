@@ -55,8 +55,8 @@ class UNet(nn.Module):
         return self.head(y)
 
 
-def load_image(path: Path) -> torch.Tensor:
-    im = Image.open(path).convert("RGB").resize((SIZE, SIZE), Image.BILINEAR)
+def load_image(path: Path | Image.Image) -> torch.Tensor:
+    im = (path if isinstance(path, Image.Image) else Image.open(path)).convert("RGB").resize((SIZE, SIZE), Image.BILINEAR)
     return torch.from_numpy(np.asarray(im, dtype=np.float32) / 255.0).permute(2, 0, 1)
 
 
@@ -121,7 +121,7 @@ def load_unet(path: Path) -> UNet:
     return model
 
 
-def predict_classes(model: nn.Module, img_path: Path, out_size: int = 256) -> np.ndarray:
+def predict_classes(model: nn.Module, img_path: Path | Image.Image, out_size: int = 256) -> np.ndarray:
     """U-Net class map at full resolution (logits upsampled before the argmax)."""
     with torch.no_grad():
         logits = model(load_image(img_path).unsqueeze(0))

@@ -34,7 +34,8 @@ assistant says where to balance the aircraft; with only text that gives the plan
 
 "Unseen" means wings and tails beyond the training ranges; nothing similar was added to the training data.
 
-**What to send it:** clean drawings and sketches in the style of `examples/`. All training data are synthetic. Of nine real technical
+**What to send it:** clean drawings and sketches in the style of `examples/`: nose up, one aircraft alone in the picture, on a sheet of
+any format. All training data are synthetic. Of nine real technical
 drawings (CAD three-views with ribs, dimension lines and labels) the model read six within 15 % of the chord, but its gate passed only
 two; for such a drawing, type the planform into the text (`examples/uav_planform.txt`). Write the list in the form of
 `examples/uav_text.txt`: in that form every part is read, whatever its name. In other wordings, names the model has never seen are often

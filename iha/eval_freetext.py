@@ -1,4 +1,4 @@
-"""Evaluation of the free-text and typed-planform inputs (decision 40, draft awaiting the user's approval).
+"""Evaluation of the free-text and typed-planform inputs (decision 40).
 
 1. parse  Field accuracy of iha.freetext.parse_free on tests/freetext_cases.json (20 texts in English and Turkish,
           written and frozen before the parser). Tolerances: mass max(2 g, 1 %), length max(0.5 cm, 1 %), angle

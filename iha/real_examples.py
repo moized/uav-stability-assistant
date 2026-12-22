@@ -551,7 +551,7 @@ def cg_stage(specs=CG_SPECS) -> dict:
     return res
 
 
-# --- Text only (decision 40, draft awaiting the user's approval): the assistant with no drawing, from the planform as
+# --- Text only (decision 40): the assistant with no drawing, from the planform as
 # the team would type it from its own report (inches) and, where the report has one, its parts list (g, cm, as in the
 # CG stage). Reported static margins: VIPER Table/text as above; Duck Force One XFLR5 Table 4.4.2 p. 23 (21.8 % M1,
 # 20.0 % M2); XE-23 15.6-16.4 % (M1-M3); Ursa Major about 15 %; AirHERCULES 18 % (Tornado), as recorded above.

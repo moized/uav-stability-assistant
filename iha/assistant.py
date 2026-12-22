@@ -11,7 +11,7 @@ classical silhouette method. With a learned reader, a reading-quality gate (iha.
 reader on clean validation drawings) makes the assistant abstain when the drawing cannot be read reliably (noise,
 scattered parts, asymmetric planform). Physics: VLM (default) or the analytic formula.
 
-Inputs (decision 40, draft awaiting the user's approval): drawing and text; drawing only (the balance range, as a
+Inputs (decision 40): drawing and text; drawing only (the balance range, as a
 share of the mean chord and of the fuselage length); text only, when it gives the planform (iha.freetext). The text may
 be the generated template or ordinary English or Turkish sentences.
 
@@ -30,7 +30,9 @@ import sys
 import time
 from pathlib import Path
 
-from PIL import Image
+import numpy as np
+from PIL import Image, ImageOps
+from scipy import ndimage
 
 from iha.baselines import _cg, perceived_positions, uav_from_perceived
 from iha.classical import analytic_neutral_point, extract_geometry, scale_geometry
@@ -63,6 +65,53 @@ def _wing_loading_band() -> list | None:
         return json.loads(WL_FILE.read_text(encoding="utf-8"))["wing_loading_band_kg_m2"]
     except (OSError, ValueError, KeyError):
         return None
+
+
+# The readers' square picture, and how much of its side a drawing fills: 0.71-0.91 in the training drawings. A drawing that
+# fills less than SMALL is enlarged; a sheet made by sheet() is SHEET times as long as the drawing, or READER pixels when the
+# drawing fits that size as it is (up to LARGE; its lines then stay sharp)
+READER, SMALL, LARGE, SHEET = 256, 0.65, 0.93, 1.15
+# Readings of the two-tower model that belong to no aircraft it knows; an upside-down drawing is read so. The tail begins less
+# than TAIL_BEHIND wingspans behind the wing (training aircraft: at least 0.16), is smaller than TAIL_AREA of the wing (0.06), or
+# the wingspan implied by masses and drawing is uncertain by more than a factor exp(SIZE_UNSURE) (at most exp(0.10) on every
+# list of the test splits and of the real aircraft)
+TAIL_BEHIND, TAIL_AREA, SIZE_UNSURE = 0.08, 0.03, 0.5
+
+
+def drawn_box(im: Image.Image) -> tuple[int, int, int, int] | None:
+    """(left, top, right, bottom) of what is drawn: everything clearly darker than the paper after a light smoothing. A label,
+    a stain or strong noise only makes the box larger. None for an empty sheet."""
+    k = max(1, round(max(im.size) / 512))                                    # a large scan is searched at a smaller size
+    g = np.asarray(im.convert("L").reduce(k), dtype=np.float32)
+    rows, cols = np.nonzero(np.median(g) - ndimage.gaussian_filter(g, 1) > 15)
+    if len(rows) == 0:
+        return None
+    return (k * int(cols.min()), k * int(rows.min()), min(k * (int(cols.max()) + 1), im.size[0]), min(k * (int(rows.max()) + 1), im.size[1]))
+
+
+def sheet(image: Path | Image.Image) -> Path | Image.Image:
+    """The drawing as its readers know drawings: on a square sheet and large enough. They shrink every picture to a square
+    of 256 pixels, which would squeeze a wide or a tall one and change the wing's proportions. So the drawing in a picture
+    that is not square, or in which it is small, is laid in the middle of a square sheet of the paper's colour. A
+    transparent background becomes white, and a phone's rotation mark is applied. A picture that needs none of this is
+    handed on as it is, which holds for every drawing of the dataset and of the evaluations."""
+    im = image if isinstance(image, Image.Image) else Image.open(image)
+    turned, clear = im.getexif().get(0x0112, 1) not in (0, 1), "A" in im.getbands() or "transparency" in im.info
+    flat = ImageOps.exif_transpose(im)
+    if clear:
+        flat = flat.convert("RGBA")
+        flat = Image.alpha_composite(Image.new("RGBA", flat.size, "white"), flat)
+    flat = flat.convert("RGB")
+    (w, h), box = flat.size, drawn_box(flat)
+    left, top, right, bottom = box or (0, 0, w, h)
+    long = max(right - left, bottom - top)
+    if w == h and (box is None or long >= SMALL * w):
+        return flat if turned or clear else image
+    side = READER if SMALL * READER <= long <= LARGE * READER else int(np.ceil(SHEET * long))
+    paper = np.median(np.asarray(flat.reduce(max(1, round(max(w, h) / 512)))).reshape(-1, 3), axis=0)
+    out = Image.new("RGB", (side, side), tuple(int(c) for c in paper))
+    out.paste(flat, (round((side - left - right) / 2), round((side - top - bottom) / 2)))
+    return out
 
 
 ASK_PLANFORM = ("Or write the planform in the text instead of sending a drawing, for example: " + PLANFORM_EXAMPLE)
@@ -158,9 +207,9 @@ def _differences(a: dict, b: dict) -> list[str]:
     return out + (["the equipment's masses or positions"] if key(a["comps"]) != key(b["comps"]) else [])
 
 
-def assess(image: Path | None, text: str | None, unet=None, solver: str = "vlm", z_ratio: float = Z_RATIO,
+def assess(image: Path | Image.Image | None, text: str | None, unet=None, solver: str = "vlm", z_ratio: float = Z_RATIO,
            gate: dict | None = None, reader=None) -> dict:
-    """Image and text, image only, or text only (decision 40, draft awaiting the user's approval).
+    """Image and text, image only, or text only (decision 40).
 
     The planform comes from the text when the text gives it, else from the drawing (U-Net with the reading-quality
     gate, the fine-tuned CLIP reader, or the classical method). With a planform but without the wingspan or the parts
@@ -191,11 +240,12 @@ def assess(image: Path | None, text: str | None, unet=None, solver: str = "vlm",
                 "message": "Cannot assess the stability without a drawing: send a top view (nose up), or write the "
                            "planform in the text (missing: " + ", ".join(need) + "). For example: " + PLANFORM_EXAMPLE}
     else:
+        image = sheet(image)
         if multi:                               # the drawing first, then the list in its light
-            seen = reader.look(Path(image))
+            seen = reader.look(image)
             if gate is not None:
                 from iha.gate import check, message, scores
-                gs = scores(Path(image), seen["classes"])
+                gs = scores(image, seen["classes"])
                 failed = check(gs, gate)
                 if failed:
                     return {"ok": False, "abstained": True, "gate_scores": gs, "gate_failed": failed,
@@ -208,23 +258,23 @@ def assess(image: Path | None, text: str | None, unet=None, solver: str = "vlm",
             full = parsed is not None and not parsed["missing"]
             z_ratio = reader.height(seen, parsed if full else None) if seen["ok"] else z_ratio
         elif reader is not None and not dense:    # the fine-tuned CLIP reads the planform (decision 47); no gate
-            g = reader.read(Path(image))
+            g = reader.read(image)
             notes.append("the drawing was read by the fine-tuned CLIP, which has no reading-quality gate")
         elif dense or unet is not None:         # a class map: the dense CLIP reader's (decision 54) or the U-Net's
             from iha.segment import geometry_from_classes, predict_classes
-            cls = reader.classes(Path(image)) if dense else predict_classes(unet, Path(image))
+            cls = reader.classes(image) if dense else predict_classes(unet, image)
             if dense:
                 notes.append("the drawing was read by the dense CLIP reader")
             if gate is not None:
                 from iha.gate import check, message, scores
-                s = scores(Path(image), cls)
+                s = scores(image, cls)
                 failed = check(s, gate)
                 if failed:
                     return {"ok": False, "abstained": True, "gate_scores": s, "gate_failed": failed,
                             "message": message(failed) + " " + ASK_PLANFORM, "seconds": time.perf_counter() - t0}
             g = geometry_from_classes(cls)
         else:
-            g = extract_geometry(Image.open(image))
+            g = extract_geometry(image if isinstance(image, Image.Image) else Image.open(image))
         if g is None:
             return {"ok": False, "message": "Could not read the wing and tail from the drawing. " + ASK_PLANFORM}
         G, source = scale_geometry(g, span if span else 1.0), "drawing"
@@ -245,6 +295,12 @@ def assess(image: Path | None, text: str | None, unet=None, solver: str = "vlm",
     size = reader.check(seen, parsed) if multi and seen is not None and source == "drawing" and parsed is not None else None
     scaled = span is not None
     wing, L = G["wing"], G["fus_len"]
+    if multi and source == "drawing" and ((G["htail"].x_le_root - wing.x_le_root) / (2 * wing.semi_span) < TAIL_BEHIND
+                                          or G["htail"].area() / wing.area() < TAIL_AREA
+                                          or size is not None and np.log(size["high_m"] / size["low_m"]) / 4 > SIZE_UNSURE):
+        return {"ok": False, "abstained": True, "seconds": time.perf_counter() - t0,
+                "message": "The shape read from the drawing is not that of an aircraft with its tail behind the wing, so no stability "
+                           "answer is given. Is the nose up, and is the whole aircraft in the picture? " + ASK_PLANFORM}
     if solver == "vlm":
         x_np = neutral_point(_uav(G, z_ratio))
     else:

@@ -16,7 +16,7 @@ Per-item predictions, metrics with bootstrap CIs (static-margin error, stability
 geometries are resampled, decision 27), P50/P95
 latencies, training times and the configuration are saved.
 
-Run (only after the user's prediction is logged):
+Run:
   python -m iha.baselines --data data/iha_v1 --unet results/seg_v3/unet.pt --split test --out results/baselines_v3
 """
 from __future__ import annotations
