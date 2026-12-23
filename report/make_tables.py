@@ -74,19 +74,19 @@ def t_methods():
     def row(label, runs, col, acc="stable_acc", fresh="-"):
         err = {sp: [r[sp][col]["sm_medae_pct_mac"] for r in runs] for sp in ("test", "ood")}
         return [label, _pm(err["test"]), _pm(err["ood"]), both(lambda sp: [r[sp][col][acc] for r in runs]), fresh]
-    rows = [["**Two-tower CLIP (ours)**", _pm(_mm("test")), _pm(_mm("ood")),
+    rows = [["**Our model: drawing and list**", _pm(_mm("test")), _pm(_mm("ood")),
              both(lambda sp: _mm(sp, field="stable_acc")), new("two_tower")],
-            row("Image-only CLIP, same physics", dense, "clip_dense_vlm", "stable_acc_readable", new("dense_clip")),
+            row("CLIP that sees only the drawing, same physics", dense, "clip_dense_vlm", "stable_acc_readable", new("dense_clip")),
             row("U-Net, same physics", simple, "hybrid_unet_vlm", fresh=new("unet")),
-            row("Classical method (reads {:.0f} / {:.0f} %)".format(*(100 * simple[0][sp]["classical"]["coverage"] for sp in ("test", "ood"))),
+            row("Classical image processing (reads {:.0f} / {:.0f} %)".format(*(100 * simple[0][sp]["classical"]["coverage"] for sp in ("test", "ood"))),
                 simple, "classical"),
             row("CLIP end to end, fine-tuned", tuned, "clip_finetuned"),
             row("CLIP end to end, frozen", simple, "end2end"),
-            row("Drawing alone (CLIP, regression)", simple, "image_only"),
-            row("List alone (boosted trees)", simple, "text_only"),
-            row("Shuffled labels (blind control)", simple, "shuffled"),
-            ["Always \"stable\" (base rate)", "-", "-", f"{100 * _base_rate('test'):.1f} / {100 * _base_rate('ood'):.1f}", "-"]]
-    return "| Method | Familiar shapes | Unseen shapes | \"Stable?\" right (%) | New aircraft |", rows
+            row("Drawing alone, no physics (CLIP, regression)", simple, "image_only"),
+            row("List alone, no physics (boosted trees)", simple, "text_only"),
+            row("Trained on shuffled labels (blind control)", simple, "shuffled"),
+            ["Always \"stable\"", "-", "-", f"{100 * _base_rate('test'):.1f} / {100 * _base_rate('ood'):.1f}", "-"]]
+    return "| Method | Familiar shapes | Unseen shapes | \"Stable?\" right, familiar / unseen (%) | Fresh aircraft, familiar / unseen |", rows
 
 
 def _mm_exam(tag: str, key: str = "vlm") -> list[float]:
@@ -105,30 +105,27 @@ def t_mm_exam():
 
     def row(label, v):
         return [label, " / ".join(f"{x:.2f}" for x in v), f"{st.mean(v):.2f}" if len(v) == 3 else "-"]
-    rows = [row("**Two-tower CLIP: drawing and list, trained together**", _mm_exam("_redraw")),
-            row("Trained without the margin's error", _mm_exam("_redraw_nomargin")),
-            row("One look at the drawing", part["one_look"]),
-            row("One look, without the edge branch", part["no_edges"]),
-            row("One look, measured in whole pixels", part["earlier_measurement"]),
-            row("One look, without either", part["neither"]),
-            row("Image-only CLIP; rules read the list (to beat)",
-                [_load(f"results/clip_dense_v1/clip_dense_blocks8_seed{s}.json")["outer"]["sm_medae_pct_mac_vlm"] for s in range(3)])]
-    return "| Trained on aspect ratio up to 10 | Median error on 10-12, by seed | Mean |", [r for r in rows if r[1]]
+    only = [_load(f"results/clip_dense_v1/clip_dense_blocks8_seed{s}.json")["outer"]["sm_medae_pct_mac_vlm"] for s in range(3)]
+    rows = [row("**Our model: drawing and list, trained together**", _mm_exam("_redraw")),
+            row("CLIP that sees only the drawing (the one to beat)", only),
+            row("Our model, trained without the margin's error", _mm_exam("_redraw_nomargin")),
+            row("Our model, measuring each drawing only once", part["one_look"]),
+            row("... only once, and without the network that sharpens the edges", part["no_edges"]),
+            row("... only once, and counting whole pixels", part["earlier_measurement"]),
+            row("... only once, and without both", part["neither"])]
+    return "| Exam: trained on shorter wings, tested on longer ones | Error in the three runs | Mean |", [r for r in rows if r[1]]
 
 
 def t_mm_ablation():
     """The same trained model with one input withheld or replaced (means of three seeds)."""
     rows = [[label, _pm(_mm("test", k)), _pm(_mm("ood", k)), _mean_pct(_mm("ood", k, "stable_acc"))] for k, label in (
-        ("vlm", "Drawing and list"), ("no_span", "Both, the wingspan missing (inferred from both)"),
-        ("height_inferred", "Both, the tail height inferred, not assumed"),
-        ("shuffled_text", "The drawing with another aircraft's list"),
-        ("no_text", "The drawing alone (a typical centre of gravity)"),
-        ("no_drawing", "The list alone (a typical planform)"),
-        ("median_margin", "Neither: always the training median margin"))]
+        ("vlm", "**Drawing and list**"), ("no_text", "The drawing alone"), ("no_drawing", "The list alone"),
+        ("shuffled_text", "The drawing and another aircraft's list"), ("median_margin", "Nothing: always the typical margin of the training aircraft"),
+        ("no_span", "Drawing and list, but no wingspan in the list"))]
     named = _load(f"{MM}/error_sources.json")["splits"]
-    rows[1:1] = [[label, _pm(named["test"][k]["median"]), _pm(named["ood"][k]["median"]), _mean_pct(named["ood"][k]["stable_acc"])] for k, label in (
-        ("tail_named", "Both, the list naming the tail's type (added after the final test)"),)]
-    return "| What the two-tower model is given | Familiar shapes (test) | Unseen shapes | \"Stable?\" right, unseen shapes |", rows
+    rows.append(["Drawing and list, and the list names the type of the tail", _pm(named["test"]["tail_named"]["median"]), _pm(named["ood"]["tail_named"]["median"]),
+                 _mean_pct(named["ood"]["tail_named"]["stable_acc"])])
+    return "| What the model gets | Familiar shapes | Unseen shapes | \"Stable?\" right, unseen shapes |", rows
 
 
 def t_mm_check():
@@ -138,28 +135,28 @@ def t_mm_check():
     rules = _load("results/clip_path_v1/conflict_test_sketch.json")["sources"]["clip_dense"]["either"]
     get = lambda kind, k: [_mean_pct([c[kind][k] for c in chk[sp]]) for sp in ("test", "ood")]
     med = lambda k: [f"{sum(c['span_mismatch'][k] for c in chk[sp]) / 3:.1f}" for sp in ("test", "ood")]
-    rows = [["Wrong wingspan (x0.6 or x1.6) caught", *get("span_mismatch", "caught_by_either"), f"{100 * rules['recall_span_mismatch']:.1f} %"],
-            ["Battery outside the fuselage caught", *get("battery_outside", "caught_by_either"), f"{100 * rules['recall_battery_outside']:.1f} %"],
+    rows = [["Wrong wingspan (0.6 or 1.6 times the true one) found", *get("span_mismatch", "caught_by_either"), f"{100 * rules['recall_span_mismatch']:.1f} %"],
+            ["Battery outside the fuselage found", *get("battery_outside", "caught_by_either"), f"{100 * rules['recall_battery_outside']:.1f} %"],
             ["False alarms on correct lists", *[_mean_pct([c["false_alarm_either"] for c in chk[sp]]) for sp in ("test", "ood")],
              f"{100 * rules['false_alarm_rate']:.1f} %"],
-            ["Median error if the wrong wingspan is believed (% MAC)", *med("median_error_as_written"), "-"],
-            ["Median error with the wingspan inferred instead (% MAC)", *med("median_error_with_implied_span"), "-"]]
-    return "| Lists that contradict the drawing | Two-tower CLIP, familiar shapes | Two-tower CLIP, unseen shapes | A wing-loading rule, familiar shapes |", rows
+            ["Error of the margin if the wrong wingspan is believed", *med("median_error_as_written"), "-"],
+            ["Error of the margin with the estimated wingspan instead", *med("median_error_with_implied_span"), "-"]]
+    return "| Lists with a mistake | Our model, familiar shapes | Our model, unseen shapes | A simple rule (wing loading), familiar shapes |", rows
 
 
 def t_mm_text():
     """Reading parts lists: CLIP's text tower (seed 0) and the rule-based readers, neither trained on these texts."""
     r = _load(f"{MM}/text_test_multimodal_final_seed0.json")
     cell = lambda d: f"{100 * d['values_right']:.1f} % / {100 * d['lists_all_right']:.1f} %"
-    return ("| Parts lists (number) | CLIP's text tower: values right / whole lists right | Rules: values right / whole lists right |",
+    return ("| Parts lists (number) | Our model: values right / whole lists right | Rules: values right / whole lists right |",
             [[f"{label} ({r[k]['lists']})", cell(r[k]["clip"]), cell(r[k]["rules"])] for k, label in (
-                ("template", "The test split's template"), ("new names", "Part names never used in training, English and Turkish"),
+                ("template", "The template of the test data"), ("new names", "Part names never used in training, English and Turkish"),
                 ("one sentence with commas", "Everything in one sentence, with commas"),
-                ("frozen free texts", "Free texts written for the rules, English and Turkish"))])
+                ("frozen free texts", "Free texts, English and Turkish"))])
 
 
-CONDITIONS = [("clean", "Clean"), ("lowres", "Down to 96 px and back"), ("rotate", "Rotation, 15 degrees"), ("blur", "Blur, radius 2 px"),
-              ("noise", "Noise, sigma 25"), ("saltpepper", "Salt and pepper, 5 %"), ("occlude", "15 % hidden")]
+CONDITIONS = [("clean", "Clean"), ("lowres", "Low resolution (96 px)"), ("rotate", "Turned by 15 degrees"), ("blur", "Blurred (2 px)"),
+              ("noise", "Noise (sigma 25)"), ("saltpepper", "Salt and pepper (5 %)"), ("occlude", "15 % hidden")]
 
 
 def t_mm_drawings():
@@ -168,8 +165,8 @@ def t_mm_drawings():
     planform that cannot be measured). JPEG compression and two more noise levels are in the result file, the image-only CLIP
     and the U-Net on the same drawings in results/clip_path_v1/ and results/gate_v1/."""
     kinds = _load(f"{MM}/robustness_test_sketch.json")["kinds"]
-    return ("| Test drawings, seed 0 | " + " | ".join(label for _, label in CONDITIONS) + " |",
-            [["Median error, % MAC", *(f"{kinds[k]['sm_medae_pct_mac']:.1f}" for k, _ in CONDITIONS)],
+    return ("| Test drawings | " + " | ".join(label for _, label in CONDITIONS) + " |",
+            [["Error", *(f"{kinds[k]['sm_medae_pct_mac']:.1f}" for k, _ in CONDITIONS)],
              ["No answer", *(_share(kinds[k]["no_answer_share"]) for k, _ in CONDITIONS)]])
 
 
@@ -183,32 +180,32 @@ def t_mm_real():
                 e = r["clip_multimodal"]
                 rows.append([name.replace("UCSD ", "") + note, f"{e['mac_error_pct']:+.0f} %", f"{e['np_error_pct_mac']:+.1f}",
                              "refused" if r["gate_failed"] else "passed"])
-    return "| Real drawing | Chord error | Neutral-point error, % MAC | Quality gate |", rows
+    return "| Real drawing | Error of the chord | Error of the neutral point, % MAC | Quality gate |", rows
 
 
 def t_mm_items():
     """The other evaluation items of the assistant with its model (test split, seed 0)."""
     s = _load(f"{MM}/system_test_sketch_clip_multimodal_vlm.json")
     u = _load(f"{MM}/resources_sketch.json")["paths"]["clip_multimodal"]
-    rows = [["Clean validation drawings refused by the gate (its calibration)", _share(_load(f"{MM}/gate_thresholds.json")["clean_rejected_fraction"])],
-            ["True margin in the 5-25 % band after the battery advice", f"{100 * s['success_in_band']:.1f} % {_ci(s['success_in_band_95ci'], 100)}"],
-            ["Distance to the 10 % target, median / P90", f"{s['target_error_median_pct_mac']:.1f} / {s['target_error_p90_pct_mac']:.1f} % MAC"],
-            ["\"Fits in the fuselage\" answer right", f"{100 * s['fits_agreement']:.1f} %"],
-            ["Model parameters (weights file)", f"{u['models']['params'] / 1e6:.1f} M ({u['models']['file_mib']:.0f} MiB)"],
+    rows = [["True margin inside the 5-25 % band after the battery advice", f"{100 * s['success_in_band']:.1f} % {_ci(s['success_in_band_95ci'], 100)}"],
+            ["Distance from the wanted 10 %, median / 90th percentile", f"{s['target_error_median_pct_mac']:.1f} / {s['target_error_p90_pct_mac']:.1f} % MAC"],
+            ["\"Does the battery fit in the fuselage?\" answered right", f"{100 * s['fits_agreement']:.1f} %"],
+            ["Clean validation drawings refused by the quality gate", _share(_load(f"{MM}/gate_thresholds.json")["clean_rejected_fraction"])],
+            ["Time per answer on a CPU, P50 / P95", f"{u['query_ms']['p50']:.0f} / {u['query_ms']['p95']:.0f} ms"],
             ["Peak memory of the whole assistant", f"{u['peak_mib_after_queries']:.0f} MiB"],
-            ["Time per query on a CPU, P50 / P95", f"{u['query_ms']['p50']:.0f} / {u['query_ms']['p95']:.0f} ms"]]
-    return "| The assistant (test split, seed 0) | Value |", rows
+            ["Model parameters (weights file)", f"{u['models']['params'] / 1e6:.1f} M ({u['models']['file_mib']:.0f} MiB)"]]
+    return "| The assistant on the test data | Value |", rows
 
 
 def t_mm_sources():
     """The final test's readings with one thing at a time put right (iha.eval_multimodal --what sources)."""
     d = _load(f"{MM}/error_sources.json")["splits"]
-    cell = lambda sp, k: f"{sum(d[sp][k]['median']) / 3:.2f} ({sum(d[sp][k]['low']) / 3:.2f} / {sum(d[sp][k]['t_tail']) / 3:.2f})"
-    return ("| The final test's readings, one thing put right | Familiar shapes: all (low tails / T-tails) | Unseen shapes: all (low tails / T-tails) |",
+    cell = lambda sp, k: f"{sum(d[sp][k]['median']) / 3:.2f}"
+    return ("| One thing replaced by the truth | Familiar shapes | Unseen shapes |",
             [[label, cell("test", k), cell("ood", k)] for k, label in (
-                ("as_read", "As answered (a typical tail height)"), ("tail_named", "The list names the type of the tail"),
-                ("true_height", "The tail's true height"), ("true_wing", "The wing's true numbers"),
-                ("true_tailplane", "The horizontal tail's true numbers"), ("true_planform", "The whole planform true, the typical tail height"))])
+                ("as_read", "Nothing (the assistant's answer)"), ("tail_named", "The type of the tail, named in the list"),
+                ("true_height", "The height of the tail"), ("true_wing", "The wing"),
+                ("true_tailplane", "The horizontal tail"), ("true_planform", "The whole shape seen from above"))])
 
 
 # (label, the team's tool as the report names it, result file, entry in a multi-aircraft file, reported values in
@@ -250,7 +247,7 @@ def t_physics():
         team = " / ".join(_num(reported[k]) for k in (keys or list(reported)))
         vlm = f"{ours[VLM]:.1f}" + (f" ({variants[variant[0]][VLM]:.1f} {variant[1]})" if variant else "")
         rows.append([label, tool, team + suffix, vlm, f"{ours[AVL]:.1f}"])
-    return "| Aircraft (team, DBF year) | Team's tool | Team | Ours, VLM | Ours, AVL |", rows
+    return "| Aircraft (team, year) | Team's tool | Team's value | Ours (VLM) | Ours (AVL) |", rows
 
 
 def t_real_aircraft():
@@ -272,7 +269,7 @@ def t_real_aircraft():
             "" if r["team_margin_pct"][0] == r["team_margin_pct"][1] else f"-{r['team_margin_pct'][1]:.1f}")
         rows.append([f"{name} ({' / '.join(m for m, _ in rs)})", cells(rs, team), cells(rs, lambda r: f"{r['physics']['margin_pct']:.1f}"),
                      cells(rs, answer("as_written")), cells(rs, answer("low_tail")), cells(rs, span)])
-    return ("| Real aircraft (missions) | Static margin, the team's | Our physics on the published sizes | The assistant | With \"low tail\" "
+    return ("| Real aircraft (missions) | Team's margin | Our physics, published sizes | The assistant | The same, \"low tail\" "
             "in the list | Wingspan check |"), rows
 
 
@@ -284,9 +281,9 @@ def t_drawn():
     margin is 10 ± 1 %, the battery lies inside the fuselage and every written mass is usual for the drawn size."""
     a, b, c = (_load(f"{DRAW}/{n}.json")["table"] for n in ("a1_test", "a2_test", "a2_ood"))
     rows = [[label, f"{a[k]['best']['ok']:.1f} %", f"{a[k]['first']['ok']:.1f} %", f"{b[k]['best']['overlap']:.0f} %", f"{c[k]['best']['overlap']:.0f} %"] for k, label in (
-        ("drawer", "**The drawer**"), ("nearest training list", "The training aircraft with the nearest lists"), ("random training aircraft", "Random training aircraft"),
-        ("drawer, another request", "The drawer's drafts for another request"))]
-    return ("| Drafts from | Masses and \"margin 10 %\": right, best of 48 | right, first draft | Full list: overlap with the true aircraft, familiar shapes | unseen shapes |", rows)
+        ("drawer", "**The drawer**"), ("nearest training list", "The most similar training aircraft"), ("random training aircraft", "Random training aircraft"),
+        ("drawer, another request", "The drawer, given another request"))]
+    return ("| Where the drafts come from | Right, best of 48 drafts | Right, first draft | Overlap with the true aircraft, familiar shapes | Overlap, unseen shapes |", rows)
 
 
 REPORT_TABLES = (t_mm_exam, t_methods, t_mm_ablation, t_mm_check, t_mm_text, t_mm_drawings, t_mm_real, t_mm_items, t_mm_sources, t_physics,
