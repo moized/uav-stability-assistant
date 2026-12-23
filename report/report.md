@@ -14,7 +14,7 @@ static margin, the usual measure of stability. We give it and its error in point
 On synthetic aircraft whose shapes lie beyond everything used in training, the typical (median) error is 3.2 points. If CLIP
 reads only the drawing, more coarsely, and simple rules read the list, it is 6.1; with a U-Net in CLIP's place, 5.7; and for CLIP used end to end, 12 or
 more. The gain over them comes from reading
-the drawing more finely, not from reading both inputs with one model: with the same fine reading, CLIP and rules together are as good or slightly better. Both inputs
+the drawing more finely, not from reading both inputs with one model: on a separate exam, CLIP and rules with the same fine reading are as good or slightly better. Both inputs
 are needed, but one network for both is not. In use, the rules read the list too, and
 take over where they find a place for every number. If the
 list or the drawing is missing, even a perfect reading of the other one leaves an error of 11 points or more, about as much as a constant guess. Together they also reveal a grossly wrong
@@ -223,6 +223,10 @@ So we generated 300 familiar and 300 unseen aircraft with a new seed, by a rule 
 Each part below asks one question, answers it in bold, and then shows the numbers. Unless stated otherwise, a number is the median error of the static
 margin in points (1 point = 1 % of the mean chord, % MAC). Lower is better.
 
+**Two tests, two sets of numbers.** Section 6.1 uses the *exam* of Section 5, which chose the design and shows where the gain comes from. From 6.2 on, the finished
+model, trained on all training aircraft, is scored on the *final test* and on further tests. The numbers differ because the tests differ: the error of our model is 2.04 on
+the exam (aspect ratio 10-12) and 3.18 on the unseen shapes of the final test (12-15). So compare numbers only within one table.
+
 ### 6.1 Is our model better than CLIP + rules, and why? (claim 2)
 
 **It is better: 2.04 points of error against 3.70. But the reason is that it reads the drawing more finely, not that one model reads both inputs.** This is the
@@ -254,7 +258,8 @@ never seen. (The unseen shapes of the final test go further, 12 to 15.) The firs
 
 ### 6.2 Is it better than existing methods? (claim 1)
 
-**Yes, on familiar and on unseen shapes.** The existing methods are taken as they are; 6.1 shows what makes the difference. This is the final test, scored once; ± is
+**Yes, on familiar and on unseen shapes.** The existing methods are taken as they are; 6.1 shows what makes the difference (the finer CLIP + rules of that
+table was measured only there). This is the final test, scored once; ± is
 the spread of the three runs. The last column is the second, fresh test.
 
 | Method | Familiar shapes | Unseen shapes | "Stable?" right, familiar / unseen (%) | Fresh aircraft, familiar / unseen |
