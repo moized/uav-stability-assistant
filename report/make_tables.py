@@ -82,8 +82,8 @@ def t_methods():
                 simple, "classical"),
             row("CLIP end to end, fine-tuned", tuned, "clip_finetuned"),
             row("CLIP end to end, frozen", simple, "end2end"),
-            row("Only the drawing, no list (CLIP, regression)", simple, "image_only"),
-            row("Only the list, no drawing (boosted trees)", simple, "text_only"),
+            row("Trained on the drawing only (CLIP, regression)", simple, "image_only"),
+            row("Trained on the list only (boosted trees)", simple, "text_only"),
             row("Trained on shuffled labels (blind control)", simple, "shuffled"),
             ["Always \"stable\"", "-", "-", f"{100 * _base_rate('test'):.1f} / {100 * _base_rate('ood'):.1f}", "-"]]
     return "| Method | Familiar shapes | Unseen shapes | \"Stable?\" right, familiar / unseen (%) | Fresh aircraft, familiar / unseen |", rows
@@ -108,6 +108,7 @@ def t_mm_exam():
     only = [_load(f"results/clip_dense_v1/clip_dense_blocks8_seed{s}.json")["outer"]["sm_medae_pct_mac_vlm"] for s in range(3)]
     rows = [row("**Our model: drawing and list, trained together**", _mm_exam("_redraw")),
             row("CLIP + rules (the one to beat)", only),
+            row("Finer CLIP + rules (the drawing read as finely as in our model)", [r["finer_clip_and_rules"] for r in _load("results/finer_clip_v1/summary.json")["runs"]]),
             row("Our model, trained without the margin's error", _mm_exam("_redraw_nomargin")),
             row("Our model, measuring each drawing only once", part["one_look"]),
             row("... only once, and without the network that sharpens the edges", part["no_edges"]),
@@ -119,13 +120,22 @@ def t_mm_exam():
 def t_mm_ablation():
     """The same trained model with one input withheld or replaced (means of three seeds)."""
     rows = [[label, _pm(_mm("test", k)), _pm(_mm("ood", k)), _mean_pct(_mm("ood", k, "stable_acc"))] for k, label in (
-        ("vlm", "**Drawing and list**"), ("no_text", "Only the drawing, no list"), ("no_drawing", "Only the list, no drawing"),
-        ("shuffled_text", "The drawing and another aircraft's list"), ("median_margin", "Nothing (constant guess)"),
-        ("no_span", "Drawing and list, but no wingspan in the list"))]
+        ("vlm", "**Drawing and list**"), ("no_text", "The list taken away"), ("no_drawing", "The drawing taken away"),
+        ("shuffled_text", "Another aircraft's list instead of its own"), ("median_margin", "Nothing (constant guess)"),
+        ("no_span", "The wingspan taken out of the list"))]
     named = _load(f"{MM}/error_sources.json")["splits"]
-    rows.append(["Drawing and list, and the list names the type of the tail", _pm(named["test"]["tail_named"]["median"]), _pm(named["ood"]["tail_named"]["median"]),
+    rows.append(["The type of the tail added to the list", _pm(named["test"]["tail_named"]["median"]), _pm(named["ood"]["tail_named"]["median"]),
                  _mean_pct(named["ood"]["tail_named"]["stable_acc"])])
     return "| What the model gets | Familiar shapes | Unseen shapes | \"Stable?\" right, unseen shapes |", rows
+
+
+def t_one_input():
+    """One input with a perfect reading (iha.eval_one_input), against both inputs read by the model."""
+    d = _load("results/one_input_v1/summary.json")
+    one = lambda k: [f"{d['one_input'][k]['median_error'][sp]:.1f}" for sp in ("test", "ood")]
+    rows = [["Only the drawing, read perfectly", *one("only the drawing, read perfectly")], ["Only the list, read perfectly", *one("only the list, read perfectly")],
+            ["Nothing (constant guess)", *(f"{d['constant'][sp]:.1f}" for sp in ("test", "ood"))], ["**Both, as our model reads them**", _pm(_mm("test")), _pm(_mm("ood"))]]
+    return "| What a method is given | Familiar shapes | Unseen shapes |", rows
 
 
 def t_mm_check():
@@ -180,15 +190,19 @@ def t_mm_real():
                 e = r["clip_multimodal"]
                 rows.append([name.replace("UCSD ", "") + note, f"{e['mac_error_pct']:+.0f} %", f"{e['np_error_pct_mac']:+.1f}",
                              "refused" if r["gate_failed"] else "passed"])
-    return "| Real drawing | Error of the chord | Error of the neutral point, % MAC | Quality gate |", rows
+    return "| Real drawing | Error of the chord | Error of the neutral point, points | Quality gate |", rows
 
 
 def t_mm_items():
     """The other evaluation items of the assistant with its model (test split, seed 0)."""
     s = _load(f"{MM}/system_test_sketch_clip_multimodal_vlm.json")
     u = _load(f"{MM}/resources_sketch.json")["paths"]["clip_multimodal"]
-    rows = [["True margin inside the 5-25 % band after the battery advice", f"{100 * s['success_in_band']:.1f} % {_ci(s['success_in_band_95ci'], 100)}"],
-            ["Distance from the wanted 10 %, median / 90th percentile", f"{s['target_error_median_pct_mac']:.1f} / {s['target_error_p90_pct_mac']:.1f} % MAC"],
+    with open(ROOT / f"{MM}/system_test_sketch_clip_multimodal_vlm.csv", newline="") as fh:
+        cases = list(csv.DictReader(fh))
+    usable = sum(c["in_band_after"] == c["fits_true"] == "True" for c in cases)
+    rows = [["The battery fits at the advised place, and the true margin is then 5-25 points", f"{usable} of {len(cases)} ({100 * usable / len(cases):.1f} %)"],
+            ["The computed place, inside or outside the fuselage, gives 5-25 points", f"{100 * s['success_in_band']:.1f} % {_ci(s['success_in_band_95ci'], 100)}"],
+            ["Distance from the wanted 10 points, median / 90th percentile", f"{s['target_error_median_pct_mac']:.1f} / {s['target_error_p90_pct_mac']:.1f} points"],
             ["\"Does the battery fit in the fuselage?\" answered right", f"{100 * s['fits_agreement']:.1f} %"],
             ["Clean validation drawings refused by the quality gate", _share(_load(f"{MM}/gate_thresholds.json")["clean_rejected_fraction"])],
             ["Time per answer on a CPU, P50 / P95", f"{u['query_ms']['p50']:.0f} / {u['query_ms']['p95']:.0f} ms"],
@@ -283,10 +297,10 @@ def t_drawn():
     rows = [[label, f"{a[k]['best']['ok']:.1f} %", f"{a[k]['first']['ok']:.1f} %", f"{b[k]['best']['overlap']:.0f} %", f"{c[k]['best']['overlap']:.0f} %"] for k, label in (
         ("drawer", "**The drawer**"), ("nearest training list", "The most similar training aircraft"), ("random training aircraft", "Random training aircraft"),
         ("drawer, another request", "The drawer, given another request"))]
-    return ("| Where the drafts come from | Right, best of 48 drafts | Right, first draft | Overlap with the true aircraft, familiar shapes | Overlap, unseen shapes |", rows)
+    return ("| Where the drafts come from | Right, chosen from 48 drafts | Right, first draft | Overlap with the true aircraft, familiar shapes | Overlap, unseen shapes |", rows)
 
 
-REPORT_TABLES = (t_mm_exam, t_methods, t_mm_ablation, t_mm_check, t_mm_text, t_mm_drawings, t_mm_real, t_mm_items, t_mm_sources, t_physics,
+REPORT_TABLES = (t_mm_exam, t_methods, t_one_input, t_mm_ablation, t_mm_check, t_mm_text, t_mm_drawings, t_mm_real, t_mm_items, t_mm_sources, t_physics,
                  t_real_aircraft, t_drawn)
 
 

@@ -1,0 +1,93 @@
+{
+ "seed": 2,
+ "looks": 4,
+ "holdout_by_looks": {
+  "1": {
+   "margin_error": 1.1376964586658875,
+   "unreadable": 0
+  },
+  "4": {
+   "margin_error": 1.0665862063458906,
+   "unreadable": 0
+  }
+ },
+ "training": {
+  "log": [
+   {
+    "epoch": -1,
+    "margin_error": 1.8011287977415464,
+    "unreadable": 0
+   },
+   {
+    "epoch": 0,
+    "margin_error": 1.3756722137371629,
+    "unreadable": 0,
+    "seconds": 125.4
+   },
+   {
+    "epoch": 1,
+    "margin_error": 1.3506786747921016,
+    "unreadable": 0,
+    "seconds": 250.3
+   },
+   {
+    "epoch": 2,
+    "margin_error": 1.2085604046022103,
+    "unreadable": 0,
+    "seconds": 371.6
+   },
+   {
+    "epoch": 3,
+    "margin_error": 1.3728675567911925,
+    "unreadable": 0,
+    "seconds": 491.0
+   },
+   {
+    "epoch": 4,
+    "margin_error": 1.150679089110577,
+    "unreadable": 0,
+    "seconds": 614.7
+   },
+   {
+    "epoch": 5,
+    "margin_error": 1.173183374852671,
+    "unreadable": 0,
+    "seconds": 734.1
+   },
+   {
+    "epoch": 6,
+    "margin_error": 1.1376964586658875,
+    "unreadable": 0,
+    "seconds": 853.0
+   },
+   {
+    "epoch": 7,
+    "margin_error": 1.157296795172944,
+    "unreadable": 0,
+    "seconds": 971.9
+   },
+   {
+    "epoch": 8,
+    "margin_error": 1.1793468395325215,
+    "unreadable": 0,
+    "seconds": 1099.3
+   }
+  ],
+  "seconds": 1099.325302028,
+  "epochs": 9,
+  "redraw": 0.85,
+  "drawings": 882
+ },
+ "exam": {
+  "seed": 2,
+  "finer_clip_and_rules": 1.8371072973156846,
+  "our_model": 2.218222768148528,
+  "difference": -0.38111547083284325,
+  "difference_95ci": [
+   -0.5970350692504643,
+   -0.15851893260386296
+  ],
+  "unanswered": 0,
+  "n": 840
+ }
+}

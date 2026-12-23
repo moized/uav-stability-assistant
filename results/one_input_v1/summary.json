@@ -1,0 +1,71 @@
+{
+ "what": "Is the comparison with one input fair? Our model reads the drawing more finely than the one-input methods of the report and has the\nphysics. So here the one-input methods get more than that: a perfect reading. \"Only the drawing\" gets the exact shape and the exact\nneutral point of the aircraft; \"only the list\" gets every number of the list without error. Three learners each (linear, boosted trees,\na small network), trained on the training aircraft; the best one on the validation aircraft is scored once on the test aircraft.",
+ "constant": {
+  "test": 11.641537949665267,
+  "ood": 13.391124323349638
+ },
+ "one_input": {
+  "only the drawing, read perfectly": {
+   "chosen_on_validation": "linear",
+   "median_error": {
+    "test": 11.60099890108119,
+    "ood": 11.659028122218407
+   },
+   "all": {
+    "linear": {
+     "val": 11.2762817773587,
+     "test": 11.60099890108119,
+     "ood": 11.659028122218407
+    },
+    "boosted trees": {
+     "val": 11.592628150165313,
+     "test": 12.08239485175865,
+     "ood": 12.475605512194662
+    },
+    "small network": {
+     "val": 11.525036870187122,
+     "test": 11.708138210015926,
+     "ood": 11.362481090818164
+    }
+   }
+  },
+  "only the list, read perfectly": {
+   "chosen_on_validation": "boosted trees",
+   "median_error": {
+    "test": 11.164722977555746,
+    "ood": 17.12733674942923
+   },
+   "all": {
+    "linear": {
+     "val": 10.446341345682004,
+     "test": 11.229072309903728,
+     "ood": 18.349974003062066
+    },
+    "boosted trees": {
+     "val": 10.29493863805137,
+     "test": 11.164722977555746,
+     "ood": 17.12733674942923
+    },
+    "small network": {
+     "val": 10.870421123544418,
+     "test": 10.779478923926154,
+     "ood": 18.00806321712386
+    }
+   }
+  }
+ },
+ "same_drawing_two_loadings": {
+  "test": {
+   "aircraft": 300,
+   "median_difference": 16.32519415916316,
+   "p90_difference": 40.59041817698332,
+   "one_stable_one_not": 0.42333333333333334
+  },
+  "ood": {
+   "aircraft": 300,
+   "median_difference": 16.778555650800826,
+   "p90_difference": 41.11475007582989,
+   "one_stable_one_not": 0.34
+  }
+ }
+}

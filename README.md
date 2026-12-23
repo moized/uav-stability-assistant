@@ -38,6 +38,10 @@ changed by talking about it: "battery 700 g", "marj %15 olsun", "make the wing l
 
 "Unseen" means wings and tails beyond the training ranges; nothing similar was added to the training data.
 
+**Where the lower error comes from:** from reading the drawing more finely (sharper edges, measurement below one pixel, training drawings drawn anew), not from
+reading both inputs with one model. With the same fine reading, CLIP for the drawing plus rules for the list is as good or slightly better: 1.87 against 2.04 on the exam
+(`results/finer_clip_v1/`). What the one model adds is that it reads unknown part names better than the rules, and that its text tower drives the drawing from words.
+
 **What to send it:** a plain top view of one aircraft, to scale, nose up, on a light background; the sheet may have any format. A hand
 sketch in the style of `examples/`, outlines from a slide or a CAD program, and coloured or grey shapes all work. So does a photo of a drawing on
 paper, taken with a phone (JPG or PNG): the whole sheet in view, dark lines on plain paper, no flash (`iha/photo.py` lays the sheet flat and keeps only
@@ -52,6 +56,9 @@ about the text. The check itself is no conversation: it needs the numbers, says 
 "T-tail" or "low tail" in the list: a top view does not show it, and the answer gets better. The warning about the wingspan is a question,
 not a verdict: it was wrong for three of four real aircraft (`results/real_aircraft_v1/`), whose structures are heavier for their area
 than any in the training data.
+
+**On real aircraft it was too optimistic.** For eight real parts lists the team's own margin is known; the assistant's was higher every time, by 0.7-7.2 % of the mean
+chord (median 4.4). Plan for a few per cent more than you need, and write "low tail" in the list if the aircraft has one (median then 1.9).
 
 **Scope:** first-order, 2D planform, longitudinal static stability. Not covered: lateral and dynamic stability, the pitching moment of
 the fuselage and of camber, configurations other than conventional and T-tails, photographs of aircraft. It is a design aid, not a proof of flight
@@ -179,6 +186,8 @@ for s in 0 1 2; do python -m iha.clip_dense --data data/iha_v1 --out results/cli
 for s in 0 1 2; do python -m iha.multimodal --data data/iha_v1 --part range --seed $s --redraw 0.85 --tag _redraw; done
 python -m iha.multimodal --data data/iha_v1 --part range --seed 0                                 # the other candidate: the dataset's own drawings
 for s in 0 1 2; do python -m iha.multimodal --data data/iha_v1 --part range --seed $s --redraw 0.85 --no-margin-loss --tag _redraw_nomargin; done  # ablation
+for s in 0 1 2; do python -m iha.eval_finer_clip --data data/iha_v1 --seed $s; done; python -m iha.eval_finer_clip --summary  # CLIP + rules, as fine
+python -m iha.eval_one_input --data data/iha_v1                                                 # one input, read perfectly
 python -m iha.eval_multimodal --data data/iha_v1 --what parts                                     # parts of the image side taken out
 # the final test: trained on all training aircraft, the test and unseen-shape splits scored once
 for s in 0 1 2; do python -m iha.multimodal --data data/iha_v1 --part final --seed $s --redraw 0.85; done

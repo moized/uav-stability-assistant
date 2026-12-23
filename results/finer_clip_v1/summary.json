@@ -1,0 +1,45 @@
+{
+ "what": "Where does the lower error on the exam come from: from one model for both inputs, or from reading the drawing more finely?",
+ "runs": [
+  {
+   "seed": 0,
+   "finer_clip_and_rules": 1.8516872978987082,
+   "our_model": 2.000846299132039,
+   "difference": -0.1491590012333306,
+   "difference_95ci": [
+    -0.27906076152206793,
+    0.02871051213486028
+   ],
+   "unanswered": 0,
+   "n": 840
+  },
+  {
+   "seed": 1,
+   "finer_clip_and_rules": 1.931664094468788,
+   "our_model": 1.9046578349193877,
+   "difference": 0.02700625954940028,
+   "difference_95ci": [
+    -0.12485860473770875,
+    0.14767247255138563
+   ],
+   "unanswered": 0,
+   "n": 840
+  },
+  {
+   "seed": 2,
+   "finer_clip_and_rules": 1.8371072973156846,
+   "our_model": 2.218222768148528,
+   "difference": -0.38111547083284325,
+   "difference_95ci": [
+    -0.5970350692504643,
+    -0.15851893260386296
+   ],
+   "unanswered": 0,
+   "n": 840
+  }
+ ],
+ "mean": {
+  "finer_clip_and_rules": 1.8734862298943937,
+  "our_model": 2.0412423007333182
+ }
+}
