@@ -1,0 +1,106 @@
+{
+ "seed": 2,
+ "looks": 1,
+ "holdout_by_looks": {
+  "1": {
+   "margin_error": 1.1524282869367752,
+   "unreadable": 0
+  },
+  "4": {
+   "margin_error": 1.2400807826930942,
+   "unreadable": 0
+  }
+ },
+ "tail_height_ratio": 0.1571570964809308,
+ "training": {
+  "log": [
+   {
+    "epoch": -1,
+    "margin_error": 3.865933958613451,
+    "unreadable": 0
+   },
+   {
+    "epoch": 0,
+    "margin_error": 2.1677996729951228,
+    "unreadable": 0,
+    "seconds": 291.4
+   },
+   {
+    "epoch": 1,
+    "margin_error": 1.8626859360490151,
+    "unreadable": 0,
+    "seconds": 453.0
+   },
+   {
+    "epoch": 2,
+    "margin_error": 1.5738592676321732,
+    "unreadable": 0,
+    "seconds": 615.9
+   },
+   {
+    "epoch": 3,
+    "margin_error": 1.3249841831150664,
+    "unreadable": 0,
+    "seconds": 769.9
+   },
+   {
+    "epoch": 4,
+    "margin_error": 1.2476740490425935,
+    "unreadable": 0,
+    "seconds": 935.1
+   },
+   {
+    "epoch": 5,
+    "margin_error": 1.2300091368965473,
+    "unreadable": 0,
+    "seconds": 1102.8
+   },
+   {
+    "epoch": 6,
+    "margin_error": 1.2368734233721033,
+    "unreadable": 0,
+    "seconds": 1281.4
+   },
+   {
+    "epoch": 7,
+    "margin_error": 1.1950558759024055,
+    "unreadable": 0,
+    "seconds": 1457.2
+   },
+   {
+    "epoch": 8,
+    "margin_error": 1.1524282869367752,
+    "unreadable": 0,
+    "seconds": 1631.3
+   }
+  ],
+  "seconds": 1631.412602292,
+  "epochs": 9,
+  "redraw": 0.85,
+  "drawings": 1260
+ },
+ "splits": {
+  "test": {
+   "finer_clip_and_rules": 1.8340575622878428,
+   "our_model": 1.9230318579553618,
+   "difference": -0.08897429566751902,
+   "difference_95ci": [
+    -0.27643583697012936,
+    0.130070879682497
+   ],
+   "unanswered": 0,
+   "n": 600
+  },
+  "ood": {
+   "finer_clip_and_rules": 3.486597150179736,
+   "our_model": 3.0929037292572974,
+   "difference": 0.39369342092243853,
+   "difference_95ci": [
+    -0.06850052031703159,
+    0.7243583651948358
+   ],
+   "unanswered": 0,
+   "n": 600
+  }
+ }
+}

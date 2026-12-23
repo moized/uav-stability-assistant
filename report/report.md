@@ -14,7 +14,7 @@ static margin, the usual measure of stability. We give it and its error in point
 On synthetic aircraft whose shapes lie beyond everything used in training, the typical (median) error is 3.2 points. If CLIP
 reads only the drawing, more coarsely, and simple rules read the list, it is 6.1; with a U-Net in CLIP's place, 5.7; and for CLIP used end to end, 12 or
 more. The gain over them comes from reading
-the drawing more finely, not from reading both inputs with one model: on a separate exam, CLIP and rules with the same fine reading are as good or slightly better. Both inputs
+the drawing more finely, not from reading both inputs with one model: with the same fine reading, CLIP and rules together are just as good (3.4). Both inputs
 are needed, but one network for both is not. In use, the rules read the list too, and
 take over where they find a place for every number. If the
 list or the drawing is missing, even a perfect reading of the other one leaves an error of 11 points or more, about as much as a constant guess. Together they also reveal a grossly wrong
@@ -247,7 +247,7 @@ never seen. (The unseen shapes of the final test go further, 12 to 15.) The firs
 - *Claim 2 holds as it was written.* The error is lower in every run, 45 % on average. All wrong wingspans are found, with false alarms for 1.5 % of the correct lists. Every list is
   read exactly.
 - *One model is not the reason.* We gave CLIP + rules the same fine reading of the drawing. Its error is then 1.87, against 2.04 for our model: within chance in two runs, and clearly
-  lower than ours in the third. That fits. On these lists the rules make no mistakes either, so it cannot help who reads the list, and training both towers together may even cost a little. This does not
+  lower than ours in the third. On the final test the two are equally good (6.2). That fits. On these lists the rules make no mistakes either, so it cannot help who reads the list. This does not
   mean that one input is enough: CLIP + rules gets the drawing and the list too. With only one of them, even a perfect reader fails (6.3).
 - *What one model adds is not accuracy, but range.* Nobody has to write rules for new wordings: with unknown part names it reads 78.6 % of the values, the rules 54.3 % (6.4). And the same text
   tower understands requests in ordinary words (6.8).
@@ -258,14 +258,15 @@ never seen. (The unseen shapes of the final test go further, 12 to 15.) The firs
 
 ### 6.2 Is it better than existing methods? (claim 1)
 
-**Yes, on familiar and on unseen shapes.** The existing methods are taken as they are; 6.1 shows what makes the difference (the finer CLIP + rules of that
-table was measured only there). This is the final test, scored once; ± is
+**Yes, on familiar and on unseen shapes.** The existing methods are taken as they are. One row is not an existing method: *Finer CLIP + rules* gets the same fine reading of the
+drawing as our model and shows where the gain comes from (6.1). This is the final test, scored once; ± is
 the spread of the three runs. The last column is the second, fresh test.
 
 | Method | Familiar shapes | Unseen shapes | "Stable?" right, familiar / unseen (%) | Fresh aircraft, familiar / unseen |
 |---|---|---|---|---|
 | **Our model: drawing and list** | 1.91 ± 0.11 | 3.18 ± 0.13 | 94.7 / 93.7 | 1.85 / 3.27 |
 | CLIP + rules, same physics | 3.54 ± 0.35 | 6.11 ± 1.60 | 91.7 / 89.5 | 3.57 / 6.17 |
+| Finer CLIP + rules, same physics | 1.87 ± 0.10 | 3.37 ± 0.26 | 94.6 / 93.2 | 1.82 / 3.38 |
 | U-Net + rules, same physics | 2.76 ± 0.04 | 5.66 ± 0.41 | 93.4 / 91.3 | 2.76 / 5.50 |
 | Classical image processing + rules (reads 94 / 93 %) | 4.66 | 7.22 | 87.9 / 87.2 | - |
 | CLIP end to end, fine-tuned | 4.49 ± 0.19 | 12.2 ± 1.3 | 89.6 / 75.8 | - |
@@ -277,6 +278,9 @@ the spread of the three runs. The last column is the second, fresh test.
 
 - *Against other readers of the drawing.* On unseen shapes our error is 39-58 % lower than that of CLIP + rules, and 41-46 % lower than that of
   U-Net + rules, depending on the run. The 95 % intervals leave at least 27 and 33 %. The fresh aircraft confirm it: 42-53 % and 38-43 % lower.
+- *With the same fine reading, CLIP + rules is just as good:* 1.87 and 3.37, against 1.91 and 3.18 for our model. In five of six comparisons (three runs, familiar and
+  unseen) the difference is within chance, in one CLIP + rules is clearly better. On the fresh aircraft it is 1.82 and 3.38, against 1.85 and 3.27, all within chance.
+  So what counts is how finely the drawing is read. This row was measured last; nothing was chosen with it.
 - *Claim 1 holds.* The error is 70-79 % lower than that of CLIP end to end (at least 66 % by the 95 % intervals; the claim asked for 30 %). The claim does not say who measures the
   shape. In its first test a U-Net did: 49.0 % lower [40.7, 56.7], and 64.3 and 55.0 % in the other two runs. Judged by AVL, a solver that no method used, it was 54.8 % lower [48.0, 61.5].
 - *Why physics helps.* A learned last step gets worse on new shapes, and physics does not. We gave both the exact shape. The network that learned the step has an error of 1.5 on familiar and 3.1 on
@@ -555,7 +559,7 @@ CG, the CG now, the NP, and the advised move of the battery.*
 
 1. *The assistant is more accurate than the methods we compared it with, as they are.* On synthetic aircraft the error is 3.2 points on unseen and 1.9 on familiar shapes. For CLIP + rules it is 6.1 and 3.5, for U-Net + rules 5.7
    and 2.8, for classical image processing 7.2 and 4.7. Fresh aircraft confirmed it.
-2. *The gain comes from reading the drawing more finely, not from one model for both inputs.* With the same fine reading, CLIP + rules is as good or slightly better (exam: 1.87 against 2.04). Sending the margin's error back into both
+2. *The gain comes from reading the drawing more finely, not from one model for both inputs.* With the same fine reading, CLIP + rules is just as good (exam: 1.87 against 2.04; unseen shapes of the final test: 3.37 against 3.18). Sending the margin's error back into both
    towers did not help either. What one model adds is that it reads unknown wordings better than rules, and that its text tower can also drive the drawing from words.
 3. *The task needs the shape and the masses, so it needs both inputs.* The drawing gives the shape, the list the masses and the scale. With one of them alone, even a perfect reading leaves an error of 11 points or more, about as much as a constant guess. Together they also find a grossly wrong wingspan and
    estimate a missing one.

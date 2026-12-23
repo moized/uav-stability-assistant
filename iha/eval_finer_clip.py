@@ -1,13 +1,17 @@
-"""Where does the lower error on the exam come from: from one model for both inputs, or from reading the drawing more finely?
+"""Where does the lower error come from: from one model for both inputs, or from reading the drawing more finely?
 
 "CLIP + rules" of the report counts whole pixels on CLIP's coarse mask. Here it gets everything on the image side that our model
 has: the same start weights, the network that sharpens the edges, the measurement below one pixel, 85 % of the training drawings
 drawn anew, the same 9 epochs, learning rates and choice of the epoch. The text tower, the matching and the margin's signal are not
-used at all; rules read the list. Scored on the exam of claim 2 (iha/exam.py), three runs, paired with our model's saved answers.
+used at all; rules read the list. Three runs on the exam of claim 2 (iha/exam.py), and three on all training aircraft, scored once on
+the final test and once on the fresh aircraft; always paired with our model's saved answers.
 
   python -m iha.eval_finer_clip --data data/iha_v1 --seed 0        (about half an hour per run on 4 cores)
   python -m iha.eval_finer_clip --data data/iha_v1 --check         (our own model's drawings with the rules' lists: must give its error)
   python -m iha.eval_finer_clip --summary                          (results/finer_clip_v1/summary.json from the three runs)
+  python -m iha.eval_finer_clip --data data/iha_v1 --part final --seed 0       (the final test; the same half hour)
+  python -m iha.eval_finer_clip --data data/iha_v1 --fresh data/iha_fresh      (the three final models on the fresh aircraft)
+  python -m iha.eval_finer_clip --part final --summary             (results/finer_clip_v1/final_summary.json)
 """
 from __future__ import annotations
 
@@ -25,6 +29,7 @@ from iha.multimodal import (DENSE, MOVES, STYLE, UNREADABLE, Batches, Lists, cen
                             load_model, look, measure, neutral_point, new_model, split_records, trainable, vlm_neutral_points)
 
 OUT, MM = Path("results/finer_clip_v1"), Path("results/multimodal_v1")
+WEIGHTS = "weights/finer_clip_final_seed{s}.pt"
 RATES = {"image_tower": 5e-6, "decoder": 2e-4, "detail": 2e-3}                  # as in iha.multimodal.train_joint
 
 
@@ -113,10 +118,10 @@ def ours(seed: int) -> list[dict]:
         return list(csv.DictReader(f))
 
 
-def compare(rows: list[dict], seed: int) -> dict:
-    """Paired with our model on the same records: relative difference of the medians, 95 % interval from a bootstrap over aircraft."""
-    mine = {r["id"]: r for r in ours(seed)}
-    a, b = error(rows), error([mine[r["id"]] for r in rows], "vlm")
+def compare(rows: list[dict], seed: int, mine: list[dict] | None = None, key: str = "vlm") -> dict:
+    """Paired with our model on the same records: difference of the medians, 95 % interval from a bootstrap over aircraft."""
+    mine = {r["id"]: r for r in (ours(seed) if mine is None else mine)}
+    a, b = error(rows), error([mine[r["id"]] for r in rows], key)
     groups = np.array([r["geometry_id"] for r in rows])
     names, rng = np.unique(groups), np.random.default_rng(0)
     where = [np.flatnonzero(groups == g) for g in names]
@@ -128,8 +133,74 @@ def compare(rows: list[dict], seed: int) -> dict:
             "difference_95ci": [float(q) for q in np.percentile(d, [2.5, 97.5])], "unanswered": int((a >= UNREADABLE).sum()), "n": len(a)}
 
 
+def table(f: Path) -> list[dict]:
+    with open(f, newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def write(rows: list[dict], f: Path) -> None:
+    with open(f, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+
+
+def final(data: Path, seed: int, epochs: int) -> dict:
+    """Trained on all training aircraft, like the finished model, and scored once on the final test."""
+    from iha.baselines import load, tail_height_ratio
+    draws, hold, evals = split_records(data, "final", seed)
+    z_ratio = tail_height_ratio(load(data, "train"))
+    model, prep = new_model(seed, Path(DENSE["final"].format(seed=seed)))
+    log = train(model, prep, data, draws, hold, seed, json.loads((data / "summary.json").read_text())["seed"], epochs)
+    tried = {n: holdout(model, prep, data, hold, n) for n in (1, len(MOVES))}
+    looks = min(tried, key=lambda n: (tried[n]["unreadable"], tried[n]["margin_error"]))
+    torch.save({n: p.detach().clone() for n, p in model.named_parameters() if p.requires_grad}, WEIGHTS.format(s=seed))
+    res = {"seed": seed, "looks": looks, "holdout_by_looks": tried, "tail_height_ratio": z_ratio, "training": log, "splits": {}}
+    for split, recs in evals.items():
+        rows = score(model, prep, data, recs, looks, z_ratio)
+        res["splits"][split] = compare(rows, seed, table(MM / f"predictions_final_seed{seed}_{split}.csv"))
+        write(rows, OUT / f"predictions_final_seed{seed}_{split}.csv")
+    (OUT / f"final_seed{seed}.json").write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
+    return res["splits"]
+
+
+def fresh(root: Path, seed: int) -> dict:
+    """The same finished models on the 600 fresh aircraft (iha/eval_fresh.py), once."""
+    from iha.baselines import load
+    meta = json.loads((OUT / f"final_seed{seed}.json").read_text(encoding="utf-8"))
+    model, prep = new_model(seed, Path(DENSE["final"].format(seed=seed)))
+    model.load_state_dict(torch.load(WEIGHTS.format(s=seed), map_location="cpu"), strict=False)
+    model.eval()
+    res = {}
+    for split in ("test", "ood"):
+        rows = score(model, prep, root, load(root, split), meta["looks"], meta["tail_height_ratio"])
+        res[split] = compare(rows, seed, table(Path(f"results/fresh_v1/predictions_{split}.csv")), f"two_tower_seed{seed}")
+        write(rows, OUT / f"predictions_fresh_seed{seed}_{split}.csv")
+    return res
+
+
+def final_summary() -> dict:
+    """Both tests from the saved answers: every run next to our model, the means, and "stable or not"."""
+    res = {"what": __doc__.split("\n\n")[0]}
+    for test, mine in (("final", lambda s, sp: (table(MM / f"predictions_final_seed{s}_{sp}.csv"), "vlm")),
+                       ("fresh", lambda s, sp: (table(Path(f"results/fresh_v1/predictions_{sp}.csv")), f"two_tower_seed{s}"))):
+        res[test] = {}
+        for sp in ("test", "ood"):
+            runs = []
+            for s in range(3):
+                f = OUT / f"predictions_{test}_seed{s}_{sp}.csv"
+                if f.is_file():
+                    rows = table(f)
+                    p, y = np.array([float(r["margin"]) for r in rows]), np.array([float(r["static_margin"]) for r in rows])
+                    runs.append({**compare(rows, s, *mine(s, sp)), "stable_acc": float(np.mean(((p > 0) == (y > 0))[np.isfinite(p)]))})
+            if runs:
+                res[test][sp] = {"runs": runs, "mean": {k: float(np.mean([r[k] for r in runs])) for k in ("finer_clip_and_rules", "our_model", "stable_acc")}}
+    (OUT / "final_summary.json").write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
+    return res
+
+
 def main():
-    ap = argparse.ArgumentParser(description="CLIP + rules with the image side of our model, on the exam of claim 2.")
+    ap = argparse.ArgumentParser(description="CLIP + rules with the image side of our model, on the exam of claim 2 and on the final test.")
     ap.add_argument("--data", type=Path, default=Path("data/iha_v1"))
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--threads", type=int, default=4)
@@ -137,8 +208,21 @@ def main():
     ap.add_argument("--limit", type=int, default=None, help="first records only (code check, not a result)")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--summary", action="store_true")
+    ap.add_argument("--part", choices=("range", "final"), default="range", help="the exam, or the final test")
+    ap.add_argument("--fresh", type=Path, default=None, help="the fresh dataset: score the three final models on it")
     a = ap.parse_args()
     torch.set_num_threads(a.threads)
+    if a.summary and a.part == "final":
+        r = final_summary()
+        print(json.dumps({t: {sp: q["mean"] for sp, q in r[t].items()} for t in ("final", "fresh")}))
+        return
+    if a.fresh:
+        for s in range(3):
+            print(s, json.dumps(fresh(a.fresh, s)), flush=True)
+        return
+    if a.part == "final":
+        print(json.dumps(final(a.data, a.seed, a.epochs)), flush=True)
+        return
     if a.summary:
         runs = [json.loads((OUT / f"seed{s}.json").read_text(encoding="utf-8"))["exam"] for s in range(3) if (OUT / f"seed{s}.json").is_file()]
         res = {"what": __doc__.split("\n\n")[0], "runs": runs, "mean": {k: float(np.mean([r[k] for r in runs])) for k in ("finer_clip_and_rules", "our_model")}}
@@ -167,10 +251,7 @@ def main():
         return
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"seed{a.seed}.json").write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
-    with open(OUT / f"predictions_seed{a.seed}.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]))
-        w.writeheader()
-        w.writerows(rows)
+    write(rows, OUT / f"predictions_seed{a.seed}.csv")
 
 
 if __name__ == "__main__":

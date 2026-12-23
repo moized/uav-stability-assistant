@@ -1,0 +1,106 @@
+{
+ "seed": 1,
+ "looks": 4,
+ "holdout_by_looks": {
+  "1": {
+   "margin_error": 1.0977147500022397,
+   "unreadable": 0
+  },
+  "4": {
+   "margin_error": 0.9810363941666305,
+   "unreadable": 0
+  }
+ },
+ "tail_height_ratio": 0.1571570964809308,
+ "training": {
+  "log": [
+   {
+    "epoch": -1,
+    "margin_error": 2.498127374179912,
+    "unreadable": 0
+   },
+   {
+    "epoch": 0,
+    "margin_error": 1.6919524953122527,
+    "unreadable": 0,
+    "seconds": 274.8
+   },
+   {
+    "epoch": 1,
+    "margin_error": 1.6577212521800095,
+    "unreadable": 0,
+    "seconds": 448.2
+   },
+   {
+    "epoch": 2,
+    "margin_error": 1.4730728947038507,
+    "unreadable": 0,
+    "seconds": 624.1
+   },
+   {
+    "epoch": 3,
+    "margin_error": 1.2829148908962562,
+    "unreadable": 0,
+    "seconds": 802.1
+   },
+   {
+    "epoch": 4,
+    "margin_error": 1.1428061788975947,
+    "unreadable": 0,
+    "seconds": 977.0
+   },
+   {
+    "epoch": 5,
+    "margin_error": 1.1710697016309068,
+    "unreadable": 0,
+    "seconds": 1149.9
+   },
+   {
+    "epoch": 6,
+    "margin_error": 1.1203864468944373,
+    "unreadable": 0,
+    "seconds": 1326.4
+   },
+   {
+    "epoch": 7,
+    "margin_error": 1.1095037301796826,
+    "unreadable": 0,
+    "seconds": 1504.1
+   },
+   {
+    "epoch": 8,
+    "margin_error": 1.0977147500022397,
+    "unreadable": 0,
+    "seconds": 1680.5
+   }
+  ],
+  "seconds": 1680.624075492,
+  "epochs": 9,
+  "redraw": 0.85,
+  "drawings": 1260
+ },
+ "splits": {
+  "test": {
+   "finer_clip_and_rules": 1.7970814323253412,
+   "our_model": 2.0073299350818017,
+   "difference": -0.21024850275646045,
+   "difference_95ci": [
+    -0.3841695388770379,
+    -0.04833089210660544
+   ],
+   "unanswered": 0,
+   "n": 600
+  },
+  "ood": {
+   "finer_clip_and_rules": 3.063417689468997,
+   "our_model": 3.1086755293488015,
+   "difference": -0.045257839879804695,
+   "difference_95ci": [
+    -0.3212721764715965,
+    0.2481116913789249
+   ],
+   "unanswered": 0,
+   "n": 600
+  }
+ }
+}

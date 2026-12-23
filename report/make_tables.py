@@ -70,6 +70,8 @@ def t_methods():
     simple = [{sp: _load(f"{SIMPLE[s]}/summary_{sp}_sketch.json")["methods"] for sp in ("test", "ood")} for s in range(3)]
     both = lambda f: " / ".join(f"{100 * st.mean(f(sp)):.1f}" for sp in ("test", "ood"))
     new = lambda m: " / ".join(f"{st.mean(_fresh(m, sp)):.2f}" for sp in ("test", "ood"))
+    fine = _load("results/finer_clip_v1/final_summary.json")
+    finer = lambda test, sp, k="finer_clip_and_rules": [r[k] for r in fine[test][sp]["runs"]]
 
     def row(label, runs, col, acc="stable_acc", fresh="-"):
         err = {sp: [r[sp][col]["sm_medae_pct_mac"] for r in runs] for sp in ("test", "ood")}
@@ -77,6 +79,8 @@ def t_methods():
     rows = [["**Our model: drawing and list**", _pm(_mm("test")), _pm(_mm("ood")),
              both(lambda sp: _mm(sp, field="stable_acc")), new("two_tower")],
             row("CLIP + rules, same physics", dense, "clip_dense_vlm", "stable_acc_readable", new("dense_clip")),
+            ["Finer CLIP + rules, same physics", _pm(finer("final", "test")), _pm(finer("final", "ood")), both(lambda sp: finer("final", sp, "stable_acc")),
+             " / ".join(f"{st.mean(finer('fresh', sp)):.2f}" for sp in ("test", "ood"))],
             row("U-Net + rules, same physics", simple, "hybrid_unet_vlm", fresh=new("unet")),
             row("Classical image processing + rules (reads {:.0f} / {:.0f} %)".format(*(100 * simple[0][sp]["classical"]["coverage"] for sp in ("test", "ood"))),
                 simple, "classical"),

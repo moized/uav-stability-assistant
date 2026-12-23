@@ -1,0 +1,199 @@
+{
+ "what": "Where does the lower error come from: from one model for both inputs, or from reading the drawing more finely?",
+ "final": {
+  "test": {
+   "runs": [
+    {
+     "seed": 0,
+     "finer_clip_and_rules": 1.992077053754682,
+     "our_model": 1.7959880867713158,
+     "difference": 0.1960889669833661,
+     "difference_95ci": [
+      -0.016087888151145965,
+      0.3344433889194556
+     ],
+     "unanswered": 0,
+     "n": 600,
+     "stable_acc": 0.9416666666666667
+    },
+    {
+     "seed": 1,
+     "finer_clip_and_rules": 1.7970814323253412,
+     "our_model": 2.0073299350818017,
+     "difference": -0.21024850275646045,
+     "difference_95ci": [
+      -0.3841695388770379,
+      -0.04833089210660544
+     ],
+     "unanswered": 0,
+     "n": 600,
+     "stable_acc": 0.9483333333333334
+    },
+    {
+     "seed": 2,
+     "finer_clip_and_rules": 1.8340575622878428,
+     "our_model": 1.9230318579553618,
+     "difference": -0.08897429566751902,
+     "difference_95ci": [
+      -0.27643583697012936,
+      0.130070879682497
+     ],
+     "unanswered": 0,
+     "n": 600,
+     "stable_acc": 0.9483333333333334
+    }
+   ],
+   "mean": {
+    "finer_clip_and_rules": 1.8744053494559552,
+    "our_model": 1.908783293269493,
+    "stable_acc": 0.9461111111111111
+   }
+  },
+  "ood": {
+   "runs": [
+    {
+     "seed": 0,
+     "finer_clip_and_rules": 3.550433334222914,
+     "our_model": 3.327830044228775,
+     "difference": 0.22260328999413925,
+     "difference_95ci": [
+      -0.08328265287672948,
+      0.6756822454359659
+     ],
+     "unanswered": 0,
+     "n": 600,
+     "stable_acc": 0.935
+    },
+    {
+     "seed": 1,
+     "finer_clip_and_rules": 3.063417689468997,
+     "our_model": 3.1086755293488015,
+     "difference": -0.045257839879804695,
+     "difference_95ci": [
+      -0.3212721764715965,
+      0.2481116913789249
+     ],
+     "unanswered": 0,
+     "n": 600,
+     "stable_acc": 0.9333333333333333
+    },
+    {
+     "seed": 2,
+     "finer_clip_and_rules": 3.486597150179736,
+     "our_model": 3.0929037292572974,
+     "difference": 0.39369342092243853,
+     "difference_95ci": [
+      -0.06850052031703159,
+      0.7243583651948358
+     ],
+     "unanswered": 0,
+     "n": 600,
+     "stable_acc": 0.9266666666666666
+    }
+   ],
+   "mean": {
+    "finer_clip_and_rules": 3.366816057957216,
+    "our_model": 3.176469767611625,
+    "stable_acc": 0.9316666666666666
+   }
+  }
+ },
+ "fresh": {
+  "test": {
+   "runs": [
+    {
+     "seed": 0,
+     "finer_clip_and_rules": 1.8497202322921869,
+     "our_model": 1.812050000000001,
+     "difference": 0.0376702322921858,
+     "difference_95ci": [
+      -0.15136627874304429,
+      0.1612743326588235
+     ],
+     "unanswered": 0,
+     "n": 600,
+     "stable_acc": 0.9483333333333334
+    },
+    {
+     "seed": 1,
+     "finer_clip_and_rules": 1.7264902767572314,
+     "our_model": 1.8345,
+     "difference": -0.10800972324276858,
+     "difference_95ci": [
+      -0.251505038757485,
+      0.13272546030333038
+     ],
+     "unanswered": 0,
+     "n": 600,
+     "stable_acc": 0.955
+    },
+    {
+     "seed": 2,
+     "finer_clip_and_rules": 1.8960986652803622,
+     "our_model": 1.9126500000000004,
+     "difference": -0.01655133471963821,
+     "difference_95ci": [
+      -0.2006538899015061,
+      0.190057850639031
+     ],
+     "unanswered": 0,
+     "n": 600,
+     "stable_acc": 0.9483333333333334
+    }
+   ],
+   "mean": {
+    "finer_clip_and_rules": 1.8241030581099267,
+    "our_model": 1.853066666666667,
+    "stable_acc": 0.9505555555555555
+   }
+  },
+  "ood": {
+   "runs": [
+    {
+     "seed": 0,
+     "finer_clip_and_rules": 3.5560533710050937,
+     "our_model": 3.5284000000000004,
+     "difference": 0.02765337100509324,
+     "difference_95ci": [
+      -0.3505503838814998,
+      0.5201684375178011
+     ],
+     "unanswered": 0,
+     "n": 600,
+     "stable_acc": 0.9433333333333334
+    },
+    {
+     "seed": 1,
+     "finer_clip_and_rules": 2.9714271216468813,
+     "our_model": 3.06005,
+     "difference": -0.08862287835311866,
+     "difference_95ci": [
+      -0.49748050399786164,
+      0.19009592898976088
+     ],
+     "unanswered": 0,
+     "n": 600,
+     "stable_acc": 0.955
+    },
+    {
+     "seed": 2,
+     "finer_clip_and_rules": 3.6075923785906623,
+     "our_model": 3.2291999999999987,
+     "difference": 0.37839237859066355,
+     "difference_95ci": [
+      -0.13683614492091317,
+      0.6748708870533285
+     ],
+     "unanswered": 0,
+     "n": 600,
+     "stable_acc": 0.9333333333333333
+    }
+   ],
+   "mean": {
+    "finer_clip_and_rules": 3.378357623747546,
+    "our_model": 3.2725499999999994,
+    "stable_acc": 0.943888888888889
+   }
+  }
+ }
+}

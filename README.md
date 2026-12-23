@@ -32,15 +32,16 @@ changed by talking about it: "battery 700 g", "marj %15 olsun", "make the wing l
 | The same model without the list | 22.9 | 44.2 |
 | The same model without the drawing | 20.2 | 30.3 |
 | CLIP reading the drawing alone; rules read the list | 3.5 | 6.1 |
-| U-Net in its place | 2.8 | 5.7 |
+| The same, reading the drawing as finely as this model | 1.9 | 3.4 |
+| U-Net in CLIP's place | 2.8 | 5.7 |
 | Classical image processing and the textbook formula (on the 94 / 93 % of the drawings it reads) | 4.7 | 7.2 |
 | CLIP end to end without physics, fine-tuned / frozen | 4.5 / 8.1 | 12.2 / 13.1 |
 
 "Unseen" means wings and tails beyond the training ranges; nothing similar was added to the training data.
 
 **Where the lower error comes from:** from reading the drawing more finely (sharper edges, measurement below one pixel, training drawings drawn anew), not from
-reading both inputs with one model. With the same fine reading, CLIP for the drawing plus rules for the list is as good or slightly better: 1.87 against 2.04 on the exam
-(`results/finer_clip_v1/`). What the one model adds is that it reads unknown part names better than the rules, and that its text tower drives the drawing from words.
+reading both inputs with one model. With the same fine reading, CLIP for the drawing plus rules for the list is just as good: 1.87 against 2.04 on the exam,
+3.37 against 3.18 on the unseen shapes of the final test (`results/finer_clip_v1/`). What the one model adds is that it reads unknown part names better than the rules, and that its text tower drives the drawing from words.
 
 **What to send it:** a plain top view of one aircraft, to scale, nose up, on a light background; the sheet may have any format. A hand
 sketch in the style of `examples/`, outlines from a slide or a CAD program, and coloured or grey shapes all work. So does a photo of a drawing on
@@ -191,10 +192,12 @@ python -m iha.eval_one_input --data data/iha_v1                                 
 python -m iha.eval_multimodal --data data/iha_v1 --what parts                                     # parts of the image side taken out
 # the final test: trained on all training aircraft, the test and unseen-shape splits scored once
 for s in 0 1 2; do python -m iha.multimodal --data data/iha_v1 --part final --seed $s --redraw 0.85; done
+for s in 0 1 2; do python -m iha.eval_finer_clip --data data/iha_v1 --part final --seed $s; done  # CLIP + rules, as fine
 python -m iha.soft_measure --data data/iha_v1                                                     # the measurement alone, on exact masks
 # the confirmation: new aircraft from another seed, the finished models (all seeds, with the image-only CLIP and the U-Net), scored once
 python -m iha.dataset --out data/iha_fresh --n 2000 --n-ood 300 --layouts 2 --seed 3
 python -m iha.eval_fresh --data data/iha_v1 --fresh data/iha_fresh --out results/fresh_v1
+python -m iha.eval_finer_clip --data data/iha_v1 --fresh data/iha_fresh; python -m iha.eval_finer_clip --part final --summary
 for w in tokens gate text robustness advice sources failures; do python -m iha.eval_multimodal --data data/iha_v1 --what $w; done
 for sp in test ood; do python -m iha.eval_photo --data data/iha_v1 --split $sp --out results/photo_v1/$sp.json; done             # simulated phone photos
 python -m iha.eval_multimodal --what real --real-drawings EARLIER_DIR DRAWINGS_DIR                # nine real drawings (not redistributed)
