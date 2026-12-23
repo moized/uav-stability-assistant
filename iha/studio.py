@@ -32,8 +32,8 @@ WORDS = ["Draw a UAV with a long slender wing and a T-tail. Wing 400 g, fuselage
 DRAWINGS = [("A test aircraft, drawn by hand", "", False), ("One that the battery alone cannot save", "nofit", False), ("A phone photo of a drawing on paper (simulated)", "photo", False),
             ("A real aircraft: BRICK of UNSW, with its team's list", "real", False), ("A failure: the nose is hidden", "", True)]
 # median error of the static margin, % of the mean chord, means of three seeds: familiar shapes, new shapes (the README's table)
-ERRORS = [("This model: drawing and list", "1.9", "3.2"), ("CLIP, the drawing alone", "3.5", "6.1"), ("U-Net in its place", "2.8", "5.7"), ("CLIP end to end, no physics", "4.5", "12.2"),
-          ("This model without the list", "22.9", "44.2"), ("This model without the drawing", "20.2", "30.3")]
+ERRORS = [("This model: drawing and list", "1.9", "3.2"), ("CLIP reads the drawing, simple rules the list", "3.5", "6.1"), ("The same with a U-Net", "2.8", "5.7"), ("CLIP end to end, no physics", "4.5", "12.2"),
+          ("This model, no list at all", "22.9", "44.2"), ("This model, no drawing at all", "20.2", "30.3")]
 
 PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UAV stability assistant</title><style>
 :root{--ink:#191919;--muted:#5f6368;--line:#dcdfe4;--blue:#1f6fd1;--soft:#f3f6fa}

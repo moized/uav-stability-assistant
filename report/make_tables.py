@@ -76,14 +76,14 @@ def t_methods():
         return [label, _pm(err["test"]), _pm(err["ood"]), both(lambda sp: [r[sp][col][acc] for r in runs]), fresh]
     rows = [["**Our model: drawing and list**", _pm(_mm("test")), _pm(_mm("ood")),
              both(lambda sp: _mm(sp, field="stable_acc")), new("two_tower")],
-            row("CLIP that sees only the drawing, same physics", dense, "clip_dense_vlm", "stable_acc_readable", new("dense_clip")),
-            row("U-Net, same physics", simple, "hybrid_unet_vlm", fresh=new("unet")),
-            row("Classical image processing (reads {:.0f} / {:.0f} %)".format(*(100 * simple[0][sp]["classical"]["coverage"] for sp in ("test", "ood"))),
+            row("CLIP + rules, same physics", dense, "clip_dense_vlm", "stable_acc_readable", new("dense_clip")),
+            row("U-Net + rules, same physics", simple, "hybrid_unet_vlm", fresh=new("unet")),
+            row("Classical image processing + rules (reads {:.0f} / {:.0f} %)".format(*(100 * simple[0][sp]["classical"]["coverage"] for sp in ("test", "ood"))),
                 simple, "classical"),
             row("CLIP end to end, fine-tuned", tuned, "clip_finetuned"),
             row("CLIP end to end, frozen", simple, "end2end"),
-            row("Drawing alone, no physics (CLIP, regression)", simple, "image_only"),
-            row("List alone, no physics (boosted trees)", simple, "text_only"),
+            row("Only the drawing, no list (CLIP, regression)", simple, "image_only"),
+            row("Only the list, no drawing (boosted trees)", simple, "text_only"),
             row("Trained on shuffled labels (blind control)", simple, "shuffled"),
             ["Always \"stable\"", "-", "-", f"{100 * _base_rate('test'):.1f} / {100 * _base_rate('ood'):.1f}", "-"]]
     return "| Method | Familiar shapes | Unseen shapes | \"Stable?\" right, familiar / unseen (%) | Fresh aircraft, familiar / unseen |", rows
@@ -107,7 +107,7 @@ def t_mm_exam():
         return [label, " / ".join(f"{x:.2f}" for x in v), f"{st.mean(v):.2f}" if len(v) == 3 else "-"]
     only = [_load(f"results/clip_dense_v1/clip_dense_blocks8_seed{s}.json")["outer"]["sm_medae_pct_mac_vlm"] for s in range(3)]
     rows = [row("**Our model: drawing and list, trained together**", _mm_exam("_redraw")),
-            row("CLIP that sees only the drawing (the one to beat)", only),
+            row("CLIP + rules (the one to beat)", only),
             row("Our model, trained without the margin's error", _mm_exam("_redraw_nomargin")),
             row("Our model, measuring each drawing only once", part["one_look"]),
             row("... only once, and without the network that sharpens the edges", part["no_edges"]),
@@ -119,8 +119,8 @@ def t_mm_exam():
 def t_mm_ablation():
     """The same trained model with one input withheld or replaced (means of three seeds)."""
     rows = [[label, _pm(_mm("test", k)), _pm(_mm("ood", k)), _mean_pct(_mm("ood", k, "stable_acc"))] for k, label in (
-        ("vlm", "**Drawing and list**"), ("no_text", "The drawing alone"), ("no_drawing", "The list alone"),
-        ("shuffled_text", "The drawing and another aircraft's list"), ("median_margin", "Nothing: always the typical margin of the training aircraft"),
+        ("vlm", "**Drawing and list**"), ("no_text", "Only the drawing, no list"), ("no_drawing", "Only the list, no drawing"),
+        ("shuffled_text", "The drawing and another aircraft's list"), ("median_margin", "Nothing (constant guess)"),
         ("no_span", "Drawing and list, but no wingspan in the list"))]
     named = _load(f"{MM}/error_sources.json")["splits"]
     rows.append(["Drawing and list, and the list names the type of the tail", _pm(named["test"]["tail_named"]["median"]), _pm(named["ood"]["tail_named"]["median"]),

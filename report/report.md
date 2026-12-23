@@ -1,19 +1,19 @@
 # One model, two inputs: a multimodal CLIP that checks a student UAV's pitch stability from a drawing and a parts list
 
-*Every number comes from a saved result file; `report/make_tables.py` rebuilds the tables from those files.*
+*Every number comes from a saved result file; `report/make_tables.py` rebuilds the tables.*
 
 Repository: <https://github.com/moized/uav-stability-assistant>
 
 **Abstract.** Student teams that build small unmanned aircraft (UAVs) must ask one question again after every change: is the
-aircraft still stable in pitch? Today's tools answer it only after the whole geometry and every mass have been typed in. Our
+aircraft still stable in pitch? Today's tools answer only after the whole geometry and every mass are typed in. Our
 assistant works from what a team already has: a drawing from above and a parts list in text. Its core is one multimodal model, the
 image tower and the text tower of CLIP, trained together. The image tower measures the aircraft in the drawing. The text tower finds
 out what every number in the list means. CLIP's similarity connects each mass with its part in the drawing. Physics then computes the
 static margin, the usual measure of stability, in % of the wing's mean chord.
 
-On synthetic aircraft whose shapes lie beyond everything used in training, the typical (median) error is 3.2 %. It is 6.1 % for CLIP
-that sees only the drawing, 5.7 % for a U-Net, and 12 % or more for CLIP used end to end. Without the list, or without the drawing, the
-same model is worse than a constant guess, so it needs both inputs. Together they also reveal a wrong wingspan in the list. With real
+On synthetic aircraft whose shapes lie beyond everything used in training, the typical (median) error is 3.2 %. If CLIP
+reads only the drawing and simple rules read the list, it is 6.1 %; with a U-Net in CLIP's place, 5.7 %; and for CLIP used end to end, 12 % or
+more. If the list or the drawing is missing completely, the same model is worse than a constant guess, so it needs both inputs. Together they also reveal a wrong wingspan in the list. With real
 aircraft the picture is mixed. We drew five student aircraft from their published sizes: ten of their teams' eleven parts lists get an answer,
 typically 4.4 points from the team's own value. But most technical drawings of real aircraft are refused. The system also works in the other direction: it draws a balanced UAV
 from a sentence, corrects a drawing, and changes the aircraft when told to.
@@ -42,11 +42,13 @@ It checks one thing only, static stability in pitch. It is a help in design, not
 | Word | What it means here |
 |---|---|
 | Static margin | How far the CG lies ahead of the NP, in % of the mean chord (% MAC). Above zero: stable |
-| Error | The difference between the assistant's margin and the true one, in % MAC. On a mean chord of 25 cm, 2 % is 5 mm |
+| Error | How far our margin is from the true one, in % MAC. With a 25 cm chord, 2 % is 5 mm |
 | Median error | Half of the answers are better than this, half are worse. Lower is better |
 | Familiar shapes | Test aircraft from the same range of shapes as in training, but other aircraft |
 | Unseen shapes | Test aircraft with more slender and more swept wings, and larger tails, than any in training |
-| Run | One training from start to end. We train three times with different random numbers (seeds) and report the mean |
+| Run | One training from start to end. We train three times (three seeds) and report the mean |
+| CLIP + rules | A method we compare with: CLIP reads the drawing, simple rules read the list |
+| Constant guess | Always the typical margin of the training aircraft. Error: 11.6 familiar, 13.4 unseen |
 | Aspect ratio | Wingspan squared, divided by wing area: high for a long slender wing |
 
 **Success criteria.** (1) The error of the static margin; (2) how often the answer "stable or not" is right; (3) how often the true margin
@@ -56,7 +58,7 @@ is good after the battery advice; (4) contradictions found, and false alarms; (5
 
 | Alternative | What it does | Where it falls short here |
 |---|---|---|
-| XFLR5, AVL (Drela and Youngren) | Stability from a typed-in geometry and mass model | Every size and mass is typed by hand |
+| XFLR5, AVL (Drela and Youngren) | Stability from typed-in geometry and masses | Every size and mass is typed by hand |
 | Surrogates on geometry parameters (Karali et al., AIAA SciTech 2020; *Mechanics & Industry* 27 (2026) 29; Lukyanov et al., *Drones* 8 (2024) 388) | Predict aerodynamic or stability quantities from numbers | No drawing, no list; a network we trained in this way degrades on unseen shapes (Section 6) |
 | Design generation and datasets (AGENT, arXiv:2504.08981; AircraftVerse, arXiv:2306.05562; AirfRANS, arXiv:2212.07564) | Generate, score or collect designs | Do not check a given drawing and list |
 | Segmentation networks (U-Net, Ronneberger et al., MICCAI 2015) and dense prediction from CLIP (DenseCLIP, Rao et al., CVPR 2022; CLIPSeg, Lüddecke and Ecker, CVPR 2022) | Label the pixels of an image | The drawing only: no measurement, no masses, no stability. Compared in Section 6, with our physics added |
@@ -64,7 +66,7 @@ is good after the battery advice; (4) contradictions found, and false alarms; (5
 | Text-region matching (RegionCLIP, Zhong et al., CVPR 2022; GLIP, Li et al., CVPR 2022) | Find the region of a photograph that a phrase names | No numbers, no measurement, no physics; we use the idea for one step |
 | General multimodal chat assistants | Accept both inputs in one prompt | Not evaluated: an external service, and no verified solver behind the number |
 | Predicting NP or margin from an image | None found in our search of 10 December | We do not claim that none exists |
-| **This project** | One trained model reads the drawing and the list; physics computes the answer | Trained on synthetic drawings; refuses most real technical ones |
+| **This project** | One trained model reads both; physics computes | Trained on synthetic drawings; refuses most real technical ones |
 
 **Novelty statement.**
 
@@ -80,8 +82,8 @@ is good after the battery advice; (4) contradictions found, and false alarms; (5
 **Claim 1: how to use CLIP.** Let CLIP measure the aircraft and let physics compute the margin. On unseen synthetic shapes this gives a median
 error at least 30 % lower than CLIP used end to end, that is, CLIP that predicts the margin directly.
 
-**Claim 2: one model for both inputs.** CLIP trained on drawings and lists together does this task better than CLIP that sees only the drawing.
-We fixed the exam beforehand: train on wings with an aspect ratio up to 10, and test on wings of 10 to 12. The model passes if (a) its error is
+**Claim 2: one model for both inputs.** CLIP trained on drawings and lists together does this task better than CLIP that reads only the drawing while
+simple rules read the list ("CLIP + rules"). We fixed the exam beforehand: train on wings with an aspect ratio up to 10, and test on wings of 10 to 12. The model passes if (a) its error is
 lower in every run, and at least 10 % lower on average (at most 3.33 % MAC); (b) it finds at least 90 % of wrong wingspans with at most
 2 % false alarms; (c) reading the list itself costs at most 0.1 points of error. Only a design that passes is scored on the test data, once.
 
@@ -183,15 +185,16 @@ minutes on a CPU, with 23,300 new aircraft from the familiar ranges and 68,969 r
 
 ## 5. Experimental protocol, baselines, and controls
 
-**What we compare with.** Each method answers one question. For all of them rules read the parts list exactly.
+**What we compare with.** Each method answers one question. The first four get the same two inputs as our model, a drawing and a list. But only our model
+reads both itself; for the others simple rules read the list. The rules make no mistakes here, because the test lists follow one template.
 
 | Question | Method |
 |---|---|
-| Is CLIP on the drawing alone enough? | Our image tower after its own first task (like DenseCLIP), counting whole pixels, with the same physics |
-| Is a small network enough? | U-Net (0.28 M parameters), with the same physics |
-| Is no learning enough? | Classical image processing and the textbook wing-tail formula |
-| Is the usual way to use CLIP enough? | CLIP end to end, frozen or fine-tuned: a small network predicts the margin from CLIP's image embedding and 21 numbers of the text, without physics |
-| Is one input enough? | The drawing alone (CLIP with ridge regression) or the list alone (boosted trees) |
+| Is it enough if CLIP reads only the drawing? | **CLIP + rules**: our image tower after its own first task (like DenseCLIP), counting whole pixels; the same physics |
+| Is a small network enough? | **U-Net + rules**: a U-Net (0.28 M parameters) reads the drawing; the same physics |
+| Is no learning enough? | **Classical image processing + rules**, and the textbook wing-tail formula |
+| Is the usual way to use CLIP enough? | **CLIP end to end**, frozen or fine-tuned: a small network predicts the margin from CLIP's image embedding and 21 numbers of the text, without physics |
+| Is one input enough? | **Only the drawing** (CLIP with ridge regression) or **only the list** (boosted trees); no physics |
 
 **The same aircraft for all.** All methods answer the same test records, and every answer is saved. Unless stated otherwise, a number is the mean of the three
 runs' medians. Brackets give 95 % intervals from a bootstrap over whole aircraft. Tests of the finished assistant use the model of the first run (seed 0).
@@ -218,14 +221,15 @@ margin in % MAC: lower is better.
 
 ### 6.1 Is one model for both inputs worth it? (claim 2)
 
-**Yes. Its error is 2.04, against 3.70 for CLIP that sees only the drawing.** This is the exam of Section 5: the models were trained on wings with an aspect
+**Yes. Its error is 2.04, against 3.70 for "CLIP + rules".** Both get a drawing and a list. The difference is who reads the list: our model reads both
+inputs itself; in "CLIP + rules" CLIP reads the drawing and simple rules read the list. This is the exam of Section 5: the models were trained on wings with an aspect
 ratio up to 10 and tested on 840 records of aircraft with longer, more slender wings (10 to 12), which they had never seen. The first two rows answer the question. The other rows
 change one thing in our model, to show what each part is worth.
 
 | Exam: trained on shorter wings, tested on longer ones | Error in the three runs | Mean |
 |---|---|---|
 | **Our model: drawing and list, trained together** | 2.00 / 1.90 / 2.22 | 2.04 |
-| CLIP that sees only the drawing (the one to beat) | 3.58 / 3.55 / 3.98 | 3.70 |
+| CLIP + rules (the one to beat) | 3.58 / 3.55 / 3.98 | 3.70 |
 | Our model, trained without the margin's error | 1.85 / 1.87 / 2.16 | 1.96 |
 | Our model, measuring each drawing only once | 2.06 / 1.98 / 2.22 | 2.08 |
 | ... only once, and without the network that sharpens the edges | 4.00 / 4.91 / 6.89 | 5.27 |
@@ -246,18 +250,18 @@ change one thing in our model, to show what each part is worth.
 | Method | Familiar shapes | Unseen shapes | "Stable?" right, familiar / unseen (%) | Fresh aircraft, familiar / unseen |
 |---|---|---|---|---|
 | **Our model: drawing and list** | 1.91 ± 0.11 | 3.18 ± 0.13 | 94.7 / 93.7 | 1.85 / 3.27 |
-| CLIP that sees only the drawing, same physics | 3.54 ± 0.35 | 6.11 ± 1.60 | 91.7 / 89.5 | 3.57 / 6.17 |
-| U-Net, same physics | 2.76 ± 0.04 | 5.66 ± 0.41 | 93.4 / 91.3 | 2.76 / 5.50 |
-| Classical image processing (reads 94 / 93 %) | 4.66 | 7.22 | 87.9 / 87.2 | - |
+| CLIP + rules, same physics | 3.54 ± 0.35 | 6.11 ± 1.60 | 91.7 / 89.5 | 3.57 / 6.17 |
+| U-Net + rules, same physics | 2.76 ± 0.04 | 5.66 ± 0.41 | 93.4 / 91.3 | 2.76 / 5.50 |
+| Classical image processing + rules (reads 94 / 93 %) | 4.66 | 7.22 | 87.9 / 87.2 | - |
 | CLIP end to end, fine-tuned | 4.49 ± 0.19 | 12.2 ± 1.3 | 89.6 / 75.8 | - |
 | CLIP end to end, frozen | 8.10 ± 0.20 | 13.1 ± 1.5 | 82.2 / 70.9 | - |
-| Drawing alone, no physics (CLIP, regression) | 12.0 | 13.1 | 66.5 / 79.0 | - |
-| List alone, no physics (boosted trees) | 12.0 | 19.9 | 66.2 / 48.7 | - |
+| Only the drawing, no list (CLIP, regression) | 12.0 | 13.1 | 66.5 / 79.0 | - |
+| Only the list, no drawing (boosted trees) | 12.0 | 19.9 | 66.2 / 48.7 | - |
 | Trained on shuffled labels (blind control) | 12.8 ± 0.7 | 15.1 ± 0.2 | 60.5 / 67.2 | - |
 | Always "stable" | - | - | 65.2 / 79.7 | - |
 
-- *Against other readers of the drawing.* On unseen shapes our error is 39-58 % lower than that of CLIP with the drawing alone, and 41-46 % lower than the
-  U-Net's, depending on the run. The 95 % intervals leave at least 27 and 33 %. The fresh aircraft confirm it: 42-53 % and 38-43 % lower.
+- *Against other readers of the drawing.* On unseen shapes our error is 39-58 % lower than that of CLIP + rules, and 41-46 % lower than that of
+  U-Net + rules, depending on the run. The 95 % intervals leave at least 27 and 33 %. The fresh aircraft confirm it: 42-53 % and 38-43 % lower.
 - *Claim 1 holds.* The error is 70-79 % lower than that of CLIP end to end (at least 66 % by the 95 % intervals; the claim asked for 30 %). It also holds when
   the U-Net reads the drawing, which was the claim's first test: 49.0 % lower [40.7, 56.7], and 64.3 and 55.0 % in the other two runs. Judged by AVL, a solver that no
   method used, it is 54.8 % lower [48.0, 61.5].
@@ -268,16 +272,17 @@ change one thing in our model, to show what each part is worth.
 
 ### 6.3 Does it need both inputs?
 
-**Yes. Without the list, or without the drawing, the same model is worse than a constant guess.** We took the finished model and gave it less. A typical value
+**Yes. If the list or the drawing is missing completely, the same model is worse than a constant guess.** This is not the case of "CLIP + rules" above. There
+the list was given, and rules read it; here nobody knows the masses. We took the finished model and gave it less. A typical value
 stands in for what is missing:
 
 | What the model gets | Familiar shapes | Unseen shapes | "Stable?" right, unseen shapes |
 |---|---|---|---|
 | **Drawing and list** | 1.91 ± 0.11 | 3.18 ± 0.13 | 93.7 % |
-| The drawing alone | 22.9 ± 0.1 | 44.2 ± 0.3 | 72.2 % |
-| The list alone | 20.2 | 30.3 | 43.0 % |
+| Only the drawing, no list | 22.9 ± 0.1 | 44.2 ± 0.3 | 72.2 % |
+| Only the list, no drawing | 20.2 | 30.3 | 43.0 % |
 | The drawing and another aircraft's list | 26.2 | 41.6 ± 0.8 | 58.3 % |
-| Nothing: always the typical margin of the training aircraft | 11.6 | 13.4 | 79.7 % |
+| Nothing (constant guess) | 11.6 | 13.4 | 79.7 % |
 | Drawing and list, but no wingspan in the list | 3.37 ± 0.09 | 6.81 ± 0.22 | 84.1 % |
 | Drawing and list, and the list names the type of the tail | 1.31 ± 0.11 | 2.94 ± 0.03 | 94.3 % |
 
@@ -323,7 +328,7 @@ measured; the error counts every drawing.
 | Error | 1.8 | 2.0 | 3.5 | 2.4 | 1.9 | 2.6 | 53.8 |
 | No answer | 0.3 % | 2.3 % | 22.0 % | 2.3 % | 2.0 % | 8.7 % | 93.0 % |
 
-- *Visible damage.* The error stays between 1.9 and 3.5. It is 4.1-9.0 for CLIP with the drawing alone and 7.1-25.9 for the U-Net.
+- *Visible damage.* The error stays between 1.9 and 3.5. It is 4.1-9.0 for CLIP + rules and 7.1-25.9 for U-Net + rules.
 - *Hidden parts.* With a white box over 15 % of the image the error is 54, against 13 for the other two. In use, 93 % of these drawings get no answer, but 1.3 % get one
   that is more than 20 % MAC off, without a warning.
 
@@ -345,7 +350,7 @@ only 4 and 0 were answered.
 | AirHERCULES* | -13 % | -9.4 | refused |
 | Cornell 2021-22* | -7 % | +8.2 | refused |
 
-The model reads six of the nine well (chord within 15 %); CLIP with the drawing alone reads three, the U-Net two. The gate passes only two of them. It
+The model reads six of the nine well (chord within 15 %); CLIP + rules reads three, U-Net + rules two. The gate passes only two of them. It
 refuses all three that are misread, but also four good ones. With a technical drawing, a team has to type in a few sizes.
 
 ### 6.5 Is the battery advice right, and what does an answer cost?
@@ -501,9 +506,9 @@ CG, the CG now, the NP, and the advised move of the battery.*
 
 **Conclusions supported by the evidence.**
 
-1. *One model for both inputs does this task best on our data.* The error is 3.2 on unseen and 1.9 on familiar shapes. For CLIP with the drawing alone it is 6.1 and 3.5, for the U-Net 5.7 and 2.8, for
+1. *One model for both inputs does this task best on our data.* The error is 3.2 on unseen and 1.9 on familiar shapes. For CLIP + rules it is 6.1 and 3.5, for U-Net + rules 5.7 and 2.8, for
    classical image processing 7.2 and 4.7. The model passed the exam written before its first result, and fresh aircraft confirmed it.
-2. *Both inputs are needed.* The drawing gives the shape, the list the masses and the scale. Take one away, and the answer is worse than a constant guess. Together they also find a wrong wingspan and
+2. *Both inputs are needed.* The drawing gives the shape, the list the masses and the scale. Take one away completely, and the answer is worse than a constant guess. Together they also find a wrong wingspan and
    estimate a missing one.
 3. *CLIP should read, and physics should compute.* CLIP that predicts the margin directly has an error of 12.2 or more on unseen shapes.
 4. *The gain comes from reading the drawing more finely:* sharper edges, measurement below one pixel, and redrawn training aircraft. Sending the margin's error back into both towers did not help.
