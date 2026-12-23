@@ -1,0 +1,460 @@
+[
+ {
+  "scene": 1,
+  "what": "words: \"Wing 400 g, fuselage 700 g, battery 500 g, tail 60 g, motor 120 g. Draw the UAV with a static margin of 10 %.\"",
+  "answer": "Drawn: wingspan 180 cm, length 121 cm, wing area 31 dm2, low tail. Static margin 10.0 % by physics; the assistant reads 8.4 % from the finished drawing. Battery 500 g at 49 cm from the nose, centre of gravity at 50 cm.",
+  "margin": 0.10000000000000014,
+  "read_back": 0.08447462765717122,
+  "margin_before": null,
+  "picture": "examples/drawn/scene1.png",
+  "seconds": 5.3,
+  "aircraft": {
+   "family": "classic",
+   "span": 1.8049176010270807,
+   "fus_len": 1.2068830739687588,
+   "fus_width": 0.10797610956204673,
+   "wing": {
+    "x_le_root": 0.3688973229251462,
+    "chord_root": 0.19730279407467358,
+    "x_le_tip": 0.49622809846037674,
+    "chord_tip": 0.14113899877314978,
+    "semi_span": 0.9024588005135403,
+    "z": 0.0
+   },
+   "htail": {
+    "x_le_root": 1.0937090703715884,
+    "chord_root": 0.11317400359717054,
+    "x_le_tip": 1.097351533535632,
+    "chord_tip": 0.08889091583687964,
+    "semi_span": 0.22698444666542272,
+    "z": 0.04870384751157834
+   },
+   "vtail": {
+    "x_le_root": 1.0174229691156886,
+    "chord_root": 0.18946010485307022,
+    "x_le_tip": 1.101121516754265,
+    "chord_tip": 0.10576155721449391,
+    "semi_span": 0.22319171659235287,
+    "z": 0.0
+   },
+   "params": {
+    "span": 1.8049176010270807,
+    "aspect_ratio": 10.66604443759487,
+    "taper": 0.7153421188740623,
+    "sweep_deg": 8.031031311105451,
+    "fus_len_ratio": 0.6686638067477358,
+    "fus_width_ratio": 0.0894669184538102,
+    "wing_x_ratio": 0.30566119525734226,
+    "vh": 0.5710251078276446,
+    "ar_h": 4.493297447199998,
+    "taper_h": 0.7854358157486088,
+    "vv": 0.03880874098830344,
+    "ar_v": 1.5120280471916956,
+    "taper_v": 0.5582260038149665,
+    "tail_z_ratio": 0.075,
+    "S": 0.30542977441709873,
+    "S_h": 0.045865593928231106,
+    "S_v": 0.03294551476605357,
+    "l_t": 0.6491024921455786
+   }
+  },
+  "equipment_kg_m": {
+   "battery": [
+    0.5,
+    0.4862672312235776
+   ],
+   "motor": [
+    0.12,
+    0.015081510783034413
+   ]
+  },
+  "x_cg_m": 0.501811338528816,
+  "x_np_m": 0.5188887661529681,
+  "before": null
+ },
+ {
+  "scene": 2,
+  "what": "words: \"Uzun ince kanatlı, T kuyruklu bir İHA çiz. Kanat 650 g, gövde 800 g, kuyruk 110 g, pil 600 g, motor 150 g, kamera 200 g. Marj %12 olsun.\"",
+  "answer": "Drawn: wingspan 264 cm, length 167 cm, wing area 62 dm2, T-tail. Static margin 12.0 % by physics; the assistant reads 12.6 % from the finished drawing. Battery 600 g at 42 cm from the nose, centre of gravity at 58 cm.",
+  "margin": 0.1199999999999998,
+  "read_back": 0.12634060340763095,
+  "margin_before": null,
+  "picture": "examples/drawn/scene2.png",
+  "seconds": 3.3,
+  "aircraft": {
+   "family": "t_tail",
+   "span": 2.641505113285827,
+   "fus_len": 1.6703950193600856,
+   "fus_width": 0.14605602778962148,
+   "wing": {
+    "x_le_root": 0.43350496876148314,
+    "chord_root": 0.2642543230073637,
+    "x_le_tip": 0.5523834370597195,
+    "chord_tip": 0.20270104003207345,
+    "semi_span": 1.3207525566429135,
+    "z": 0.0
+   },
+   "htail": {
+    "x_le_root": 1.4899673464147893,
+    "chord_root": 0.1527649599726186,
+    "x_le_tip": 1.4955843245964606,
+    "chord_tip": 0.1153184387614763,
+    "semi_span": 0.28610463075622106,
+    "z": 0.3296081978947062
+   },
+   "vtail": {
+    "x_le_root": 1.3936124434923403,
+    "chord_root": 0.2767825758677453,
+    "x_le_tip": 1.5140560721454015,
+    "chord_tip": 0.15633894721468408,
+    "semi_span": 0.3296081978947062,
+    "z": 0.0
+   },
+   "params": {
+    "span": 2.641505113285827,
+    "aspect_ratio": 11.313737125073928,
+    "taper": 0.7670680188888528,
+    "sweep_deg": 5.143226650199355,
+    "fus_len_ratio": 0.6323648631072473,
+    "fus_width_ratio": 0.08743801681447441,
+    "wing_x_ratio": 0.259522426574018,
+    "vh": 0.517656593343769,
+    "ar_h": 4.2688899365976924,
+    "taper_h": 0.7548749319356076,
+    "vv": 0.04282790404226676,
+    "ar_v": 1.5220125545780228,
+    "taper_v": 0.5648438913632603,
+    "tail_z_ratio": 0.075,
+    "S": 0.6167324895724564,
+    "S_h": 0.076699901806691,
+    "S_v": 0.07138020234630496,
+    "l_t": 0.9773334640192125
+   }
+  },
+  "equipment_kg_m": {
+   "battery": [
+    0.6,
+    0.41745683571379794
+   ],
+   "motor": [
+    0.15,
+    0.026540285284783176
+   ],
+   "camera": [
+    0.2,
+    0.29153116749209707
+   ]
+  },
+  "x_cg_m": 0.5844386263861373,
+  "x_np_m": 0.6126182252058792,
+  "before": null
+ },
+ {
+  "scene": 3,
+  "what": "a drawing whose balance the battery alone cannot save",
+  "answer": "Static margin now -25 %. Move the wing 13 cm aft (leading edge at the root 54 cm from the nose) and the battery 73 cm forward (to 19 cm from the nose). Then the margin is 10 %.",
+  "margin": 0.10000409606630276,
+  "read_back": null,
+  "margin_before": -0.2472977079999985,
+  "picture": "examples/drawn/scene3.png",
+  "seconds": 4.2,
+  "aircraft": {
+   "family": "classic",
+   "span": 2.67,
+   "fus_len": 1.8329619032467552,
+   "fus_width": 0.15536684396689857,
+   "wing": {
+    "x_le_root": 0.5382109557622282,
+    "chord_root": 0.5873406551385949,
+    "x_le_tip": 0.6558246986046452,
+    "chord_tip": 0.42402952268300964,
+    "semi_span": 1.335,
+    "z": 0.0
+   },
+   "htail": {
+    "x_le_root": 1.5531837088408318,
+    "chord_root": 0.28700261550858275,
+    "x_le_tip": 1.5683323639593174,
+    "chord_tip": 0.2530867776021883,
+    "semi_span": 0.5526673263297271,
+    "z": 0.1621611942482219
+   },
+   "vtail": {
+    "x_le_root": 1.519174903365049,
+    "chord_root": 0.3210114209843655,
+    "x_le_tip": 1.6154783296603588,
+    "chord_tip": 0.22470799468905586,
+    "semi_span": 0.48015514953576255,
+    "z": 0.0
+   },
+   "params": {}
+  },
+  "equipment_kg_m": {
+   "motor": [
+    0.096,
+    0.01
+   ],
+   "battery": [
+    0.803,
+    0.18647003613816082
+   ],
+   "avionics": [
+    0.14,
+    0.9400000000000001
+   ]
+  },
+  "x_cg_m": 0.7465045435958031,
+  "x_np_m": 0.7975146532523516,
+  "before": {
+   "aircraft": {
+    "family": "classic",
+    "span": 2.67,
+    "fus_len": 1.8329619032467552,
+    "fus_width": 0.15536684396689857,
+    "wing": {
+     "x_le_root": 0.41319639164244204,
+     "chord_root": 0.5873406551385949,
+     "x_le_tip": 0.530810134484859,
+     "chord_tip": 0.42402952268300964,
+     "semi_span": 1.335,
+     "z": 0.0
+    },
+    "htail": {
+     "x_le_root": 1.5531837088408318,
+     "chord_root": 0.28700261550858275,
+     "x_le_tip": 1.5683323639593174,
+     "chord_tip": 0.2530867776021883,
+     "semi_span": 0.5526673263297271,
+     "z": 0.1621611942482219
+    },
+    "vtail": {
+     "x_le_root": 1.519174903365049,
+     "chord_root": 0.3210114209843655,
+     "x_le_tip": 1.6154783296603588,
+     "chord_tip": 0.22470799468905586,
+     "semi_span": 0.48015514953576255,
+     "z": 0.0
+    },
+    "params": {}
+   },
+   "equipment_kg_m": {
+    "motor": [
+     0.096,
+     0.01
+    ],
+    "battery": [
+     0.803,
+     0.92
+    ],
+    "avionics": [
+     0.14,
+     0.9400000000000001
+    ]
+   }
+  }
+ },
+ {
+  "scene": 4,
+  "what": "the example drawing and a wish: \"Give it a T-tail and a long slender wing.\"",
+  "answer": "Changed: wing aspect ratio 8.5 -> 10.1; tail: T-tail. Static margin now -5 %. Move the battery 12 cm forward (to 78 cm from the nose). Then the margin is 10 %.",
+  "margin": 0.10000000000000007,
+  "read_back": null,
+  "margin_before": -0.04822108385464176,
+  "picture": "examples/drawn/scene4.png",
+  "seconds": 3.5,
+  "aircraft": {
+   "family": "t_tail",
+   "span": 2.88,
+   "fus_len": 1.7677962467075068,
+   "fus_width": 0.15066552380611645,
+   "wing": {
+    "x_le_root": 0.4762765348981863,
+    "chord_root": 0.32322609913389727,
+    "x_le_tip": 0.6622254910188894,
+    "chord_tip": 0.24816214199016123,
+    "semi_span": 1.44,
+    "z": 0.0
+   },
+   "htail": {
+    "x_le_root": 1.5049053909104388,
+    "chord_root": 0.2831923909752405,
+    "x_le_tip": 1.5137580084464717,
+    "chord_tip": 0.22417494073502128,
+    "semi_span": 0.488947697359778,
+    "z": 0.40259955145800985
+   },
+   "vtail": {
+    "x_le_root": 1.421887225921891,
+    "chord_root": 0.3459090207856157,
+    "x_le_tip": 1.525659932157576,
+    "chord_tip": 0.24213631454993098,
+    "semi_span": 0.40259955145800985,
+    "z": 0.0
+   },
+   "params": {
+    "span": 2.88,
+    "aspect_ratio": 10.080711476786238,
+    "taper": 0.7677664107419723,
+    "sweep_deg": 7.357956507136583,
+    "fus_len_ratio": 0.6138181412178844,
+    "fus_width_ratio": 0.08522787854467315,
+    "wing_x_ratio": 0.2694182294963257,
+    "vh": 0.9831380782606192,
+    "ar_h": 3.8547826539135355,
+    "taper_h": 0.7915994492755312,
+    "vv": 0.0468040867986449,
+    "ar_v": 1.369280656663252,
+    "taper_v": 0.7,
+    "tail_z_ratio": 0.12,
+    "S": 0.8227990672186444,
+    "S_h": 0.2480760885553072,
+    "S_v": 0.11837339412153304,
+    "l_t": 0.9358529935512696
+   }
+  },
+  "equipment_kg_m": {
+   "motor": [
+    0.094,
+    0.03
+   ],
+   "battery": [
+    0.47000000000000003,
+    0.7790068484167955
+   ],
+   "avionics": [
+    0.1,
+    0.58
+   ],
+   "camera": [
+    0.533,
+    0.34
+   ]
+  },
+  "x_cg_m": 0.7399249003687179,
+  "x_np_m": 0.7686586664565157,
+  "before": {
+   "aircraft": {
+    "family": "classic",
+    "span": 2.88,
+    "fus_len": 1.7677962467075068,
+    "fus_width": 0.15066552380611645,
+    "wing": {
+     "x_le_root": 0.47627653489818633,
+     "chord_root": 0.3849662045164146,
+     "x_le_tip": 0.6622254910188895,
+     "chord_tip": 0.2955641210985277,
+     "semi_span": 1.44,
+     "z": 0.0
+    },
+    "htail": {
+     "x_le_root": 1.4743773033252137,
+     "chord_root": 0.28319244332423543,
+     "x_le_tip": 1.4883955869803809,
+     "chord_tip": 0.22417498217445683,
+     "semi_span": 0.4889477877432818,
+     "z": 0.14051201639447206
+    },
+    "vtail": {
+     "x_le_root": 1.421887161979532,
+     "chord_root": 0.34590908472797494,
+     "x_le_tip": 1.5256598873979244,
+     "chord_tip": 0.24213635930958244,
+     "semi_span": 0.4025996258797901,
+     "z": 0.0
+    },
+    "params": {}
+   },
+   "equipment_kg_m": {
+    "motor": [
+     0.094,
+     0.03
+    ],
+    "battery": [
+     0.47000000000000003,
+     0.9
+    ],
+    "avionics": [
+     0.1,
+     0.58
+    ],
+    "camera": [
+     0.533,
+     0.34
+    ]
+   }
+  }
+ },
+ {
+  "scene": 5,
+  "what": "a failure: \"Draw a flying wing without a tail. Wing 900 g, battery 500 g, motor 150 g. Static margin 8 %.\"",
+  "answer": "Drawn: wingspan 286 cm, length 191 cm, wing area 72 dm2, T-tail. Static margin 8.0 % by physics; the assistant reads 8.4 % from the finished drawing. Battery 500 g at 28 cm from the nose, centre of gravity at 69 cm. Not in the request, so a usual mass was taken: horizontal tail, fin, fuselage. The drawer knows only aircraft with a tail behind the wing and does not say that it was asked for something else.",
+  "margin": 0.08000000000000018,
+  "read_back": 0.08384563887279509,
+  "margin_before": null,
+  "picture": "examples/drawn/scene5.png",
+  "seconds": 3.0,
+  "aircraft": {
+   "family": "t_tail",
+   "span": 2.8554944728829836,
+   "fus_len": 1.9082471011850224,
+   "fus_width": 0.1743466426859602,
+   "wing": {
+    "x_le_root": 0.5079927961197026,
+    "chord_root": 0.284059410294031,
+    "x_le_tip": 0.6630246080927358,
+    "chord_tip": 0.21900320337608892,
+    "semi_span": 1.4277472364414918,
+    "z": 0.0
+   },
+   "htail": {
+    "x_le_root": 1.7121957141004185,
+    "chord_root": 0.16280638337561237,
+    "x_le_tip": 1.7185504381414867,
+    "chord_tip": 0.12044155643515715,
+    "semi_span": 0.29751339371990493,
+    "z": 0.3553653388113832
+   },
+   "vtail": {
+    "x_le_root": 1.613828802642347,
+    "chord_root": 0.29441829854267526,
+    "x_le_tip": 1.7367874419649363,
+    "chord_tip": 0.17145965922008594,
+    "semi_span": 0.3553653388113832,
+    "z": 0.0
+   },
+   "params": {
+    "span": 2.8554944728829836,
+    "aspect_ratio": 11.352441605829434,
+    "taper": 0.7709767585217397,
+    "sweep_deg": 6.197177127591199,
+    "fus_len_ratio": 0.6682720346008603,
+    "fus_width_ratio": 0.09136481463940957,
+    "wing_x_ratio": 0.2662091276356394,
+    "vh": 0.512881476361994,
+    "ar_h": 4.201455359833025,
+    "taper_h": 0.7397839933418651,
+    "vv": 0.0446257959214061,
+    "ar_v": 1.5255726650727088,
+    "taper_v": 0.5823675364907159,
+    "tail_z_ratio": 0.075,
+    "S": 0.7182462564245474,
+    "S_h": 0.0842700558372734,
+    "S_v": 0.08277843915255946,
+    "l_t": 1.1054840614962531
+   }
+  },
+  "equipment_kg_m": {
+   "battery": [
+    0.5,
+    0.27977914866659237
+   ],
+   "motor": [
+    0.15,
+    0.031270246134101086
+   ]
+  },
+  "x_cg_m": 0.6926946499905465,
+  "x_np_m": 0.7129293290445543,
+  "before": null
+ }
+]

@@ -1,0 +1,88 @@
+{
+ "what": "a3",
+ "split": "test",
+ "n": 300,
+ "k": 48,
+ "guidance": 2.0,
+ "steps": 24,
+ "table": {
+  "long wing": {
+   "lists": 40,
+   "no words": 63.74999999999999,
+   "seen": 99.375,
+   "never seen": 74.0625
+  },
+  "short wing": {
+   "lists": 40,
+   "no words": 62.03125000000001,
+   "seen": 100.0,
+   "never seen": 79.53125
+  },
+  "tapered wing": {
+   "lists": 40,
+   "no words": 31.5625,
+   "seen": 100.0,
+   "never seen": 52.96875
+  },
+  "rectangular wing": {
+   "lists": 40,
+   "no words": 18.28125,
+   "seen": 100.0,
+   "never seen": 47.34375
+  },
+  "swept wing": {
+   "lists": 40,
+   "no words": 24.53125,
+   "seen": 100.0,
+   "never seen": 67.65625
+  },
+  "straight wing": {
+   "lists": 40,
+   "no words": 16.40625,
+   "seen": 100.0,
+   "never seen": 69.375
+  },
+  "T-tail": {
+   "lists": 40,
+   "no words": 51.24999999999999,
+   "seen": 100.0,
+   "never seen": 58.90625000000001
+  },
+  "low tail": {
+   "lists": 40,
+   "no words": 47.8125,
+   "seen": 100.0,
+   "never seen": 49.53125
+  },
+  "large tail": {
+   "lists": 40,
+   "no words": 39.21875,
+   "seen": 99.375,
+   "never seen": 50.46874999999999
+  },
+  "small tail": {
+   "lists": 40,
+   "no words": 43.75,
+   "seen": 99.6875,
+   "never seen": 65.15625
+  },
+  "long fuselage": {
+   "lists": 40,
+   "no words": 39.53125,
+   "seen": 100.0,
+   "never seen": 83.4375
+  },
+  "short fuselage": {
+   "lists": 40,
+   "no words": 45.0,
+   "seen": 100.0,
+   "never seen": 91.875
+  }
+ },
+ "mean": {
+  "no words": 40.260416666666664,
+  "seen": 99.86979166666667,
+  "never seen": 65.859375
+ },
+ "seconds": 105.84812879562378
+}

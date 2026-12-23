@@ -1,0 +1,238 @@
+{
+ "what": "the first scoring of drawing from a request, before the rule about tails (iha/draw/design.py: tidy, heavy_tail) was added to the selection; every other file here is from the second scoring, with the rule",
+ "why": "a request of our own, outside every data split (wing 400 g, fuselage 700 g, battery 500 g, tail 200 g, margin 10 %), gave a tail of 0.88 of the wing's area that lay over the wing; the rule and its limits were set on that request and on validation aircraft",
+ "a1": {
+  "best": 100.0,
+  "first": 95.66666666666667
+ },
+ "a2_test": 61.301311096350844,
+ "a2_ood": 54.09692732602935,
+ "tables": {
+  "a1_test": {
+   "drawer": {
+    "best": {
+     "ok": 100.0,
+     "margin_ok": 100.0,
+     "battery_ok": 100.0,
+     "masses_ok": 100.0
+    },
+    "first": {
+     "ok": 95.66666666666667,
+     "margin_ok": 99.33333333333333,
+     "battery_ok": 100.0,
+     "masses_ok": 96.33333333333334
+    }
+   },
+   "drawer, another request": {
+    "best": {
+     "ok": 11.333333333333332,
+     "margin_ok": 100.0,
+     "battery_ok": 100.0,
+     "masses_ok": 11.333333333333332
+    },
+    "first": {
+     "ok": 5.333333333333334,
+     "margin_ok": 99.0,
+     "battery_ok": 100.0,
+     "masses_ok": 5.333333333333334
+    }
+   },
+   "nearest training list": {
+    "best": {
+     "ok": 100.0,
+     "margin_ok": 100.0,
+     "battery_ok": 100.0,
+     "masses_ok": 100.0
+    },
+    "first": {
+     "ok": 82.66666666666667,
+     "margin_ok": 99.66666666666667,
+     "battery_ok": 100.0,
+     "masses_ok": 82.66666666666667
+    }
+   },
+   "random training aircraft": {
+    "best": {
+     "ok": 59.0,
+     "margin_ok": 100.0,
+     "battery_ok": 100.0,
+     "masses_ok": 59.0
+    },
+    "first": {
+     "ok": 5.666666666666666,
+     "margin_ok": 100.0,
+     "battery_ok": 100.0,
+     "masses_ok": 5.666666666666666
+    }
+   }
+  },
+  "a2_test": {
+   "drawer": {
+    "best": {
+     "ok": 7.000000000000001,
+     "margin_ok": 7.000000000000001,
+     "battery_ok": 99.66666666666667,
+     "masses_ok": 100.0,
+     "overlap": 61.301311096350844
+    },
+    "first": {
+     "ok": 6.333333333333334,
+     "margin_ok": 7.333333333333333,
+     "battery_ok": 99.0,
+     "masses_ok": 93.0,
+     "overlap": 58.93419261963526
+    }
+   },
+   "drawer, another request": {
+    "best": {
+     "ok": 0.6666666666666667,
+     "margin_ok": 3.3333333333333335,
+     "battery_ok": 97.66666666666667,
+     "masses_ok": 29.666666666666668,
+     "overlap": 40.947284111755955
+    },
+    "first": {
+     "ok": 0.0,
+     "margin_ok": 2.0,
+     "battery_ok": 95.33333333333334,
+     "masses_ok": 16.0,
+     "overlap": 42.69628768062132
+    }
+   },
+   "nearest training list": {
+    "best": {
+     "ok": 5.666666666666666,
+     "margin_ok": 5.666666666666666,
+     "battery_ok": 100.0,
+     "masses_ok": 99.33333333333333,
+     "overlap": 56.00361934612019
+    },
+    "first": {
+     "ok": 0.6666666666666667,
+     "margin_ok": 2.666666666666667,
+     "battery_ok": 100.0,
+     "masses_ok": 47.66666666666667,
+     "overlap": 56.57036801835823
+    }
+   },
+   "random training aircraft": {
+    "best": {
+     "ok": 1.0,
+     "margin_ok": 1.3333333333333335,
+     "battery_ok": 99.33333333333333,
+     "masses_ok": 80.0,
+     "overlap": 51.132547929193514
+    },
+    "first": {
+     "ok": 0.0,
+     "margin_ok": 2.666666666666667,
+     "battery_ok": 97.33333333333334,
+     "masses_ok": 10.333333333333334,
+     "overlap": 41.42060147111307
+    }
+   }
+  },
+  "a2_ood": {
+   "drawer": {
+    "best": {
+     "ok": 5.666666666666666,
+     "margin_ok": 6.333333333333334,
+     "battery_ok": 99.66666666666667,
+     "masses_ok": 89.33333333333333,
+     "overlap": 54.09692732602935
+    },
+    "first": {
+     "ok": 5.0,
+     "margin_ok": 5.333333333333334,
+     "battery_ok": 98.66666666666667,
+     "masses_ok": 82.0,
+     "overlap": 52.73504425028277
+    }
+   },
+   "drawer, another request": {
+    "best": {
+     "ok": 0.6666666666666667,
+     "margin_ok": 2.666666666666667,
+     "battery_ok": 92.66666666666666,
+     "masses_ok": 45.33333333333333,
+     "overlap": 36.926068393853576
+    },
+    "first": {
+     "ok": 0.0,
+     "margin_ok": 1.6666666666666667,
+     "battery_ok": 88.66666666666667,
+     "masses_ok": 20.0,
+     "overlap": 35.09932352575397
+    }
+   },
+   "nearest training list": {
+    "best": {
+     "ok": 2.666666666666667,
+     "margin_ok": 2.666666666666667,
+     "battery_ok": 99.66666666666667,
+     "masses_ok": 82.0,
+     "overlap": 48.01909715169193
+    },
+    "first": {
+     "ok": 2.0,
+     "margin_ok": 4.0,
+     "battery_ok": 99.0,
+     "masses_ok": 40.33333333333333,
+     "overlap": 47.19667572882705
+    }
+   },
+   "random training aircraft": {
+    "best": {
+     "ok": 1.3333333333333335,
+     "margin_ok": 1.6666666666666667,
+     "battery_ok": 99.33333333333333,
+     "masses_ok": 63.33333333333333,
+     "overlap": 39.237102104618934
+    },
+    "first": {
+     "ok": 0.0,
+     "margin_ok": 1.0,
+     "battery_ok": 90.33333333333333,
+     "masses_ok": 10.0,
+     "overlap": 33.84860170750657
+    }
+   }
+  },
+  "read_back": {
+   "median_error_pct": 1.0432198995677289,
+   "p90_error_pct": 3.1609811696195593,
+   "in_band": 97.66666666666667,
+   "no_answer": 0
+  },
+  "real_overlap": {
+   "drawer": {
+    "VIPER M2": 61.015681750202965,
+    "Duck Force One M1": 44.44190214697022,
+    "Cornell 2021-22 M1": 51.664406473194106,
+    "UNSW BRICK M1": 49.996154378624496,
+    "UCLA Bell-Air M1": 69.795679115726
+   },
+   "drawer, another request": {
+    "VIPER M2": 43.239107146761114,
+    "Duck Force One M1": 53.39353689155261,
+    "Cornell 2021-22 M1": 42.377138648886785,
+    "UNSW BRICK M1": 57.14956902004011,
+    "UCLA Bell-Air M1": 57.98083035845274
+   },
+   "nearest training list": {
+    "VIPER M2": 57.46804172221787,
+    "Duck Force One M1": 55.59900462140064,
+    "Cornell 2021-22 M1": 80.63535852065777,
+    "UNSW BRICK M1": 48.7300764545808,
+    "UCLA Bell-Air M1": 63.222156045265045
+   },
+   "random training aircraft": {
+    "VIPER M2": 53.973645680819914,
+    "Duck Force One M1": 47.818314780206386,
+    "Cornell 2021-22 M1": 54.7574454072077,
+    "UNSW BRICK M1": 47.96179129729825,
+    "UCLA Bell-Air M1": 75.79022731340612
+   }
+  }
+ }
+}

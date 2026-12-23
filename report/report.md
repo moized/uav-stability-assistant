@@ -2,7 +2,7 @@
 
 *Numbers come from the saved result files named next to them; `report/make_tables.py` rebuilds the tables from those files.*
 
-Repository: [the public repository's URL with its pinned commit, written in when the PDF is built]
+Repository: <https://github.com/moized/uav-stability-assistant>
 
 **Abstract.** Student teams that build small unmanned aerial vehicles (UAVs) check pitch stability with tools that need the
 whole geometry and every mass typed in by hand. We built an assistant that makes this check from what a team has: a top-view
@@ -19,6 +19,9 @@ lowers the errors to 2.9 and 1.3 (a rule added after the final test). Of nine re
 the chord, but its quality gate passes only two; for such drawings the supported route is to type a few numbers of the planform, the outline
 seen from above. Five real aircraft that we drew from their published sizes, with their teams' own parts lists, get an answer for ten of
 eleven lists, in the median 4.4 points from the team's margin; there the wingspan check raises false alarms for three of four aircraft.
+The system also works in the other direction (Section 6): from a request in ordinary words it draws a UAV, balances it by physics and reads
+its own drawing back; and it corrects a user's drawing whose battery alone cannot give the margin (69 of 69 test cases come into the safe
+band).
 
 ## 1. Problem, intended use, and measurable success criteria
 
@@ -133,6 +136,16 @@ points: match, check, and the training signal.
 - **5. Compute.** The CG follows from the matched masses, the NP from the VLM on the measured planform. The tail's height is not visible
   from above, so the answer assumes the training median (0.157 of the tail arm). If the list says "T-tail" or "low tail", in English
   or Turkish, a rule takes the median of that type (0.352 or 0.073).
+- **The other direction: draw.** The same text tower, now frozen, also drives a *drawer* (`iha/draw/`). Two small heads read a request in
+  ordinary words: what every number means, and which of 12 kinds of words about the shape it contains. The drawer, a network of 15.8 M
+  parameters trained with conditional flow matching (Lipman et al., ICLR 2023), then turns noise into 18 numbers that fit the request: 12 of
+  the shape, the wingspan, the type of the tail, and the places of battery, motor, avionics and camera. Classifier-free guidance (Ho and
+  Salimans, 2022; strength 2, chosen on validation lists) makes it lean on the request. Of 48 drafts, those whose tail touches the wing or has
+  over half its area and those whose sizes do not suit the written masses drop out; physics puts the battery where the wanted margin needs it,
+  and the most typical draft is kept. A tail of more than 0.45 of the wing's mass, as in 2 % of the training lists, does not steer the
+  drawing; the answer calls it heavy. The assistant reads the finished drawing with its list as it would read a student's. Training: 38
+  minutes on a CPU, 23,300 new aircraft from the familiar ranges, 68,969 requests in English and Turkish. The assistant's own model did not
+  change.
 - **Training.** Each tower first learns its own task: the image tower to label the parts of a drawing (at most 25 epochs, `iha/clip_dense.py`), the
   text tower what numbers mean (300 steps of 16 lists). Then both are trained together for 9
   epochs. The loss adds the masks, the planform numbers, the meaning of every
@@ -188,7 +201,7 @@ With the drawing alone the assistant says where to balance the aircraft; with a 
 | Quality and resource measurements | Section 6: P50/P95 time, memory, tokens; no external service |
 | Failure analysis, stage-wise error | Section 6: "Where the remaining error comes from", "Real drawings" |
 | Paired results, uncertainty, repeats | Section 6: same records, cluster bootstrap, three seeds |
-| Demonstration, role of each input | Section 6: "Demonstration"; a recording is in `examples/` |
+| Demonstration, role of each input | Section 6: "Demonstration"; a page for the browser; recordings in `examples/` |
 | One-command reproducibility | README: commands, pinned weights, versions, seeds, predictions |
 
 ## 6. Results, resource measurements, and failure analysis
@@ -412,12 +425,57 @@ drawings. Static margins in % MAC, seed 0:
 - *The wingspan check* doubts the right wingspan of three aircraft. Their wings or tails are heavier for their area than any the generator makes, and
   BRICK's wing is weighed with its motors.
 
+### Correcting a drawing, and drawing from words
+
+This part (`iha/draw/`, `results/drawer_v1/`) was added after everything above; the two claims do not rest on it. Rules and predictions were
+written before its first result, choices were made on validation aircraft, and the test splits were scored once (the table below twice, see "A
+late rule"). In the nearest work we found, AGENT, a language model writes UAV designs as JSON trees; nothing balances them.
+
+- *Correcting a drawing.* For 69 of the 600 test records the assistant says that the battery alone cannot give a 10 % margin. It then changes
+  the drawing as little as possible: the battery goes to the end that helps, and the wing slides (median 6 cm). The same change made to the
+  true aircraft brings all 69 into the 5-25 % band with the battery inside; 7 were there before, and 23 would be with the battery alone at the
+  end of the fuselage.
+- *A wish about one's own drawing* ("give it a T-tail"; 20 aircraft for each of 12 kinds of wish): with a wording met in training 100 % are
+  fulfilled and nothing else changes; with one never met 55 %, and something else changes in 19 %.
+
+![Drawn and corrected aircraft](figures/drawn.png)
+
+*Figure 3. A-C: drawn from the sentences below; C is a failure: the drawer knows only aircraft with tails. D-F: the first test aircraft whose
+battery has no place for a 10 % margin, the smallest change, and the result. Only the outline from above is the model's.*
+
+*Drawing from a request.* A drawing from masses and "margin 10 %" is right when, by physics on the drawn aircraft, the margin is 10 ± 1 %, the
+battery is inside the fuselage and every written mass is usual for the size of its part. The alternatives go through the same selection.
+
+| Drafts from | Masses and "margin 10 %": right, best of 48 | right, first draft | Full list: overlap with the true aircraft, familiar shapes | unseen shapes |
+|---|---|---|---|---|
+| **The drawer** | 99.3 % | 95.7 % | 61 % | 54 % |
+| The training aircraft with the nearest lists | 100.0 % | 82.7 % | 56 % | 48 % |
+| Random training aircraft | 58.3 % | 5.7 % | 51 % | 39 % |
+| The drawer's drafts for another request | 11.0 % | 5.3 % | 41 % | 37 % |
+
+- *A late rule.* The selection's rule about tails (Section 4) came after a first scoring, from a request of our own that gave a tail as large
+  as the wing. The table is the second scoring; in the first, the first row was 100.0, 95.7, 61 and 54 %.
+- *Against a table of aircraft.* For masses alone, looking up the most similar training lists does as well once physics has selected. The
+  drawer needs the selection less and follows fuller requests better. An unseen slender wing is drawn too wide. The assistant reads the 300
+  finished drawings back 1.0 % MAC (median) from the physics.
+- *Words* such as "long slender wing" or "T-tail" are followed by 100 % of the single drafts when the wording was met in training (mean over
+  12 kinds of words); by chance it would be 40 %. With a wording never met, such as "glider-like wing", it is 66 %.
+- *Five real aircraft,* drawn from their teams' lists and margins, overlap with the published shapes by 44-70 % (mean 55). The nearest
+  training lists give 48-81 % (mean 60), random aircraft after the same selection 47-62 % (mean 52): here the drawer is no better than a
+  look-up. Three lie outside the training ranges, and real structures are heavier.
+
 ### Demonstration
 
 `python -m iha.demo` runs twelve scenes in 15-30 s on a CPU (`results/multimodal_v1/demo_scenes.json`); a captioned recording of the run is in
-`examples/demo_recording.mp4`.
+`examples/demo_recording.mp4`. For a live demonstration, `python -m iha.studio` opens the assistant as a page in the browser with four ready drawings
+and four ready sentences (recording: `examples/studio_recording.mp4`); `python -m iha.draw.demo` runs five scenes of the drawing part.
 
-- *Typical.* On a test aircraft (Figure 3) the model finds a margin of -5 % (true -7.9 %) and moves the battery to a place that gives 7.0 % on the
+![The assistant's answer for the example aircraft](figures/demo/scene1.png)
+
+*Figure 4. The answer for the example aircraft (scene 1). Left: the planform as read, with the CG (circle) and the NP (triangle). Right: the allowed
+CG range, the CG now, the NP and the advised battery move, enlarged.*
+
+- *Typical.* On a test aircraft (Figure 4) the model finds a margin of -5 % (true -7.9 %) and moves the battery to a place that gives 7.0 % on the
   true aircraft; the same list in free Turkish gives the same answer. On an unseen T-tail shape it finds 19 % (true 21.0 %).
 - *The role of each input.* With the drawing alone the assistant can only say where to balance the aircraft, as a share of its length; the masses and
   the scale come from the list. A wingspan written as 173 instead of 288 cm is caught, because the masses and the drawing together imply about 272 cm.
@@ -425,11 +483,6 @@ drawings. Static margins in % MAC, seed 0:
 - *Degraded and failing.* Pixel noise does not change the answer. With the nose hidden the answer is -77 %, a failure that the assistant calls
   implausible but does not refuse: the weak point measured above ("15 % hidden").
 - *Real.* The last scene is the aircraft BRICK, chosen by rule as the middle one of three: 22 %, and 19 % with "low tail", against the team's 17.4 %.
-
-![The assistant's answer for the example aircraft](figures/demo/scene1.png)
-
-*Figure 3. The answer for the example aircraft (scene 1). Left: the planform as read, with the CG (circle) and the NP (triangle). Right: the allowed
-CG range, the CG now, the NP and the advised battery move, enlarged.*
 
 ## 7. Limitations and conclusions supported by the evidence
 
@@ -441,6 +494,9 @@ CG range, the CG now, the NP and the advised battery move, enlarged.*
 - *The wingspan check* rests on our generator's mass per area. It doubts the right wingspan of three of the four real aircraft it checked, whose structures are heavier for their area. There it is a question to the team, no more.
 - *Lists* were tested on generated texts, on 32 written by us and a second AI, and on eleven real weight tables that we typed in our form; not on
   a real team's own wording.
+- *Drawing from words* knows one kind of aircraft, a wing with a tail behind it, in the training ranges, and the words it was trained on. Of
+  the wordings it had never met it follows about half, and asked for a flying wing it draws an ordinary aircraft without a warning. Nobody has
+  built one of its designs.
 - *Physics.* Lifting surfaces only; the masses of the structure sit at fixed fractions unless the text gives their positions.
 
 **Conclusions supported by the evidence.**
@@ -451,6 +507,8 @@ CG range, the CG now, the NP and the advised battery move, enlarged.*
 - *Where the gain comes from.* The lower error against the image-only CLIP comes from the image side: finer edges, measurement below a pixel and
   redrawn training aircraft. Sending the margin's error back into both towers in training did not lower it. The text makes the list part of the model and makes the checks possible.
 - *How to use CLIP here:* not end to end. Let it find parts and meanings, measure explicitly, and leave the last step to physics.
+- *The other direction works inside the training ranges.* A frozen text tower is enough to steer a drawer, if small heads first say what the
+  numbers and the words mean; physics, not the network, makes the balance right.
 - *In use* the assistant is a pre-check on drawings like ours. For technical drawings of real aircraft, type the planform.
 
 **Future work.** Test the model with sketches and lists from other teams; train on labelled real drawings; notice hidden parts; let
@@ -459,7 +517,7 @@ the list name the building method, so that the wingspan check compares like with
 ## AI-use statement
 
 - **Claude** (Anthropic, through Claude Code) wrote most of the code, generated the data, ran the experiments, checked the references against their
-  publishers' pages, and drafted most of this report and the README. It designed, trained and measured the two-tower model.
+  publishers' pages, and drafted most of this report and the README. It designed, trained and measured the two-tower model and the drawer.
 - **Gemini** (Google) worked as a second writer on a separate branch: independent test texts, reviews of code, report and README, an audit of the numbers,
   and the first version of the figure script.
 - **An OpenAI model** (GPT-6.3 Astra) advised on training CLIP's image tower, drafted the first version of that code, and reviewed an earlier version of the report. It saw written
@@ -467,7 +525,7 @@ the list name the building method, so that the wingspan check compares like with
 - **GitHub Copilot** wrote an early trial of a two-tower model at the student's request, and the student ran its training; it is not part of this system.
 - **Another general-purpose AI chat assistant** gave independent opinions between 10 and 14 December.
 - **The student** chose the problem and made the design and scope decisions, among them fine-tuning CLIP, the range exam, and
-  training one model on both inputs with nothing resembling the unseen shapes in its training data; predicted the outcome of key
+  training one model on both inputs with nothing resembling the unseen shapes in its training data; asked for the other direction, a UAV drawn from masses and words; predicted the outcome of key
   experiments before seeing it; and reviewed the results.
 - Suggestions from other assistants were applied only after Claude had checked them against the code, the results and the sources. No language model or
   external service runs in the assistant.
@@ -484,9 +542,11 @@ Bibliographic details as far as the sources used give them; design reports are c
 - Drela and Youngren. AVL, a vortex-lattice analysis program (version 3.52 used here).
 - Embry-Riddle Aeronautical University DBF team. VIPER, AIAA Design/Build/Fly design report, 2024-25.
 - FAMU-FSU DBF team. AirHERCULES, AIAA Design/Build/Fly design report, 2010-11.
+- Ho, J. and Salimans, T. Classifier-Free Diffusion Guidance. arXiv:2207.12598, 2022.
 - IJSRED glider paper, 2026 (p. 7).
 - Karali et al. A deep-learning aerodynamic surrogate for UAVs from geometry parameters. AIAA SciTech 2020.
 - Li, L. H. et al. Grounded Language-Image Pre-training (GLIP). CVPR 2022, pp. 10965-10975.
+- Lipman, Y., Chen, R. T. Q., Ben-Hamu, H., Nickel, M. and Le, M. Flow Matching for Generative Modeling. ICLR 2023, arXiv:2210.02747.
 - Lukyanov et al. Neural-network conceptual design with a static-margin step. *Drones* 8 (2024) 388.
 - Lüddecke, T. and Ecker, A. Image Segmentation Using Text and Image Prompts (CLIPSeg). CVPR 2022, pp. 7086-7096.
 - Static-stability derivatives of tailless BWB mini-UAVs. *Mechanics & Industry* 27 (2026) 29, doi:10.1051/meca/2026024.

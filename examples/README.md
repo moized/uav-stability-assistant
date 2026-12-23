@@ -69,3 +69,20 @@ The real aircraft is BRICK of the University of New South Wales, one of the top 
 2024-25. Its numbers were taken from the report after the models were finished. The team's drawing may not be redistributed, so we drew the aircraft from its published
 sizes; the list is the team's weight table in grams and centimetres. It is the one with the middle error of the three real aircraft whose
 lists place every part, by a rule written before any result (`real/uav_truth.json`; all eleven lists: `results/real_aircraft_v1/`).
+
+## Drawing and correcting: five scenes
+
+```bash
+python -m iha.draw.demo
+```
+
+| Scene | Input | What the assistant does |
+|---|---|---|
+| 1 | A sentence with masses and a margin of 10 % | Draws a UAV of 180 cm; margin 10 % by physics, 8 % when the assistant reads its own drawing back |
+| 2 | A Turkish sentence: long slender wing, T-tail, margin 12 % | Draws it: aspect ratio 11.3, a T-tail, margin 12 % (read back: 13 %) |
+| 3 | A drawing and its list whose battery cannot be moved far enough (`nofit/`) | From -25 % to 10 %: the wing 13 cm aft and the battery 73 cm forward |
+| 4 | The example aircraft and the wish "Give it a T-tail and a long slender wing." | Changed: wing aspect ratio 8.5 -> 10.1; tail: T-tail. Then balanced: from -5 % to 10 % |
+| 5 | A flying wing without a tail | A failure: it draws an ordinary UAV with a tail and does not say that it was asked for something else |
+
+It takes about half a minute on a CPU and writes its pictures to `build/drawn/`; ours are in `drawn/`. `nofit/` is the first record of the test split whose battery has no place in the fuselage for a 10 % margin
+(`nofit/uav_truth.json`); the rule was written before the drawer was trained.

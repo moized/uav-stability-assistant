@@ -1,0 +1,14 @@
+{
+  "source": "synthetic test split, dataset v1 (seed 1), record g00002_l0, sketch style; never used in training",
+  "true_static_margin": -0.20742914505285892,
+  "true_x_np_m": 0.7058364900831127,
+  "true_x_cg_m": 0.8129253158452208,
+  "true_mac_m": 0.5162670160686377,
+  "family": "t_tail",
+  "span_m": 2.672871349294392,
+  "fuselage_length_m": 1.8390604172602187,
+  "true_battery_x_for_10pct_margin_m": -0.04141770279471117,
+  "selection": {
+    "rule": "the first record of the test split whose battery has no place inside the fuselage for a 10 % margin; the rule was written before the drawer was trained"
+  }
+}

@@ -1,0 +1,6463 @@
+{
+ "chosen": 0.6,
+ "drawings": 40,
+ "answered": 35,
+ "wishes": 436,
+ "split": "test",
+ "style": "technical",
+ "per": 20,
+ "k": 128,
+ "table": {
+  "0.6": {
+   "met": {
+    "fulfilled": 100.0,
+    "only": 100.0,
+    "already": 1.3761467889908259
+   },
+   "never met": {
+    "fulfilled": 55.04587155963303,
+    "only": 80.73394495412845,
+    "already": 1.3761467889908259
+   }
+  }
+ },
+ "seconds": 112.08135938644409,
+ "rows": [
+  {
+   "id": "g00002_l0",
+   "kind": "long wing",
+   "wish": "I want a slender wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 5.2096617553643965,
+   "is": 10.002799607363034,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00002_l0",
+   "kind": "long wing",
+   "wish": "Give it a glider-like wing.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 5.2096617553643965,
+   "is": 10.119445624727398,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00012_l0",
+   "kind": "long wing",
+   "wish": "I want a high aspect ratio wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 6.52452780265168,
+   "is": 10.119720894588925,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00012_l0",
+   "kind": "long wing",
+   "wish": "Change it to a skinny wing.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 6.52452780265168,
+   "is": 10.117618472980102,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00026_l0",
+   "kind": "long wing",
+   "wish": "Make it with a long slender wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 5.886907181480986,
+   "is": 10.17446536170329,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00026_l0",
+   "kind": "long wing",
+   "wish": "I want a glider-like wing.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 5.886907181480986,
+   "is": 10.15819516778562,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00038_l0",
+   "kind": "long wing",
+   "wish": "Uzun ince kanat olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 9.442104534089706,
+   "is": 10.211011964197006,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00038_l0",
+   "kind": "long wing",
+   "wish": "Planör gibi kanat istiyorum.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 9.442104534089706,
+   "is": 9.442104534089706,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00041_l0",
+   "kind": "long wing",
+   "wish": "I want a long narrow wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 7.052041108400387,
+   "is": 10.20338833298719,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00041_l0",
+   "kind": "long wing",
+   "wish": "I want a sailplane wing.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg",
+    "vh"
+   ],
+   "was": 7.052041108400387,
+   "is": 7.052041108400387,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00042_l0",
+   "kind": "long wing",
+   "wish": "I want a long narrow wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 6.664094331340391,
+   "is": 10.20338833298719,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00042_l0",
+   "kind": "long wing",
+   "wish": "I want a glider-like wing.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 6.664094331340391,
+   "is": 10.158195167785617,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00058_l0",
+   "kind": "long wing",
+   "wish": "Uzun dar kanat olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 7.9801154743082705,
+   "is": 10.203696029733145,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00058_l0",
+   "kind": "long wing",
+   "wish": "I want a sailplane wing.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg",
+    "vh"
+   ],
+   "was": 7.9801154743082705,
+   "is": 7.9801154743082705,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00062_l0",
+   "kind": "long wing",
+   "wish": "Yüksek en-boy oranlı kanat olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 8.130973540110576,
+   "is": 10.284577006615882,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00062_l0",
+   "kind": "long wing",
+   "wish": "Change it to a skinny wing.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 8.130973540110576,
+   "is": 10.1176184729801,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00070_l0",
+   "kind": "long wing",
+   "wish": "Give it a long narrow wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 8.84065467689652,
+   "is": 10.206928853065401,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00070_l0",
+   "kind": "long wing",
+   "wish": "Narin uzun kanat istiyorum.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 8.84065467689652,
+   "is": 10.28811938592724,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00072_l0",
+   "kind": "long wing",
+   "wish": "I want a slender wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 5.643392764373179,
+   "is": 10.002799607363034,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00072_l0",
+   "kind": "long wing",
+   "wish": "Planör gibi kanat istiyorum.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 5.643392764373179,
+   "is": 5.643392764373179,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00106_l0",
+   "kind": "long wing",
+   "wish": "I want a long narrow wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 6.67796793032047,
+   "is": 10.20338833298719,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00106_l0",
+   "kind": "long wing",
+   "wish": "Change it to a sailplane wing.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 6.67796793032047,
+   "is": 6.67796793032047,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00112_l0",
+   "kind": "long wing",
+   "wish": "Make it with a long slender wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 8.438245824717772,
+   "is": 10.174465361703287,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00112_l0",
+   "kind": "long wing",
+   "wish": "Make it with a glider-like wing.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 8.438245824717772,
+   "is": 10.181842051848975,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00118_l0",
+   "kind": "long wing",
+   "wish": "I want a long narrow wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 9.059549539330785,
+   "is": 10.203388332987192,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00118_l0",
+   "kind": "long wing",
+   "wish": "Change it to a sailplane wing.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 9.059549539330785,
+   "is": 9.059549539330785,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00125_l0",
+   "kind": "long wing",
+   "wish": "Uzun dar kanat istiyorum.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 6.164133807838781,
+   "is": 10.241277657286894,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00125_l0",
+   "kind": "long wing",
+   "wish": "Buna narin uzun kanat yap.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 6.164133807838781,
+   "is": 10.156923559777974,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00131_l0",
+   "kind": "long wing",
+   "wish": "Buna yüksek en-boy oranlı kanat yap.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 6.480992036928643,
+   "is": 10.195877520040424,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00131_l0",
+   "kind": "long wing",
+   "wish": "Planör gibi kanat istiyorum.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 6.480992036928643,
+   "is": 6.480992036928643,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00143_l0",
+   "kind": "long wing",
+   "wish": "Change it to a high aspect ratio wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 6.133603473342953,
+   "is": 10.117618334512116,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00143_l0",
+   "kind": "long wing",
+   "wish": "Change it to a sailplane wing.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 6.133603473342953,
+   "is": 6.133603473342953,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00158_l0",
+   "kind": "long wing",
+   "wish": "Make it with a high aspect ratio wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 7.290556848871417,
+   "is": 10.128276892993455,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00158_l0",
+   "kind": "long wing",
+   "wish": "Planör gibi kanat olsun.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 7.290556848871417,
+   "is": 7.290556848871417,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00162_l0",
+   "kind": "long wing",
+   "wish": "Make it with a long narrow wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 7.021252673622011,
+   "is": 10.263939009090745,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00162_l0",
+   "kind": "long wing",
+   "wish": "Make it with a glider-like wing.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 7.021252673622011,
+   "is": 10.181842051848975,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00174_l0",
+   "kind": "long wing",
+   "wish": "Make it with a long narrow wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 7.765706873412717,
+   "is": 10.263939009090747,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00174_l0",
+   "kind": "long wing",
+   "wish": "I want a sailplane wing.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg",
+    "vh"
+   ],
+   "was": 7.765706873412717,
+   "is": 7.765706873412717,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00178_l0",
+   "kind": "long wing",
+   "wish": "Give it a slender wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 7.826301019348772,
+   "is": 10.097652552804405,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00178_l0",
+   "kind": "long wing",
+   "wish": "Give it a sailplane wing.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 7.826301019348772,
+   "is": 7.826301019348772,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00011_l0",
+   "kind": "short wing",
+   "wish": "Kısa geniş kanat istiyorum.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 10.37219906718331,
+   "is": 6.117304313164125,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00011_l0",
+   "kind": "short wing",
+   "wish": "Tıknaz kanat olsun.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 10.37219906718331,
+   "is": 6.0802015386051655,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00012_l0",
+   "kind": "short wing",
+   "wish": "Make it with a low aspect ratio wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 6.52452780265168,
+   "is": 6.170568202350912,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00012_l0",
+   "kind": "short wing",
+   "wish": "Change it to a chunky wing.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 6.52452780265168,
+   "is": 6.184280903471988,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00034_l0",
+   "kind": "short wing",
+   "wish": "Kısa geniş kanat istiyorum.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 10.689825308361861,
+   "is": 6.117304313164126,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00034_l0",
+   "kind": "short wing",
+   "wish": "I want a compact wing with a wide chord.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio",
+    "taper"
+   ],
+   "was": 10.689825308361861,
+   "is": 6.178067198921469,
+   "fulfilled": true,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00038_l0",
+   "kind": "short wing",
+   "wish": "Kısa ve geniş kanat istiyorum.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 9.442104534089706,
+   "is": 6.106763019081384,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00038_l0",
+   "kind": "short wing",
+   "wish": "I want a compact wing with a wide chord.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio",
+    "taper"
+   ],
+   "was": 9.442104534089706,
+   "is": 6.178067198921469,
+   "fulfilled": true,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00041_l0",
+   "kind": "short wing",
+   "wish": "Buna düşük en-boy oranlı kanat yap.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 7.052041108400387,
+   "is": 6.082275049479021,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00041_l0",
+   "kind": "short wing",
+   "wish": "Geniş veterli kısa kanat istiyorum.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio",
+    "taper"
+   ],
+   "was": 7.052041108400387,
+   "is": 6.010372264397007,
+   "fulfilled": true,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00042_l0",
+   "kind": "short wing",
+   "wish": "Give it a stubby wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 6.664094331340391,
+   "is": 6.205096060885898,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00042_l0",
+   "kind": "short wing",
+   "wish": "I want a chunky wing.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 6.664094331340391,
+   "is": 6.295320963160929,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00058_l0",
+   "kind": "short wing",
+   "wish": "Buna kısa geniş kanat yap.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 7.9801154743082705,
+   "is": 6.121735959662675,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00058_l0",
+   "kind": "short wing",
+   "wish": "Make it with a compact wing with a wide chord.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 7.9801154743082705,
+   "is": 7.9801154743082705,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00062_l0",
+   "kind": "short wing",
+   "wish": "I want a low aspect ratio wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 8.130973540110576,
+   "is": 6.250834538624873,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00062_l0",
+   "kind": "short wing",
+   "wish": "Change it to a compact wing with a wide chord.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio",
+    "taper"
+   ],
+   "was": 8.130973540110576,
+   "is": 6.172484735049201,
+   "fulfilled": true,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00070_l0",
+   "kind": "short wing",
+   "wish": "Kısa geniş kanat olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 8.84065467689652,
+   "is": 6.097812658476836,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00070_l0",
+   "kind": "short wing",
+   "wish": "I want a compact wing with a wide chord.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio",
+    "taper"
+   ],
+   "was": 8.84065467689652,
+   "is": 6.17806719892147,
+   "fulfilled": true,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00086_l0",
+   "kind": "short wing",
+   "wish": "I want a low aspect ratio wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 10.283765893938353,
+   "is": 6.250834538624875,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00086_l0",
+   "kind": "short wing",
+   "wish": "Geniş veterli kısa kanat olsun.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio",
+    "taper"
+   ],
+   "was": 10.283765893938353,
+   "is": 6.017321643188824,
+   "fulfilled": true,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00100_l0",
+   "kind": "short wing",
+   "wish": "Change it to a short broad wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 11.172070954722018,
+   "is": 6.149643927650887,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00100_l0",
+   "kind": "short wing",
+   "wish": "Tıknaz kanat istiyorum.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 11.172070954722018,
+   "is": 6.0979717113159335,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00102_l0",
+   "kind": "short wing",
+   "wish": "Make it with a short wide wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 9.577368091887237,
+   "is": 6.17020542884912,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00102_l0",
+   "kind": "short wing",
+   "wish": "Make it with a compact wing with a wide chord.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 9.577368091887237,
+   "is": 9.577368091887237,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00112_l0",
+   "kind": "short wing",
+   "wish": "I want a low aspect ratio wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 8.438245824717772,
+   "is": 6.250834538624874,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00112_l0",
+   "kind": "short wing",
+   "wish": "Tıknaz kanat istiyorum.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 8.438245824717772,
+   "is": 6.097971711315933,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00118_l0",
+   "kind": "short wing",
+   "wish": "Düşük en-boy oranlı kanat istiyorum.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 9.059549539330785,
+   "is": 5.852250348730696,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00118_l0",
+   "kind": "short wing",
+   "wish": "Change it to a chunky wing.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 9.059549539330785,
+   "is": 6.184280903471989,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00144_l0",
+   "kind": "short wing",
+   "wish": "Kısa geniş kanat istiyorum.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 10.19150662856503,
+   "is": 6.117304313164123,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00144_l0",
+   "kind": "short wing",
+   "wish": "Give it a compact wing with a wide chord.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 10.19150662856503,
+   "is": 10.19150662856503,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00158_l0",
+   "kind": "short wing",
+   "wish": "Buna kısa ve geniş kanat yap.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 7.290556848871417,
+   "is": 6.129352587576132,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00158_l0",
+   "kind": "short wing",
+   "wish": "Change it to a compact wing with a wide chord.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio",
+    "taper"
+   ],
+   "was": 7.290556848871417,
+   "is": 6.172484735049199,
+   "fulfilled": true,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00162_l0",
+   "kind": "short wing",
+   "wish": "Give it a low aspect ratio wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 7.021252673622011,
+   "is": 6.152044204241444,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00162_l0",
+   "kind": "short wing",
+   "wish": "Give it a compact wing with a wide chord.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 7.021252673622011,
+   "is": 7.021252673622011,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00168_l0",
+   "kind": "short wing",
+   "wish": "Buna düşük en-boy oranlı kanat yap.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 10.773626693147499,
+   "is": 6.082275049479019,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00168_l0",
+   "kind": "short wing",
+   "wish": "I want a compact wing with a wide chord.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio",
+    "taper"
+   ],
+   "was": 10.773626693147499,
+   "is": 6.17806719892147,
+   "fulfilled": true,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00002_l0",
+   "kind": "tapered wing",
+   "wish": "Sivrilen kanat olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7405747729663206,
+   "is": 0.6070466480930125,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00002_l0",
+   "kind": "tapered wing",
+   "wish": "Make it with a trapezoidal wing.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7405747729663206,
+   "is": 0.9322641701348108,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00012_l0",
+   "kind": "tapered wing",
+   "wish": "Uca doğru daralan kanat olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7696943193410528,
+   "is": 0.600847400495734,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00012_l0",
+   "kind": "tapered wing",
+   "wish": "Change it to a trapezoidal wing.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7696943193410528,
+   "is": 0.9308451118255237,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00034_l0",
+   "kind": "tapered wing",
+   "wish": "Sivrilen kanat istiyorum.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7205204999497536,
+   "is": 0.6080927309069609,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00034_l0",
+   "kind": "tapered wing",
+   "wish": "Give it a wing that gets narrower towards the tips.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7205204999497536,
+   "is": 0.6026021255020073,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00038_l0",
+   "kind": "tapered wing",
+   "wish": "Make it with a tapered wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7158081251635052,
+   "is": 0.599686234220135,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00038_l0",
+   "kind": "tapered wing",
+   "wish": "I want a wing that gets narrower towards the tips.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7158081251635052,
+   "is": 0.6067076813615895,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00042_l0",
+   "kind": "tapered wing",
+   "wish": "Change it to a tapered wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.9875612380809914,
+   "is": 0.603493971140424,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00042_l0",
+   "kind": "tapered wing",
+   "wish": "Give it a wing that gets narrower towards the tips.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.9875612380809914,
+   "is": 0.6026021255020073,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00058_l0",
+   "kind": "tapered wing",
+   "wish": "Buna uca doğru daralan kanat yap.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7574461665626585,
+   "is": 0.605899548864951,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00058_l0",
+   "kind": "tapered wing",
+   "wish": "Give it a wing that gets narrower towards the tips.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7574461665626585,
+   "is": 0.6026021255020073,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00062_l0",
+   "kind": "tapered wing",
+   "wish": "I want a wing with narrow tips.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.8642146683194168,
+   "is": 0.6070920525654948,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00062_l0",
+   "kind": "tapered wing",
+   "wish": "Buna trapez kanat yap.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.8642146683194168,
+   "is": 0.8642146683194168,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00070_l0",
+   "kind": "tapered wing",
+   "wish": "I want a wing with narrow tips.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.8301178840853047,
+   "is": 0.6070920525654948,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00070_l0",
+   "kind": "tapered wing",
+   "wish": "Make it with a wing that gets narrower towards the tips.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.8301178840853047,
+   "is": 0.6050192787106103,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00072_l0",
+   "kind": "tapered wing",
+   "wish": "Make it with a wing with narrow tips.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7923856384712223,
+   "is": 0.6075546095143521,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00072_l0",
+   "kind": "tapered wing",
+   "wish": "Make it with a wing that gets narrower towards the tips.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7923856384712223,
+   "is": 0.6050192787106103,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00102_l0",
+   "kind": "tapered wing",
+   "wish": "Uca doğru daralan kanat olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7581002732084334,
+   "is": 0.600847400495734,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00102_l0",
+   "kind": "tapered wing",
+   "wish": "Uçları dar kanat olsun.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7581002732084334,
+   "is": 0.603014376716531,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00106_l0",
+   "kind": "tapered wing",
+   "wish": "Buna sivrilen kanat yap.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7855040172787287,
+   "is": 0.6113814911508009,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00106_l0",
+   "kind": "tapered wing",
+   "wish": "Trapez kanat istiyorum.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.7855040172787287,
+   "is": 0.7855040172787287,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00118_l0",
+   "kind": "tapered wing",
+   "wish": "Sivrilen kanat olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.6616453924769216,
+   "is": 0.6070466480930125,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00118_l0",
+   "kind": "tapered wing",
+   "wish": "Give it a wing that gets narrower towards the tips.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.6616453924769216,
+   "is": 0.6026021255020073,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00125_l0",
+   "kind": "tapered wing",
+   "wish": "Buna sivrilen kanat yap.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7508862101867232,
+   "is": 0.6113814911508009,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00125_l0",
+   "kind": "tapered wing",
+   "wish": "Make it with a wing that gets narrower towards the tips.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7508862101867232,
+   "is": 0.6050192787106103,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00131_l0",
+   "kind": "tapered wing",
+   "wish": "Give it a strongly tapered wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.6811437402532792,
+   "is": 0.6015371033597067,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00131_l0",
+   "kind": "tapered wing",
+   "wish": "I want a wing that gets narrower towards the tips.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.6811437402532792,
+   "is": 0.6067076813615895,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00144_l0",
+   "kind": "tapered wing",
+   "wish": "Uca doğru daralan kanat olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.9636486097672631,
+   "is": 0.600847400495734,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00144_l0",
+   "kind": "tapered wing",
+   "wish": "Change it to a trapezoidal wing.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.9636486097672631,
+   "is": 0.9636486097672631,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00158_l0",
+   "kind": "tapered wing",
+   "wish": "Give it a strongly tapered wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.8056205776931717,
+   "is": 0.6015371033597067,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00158_l0",
+   "kind": "tapered wing",
+   "wish": "Make it with a wing that gets narrower towards the tips.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.8056205776931717,
+   "is": 0.6050192787106103,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00162_l0",
+   "kind": "tapered wing",
+   "wish": "Sivrilen kanat olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.9684136343465216,
+   "is": 0.6070466480930125,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00162_l0",
+   "kind": "tapered wing",
+   "wish": "Uçları dar kanat istiyorum.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.9684136343465216,
+   "is": 0.6035916068916813,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00168_l0",
+   "kind": "tapered wing",
+   "wish": "Make it with a tapered wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7517964010657852,
+   "is": 0.599686234220135,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00168_l0",
+   "kind": "tapered wing",
+   "wish": "Trapez kanat istiyorum.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.7517964010657852,
+   "is": 0.7517964010657852,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00002_l0",
+   "kind": "rectangular wing",
+   "wish": "Give it a untapered wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7405747729663206,
+   "is": 0.9275912619781871,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00002_l0",
+   "kind": "rectangular wing",
+   "wish": "Buna kökü ve ucu aynı genişlikte kanat yap.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio",
+    "fus_len_ratio"
+   ],
+   "was": 0.7405747729663206,
+   "is": 0.7405747729663206,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00011_l0",
+   "kind": "rectangular wing",
+   "wish": "Give it a rectangular wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.6203571511164272,
+   "is": 0.9277609042334065,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00011_l0",
+   "kind": "rectangular wing",
+   "wish": "Make it with a plank wing.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.6203571511164272,
+   "is": 0.6203571511164272,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00012_l0",
+   "kind": "rectangular wing",
+   "wish": "Give it a constant-chord wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7696943193410528,
+   "is": 0.9345824974898994,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00012_l0",
+   "kind": "rectangular wing",
+   "wish": "I want a wing with equal root and tip chords.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7696943193410528,
+   "is": 0.92880808044129,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00026_l0",
+   "kind": "rectangular wing",
+   "wish": "Make it with a untapered wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.6164558970232648,
+   "is": 0.9291655400834795,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00026_l0",
+   "kind": "rectangular wing",
+   "wish": "Kökü ve ucu aynı genişlikte kanat istiyorum.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.6164558970232648,
+   "is": 0.6164558970232648,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00034_l0",
+   "kind": "rectangular wing",
+   "wish": "Dikdörtgen kanat olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7205204999497536,
+   "is": 0.9296202990591481,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00034_l0",
+   "kind": "rectangular wing",
+   "wish": "Give it a wing with equal root and tip chords.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7205204999497536,
+   "is": 0.9322512197432372,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00038_l0",
+   "kind": "rectangular wing",
+   "wish": "Sabit veterli kanat istiyorum.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7158081251635052,
+   "is": 0.938807522837378,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00038_l0",
+   "kind": "rectangular wing",
+   "wish": "Buna kökü ve ucu aynı genişlikte kanat yap.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 0.7158081251635052,
+   "is": 0.7158081251635052,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00041_l0",
+   "kind": "rectangular wing",
+   "wish": "Sabit veterli kanat istiyorum.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.5463737334335033,
+   "is": 0.938807522837378,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00041_l0",
+   "kind": "rectangular wing",
+   "wish": "Buna kökü ve ucu aynı genişlikte kanat yap.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio",
+    "fus_len_ratio"
+   ],
+   "was": 0.5463737334335033,
+   "is": 0.5463737334335033,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00058_l0",
+   "kind": "rectangular wing",
+   "wish": "Change it to a untapered wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7574461665626585,
+   "is": 0.9267778567535501,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00058_l0",
+   "kind": "rectangular wing",
+   "wish": "Düz tahta gibi kanat olsun.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.7574461665626585,
+   "is": 0.7574461665626585,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00062_l0",
+   "kind": "rectangular wing",
+   "wish": "Make it with a constant-chord wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.8642146683194168,
+   "is": 0.9358475045676795,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00062_l0",
+   "kind": "rectangular wing",
+   "wish": "Buna kökü ve ucu aynı genişlikte kanat yap.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio",
+    "fus_len_ratio"
+   ],
+   "was": 0.8642146683194168,
+   "is": 0.8642146683194167,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00070_l0",
+   "kind": "rectangular wing",
+   "wish": "Change it to a untapered wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.8301178840853047,
+   "is": 0.9267778567535501,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00070_l0",
+   "kind": "rectangular wing",
+   "wish": "Kökü ve ucu aynı genişlikte kanat olsun.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.8301178840853047,
+   "is": 0.8301178840853047,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00072_l0",
+   "kind": "rectangular wing",
+   "wish": "Give it a untapered wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7923856384712223,
+   "is": 0.9275912619781871,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00072_l0",
+   "kind": "rectangular wing",
+   "wish": "Make it with a wing with equal root and tip chords.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7923856384712223,
+   "is": 0.9318682903047171,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00086_l0",
+   "kind": "rectangular wing",
+   "wish": "Give it a rectangular wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.4975412353247557,
+   "is": 0.9277609042334065,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00086_l0",
+   "kind": "rectangular wing",
+   "wish": "Give it a wing with equal root and tip chords.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.4975412353247557,
+   "is": 0.9322512197432373,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00100_l0",
+   "kind": "rectangular wing",
+   "wish": "Dikdörtgen kanat olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.6312957516086524,
+   "is": 0.929620299059148,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00100_l0",
+   "kind": "rectangular wing",
+   "wish": "Buna kökü ve ucu aynı genişlikte kanat yap.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio",
+    "fus_len_ratio"
+   ],
+   "was": 0.6312957516086524,
+   "is": 0.6312957516086524,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00102_l0",
+   "kind": "rectangular wing",
+   "wish": "I want a constant-chord wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7581002732084334,
+   "is": 0.9334975168413343,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00102_l0",
+   "kind": "rectangular wing",
+   "wish": "Change it to a wing with equal root and tip chords.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7581002732084334,
+   "is": 0.9339652176710969,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00106_l0",
+   "kind": "rectangular wing",
+   "wish": "Change it to a constant-chord wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7855040172787287,
+   "is": 0.9368188522188636,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00106_l0",
+   "kind": "rectangular wing",
+   "wish": "I want a wing with equal root and tip chords.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7855040172787287,
+   "is": 0.92880808044129,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00112_l0",
+   "kind": "rectangular wing",
+   "wish": "Give it a constant-chord wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.5976638472123176,
+   "is": 0.9345824974898994,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00112_l0",
+   "kind": "rectangular wing",
+   "wish": "Make it with a wing with equal root and tip chords.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.5976638472123176,
+   "is": 0.9318682903047171,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00118_l0",
+   "kind": "rectangular wing",
+   "wish": "Make it with a rectangular wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.6616453924769216,
+   "is": 0.9291378267014024,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00118_l0",
+   "kind": "rectangular wing",
+   "wish": "Buna düz tahta gibi kanat yap.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.6616453924769216,
+   "is": 0.6616453924769216,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00125_l0",
+   "kind": "rectangular wing",
+   "wish": "Buna sabit veterli kanat yap.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "taper"
+   ],
+   "was": 0.7508862101867232,
+   "is": 0.930835403783446,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00125_l0",
+   "kind": "rectangular wing",
+   "wish": "Make it with a plank wing.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 0.7508862101867232,
+   "is": 0.7508862101867232,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00002_l0",
+   "kind": "swept wing",
+   "wish": "Geriye ok açılı kanat olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 5.193519658093474,
+   "is": 7.914266999182702,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00002_l0",
+   "kind": "swept wing",
+   "wish": "Geriye yatık kanat istiyorum.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 5.193519658093474,
+   "is": 8.02037093916649,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00011_l0",
+   "kind": "swept wing",
+   "wish": "Buna ok açılı kanat yap.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 2.9370922560749277,
+   "is": 7.862364523147448,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00011_l0",
+   "kind": "swept wing",
+   "wish": "Make it with a arrow-like wing.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 2.9370922560749277,
+   "is": 2.9370922560749277,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00012_l0",
+   "kind": "swept wing",
+   "wish": "Ok açılı kanat istiyorum.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 0.9611810931827977,
+   "is": 7.812348326200384,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00012_l0",
+   "kind": "swept wing",
+   "wish": "Give it a arrow-like wing.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 0.9611810931827977,
+   "is": 0.9611810931827977,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00026_l0",
+   "kind": "swept wing",
+   "wish": "Ok açılı kanat olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 1.5057804579897114,
+   "is": 7.809444794081361,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00026_l0",
+   "kind": "swept wing",
+   "wish": "Make it with a wing raked backwards.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 1.5057804579897114,
+   "is": 1.075896159178741,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00034_l0",
+   "kind": "swept wing",
+   "wish": "Change it to a swept-back wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 2.22146826828644,
+   "is": 7.953657697987207,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00034_l0",
+   "kind": "swept wing",
+   "wish": "Make it with a wing raked backwards.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 2.22146826828644,
+   "is": 1.0758961591787437,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00038_l0",
+   "kind": "swept wing",
+   "wish": "Give it a swept wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 4.5239632058976476,
+   "is": 7.9171291403641195,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00038_l0",
+   "kind": "swept wing",
+   "wish": "Make it with a arrow-like wing.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 4.5239632058976476,
+   "is": 4.5239632058976476,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00042_l0",
+   "kind": "swept wing",
+   "wish": "Change it to a swept wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 2.7695683313079313,
+   "is": 7.981469349277207,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00042_l0",
+   "kind": "swept wing",
+   "wish": "Make it with a arrow-like wing.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 2.7695683313079313,
+   "is": 2.7695683313079313,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00062_l0",
+   "kind": "swept wing",
+   "wish": "Ok açılı kanat olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 5.143735192584799,
+   "is": 7.809444794081361,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00062_l0",
+   "kind": "swept wing",
+   "wish": "Buna geriye yatık kanat yap.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 5.143735192584799,
+   "is": 7.9564106464640005,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00070_l0",
+   "kind": "swept wing",
+   "wish": "Ok açılı kanat olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 6.756544351094468,
+   "is": 7.809444794081361,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00070_l0",
+   "kind": "swept wing",
+   "wish": "Geriye yatık kanat istiyorum.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 6.756544351094468,
+   "is": 8.020370939166492,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00072_l0",
+   "kind": "swept wing",
+   "wish": "Buna ok açılı kanat yap.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 4.350567896354576,
+   "is": 7.862364523147447,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00072_l0",
+   "kind": "swept wing",
+   "wish": "Give it a wing raked backwards.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 4.350567896354576,
+   "is": 1.0593420764784705,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00086_l0",
+   "kind": "swept wing",
+   "wish": "I want a swept-back wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 1.7867340396813758,
+   "is": 7.928591872338157,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00086_l0",
+   "kind": "swept wing",
+   "wish": "Buna geriye yatık kanat yap.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 1.7867340396813758,
+   "is": 7.956410646464002,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00102_l0",
+   "kind": "swept wing",
+   "wish": "Change it to a swept-back wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 1.991198531335944,
+   "is": 7.953657697987208,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00102_l0",
+   "kind": "swept wing",
+   "wish": "Buna geriye yatık kanat yap.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 1.991198531335944,
+   "is": 7.956410646464002,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00118_l0",
+   "kind": "swept wing",
+   "wish": "I want a swept wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 5.378429359817886,
+   "is": 7.98715852536616,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00118_l0",
+   "kind": "swept wing",
+   "wish": "Change it to a wing raked backwards.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 5.378429359817886,
+   "is": 5.378429359817886,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00143_l0",
+   "kind": "swept wing",
+   "wish": "I want a swept wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 4.935042603915809,
+   "is": 7.987158525366157,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00143_l0",
+   "kind": "swept wing",
+   "wish": "Give it a wing raked backwards.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 4.935042603915809,
+   "is": 1.0593420764784696,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00144_l0",
+   "kind": "swept wing",
+   "wish": "Make it with a swept-back wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 0.7544810171170853,
+   "is": 7.937486480352823,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00144_l0",
+   "kind": "swept wing",
+   "wish": "Make it with a wing raked backwards.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.7544810171170853,
+   "is": 0.7544810171170853,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00158_l0",
+   "kind": "swept wing",
+   "wish": "Make it with a swept wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 1.9765551296122155,
+   "is": 7.9858525170062515,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00158_l0",
+   "kind": "swept wing",
+   "wish": "Geriye yatık kanat olsun.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 1.9765551296122155,
+   "is": 7.97199251151831,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00162_l0",
+   "kind": "swept wing",
+   "wish": "Give it a swept-back wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 4.595748339487109,
+   "is": 7.899805523515007,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00162_l0",
+   "kind": "swept wing",
+   "wish": "Change it to a wing raked backwards.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 4.595748339487109,
+   "is": 4.595748339487109,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00168_l0",
+   "kind": "swept wing",
+   "wish": "Buna ok açılı kanat yap.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 1.95838340064554,
+   "is": 7.862364523147448,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00168_l0",
+   "kind": "swept wing",
+   "wish": "I want a arrow-like wing.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 1.95838340064554,
+   "is": 1.95838340064554,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00002_l0",
+   "kind": "straight wing",
+   "wish": "Ok açısı olmayan kanat istiyorum.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 5.193519658093474,
+   "is": 1.111838348862111,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00002_l0",
+   "kind": "straight wing",
+   "wish": "Give it a wing with a straight leading edge.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 5.193519658093474,
+   "is": 1.0868347794386617,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00034_l0",
+   "kind": "straight wing",
+   "wish": "Change it to a unswept wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 2.22146826828644,
+   "is": 0.9603620015143679,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00034_l0",
+   "kind": "straight wing",
+   "wish": "Hücum kenarı düz kanat istiyorum.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 2.22146826828644,
+   "is": 2.22146826828644,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00038_l0",
+   "kind": "straight wing",
+   "wish": "Give it a straight unswept wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 4.5239632058976476,
+   "is": 0.9668500884095979,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00038_l0",
+   "kind": "straight wing",
+   "wish": "Make it with a wing with a straight leading edge.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 4.5239632058976476,
+   "is": 1.0373885405642103,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00041_l0",
+   "kind": "straight wing",
+   "wish": "Change it to a straight unswept wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 10.086851233262024,
+   "is": 1.020233455340706,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00041_l0",
+   "kind": "straight wing",
+   "wish": "Buna hücum kenarı düz kanat yap.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 10.086851233262024,
+   "is": 1.1427640194117554,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00042_l0",
+   "kind": "straight wing",
+   "wish": "Change it to a straight unswept wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 2.7695683313079313,
+   "is": 1.020233455340704,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00042_l0",
+   "kind": "straight wing",
+   "wish": "Give it a wing with a straight leading edge.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 2.7695683313079313,
+   "is": 1.0868347794386624,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00058_l0",
+   "kind": "straight wing",
+   "wish": "Ok açısı olmayan kanat istiyorum.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 7.594360889402714,
+   "is": 1.1118383488621102,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00058_l0",
+   "kind": "straight wing",
+   "wish": "Make it with a wing with a straight leading edge.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 7.594360889402714,
+   "is": 1.0373885405642087,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00062_l0",
+   "kind": "straight wing",
+   "wish": "Buna ok açısız kanat yap.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 5.143735192584799,
+   "is": 1.1045026267233675,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00062_l0",
+   "kind": "straight wing",
+   "wish": "Make it with a wing with a straight leading edge.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 5.143735192584799,
+   "is": 1.037388540564208,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00070_l0",
+   "kind": "straight wing",
+   "wish": "I want a unswept wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 6.756544351094468,
+   "is": 0.978330747719015,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00070_l0",
+   "kind": "straight wing",
+   "wish": "Give it a wing with a straight leading edge.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 6.756544351094468,
+   "is": 1.086834779438661,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00072_l0",
+   "kind": "straight wing",
+   "wish": "Ok açısı olmayan kanat olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 4.350567896354576,
+   "is": 1.1152265317553842,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00072_l0",
+   "kind": "straight wing",
+   "wish": "Give it a wing with a straight leading edge.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 4.350567896354576,
+   "is": 1.0868347794386615,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00100_l0",
+   "kind": "straight wing",
+   "wish": "Give it a unswept wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 8.737649025743298,
+   "is": 0.9396154857716162,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00100_l0",
+   "kind": "straight wing",
+   "wish": "Hücum kenarı düz kanat istiyorum.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 8.737649025743298,
+   "is": 8.737649025743298,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00106_l0",
+   "kind": "straight wing",
+   "wish": "Give it a unswept wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 9.695323346703672,
+   "is": 0.9396154857716155,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00106_l0",
+   "kind": "straight wing",
+   "wish": "I want a wing with a straight leading edge.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 9.695323346703672,
+   "is": 1.067068429374358,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00112_l0",
+   "kind": "straight wing",
+   "wish": "Ok açısız kanat istiyorum.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 8.897821265145419,
+   "is": 1.131452024935446,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00112_l0",
+   "kind": "straight wing",
+   "wish": "Buna hücum kenarı düz kanat yap.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 8.897821265145419,
+   "is": 1.142764019411758,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00118_l0",
+   "kind": "straight wing",
+   "wish": "Change it to a unswept wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 5.378429359817886,
+   "is": 0.9603620015143697,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00118_l0",
+   "kind": "straight wing",
+   "wish": "Hücum kenarı düz kanat olsun.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 5.378429359817886,
+   "is": 5.378429359817886,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00125_l0",
+   "kind": "straight wing",
+   "wish": "Ok açısı olmayan kanat istiyorum.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 8.015904759232251,
+   "is": 1.1118383488621113,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00125_l0",
+   "kind": "straight wing",
+   "wish": "Hücum kenarı düz kanat istiyorum.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 8.015904759232251,
+   "is": 8.015904759232251,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00131_l0",
+   "kind": "straight wing",
+   "wish": "Give it a straight unswept wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 9.279711174531153,
+   "is": 0.9668500884095969,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00131_l0",
+   "kind": "straight wing",
+   "wish": "Buna hücum kenarı düz kanat yap.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 9.279711174531153,
+   "is": 1.1427640194117563,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00143_l0",
+   "kind": "straight wing",
+   "wish": "Ok açısız kanat olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 4.935042603915809,
+   "is": 1.127755136640168,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00143_l0",
+   "kind": "straight wing",
+   "wish": "Hücum kenarı düz kanat olsun.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 4.935042603915809,
+   "is": 4.935042603915809,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00162_l0",
+   "kind": "straight wing",
+   "wish": "Give it a unswept wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 4.595748339487109,
+   "is": 0.9396154857716155,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00162_l0",
+   "kind": "straight wing",
+   "wish": "Hücum kenarı düz kanat olsun.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "aspect_ratio"
+   ],
+   "was": 4.595748339487109,
+   "is": 4.595748339487109,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00174_l0",
+   "kind": "straight wing",
+   "wish": "Give it a unswept wing.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 10.215574837572195,
+   "is": 0.9396154857716177,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00174_l0",
+   "kind": "straight wing",
+   "wish": "Buna hücum kenarı düz kanat yap.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "sweep_deg"
+   ],
+   "was": 10.215574837572195,
+   "is": 1.142764019411755,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00011_l0",
+   "kind": "T-tail",
+   "wish": "T kuyruk olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 0.0,
+   "is": 1.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00011_l0",
+   "kind": "T-tail",
+   "wish": "Buna dikey kuyruğun tepesinde yatay kuyruk yap.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 0.0,
+   "is": 1.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00012_l0",
+   "kind": "T-tail",
+   "wish": "Change it to a T-tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 0.0,
+   "is": 1.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00012_l0",
+   "kind": "T-tail",
+   "wish": "Change it to a tailplane on top of the fin.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 0.0,
+   "is": 1.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00038_l0",
+   "kind": "T-tail",
+   "wish": "I want a T-tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 0.0,
+   "is": 1.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00038_l0",
+   "kind": "T-tail",
+   "wish": "Dikey kuyruğun tepesinde yatay kuyruk olsun.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 0.0,
+   "is": 1.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00058_l0",
+   "kind": "T-tail",
+   "wish": "Make it with a T-tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 0.0,
+   "is": 1.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00058_l0",
+   "kind": "T-tail",
+   "wish": "I want a tailplane on top of the fin.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.0,
+   "is": 0.0,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00070_l0",
+   "kind": "T-tail",
+   "wish": "Make it with a T-tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 0.0,
+   "is": 1.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00070_l0",
+   "kind": "T-tail",
+   "wish": "Make it with a tailplane on top of the fin.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "vh",
+    "t_tail"
+   ],
+   "was": 0.0,
+   "is": 1.0,
+   "fulfilled": true,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00118_l0",
+   "kind": "T-tail",
+   "wish": "Change it to a T-tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 0.0,
+   "is": 1.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00118_l0",
+   "kind": "T-tail",
+   "wish": "Buna dikey kuyruğun tepesinde yatay kuyruk yap.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 0.0,
+   "is": 1.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00131_l0",
+   "kind": "T-tail",
+   "wish": "Give it a T-tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 0.0,
+   "is": 1.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00131_l0",
+   "kind": "T-tail",
+   "wish": "Dikey kuyruğun tepesinde yatay kuyruk olsun.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 0.0,
+   "is": 1.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00143_l0",
+   "kind": "T-tail",
+   "wish": "T kuyruk olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 0.0,
+   "is": 1.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00143_l0",
+   "kind": "T-tail",
+   "wish": "Give it a high-mounted tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.0,
+   "is": 0.0,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00168_l0",
+   "kind": "T-tail",
+   "wish": "Give it a T-tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 0.0,
+   "is": 1.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00168_l0",
+   "kind": "T-tail",
+   "wish": "Buna dikey kuyruğun tepesinde yatay kuyruk yap.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 0.0,
+   "is": 1.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00178_l0",
+   "kind": "T-tail",
+   "wish": "T kuyruk olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 0.0,
+   "is": 1.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00178_l0",
+   "kind": "T-tail",
+   "wish": "Make it with a high-mounted tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.0,
+   "is": 0.0,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00195_l0",
+   "kind": "T-tail",
+   "wish": "T kuyruk istiyorum.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 0.0,
+   "is": 1.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00195_l0",
+   "kind": "T-tail",
+   "wish": "I want a high-mounted tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.0,
+   "is": 0.0,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00197_l0",
+   "kind": "T-tail",
+   "wish": "Buna T kuyruk yap.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 0.0,
+   "is": 1.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00197_l0",
+   "kind": "T-tail",
+   "wish": "Dikey kuyruğun tepesinde yatay kuyruk istiyorum.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 0.0,
+   "is": 1.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00205_l0",
+   "kind": "T-tail",
+   "wish": "I want a T-tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 0.0,
+   "is": 1.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00205_l0",
+   "kind": "T-tail",
+   "wish": "Make it with a high-mounted tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.0,
+   "is": 0.0,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00224_l0",
+   "kind": "T-tail",
+   "wish": "I want a T-tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 0.0,
+   "is": 1.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00224_l0",
+   "kind": "T-tail",
+   "wish": "Make it with a high-mounted tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.0,
+   "is": 0.0,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00245_l0",
+   "kind": "T-tail",
+   "wish": "T kuyruk olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 0.0,
+   "is": 1.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00245_l0",
+   "kind": "T-tail",
+   "wish": "Give it a high-mounted tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.0,
+   "is": 0.0,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00266_l0",
+   "kind": "T-tail",
+   "wish": "Make it with a T-tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 0.0,
+   "is": 1.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00266_l0",
+   "kind": "T-tail",
+   "wish": "I want a tailplane on top of the fin.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.0,
+   "is": 0.0,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00282_l0",
+   "kind": "T-tail",
+   "wish": "Give it a T-tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 0.0,
+   "is": 1.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00282_l0",
+   "kind": "T-tail",
+   "wish": "Buna dikey kuyruğun tepesinde yatay kuyruk yap.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 0.0,
+   "is": 1.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00002_l0",
+   "kind": "low tail",
+   "wish": "Change it to a low tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 1.0,
+   "is": 0.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00002_l0",
+   "kind": "low tail",
+   "wish": "Make it with a tail on the fuselage.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 1.0,
+   "is": 1.0,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00026_l0",
+   "kind": "low tail",
+   "wish": "Buna alçak kuyruk yap.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 1.0,
+   "is": 0.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00026_l0",
+   "kind": "low tail",
+   "wish": "Change it to a tail on the fuselage.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 1.0,
+   "is": 1.0,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00034_l0",
+   "kind": "low tail",
+   "wish": "Buna klasik kuyruk yap.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 1.0,
+   "is": 0.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00034_l0",
+   "kind": "low tail",
+   "wish": "Give it a ordinary tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 1.0,
+   "is": 1.0,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00041_l0",
+   "kind": "low tail",
+   "wish": "Give it a conventional tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 1.0,
+   "is": 0.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00041_l0",
+   "kind": "low tail",
+   "wish": "Change it to a tail on the fuselage.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 1.0,
+   "is": 1.0,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00042_l0",
+   "kind": "low tail",
+   "wish": "I want a low tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 1.0,
+   "is": 0.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00042_l0",
+   "kind": "low tail",
+   "wish": "Gövdeye bağlı kuyruk istiyorum.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 1.0,
+   "is": 1.0,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00062_l0",
+   "kind": "low tail",
+   "wish": "Alçak kuyruk olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 1.0,
+   "is": 0.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00062_l0",
+   "kind": "low tail",
+   "wish": "Gövdeye bağlı kuyruk olsun.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 1.0,
+   "is": 1.0,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00072_l0",
+   "kind": "low tail",
+   "wish": "Alçak kuyruk olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 1.0,
+   "is": 0.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00072_l0",
+   "kind": "low tail",
+   "wish": "Buna gövdeye bağlı kuyruk yap.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 1.0,
+   "is": 1.0,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00086_l0",
+   "kind": "low tail",
+   "wish": "Give it a conventional tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 1.0,
+   "is": 0.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00086_l0",
+   "kind": "low tail",
+   "wish": "Make it with a tail on the fuselage.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 1.0,
+   "is": 1.0,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00100_l0",
+   "kind": "low tail",
+   "wish": "Klasik kuyruk olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 1.0,
+   "is": 0.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00100_l0",
+   "kind": "low tail",
+   "wish": "Change it to a ordinary tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 1.0,
+   "is": 0.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00102_l0",
+   "kind": "low tail",
+   "wish": "Make it with a low tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 1.0,
+   "is": 0.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00102_l0",
+   "kind": "low tail",
+   "wish": "I want a tail on the fuselage.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 1.0,
+   "is": 1.0,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00106_l0",
+   "kind": "low tail",
+   "wish": "Give it a conventional tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 1.0,
+   "is": 0.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00106_l0",
+   "kind": "low tail",
+   "wish": "Make it with a ordinary tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 1.0,
+   "is": 1.0,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00112_l0",
+   "kind": "low tail",
+   "wish": "Klasik kuyruk istiyorum.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 1.0,
+   "is": 0.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00112_l0",
+   "kind": "low tail",
+   "wish": "Gövdeye bağlı kuyruk olsun.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 1.0,
+   "is": 1.0,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00125_l0",
+   "kind": "low tail",
+   "wish": "Give it a conventional tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 1.0,
+   "is": 0.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00125_l0",
+   "kind": "low tail",
+   "wish": "Make it with a ordinary tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 1.0,
+   "is": 1.0,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00144_l0",
+   "kind": "low tail",
+   "wish": "Klasik kuyruk istiyorum.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 1.0,
+   "is": 0.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00144_l0",
+   "kind": "low tail",
+   "wish": "Make it with a tail on the fuselage.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 1.0,
+   "is": 1.0,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00158_l0",
+   "kind": "low tail",
+   "wish": "Klasik kuyruk olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 1.0,
+   "is": 0.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00158_l0",
+   "kind": "low tail",
+   "wish": "Change it to a tail on the fuselage.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 1.0,
+   "is": 1.0,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00162_l0",
+   "kind": "low tail",
+   "wish": "Klasik kuyruk olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 1.0,
+   "is": 0.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00162_l0",
+   "kind": "low tail",
+   "wish": "Gövdeye bağlı kuyruk istiyorum.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 1.0,
+   "is": 1.0,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00174_l0",
+   "kind": "low tail",
+   "wish": "Alçak kuyruk istiyorum.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 1.0,
+   "is": 0.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00174_l0",
+   "kind": "low tail",
+   "wish": "Change it to a tail on the fuselage.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 1.0,
+   "is": 1.0,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00258_l0",
+   "kind": "low tail",
+   "wish": "Alçak kuyruk olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 1.0,
+   "is": 0.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00258_l0",
+   "kind": "low tail",
+   "wish": "I want a ordinary tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 1.0,
+   "is": 0.0,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00002_l0",
+   "kind": "large tail",
+   "wish": "I want a big tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.4208398316305666,
+   "is": 0.6857473162626917,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00002_l0",
+   "kind": "large tail",
+   "wish": "I want a oversized tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.4208398316305666,
+   "is": 0.6835863477633621,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00011_l0",
+   "kind": "large tail",
+   "wish": "Change it to a large tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.442904479185532,
+   "is": 0.6737654749895603,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00011_l0",
+   "kind": "large tail",
+   "wish": "Give it a generous tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.442904479185532,
+   "is": 0.442904479185532,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00012_l0",
+   "kind": "large tail",
+   "wish": "Büyük kuyruk olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.5250098615779321,
+   "is": 0.6742088702784504,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00012_l0",
+   "kind": "large tail",
+   "wish": "Geniş kuyruk olsun.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.5250098615779321,
+   "is": 0.5250098615779321,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00026_l0",
+   "kind": "large tail",
+   "wish": "Change it to a big tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.623347722395198,
+   "is": 0.6842745669690511,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00026_l0",
+   "kind": "large tail",
+   "wish": "Make it with a generous tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.623347722395198,
+   "is": 0.623347722395198,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00034_l0",
+   "kind": "large tail",
+   "wish": "I want a large tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.3805461814145378,
+   "is": 0.6837842779786498,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00034_l0",
+   "kind": "large tail",
+   "wish": "Change it to a oversized tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.3805461814145378,
+   "is": 0.6819399779807497,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00041_l0",
+   "kind": "large tail",
+   "wish": "Give it a big tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.5446574874167285,
+   "is": 0.6839982639367995,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00041_l0",
+   "kind": "large tail",
+   "wish": "Change it to a generous tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.5446574874167285,
+   "is": 0.5446574874167285,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00042_l0",
+   "kind": "large tail",
+   "wish": "Give it a big tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.5398479527698051,
+   "is": 0.684474714888045,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00042_l0",
+   "kind": "large tail",
+   "wish": "Kocaman kuyruk olsun.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.5398479527698051,
+   "is": 0.5398479527698051,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00062_l0",
+   "kind": "large tail",
+   "wish": "Büyük kuyruk olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.6086917813335333,
+   "is": 0.6833022629167449,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00062_l0",
+   "kind": "large tail",
+   "wish": "Kocaman kuyruk olsun.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.6086917813335333,
+   "is": 0.6086917813335333,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00070_l0",
+   "kind": "large tail",
+   "wish": "Give it a large tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.5279374931631282,
+   "is": 0.6815892766239713,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00070_l0",
+   "kind": "large tail",
+   "wish": "Change it to a oversized tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.5279374931631282,
+   "is": 0.6813510466668588,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00086_l0",
+   "kind": "large tail",
+   "wish": "Büyük kuyruk olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.5312366696891705,
+   "is": 0.6831071319566874,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00086_l0",
+   "kind": "large tail",
+   "wish": "I want a oversized tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.5312366696891705,
+   "is": 0.6836056805394704,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00102_l0",
+   "kind": "large tail",
+   "wish": "Make it with a large tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.38696173308876214,
+   "is": 0.6832338946686859,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00102_l0",
+   "kind": "large tail",
+   "wish": "Buna kocaman kuyruk yap.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.38696173308876214,
+   "is": 0.38696173308876214,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00106_l0",
+   "kind": "large tail",
+   "wish": "Give it a large tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.6101761780978281,
+   "is": 0.6821282252709032,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00106_l0",
+   "kind": "large tail",
+   "wish": "Change it to a oversized tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.6101761780978281,
+   "is": 0.6818894372099774,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00118_l0",
+   "kind": "large tail",
+   "wish": "Buna büyük kuyruk yap.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.6584055818299411,
+   "is": 0.6729695561181113,
+   "fulfilled": true,
+   "only": true,
+   "already": true
+  },
+  {
+   "id": "g00118_l0",
+   "kind": "large tail",
+   "wish": "Kocaman kuyruk olsun.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.6584055818299411,
+   "is": 0.6584055818299411,
+   "fulfilled": true,
+   "only": true,
+   "already": true
+  },
+  {
+   "id": "g00125_l0",
+   "kind": "large tail",
+   "wish": "Buna büyük kuyruk yap.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.5065313582329584,
+   "is": 0.6691570366481921,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00125_l0",
+   "kind": "large tail",
+   "wish": "Give it a generous tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.5065313582329584,
+   "is": 0.5065313582329584,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00131_l0",
+   "kind": "large tail",
+   "wish": "I want a big tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.46833007988593256,
+   "is": 0.6835953812485903,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00131_l0",
+   "kind": "large tail",
+   "wish": "Give it a oversized tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.46833007988593256,
+   "is": 0.6791310024253057,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00143_l0",
+   "kind": "large tail",
+   "wish": "Büyük kuyruk istiyorum.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.5209527177187533,
+   "is": 0.681860071536745,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00143_l0",
+   "kind": "large tail",
+   "wish": "Give it a generous tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.5209527177187533,
+   "is": 0.5209527177187533,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00158_l0",
+   "kind": "large tail",
+   "wish": "Büyük kuyruk istiyorum.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.5471167133196797,
+   "is": 0.6836865914663524,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00158_l0",
+   "kind": "large tail",
+   "wish": "Give it a oversized tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.5471167133196797,
+   "is": 0.6810383519899462,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00162_l0",
+   "kind": "large tail",
+   "wish": "Büyük kuyruk istiyorum.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.6201526335647615,
+   "is": 0.6840665016563511,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00162_l0",
+   "kind": "large tail",
+   "wish": "Give it a oversized tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.6201526335647615,
+   "is": 0.681418000269099,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00012_l0",
+   "kind": "small tail",
+   "wish": "Küçük kuyruk olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.5250098615779321,
+   "is": 0.4051296504206306,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00012_l0",
+   "kind": "small tail",
+   "wish": "Minik kuyruk istiyorum.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "t_tail"
+   ],
+   "was": 0.5250098615779321,
+   "is": 0.5680632392297728,
+   "fulfilled": false,
+   "only": false,
+   "already": false
+  },
+  {
+   "id": "g00026_l0",
+   "kind": "small tail",
+   "wish": "I want a small tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.623347722395198,
+   "is": 0.40483001475890684,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00026_l0",
+   "kind": "small tail",
+   "wish": "Give it a little tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.623347722395198,
+   "is": 0.40536726055475863,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00038_l0",
+   "kind": "small tail",
+   "wish": "I want a small tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.6950852234157558,
+   "is": 0.40494893112116315,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00038_l0",
+   "kind": "small tail",
+   "wish": "Buna ufak kuyruk yap.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.6950852234157558,
+   "is": 0.6950852234157558,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00041_l0",
+   "kind": "small tail",
+   "wish": "Küçük kuyruk istiyorum.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.5446574874167285,
+   "is": 0.4069417349790276,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00041_l0",
+   "kind": "small tail",
+   "wish": "I want a tiny tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.5446574874167285,
+   "is": 0.40446378035998304,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00042_l0",
+   "kind": "small tail",
+   "wish": "Change it to a small tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.5398479527698051,
+   "is": 0.4057376137326114,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00042_l0",
+   "kind": "small tail",
+   "wish": "Ufak kuyruk olsun.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.5398479527698051,
+   "is": 0.5398479527698051,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00058_l0",
+   "kind": "small tail",
+   "wish": "Küçük kuyruk olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.5816427015040962,
+   "is": 0.4066285640786094,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00058_l0",
+   "kind": "small tail",
+   "wish": "Make it with a tiny tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.5816427015040962,
+   "is": 0.4051081524352243,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00062_l0",
+   "kind": "small tail",
+   "wish": "Make it with a small tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.6086917813335333,
+   "is": 0.4051542882796706,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00062_l0",
+   "kind": "small tail",
+   "wish": "Minik kuyruk olsun.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.6086917813335333,
+   "is": 0.6086917813335333,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00070_l0",
+   "kind": "small tail",
+   "wish": "I want a small tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.5279374931631282,
+   "is": 0.4047502541680202,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00070_l0",
+   "kind": "small tail",
+   "wish": "I want a tiny tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.5279374931631282,
+   "is": 0.4046732486706854,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00072_l0",
+   "kind": "small tail",
+   "wish": "Küçük kuyruk istiyorum.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.667633670249018,
+   "is": 0.4074104436496091,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00072_l0",
+   "kind": "small tail",
+   "wish": "I want a tiny tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.667633670249018,
+   "is": 0.4049305766587397,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00086_l0",
+   "kind": "small tail",
+   "wish": "Küçük kuyruk istiyorum.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.5312366696891705,
+   "is": 0.40723767318015236,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00086_l0",
+   "kind": "small tail",
+   "wish": "Change it to a little tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.5312366696891705,
+   "is": 0.5312366696891705,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00100_l0",
+   "kind": "small tail",
+   "wish": "Give it a small tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.9594637683669639,
+   "is": 0.40589021912809137,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00100_l0",
+   "kind": "small tail",
+   "wish": "Minik kuyruk olsun.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.9594637683669639,
+   "is": 0.9594637683669639,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00106_l0",
+   "kind": "small tail",
+   "wish": "Give it a small tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.6101761780978281,
+   "is": 0.40584627690307157,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00106_l0",
+   "kind": "small tail",
+   "wish": "Change it to a tiny tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.6101761780978281,
+   "is": 0.40641902597928836,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00112_l0",
+   "kind": "small tail",
+   "wish": "Küçük kuyruk olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.6992922881484769,
+   "is": 0.40572406507496983,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00112_l0",
+   "kind": "small tail",
+   "wish": "Change it to a tiny tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.6992922881484769,
+   "is": 0.4052109795596825,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00118_l0",
+   "kind": "small tail",
+   "wish": "Buna küçük kuyruk yap.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.6584055818299411,
+   "is": 0.41142632605152624,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00118_l0",
+   "kind": "small tail",
+   "wish": "Change it to a little tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.6584055818299411,
+   "is": 0.6584055818299411,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00125_l0",
+   "kind": "small tail",
+   "wish": "Give it a small tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.5065313582329584,
+   "is": 0.402213244140973,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00125_l0",
+   "kind": "small tail",
+   "wish": "Minik kuyruk olsun.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.5065313582329584,
+   "is": 0.5065313582329584,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00131_l0",
+   "kind": "small tail",
+   "wish": "Make it with a small tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.46833007988593256,
+   "is": 0.4046112531959415,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00131_l0",
+   "kind": "small tail",
+   "wish": "Make it with a little tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.46833007988593256,
+   "is": 0.4042846691165373,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00143_l0",
+   "kind": "small tail",
+   "wish": "I want a small tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.5209527177187533,
+   "is": 0.40463258286538856,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00143_l0",
+   "kind": "small tail",
+   "wish": "Make it with a little tail.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.5209527177187533,
+   "is": 0.40444535464415704,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00144_l0",
+   "kind": "small tail",
+   "wish": "Make it with a small tail.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "vh"
+   ],
+   "was": 0.5993026802250088,
+   "is": 0.40516408078130856,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00144_l0",
+   "kind": "small tail",
+   "wish": "Minik kuyruk olsun.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.5993026802250088,
+   "is": 0.5993026802250088,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00002_l0",
+   "kind": "long fuselage",
+   "wish": "Change it to a long body.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.6836657472709344,
+   "is": 0.7849187715935526,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00002_l0",
+   "kind": "long fuselage",
+   "wish": "Change it to a elongated body.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.6836657472709344,
+   "is": 0.7869127671074142,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00011_l0",
+   "kind": "long fuselage",
+   "wish": "I want a long fuselage.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.5170842128136561,
+   "is": 0.7881586193658043,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00011_l0",
+   "kind": "long fuselage",
+   "wish": "Uzatılmış gövde olsun.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.5170842128136561,
+   "is": 0.7924091514732533,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00012_l0",
+   "kind": "long fuselage",
+   "wish": "Uzun gövde olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.6081821047584449,
+   "is": 0.7911373993868956,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00012_l0",
+   "kind": "long fuselage",
+   "wish": "I want a elongated body.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.6081821047584449,
+   "is": 0.7843318685687553,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00034_l0",
+   "kind": "long fuselage",
+   "wish": "Uzun gövde istiyorum.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.5638577381245894,
+   "is": 0.7928694830939347,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00034_l0",
+   "kind": "long fuselage",
+   "wish": "Give it a elongated body.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.5638577381245894,
+   "is": 0.7860821059169946,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00042_l0",
+   "kind": "long fuselage",
+   "wish": "Uzun gövde istiyorum.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.6828126955834537,
+   "is": 0.7928694830939348,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00042_l0",
+   "kind": "long fuselage",
+   "wish": "Make it with a elongated body.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.6828126955834537,
+   "is": 0.7861416445986823,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00058_l0",
+   "kind": "long fuselage",
+   "wish": "I want a long fuselage.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.5956577044043209,
+   "is": 0.7881586193658043,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00058_l0",
+   "kind": "long fuselage",
+   "wish": "Change it to a elongated body.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.5956577044043209,
+   "is": 0.7869127671074143,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00072_l0",
+   "kind": "long fuselage",
+   "wish": "Make it with a long body.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.6995165853107838,
+   "is": 0.785937167444583,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00072_l0",
+   "kind": "long fuselage",
+   "wish": "Buna uzatılmış gövde yap.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.6995165853107838,
+   "is": 0.7987363792108767,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00086_l0",
+   "kind": "long fuselage",
+   "wish": "Give it a long fuselage.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.5632171842628568,
+   "is": 0.7902340514481689,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00086_l0",
+   "kind": "long fuselage",
+   "wish": "Uzatılmış gövde istiyorum.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.5632171842628568,
+   "is": 0.7941117658854302,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00100_l0",
+   "kind": "long fuselage",
+   "wish": "Give it a long fuselage.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.6575226290141074,
+   "is": 0.7902340514481689,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00100_l0",
+   "kind": "long fuselage",
+   "wish": "Buna uzatılmış gövde yap.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.6575226290141074,
+   "is": 0.7987363792108767,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00102_l0",
+   "kind": "long fuselage",
+   "wish": "Uzun gövde istiyorum.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.735786525773062,
+   "is": 0.7928694830939347,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00102_l0",
+   "kind": "long fuselage",
+   "wish": "I want a elongated body.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.735786525773062,
+   "is": 0.7843318685687553,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00112_l0",
+   "kind": "long fuselage",
+   "wish": "Make it with a long fuselage.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.6120954979552033,
+   "is": 0.7906413693629889,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00112_l0",
+   "kind": "long fuselage",
+   "wish": "Change it to a elongated body.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.6120954979552033,
+   "is": 0.7869127671074143,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00118_l0",
+   "kind": "long fuselage",
+   "wish": "Uzun gövde istiyorum.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.5669472419629163,
+   "is": 0.7928694830939347,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00118_l0",
+   "kind": "long fuselage",
+   "wish": "Uzatılmış gövde olsun.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.5669472419629163,
+   "is": 0.7924091514732533,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00125_l0",
+   "kind": "long fuselage",
+   "wish": "I want a long body.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.564464716290019,
+   "is": 0.7841895226537472,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00125_l0",
+   "kind": "long fuselage",
+   "wish": "Uzatılmış gövde istiyorum.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.564464716290019,
+   "is": 0.7940457548813608,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00131_l0",
+   "kind": "long fuselage",
+   "wish": "Make it with a long body.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.5759549710883569,
+   "is": 0.785937167444583,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00131_l0",
+   "kind": "long fuselage",
+   "wish": "Make it with a stretched fuselage.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.5759549710883569,
+   "is": 0.5759549710883569,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00143_l0",
+   "kind": "long fuselage",
+   "wish": "Uzun gövde olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.6677899320764931,
+   "is": 0.7911373993868956,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00143_l0",
+   "kind": "long fuselage",
+   "wish": "Uzatılmış gövde istiyorum.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.6677899320764931,
+   "is": 0.7940457548813609,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00144_l0",
+   "kind": "long fuselage",
+   "wish": "Buna uzun gövde yap.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.7538852329500031,
+   "is": 0.7963401775987943,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00144_l0",
+   "kind": "long fuselage",
+   "wish": "Uzatılmış gövde olsun.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.7538852329500031,
+   "is": 0.7924091514732533,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00158_l0",
+   "kind": "long fuselage",
+   "wish": "Make it with a long fuselage.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.5471118814869433,
+   "is": 0.7906413693629889,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00158_l0",
+   "kind": "long fuselage",
+   "wish": "Change it to a elongated body.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.5471118814869433,
+   "is": 0.7869127671074143,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00162_l0",
+   "kind": "long fuselage",
+   "wish": "I want a long fuselage.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.7036992711365221,
+   "is": 0.7881586193658043,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00162_l0",
+   "kind": "long fuselage",
+   "wish": "I want a elongated body.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.7036992711365221,
+   "is": 0.7843318685687553,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00168_l0",
+   "kind": "long fuselage",
+   "wish": "Change it to a long fuselage.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.605104840336777,
+   "is": 0.7918520010041813,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00168_l0",
+   "kind": "long fuselage",
+   "wish": "Buna uzatılmış gövde yap.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.605104840336777,
+   "is": 0.7987363792108766,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00002_l0",
+   "kind": "short fuselage",
+   "wish": "Change it to a short body.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.6836657472709344,
+   "is": 0.595150259299302,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00002_l0",
+   "kind": "short fuselage",
+   "wish": "Make it with a stubby body.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.6836657472709344,
+   "is": 0.6042349512565812,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00011_l0",
+   "kind": "short fuselage",
+   "wish": "Kısa gövde olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.5170842128136561,
+   "is": 0.5701788866991251,
+   "fulfilled": true,
+   "only": true,
+   "already": true
+  },
+  {
+   "id": "g00011_l0",
+   "kind": "short fuselage",
+   "wish": "Give it a stubby body.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.5170842128136561,
+   "is": 0.5718118164542262,
+   "fulfilled": true,
+   "only": true,
+   "already": true
+  },
+  {
+   "id": "g00026_l0",
+   "kind": "short fuselage",
+   "wish": "Change it to a short fuselage.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.8245804457032917,
+   "is": 0.6011228190882758,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00026_l0",
+   "kind": "short fuselage",
+   "wish": "Make it with a stubby body.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.8245804457032917,
+   "is": 0.6042349512565812,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00038_l0",
+   "kind": "short fuselage",
+   "wish": "Kısa gövde olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.8059213933133729,
+   "is": 0.5944922052353949,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00038_l0",
+   "kind": "short fuselage",
+   "wish": "Change it to a compact fuselage.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.8059213933133729,
+   "is": 0.6012710263598764,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00041_l0",
+   "kind": "short fuselage",
+   "wish": "Make it with a short fuselage.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.7683418991722419,
+   "is": 0.5980612895652399,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00041_l0",
+   "kind": "short fuselage",
+   "wish": "Make it with a compact fuselage.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.7683418991722419,
+   "is": 0.6019952621114063,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00042_l0",
+   "kind": "short fuselage",
+   "wish": "Make it with a short body.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.6828126955834537,
+   "is": 0.591686797377041,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00042_l0",
+   "kind": "short fuselage",
+   "wish": "Give it a stubby body.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.6828126955834537,
+   "is": 0.6007412735259053,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00062_l0",
+   "kind": "short fuselage",
+   "wish": "I want a short fuselage.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.7834437584450651,
+   "is": 0.6057599633684766,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00062_l0",
+   "kind": "short fuselage",
+   "wish": "Kompakt gövde istiyorum.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.7834437584450651,
+   "is": 0.7834437584450651,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00070_l0",
+   "kind": "short fuselage",
+   "wish": "Buna kısa gövde yap.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.7783794477371345,
+   "is": 0.597717469947924,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00070_l0",
+   "kind": "short fuselage",
+   "wish": "I want a stubby body.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.7783794477371345,
+   "is": 0.6151535531238768,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00072_l0",
+   "kind": "short fuselage",
+   "wish": "Make it with a short fuselage.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.6995165853107838,
+   "is": 0.5980612895652399,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00072_l0",
+   "kind": "short fuselage",
+   "wish": "Change it to a compact fuselage.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.6995165853107838,
+   "is": 0.6012710263598764,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00100_l0",
+   "kind": "short fuselage",
+   "wish": "I want a short fuselage.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.6575226290141074,
+   "is": 0.6057599633684766,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00100_l0",
+   "kind": "short fuselage",
+   "wish": "Kompakt gövde istiyorum.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.6575226290141074,
+   "is": 0.6575226290141074,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00102_l0",
+   "kind": "short fuselage",
+   "wish": "Buna kısa gövde yap.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.735786525773062,
+   "is": 0.597717469947924,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00102_l0",
+   "kind": "short fuselage",
+   "wish": "Give it a stubby body.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.735786525773062,
+   "is": 0.6007412735259053,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00106_l0",
+   "kind": "short fuselage",
+   "wish": "Buna kısa gövde yap.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.8526350488294657,
+   "is": 0.597717469947924,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00106_l0",
+   "kind": "short fuselage",
+   "wish": "Make it with a stubby body.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.8526350488294657,
+   "is": 0.6042349512565812,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00143_l0",
+   "kind": "short fuselage",
+   "wish": "Make it with a short body.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.6677899320764931,
+   "is": 0.591686797377041,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00143_l0",
+   "kind": "short fuselage",
+   "wish": "Give it a stubby body.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.6677899320764931,
+   "is": 0.6007412735259053,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00144_l0",
+   "kind": "short fuselage",
+   "wish": "Give it a short body.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.7538852329500031,
+   "is": 0.5934536305403728,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00144_l0",
+   "kind": "short fuselage",
+   "wish": "Kompakt gövde olsun.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.7538852329500031,
+   "is": 0.7538852329500031,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00158_l0",
+   "kind": "short fuselage",
+   "wish": "Give it a short body.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.5471118814869433,
+   "is": 0.5695019092908067,
+   "fulfilled": true,
+   "only": true,
+   "already": true
+  },
+  {
+   "id": "g00158_l0",
+   "kind": "short fuselage",
+   "wish": "Give it a compact fuselage.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.5471118814869433,
+   "is": 0.5745561097564199,
+   "fulfilled": true,
+   "only": true,
+   "already": true
+  },
+  {
+   "id": "g00162_l0",
+   "kind": "short fuselage",
+   "wish": "I want a short body.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.7036992711365221,
+   "is": 0.5940959658909915,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00162_l0",
+   "kind": "short fuselage",
+   "wish": "Kompakt gövde istiyorum.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.7036992711365221,
+   "is": 0.7036992711365221,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00174_l0",
+   "kind": "short fuselage",
+   "wish": "Change it to a short body.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.7593514201106006,
+   "is": 0.595150259299302,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00174_l0",
+   "kind": "short fuselage",
+   "wish": "Give it a stubby body.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.7593514201106006,
+   "is": 0.6007412735259053,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00178_l0",
+   "kind": "short fuselage",
+   "wish": "Kısa gövde olsun.",
+   "unseen": false,
+   "moved": 0.6,
+   "changed": [
+    "fus_len_ratio"
+   ],
+   "was": 0.6754166329342843,
+   "is": 0.5944922052353949,
+   "fulfilled": true,
+   "only": true,
+   "already": false
+  },
+  {
+   "id": "g00178_l0",
+   "kind": "short fuselage",
+   "wish": "Kompakt gövde istiyorum.",
+   "unseen": true,
+   "moved": 0.6,
+   "changed": [],
+   "was": 0.6754166329342843,
+   "is": 0.6754166329342843,
+   "fulfilled": false,
+   "only": true,
+   "already": false
+  }
+ ]
+}

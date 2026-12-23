@@ -10,6 +10,9 @@ margin, the battery position for a 10 % margin and whether it fits, and contradi
 reading-quality gate refuses drawings it flags as unreliable and asks for a few planform numbers instead. With only the drawing the
 assistant says where to balance the aircraft; with only text that gives the planform it needs no drawing.
 
+**The other direction:** a request in ordinary words in, a balanced UAV out, as a design sheet; or your own drawing in, corrected (`python -m iha.studio`
+opens a page for it in your browser).
+
 **The model** (`iha/multimodal.py`) has both towers of CLIP ViT-B/32, trained together on drawings and parts lists:
 
 1. *See.* The image tower finds wing, tails and fuselage; the edges are refined on the drawing's own pixels and measured below one
@@ -71,13 +74,38 @@ python report/make_tables.py --check report/report.md
 
 None of the three needs the dataset, any training or a download. The report is `report/report.md`.
 
+## Drawing a UAV, and correcting yours
+
+The same model works in the other direction. Its text tower drives a *drawer* (`iha/draw/`): from a request in ordinary words, English or
+Turkish, it draws an aircraft, physics balances it, and the assistant reads the finished drawing back.
+
+```bash
+# the whole assistant as a page in your browser (this computer only; stop it with Ctrl+C)
+python -m iha.studio
+# a sentence in, a UAV out: a design sheet with a picture, three views and the balance (build/drawn/sheet.png)
+python -m iha.draw.design --text "Draw a UAV with a long slender wing and a T-tail. Wing 400 g, fuselage 700 g, tail 60 g, battery 500 g, motor 150 g. Static margin 10 %." --out build/drawn
+# your drawing and list in, the corrected aircraft out (build/drawn/corrected.png)
+python -m iha.draw.correct --image examples/nofit/uav_sketch.png --text-file examples/nofit/uav_text.txt --out build/drawn
+# the same with a wish in words: only what the wish is about changes
+python -m iha.draw.edit --image examples/uav_sketch.png --text-file examples/uav_text.txt --wish "a T-tail and a long slender wing" --out build/drawn
+# five scenes of all this, one of them a failure (ours: examples/drawn/)
+python -m iha.draw.demo
+```
+
+![A UAV drawn from a sentence](examples/drawn/scene1.png)
+
+What to write: masses with units, a static margin in per cent, a wingspan if you want one, and words about the shape: a long slender or a
+short wide wing, tapered or rectangular, swept or not, a T-tail or a low tail, a large or a small tail, a long or a short fuselage. What you
+leave out is chosen for you, and the sheet says so. A tail heavier than about half the wing is drawn in a usual size, with a note that it is heavy. The drawer knows one kind of aircraft, a wing with a tail behind it, in the sizes of the
+training data (span 1.2-3.0 m). Asked for a flying wing it draws an ordinary UAV and does not say so.
+
 ## Setup
 
 Needs Python 3.12 or newer (the pinned NumPy, SciPy and scikit-learn require it); tested with Python 3.12 and 3.13 on Linux and 3.13 on
 Windows, CPU only. The library versions are pinned in `requirements.txt`.
 
 ```bash
-# without the history (about 350 MB, most of it the model)
+# without the history (about 370 MB, most of it the model)
 git clone --depth 1 https://github.com/moized/uav-stability-assistant
 cd uav-stability-assistant
 # a virtual environment (system Python on e.g. Ubuntu 24.04 refuses pip installs; needs the python3-venv package)
@@ -114,7 +142,8 @@ The model (the final test's seed-0 run) has a 308 MB weights file in half precis
 repository stores it in four parts, `weights/multimodal_final_seed0.pt.part1` to `.part4`. The first run joins them and checks the
 SHA-256 (`5f3277f98198be095ff097e193a897db2729216f0b07478f5c89482918d23464`, the file the training run wrote); a damaged part is refused. `python -m iha.weights` does the same by hand. The file
 holds both CLIP towers, trained from OpenAI's public CLIP ViT-B/32 release (the `openai/CLIP` repository's code is under the MIT licence;
-it states no separate terms for the weights), so the assistant does not download CLIP.
+it states no separate terms for the weights), so the assistant does not download CLIP. The drawer adds two files, `weights/drawer.pt`
+(32 MB) and `weights/drawer_reader.pt` (2 MB), trained from scratch.
 
 ## Reproducing the results
 
@@ -165,6 +194,32 @@ python -m iha.eval_leakage --data data/iha_v1 --out results/leakage_v1          
 
 A run that stops goes on from its last finished epoch when the command is given again. A retrained model will be close to ours but not
 identical: how parallel sums are rounded depends on the machine and its load, and such small differences grow during training.
+
+### The drawer
+
+```bash
+# 24,000 new aircraft from the familiar ranges, three requests in words for each, and what the frozen text tower makes of them (about 30 min, 1.3 GB)
+python -m iha.draw.data pool --out data/drawer --n 24000 --seed 101
+python -m iha.draw.data text --out data/drawer --per 3
+# two small heads say what every number and every word about the shape means (about 10 min)
+python -m iha.draw.reader numbers --data data/drawer --out weights/drawer_reader.pt
+python -m iha.draw.reader words --data data/drawer --out weights/drawer_reader.pt
+# the drawer. The weights with the lowest loss on 600 aircraft kept back stay (step 4500, after 27 min; we stopped the run by hand at step 6500);
+# then ten minutes with a small learning rate
+python -m iha.draw.drawer train --data data/drawer --reader weights/drawer_reader.pt --out build/drawer_stage1.pt --steps 60000 --minutes 75 --threads 3
+python -m iha.draw.drawer train --data data/drawer --reader weights/drawer_reader.pt --start build/drawer_stage1.pt --drop 0.15 --lr 2e-4 --seed 1 \
+  --out weights/drawer.pt --steps 60000 --minutes 10 --threads 3
+# its tests, scored once: masses and a margin, overlap with existing aircraft, words, five real aircraft, corrected drawings, wishes
+D="--drawer weights/drawer.pt --reader weights/drawer_reader.pt"
+python -m iha.draw.evaluate a1 $D --pool data/drawer --data data/iha_v1 --split test --read-back --out results/drawer_v1/a1_test.json
+for sp in test ood; do python -m iha.draw.evaluate a2 $D --pool data/drawer --data data/iha_v1 --split $sp --out results/drawer_v1/a2_$sp.json; done
+python -m iha.draw.evaluate a3 $D --pool data/drawer --data data/iha_v1 --split test --out results/drawer_v1/a3_test.json
+python -m iha.draw.evaluate real $D --pool data/drawer --out results/drawer_v1/real.json
+python -m iha.draw.evaluate_fix --data data/iha_v1 --split test --out results/drawer_v1/fix_test.json
+python -m iha.draw.evaluate_edit $D --data data/iha_v1 --split test --out results/drawer_v1/edit_test.json
+python -m iha.draw.demo --out examples/drawn --json results/drawer_v1/demo.json                   # the five scenes
+python report/figure_drawn.py                                                                     # the report's figure of a drawn UAV
+```
 
 ### The existing methods it is compared with
 
@@ -253,10 +308,11 @@ python -m pytest -q         # all tests (the AVL test runs when AVL_BIN points t
 
 | Path | Content |
 |---|---|
-| `iha/` | the assistant (`assistant.py`), the demo (`demo.py`), the model (`multimodal.py`, `soft_measure.py`, `partslist.py`), geometry sampler, drawings, dataset, physics labels, the methods compared, evaluation scripts |
-| `weights/` | the model's weights in four parts (`iha/weights.py` joins and checks them) |
+| `iha/` | the assistant (`assistant.py`), the demo (`demo.py`), the model (`multimodal.py`, `soft_measure.py`, `partslist.py`), geometry sampler, drawings, dataset, physics labels, the methods compared, evaluation scripts; the page (`studio.py`) |
+| `iha/draw/` | the other direction: requests in words, the drawer, balance by physics, corrected drawings, wishes, design sheets, their training and evaluation |
+| `weights/` | the model's weights in four parts (`iha/weights.py` joins and checks them), and the drawer's |
 | `aero/` | verification of the stability physics (VLM against analytic results), AVL wrapper |
-| `results/` | saved results (JSON, CSV), listed in `results/README.md`; the model's are in `results/multimodal_v1/` and `results/fresh_v1/` |
+| `results/` | saved results (JSON, CSV), listed in `results/README.md`; the model's are in `results/multimodal_v1/` and `results/fresh_v1/`, the drawer's in `results/drawer_v1/` |
 | `report/` | the report, its table and figure generators |
 | `examples/` | the small runnable example and the demo's inputs |
 | `tests/` | tests |

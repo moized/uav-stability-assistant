@@ -1,0 +1,861 @@
+{
+ "what": "real",
+ "split": "val",
+ "n": 5,
+ "k": 48,
+ "guidance": 2.0,
+ "steps": 24,
+ "rows": {
+  "drawer": [
+   {
+    "best": {
+     "margin": 0.1766,
+     "margin_ok": true,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "values": [
+      1.83,
+      5.0,
+      0.5165009257090428,
+      9.650931126487045,
+      0.602863744343638,
+      0.08208649375884776,
+      0.38,
+      0.35058977365495153,
+      4.379076614792903,
+      0.9959526970506145,
+      0.0497586276438257,
+      1.7430175992808765,
+      0.765334124049048,
+      0.075
+     ],
+     "t_tail": true,
+     "overlap": 0.6102
+    },
+    "first": {
+     "margin": 0.0432,
+     "margin_ok": false,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "values": [
+      1.83,
+      5.0,
+      0.5035650267994488,
+      2.0941582125606857,
+      0.6170825988808099,
+      0.09212969331585352,
+      0.38,
+      0.354034697910051,
+      3.252429499477577,
+      0.9794304892808888,
+      0.04951690390537869,
+      1.8101777427384824,
+      0.7408271955108839,
+      0.075
+     ],
+     "t_tail": true,
+     "overlap": 0.5454
+    }
+   },
+   {
+    "best": {
+     "margin": 0.2184,
+     "margin_ok": true,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "values": [
+      1.18,
+      5.007296321273382,
+      0.778362070959089,
+      3.7484311482276365,
+      0.6162923270757054,
+      0.0993920130394908,
+      0.26684354600013444,
+      0.7369183922196831,
+      4.218980643509648,
+      0.6777501481734493,
+      0.05,
+      1.4118655766795496,
+      0.5780407448878031,
+      0.075
+     ],
+     "t_tail": true,
+     "overlap": 0.444
+    },
+    "first": {
+     "margin": -0.0478,
+     "margin_ok": false,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "values": [
+      1.18,
+      5.226618967979092,
+      0.5105442404367408,
+      0.35870162563028785,
+      0.6134717397619982,
+      0.09834031040070929,
+      0.38,
+      0.7448593890830233,
+      3.188470776554558,
+      0.6411362657677306,
+      0.05,
+      1.7295693870446427,
+      0.5243837559140635,
+      0.075
+     ],
+     "t_tail": false,
+     "overlap": 0.5868
+    }
+   },
+   {
+    "best": {
+     "margin": 0.5498,
+     "margin_ok": true,
+     "battery_ok": false,
+     "masses_ok": true,
+     "wing_moved": true,
+     "ok": false,
+     "values": [
+      2.43,
+      7.700151526941443,
+      0.6432930379808918,
+      5.795957317513167,
+      0.5519718951118023,
+      0.07665965724549326,
+      0.3110427981553472,
+      0.3794201027255363,
+      3.1325528981241653,
+      0.6658104498303685,
+      0.026120715266024833,
+      1.671476015762748,
+      0.7389575214598507,
+      0.075
+     ],
+     "t_tail": true,
+     "overlap": 0.5166
+    },
+    "first": {
+     "margin": 0.55,
+     "margin_ok": true,
+     "battery_ok": false,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "values": [
+      2.43,
+      7.477988267489529,
+      0.5971753210633555,
+      6.214350033653911,
+      0.5518133386960252,
+      0.09474812785055259,
+      0.32250803656835464,
+      0.3502965850093751,
+      3.077028693686406,
+      0.6860905297965012,
+      0.026609573848591712,
+      1.630919473854188,
+      0.5016797288264702,
+      0.075
+     ],
+     "t_tail": false,
+     "overlap": 0.4703
+    }
+   },
+   {
+    "best": {
+     "margin": 0.0954,
+     "margin_ok": false,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "values": [
+      1.83,
+      5.0,
+      0.6247300109382737,
+      1.098704953315732,
+      0.7473957972952632,
+      0.08108488681774663,
+      0.38,
+      0.75,
+      3.63463885523937,
+      0.6218788575864357,
+      0.049015995471968964,
+      1.3467000958742315,
+      0.5861018395283313,
+      0.075
+     ],
+     "t_tail": false,
+     "overlap": 0.467
+    },
+    "first": {
+     "margin": 0.0909,
+     "margin_ok": false,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "values": [
+      1.83,
+      5.0,
+      0.7395652910994905,
+      2.69702057254071,
+      0.7324623772162522,
+      0.06,
+      0.38,
+      0.7298539487923221,
+      3.585939935591565,
+      0.6879014048380621,
+      0.0495295964714548,
+      1.3577916755094361,
+      0.7221602943148975,
+      0.075
+     ],
+     "t_tail": false,
+     "overlap": 0.464
+    }
+   },
+   {
+    "best": {
+     "margin": 0.3194,
+     "margin_ok": false,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": false,
+     "ok": false,
+     "values": [
+      1.83,
+      5.452901471706602,
+      0.6061167548111259,
+      0.0,
+      0.7440691273121144,
+      0.08977194242424072,
+      0.2,
+      0.6872941458746975,
+      3.2251444224769097,
+      0.6430972127311941,
+      0.0488984911055944,
+      1.6416556163139786,
+      0.668110871840609,
+      0.075
+     ],
+     "t_tail": false,
+     "overlap": 0.698
+    },
+    "first": {
+     "margin": 0.35,
+     "margin_ok": false,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": false,
+     "ok": false,
+     "values": [
+      1.83,
+      5.2891836024873555,
+      0.6874044425243147,
+      0.0,
+      0.7528789395613062,
+      0.08627046713212876,
+      0.2,
+      0.7055454105094807,
+      3.3735667909956333,
+      0.7768780602792875,
+      0.049890886960279546,
+      1.931763059080077,
+      0.8104821731176264,
+      0.075
+     ],
+     "t_tail": false,
+     "overlap": 0.6667
+    }
+   }
+  ],
+  "drawer, another request": [
+   {
+    "best": {
+     "margin": -0.1506,
+     "margin_ok": false,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.4324
+    },
+    "first": {
+     "margin": -0.2788,
+     "margin_ok": false,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.424
+    }
+   },
+   {
+    "best": {
+     "margin": 0.2182,
+     "margin_ok": true,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.5314
+    },
+    "first": {
+     "margin": 0.2181,
+     "margin_ok": true,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.5195
+    }
+   },
+   {
+    "best": {
+     "margin": 0.55,
+     "margin_ok": true,
+     "battery_ok": false,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.4238
+    },
+    "first": {
+     "margin": 0.55,
+     "margin_ok": true,
+     "battery_ok": false,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.443
+    }
+   },
+   {
+    "best": {
+     "margin": 0.008,
+     "margin_ok": false,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.5715
+    },
+    "first": {
+     "margin": -0.1251,
+     "margin_ok": false,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.5474
+    }
+   },
+   {
+    "best": {
+     "margin": 0.2953,
+     "margin_ok": false,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.5798
+    },
+    "first": {
+     "margin": 0.1547,
+     "margin_ok": true,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.5002
+    }
+   }
+  ],
+  "nearest training list": [
+   {
+    "best": {
+     "margin": 0.181,
+     "margin_ok": true,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.5974
+    },
+    "first": {
+     "margin": 0.181,
+     "margin_ok": true,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.4945
+    }
+   },
+   {
+    "best": {
+     "margin": 0.2182,
+     "margin_ok": true,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.4829
+    },
+    "first": {
+     "margin": 0.218,
+     "margin_ok": true,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.5788
+    }
+   },
+   {
+    "best": {
+     "margin": 0.5501,
+     "margin_ok": true,
+     "battery_ok": false,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.8064
+    },
+    "first": {
+     "margin": 0.5715,
+     "margin_ok": false,
+     "battery_ok": false,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.7114
+    }
+   },
+   {
+    "best": {
+     "margin": 0.174,
+     "margin_ok": true,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.4873
+    },
+    "first": {
+     "margin": -0.0022,
+     "margin_ok": false,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.468
+    }
+   },
+   {
+    "best": {
+     "margin": 0.1503,
+     "margin_ok": true,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.6292
+    },
+    "first": {
+     "margin": 0.2375,
+     "margin_ok": false,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.6013
+    }
+   }
+  ],
+  "random training aircraft": [
+   {
+    "best": {
+     "margin": 0.181,
+     "margin_ok": true,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.4911
+    },
+    "first": {
+     "margin": -0.5391,
+     "margin_ok": false,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.3333
+    }
+   },
+   {
+    "best": {
+     "margin": 0.2175,
+     "margin_ok": true,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.4712
+    },
+    "first": {
+     "margin": 0.218,
+     "margin_ok": true,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.3308
+    }
+   },
+   {
+    "best": {
+     "margin": 0.55,
+     "margin_ok": true,
+     "battery_ok": false,
+     "masses_ok": true,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.5476
+    },
+    "first": {
+     "margin": 0.5497,
+     "margin_ok": true,
+     "battery_ok": false,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.3708
+    }
+   },
+   {
+    "best": {
+     "margin": 0.1743,
+     "margin_ok": true,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.4796
+    },
+    "first": {
+     "margin": 0.0637,
+     "margin_ok": false,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.3511
+    }
+   },
+   {
+    "best": {
+     "margin": 0.1845,
+     "margin_ok": false,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.6178
+    },
+    "first": {
+     "margin": 0.4929,
+     "margin_ok": false,
+     "battery_ok": true,
+     "masses_ok": false,
+     "wing_moved": true,
+     "ok": false,
+     "overlap": 0.5907
+    }
+   }
+  ]
+ },
+ "overlap": {
+  "drawer": {
+   "VIPER M2": 61.015681750202965,
+   "Duck Force One M1": 44.404720716564796,
+   "Cornell 2021-22 M1": 51.664406473194106,
+   "UNSW BRICK M1": 46.7025858788792,
+   "UCLA Bell-Air M1": 69.795679115726
+  },
+  "drawer, another request": {
+   "VIPER M2": 43.239107146761114,
+   "Duck Force One M1": 53.14229492067396,
+   "Cornell 2021-22 M1": 42.377138648886785,
+   "UNSW BRICK M1": 57.14956902004011,
+   "UCLA Bell-Air M1": 57.98083035845274
+  },
+  "nearest training list": {
+   "VIPER M2": 59.73731789937447,
+   "Duck Force One M1": 48.290228107082456,
+   "Cornell 2021-22 M1": 80.63535852065777,
+   "UNSW BRICK M1": 48.7300764545808,
+   "UCLA Bell-Air M1": 62.91954713956517
+  },
+  "random training aircraft": {
+   "VIPER M2": 49.10664947504144,
+   "Duck Force One M1": 47.12245415363813,
+   "Cornell 2021-22 M1": 54.7574454072077,
+   "UNSW BRICK M1": 47.96179129729825,
+   "UCLA Bell-Air M1": 61.77697189483228
+  }
+ },
+ "read": [
+  {
+   "text": "Wingspan 183 cm. Structure: wing 1869 g at 66 cm from the nose, horizontal tail 136 g at 160 cm from the nose, fin 163 g at 156 cm from the nose, fuselage 1052 g at 56 cm from the nose. Equipment: motor 871 g at 5 cm from the nose; flight controller and receiver 844 g at 18 cm from the nose; battery 708 g at 33 cm from the nose; main landing gear 254 g at 67 cm from the nose; nose landing gear 64 g at 13 cm from the nose; tail boom 200 g at 118 cm from the nose; internal fuel tank 6804 g at 60 cm from the nose; external fuel tanks 4536 g at 68 cm from the nose; X-1 vehicle 73 g at 67 cm from the nose. Static margin 18.1 %.",
+   "struct": {
+    "wing": 1.869,
+    "htail": 0.336,
+    "vtail": 0.163,
+    "fuselage": 1.052
+   },
+   "struct_x": {
+    "wing": 0.66,
+    "htail": 1.18,
+    "vtail": 1.56,
+    "fuselage": 0.56
+   },
+   "tail": null,
+   "comps": {
+    "motor": [
+     0.871,
+     0.05
+    ],
+    "avionics": [
+     0.844,
+     0.18
+    ],
+    "battery": [
+     0.708,
+     0.33
+    ],
+    "main landing gear": [
+     0.254,
+     0.67
+    ],
+    "landing gear": [
+     0.064,
+     0.13
+    ],
+    "internal fuel tank": [
+     6.804,
+     0.6
+    ],
+    "external fuel tanks": [
+     4.5360000000000005,
+     0.68
+    ],
+    "motor 2": [
+     0.073,
+     null
+    ]
+   },
+   "span": 1.83,
+   "margin": 0.18100000000000002
+  },
+  {
+   "text": "Wingspan 118 cm. Structure: wing 735 g at 36 cm from the nose, horizontal tail 91 g at 108 cm from the nose, fin 50 g at 108 cm from the nose, fuselage 386 g at 37 cm from the nose. Equipment: motor and propeller 390 g at 3 cm from the nose; nose cone 154 g at 9 cm from the nose; front gear 104 g at 14 cm from the nose; battery 689 g at 19 cm from the nose; receiver 23 g at 24 cm from the nose; servo battery 45 g at 24 cm from the nose; gyroscope 23 g at 24 cm from the nose; main gear 127 g at 37 cm from the nose; tail boom 163 g at 66 cm from the nose. Static margin 21.8 %.",
+   "struct": {
+    "wing": 0.735,
+    "htail": 0.254,
+    "vtail": 0.05,
+    "fuselage": 0.386
+   },
+   "struct_x": {
+    "wing": 0.36,
+    "htail": 0.66,
+    "vtail": 1.08,
+    "fuselage": 0.37
+   },
+   "tail": null,
+   "comps": {
+    "motor": [
+     0.39,
+     0.03
+    ],
+    "cone": [
+     0.154,
+     0.14
+    ],
+    "front gear": [
+     0.10400000000000001,
+     0.24
+    ],
+    "battery": [
+     0.6890000000000001,
+     0.19
+    ],
+    "avionics": [
+     0.023,
+     0.24
+    ],
+    "servo battery": [
+     0.045,
+     null
+    ],
+    "motor 2": [
+     0.023,
+     null
+    ],
+    "main gear": [
+     0.127,
+     null
+    ]
+   },
+   "span": 1.18,
+   "margin": 0.218
+  },
+  {
+   "text": "Wingspan 243 cm. Structure: wing 766 g at 47 cm from the nose, horizontal tail 96 g at 185 cm from the nose, fin 45 g at 188 cm from the nose, fuselage 952 g at 43 cm from the nose. Equipment: batteries 634 g at 5 cm from the nose; receiver 9 g at 33 cm from the nose; speed controllers 36 g at 26 cm from the nose; motors 280 g at 26 cm from the nose; propellers 139 g at 25 cm from the nose; nose gear 106 g at 24 cm from the nose; rear gear 423 g at 60 cm from the nose; control servos 38 g at 100 cm from the nose; gear servos 15 g at 63 cm from the nose; front gear servo 9 g at 22 cm from the nose; dropping mechanism 161 g at 54 cm from the nose. Static margin 55.0 %.",
+   "struct": {
+    "wing": 0.766,
+    "htail": 0.096,
+    "vtail": 0.045,
+    "fuselage": 0.9520000000000001
+   },
+   "struct_x": {
+    "wing": 0.47000000000000003,
+    "htail": 1.85,
+    "vtail": 1.8800000000000001,
+    "fuselage": 0.43
+   },
+   "tail": null,
+   "comps": {
+    "battery": [
+     0.634,
+     0.05
+    ],
+    "avionics": [
+     0.009000000000000001,
+     0.33
+    ],
+    "speed controllers": [
+     0.036000000000000004,
+     0.26
+    ],
+    "motor": [
+     0.28,
+     0.26
+    ],
+    "battery 2": [
+     0.139,
+     0.25
+    ],
+    "gear": [
+     0.106,
+     0.24
+    ],
+    "rear gear": [
+     0.423,
+     0.6
+    ],
+    "control servos": [
+     0.038,
+     1.0
+    ],
+    "gear servos": [
+     0.015,
+     0.63
+    ],
+    "front gear servo": [
+     0.009000000000000001,
+     0.22
+    ],
+    "dropping mechanism": [
+     0.161,
+     null
+    ]
+   },
+   "span": 2.43,
+   "margin": 0.55
+  },
+  {
+   "text": "Wingspan 183 cm. Structure: wing 2595 g at 50 cm from the nose, horizontal tail 399 g at 166 cm from the nose, fin 127 g at 166 cm from the nose, fuselage 1048 g at 63 cm from the nose. Equipment: propellers 172 g at 31 cm from the nose; winglets 408 g at 64 cm from the nose; battery 957 g at 25 cm from the nose. Static margin 17.4 %.",
+   "struct": {
+    "wing": 3.003,
+    "htail": 0.399,
+    "vtail": 0.127,
+    "fuselage": 1.048
+   },
+   "struct_x": {
+    "wing": 0.64,
+    "htail": 1.6600000000000001,
+    "vtail": 1.6600000000000001,
+    "fuselage": 0.63
+   },
+   "tail": null,
+   "comps": {
+    "motor": [
+     0.17200000000000001,
+     null
+    ],
+    "battery": [
+     0.9570000000000001,
+     0.25
+    ]
+   },
+   "span": 1.83,
+   "margin": 0.174
+  },
+  {
+   "text": "Wingspan 183 cm. Structure: wing 680 g at 30 cm from the nose, horizontal tail 113 g at 115 cm from the nose, fin 64 g at 115 cm from the nose, fuselage 295 g at 71 cm from the nose. Equipment: landing gear 513 g at 34 cm from the nose; X-1 and release mechanism 45 g at 36 cm from the nose; motor and propeller 680 g at 3 cm from the nose; battery 680 g at 22 cm from the nose; speed controller 118 g at 22 cm from the nose; avionics battery 59 g at 106 cm from the nose. Static margin 15.0 %.",
+   "struct": {
+    "wing": 0.68,
+    "htail": 0.113,
+    "vtail": 0.064,
+    "fuselage": 0.295
+   },
+   "struct_x": {
+    "wing": 0.3,
+    "htail": 1.1500000000000001,
+    "vtail": 1.1500000000000001,
+    "fuselage": 0.71
+   },
+   "tail": null,
+   "comps": {
+    "equipment landing ge": [
+     0.513,
+     0.34
+    ],
+    "avionics": [
+     0.045,
+     0.36
+    ],
+    "motor": [
+     0.68,
+     0.03
+    ],
+    "battery": [
+     0.68,
+     0.22
+    ],
+    "speed controller": [
+     0.11800000000000001,
+     0.22
+    ],
+    "avionics 2": [
+     0.059000000000000004,
+     1.06
+    ]
+   },
+   "span": 1.83,
+   "margin": 0.15
+  }
+ ],
+ "seconds": 22.40925168991089
+}

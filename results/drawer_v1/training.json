@@ -1,0 +1,215 @@
+{
+ "what": "training of the drawer and of its two reading heads; losses are flow-matching losses on training requests and on 600 training aircraft kept back",
+ "parameters": 15830810,
+ "aircraft": 23300,
+ "aircraft_kept_back": 600,
+ "requests": 68969,
+ "requests_made": 70753,
+ "minutes": 37.5,
+ "seed": {
+  "aircraft": 101,
+  "stage 1": 0,
+  "stage 2": 1
+ },
+ "stage 1": {
+  "learning_rate": 0.0006,
+  "stopped": "at step 4500, before the loss on the aircraft kept back began to rise (the run went on to step 6500)",
+  "log": [
+   {
+    "step": 500,
+    "loss": 1.5569,
+    "held": 1.2742,
+    "minutes": 2.5258
+   },
+   {
+    "step": 1000,
+    "loss": 1.2829,
+    "held": 1.1735,
+    "minutes": 8.1821
+   },
+   {
+    "step": 1500,
+    "loss": 1.2398,
+    "held": 1.1497,
+    "minutes": 10.8963
+   },
+   {
+    "step": 2000,
+    "loss": 1.2218,
+    "held": 1.139,
+    "minutes": 13.8624
+   },
+   {
+    "step": 2500,
+    "loss": 1.2102,
+    "held": 1.134,
+    "minutes": 16.4266
+   },
+   {
+    "step": 3000,
+    "loss": 1.203,
+    "held": 1.1281,
+    "minutes": 19.0115
+   },
+   {
+    "step": 3500,
+    "loss": 1.1949,
+    "held": 1.1254,
+    "minutes": 21.752
+   },
+   {
+    "step": 4000,
+    "loss": 1.1878,
+    "held": 1.1261,
+    "minutes": 24.5492
+   },
+   {
+    "step": 4500,
+    "loss": 1.1818,
+    "held": 1.1253,
+    "minutes": 27.4918
+   },
+   {
+    "step": 5000,
+    "loss": 1.1763,
+    "held": 1.1268,
+    "minutes": 30.4965
+   },
+   {
+    "step": 5500,
+    "loss": 1.165,
+    "held": 1.1296,
+    "minutes": 33.5612
+   },
+   {
+    "step": 6000,
+    "loss": 1.1544,
+    "held": 1.1363,
+    "minutes": 36.2839
+   },
+   {
+    "step": 6500,
+    "loss": 1.1406,
+    "held": 1.1467,
+    "minutes": 39.0551
+   }
+  ]
+ },
+ "stage 2": {
+  "learning_rate": 0.0002,
+  "dropout": 0.15,
+  "start": "step 4500 of stage 1",
+  "log": [
+   {
+    "step": 500,
+    "loss": 1.1859,
+    "held": 1.1316,
+    "minutes": 2.6629
+   },
+   {
+    "step": 1000,
+    "loss": 1.1773,
+    "held": 1.1309,
+    "minutes": 5.3372
+   },
+   {
+    "step": 1500,
+    "loss": 1.1702,
+    "held": 1.1309,
+    "minutes": 7.9994
+   },
+   {
+    "step": 1868,
+    "loss": 1.167,
+    "held": 1.1304,
+    "minutes": 10.0233
+   }
+  ]
+ },
+ "guidance_chosen_on_validation": {
+  "1": {
+   "first draft suits the masses": 70.3,
+   "wording met": 93.9,
+   "wording never met": 64.1
+  },
+  "1.5": {
+   "first draft suits the masses": 92.0,
+   "wording met": 99.8,
+   "wording never met": 69.0
+  },
+  "2 (chosen)": {
+   "first draft suits the masses": 95.3,
+   "wording met": 99.9,
+   "wording never met": 69.9
+  },
+  "3": {
+   "first draft suits the masses": 96.3,
+   "wording met": 100.0,
+   "wording never met": 70.3
+  }
+ },
+ "numbers_head": {
+  "right": 17994,
+  "numbers": 18022,
+  "whole_requests": 1758,
+  "requests": 1784,
+  "by_meaning": {
+   "wing": [
+    1812,
+    1815
+   ],
+   "htail": [
+    1442,
+    1453
+   ],
+   "vtail": [
+    1464,
+    1465
+   ],
+   "fuselage": [
+    1785,
+    1785
+   ],
+   "whole tail": [
+    292,
+    295
+   ],
+   "battery": [
+    2532,
+    2534
+   ],
+   "motor": [
+    2077,
+    2077
+   ],
+   "avionics": [
+    1762,
+    1764
+   ],
+   "camera": [
+    992,
+    992
+   ],
+   "other": [
+    1302,
+    1308
+   ],
+   "span": [
+    898,
+    898
+   ],
+   "margin": [
+    1636,
+    1636
+   ]
+  }
+ },
+ "words_head": {
+  "requests": 1784,
+  "word_classes": 1924,
+  "found": 1906,
+  "false": 8,
+  "requests_right": 1764
+ },
+ "heads_parameters": 1022200
+}

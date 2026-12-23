@@ -275,8 +275,21 @@ def t_real_aircraft():
             "in the list | Wingspan check |"), rows
 
 
+DRAW = "results/drawer_v1"                          # drawing a UAV from a request, and correcting one
+
+
+def t_drawn():
+    """UAVs drawn from 300 test lists: the drawer and three simple alternatives behind the same selection by physics. A drawing counts when the
+    margin is 10 ± 1 %, the battery lies inside the fuselage and every written mass is usual for the drawn size."""
+    a, b, c = (_load(f"{DRAW}/{n}.json")["table"] for n in ("a1_test", "a2_test", "a2_ood"))
+    rows = [[label, f"{a[k]['best']['ok']:.1f} %", f"{a[k]['first']['ok']:.1f} %", f"{b[k]['best']['overlap']:.0f} %", f"{c[k]['best']['overlap']:.0f} %"] for k, label in (
+        ("drawer", "**The drawer**"), ("nearest training list", "The training aircraft with the nearest lists"), ("random training aircraft", "Random training aircraft"),
+        ("drawer, another request", "The drawer's drafts for another request"))]
+    return ("| Drafts from | Masses and \"margin 10 %\": right, best of 48 | right, first draft | Full list: overlap with the true aircraft, familiar shapes | unseen shapes |", rows)
+
+
 REPORT_TABLES = (t_mm_exam, t_methods, t_mm_ablation, t_mm_check, t_mm_text, t_mm_drawings, t_mm_real, t_mm_items, t_mm_sources, t_physics,
-                 t_real_aircraft)
+                 t_real_aircraft, t_drawn)
 
 
 def report_tables() -> list[tuple[str, list[list[str]]]]:
