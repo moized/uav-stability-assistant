@@ -85,8 +85,7 @@ def t_methods():
             row("Drawing alone (CLIP, regression)", simple, "image_only"),
             row("List alone (boosted trees)", simple, "text_only"),
             row("Shuffled labels (blind control)", simple, "shuffled"),
-            ["Always \"stable\" (base rate)", "-", "-", f"{100 * _base_rate('test'):.1f} / {100 * _base_rate('ood'):.1f}", "-"],
-            row("True planform (upper bound)", simple, "oracle_geom")]
+            ["Always \"stable\" (base rate)", "-", "-", f"{100 * _base_rate('test'):.1f} / {100 * _base_rate('ood'):.1f}", "-"]]
     return "| Method | Familiar shapes | Unseen shapes | \"Stable?\" right (%) | New aircraft |", rows
 
 
@@ -108,7 +107,6 @@ def t_mm_exam():
         return [label, " / ".join(f"{x:.2f}" for x in v), f"{st.mean(v):.2f}" if len(v) == 3 else "-"]
     rows = [row("**Two-tower CLIP: drawing and list, trained together**", _mm_exam("_redraw")),
             row("Trained without the margin's error", _mm_exam("_redraw_nomargin")),
-            row("Trained on the dataset's own drawings only (seed 0; not chosen)", _mm_exam("")),
             row("One look at the drawing", part["one_look"]),
             row("One look, without the edge branch", part["no_edges"]),
             row("One look, measured in whole pixels", part["earlier_measurement"]),
@@ -159,66 +157,46 @@ def t_mm_text():
                 ("frozen free texts", "Free texts written for the rules, English and Turkish"))])
 
 
-CONDITIONS = [("clean", "Clean"), ("lowres", "Down to 96 px and back"), ("rotate", "Rotation 15 degrees"), ("blur", "Blur, radius 2 px"),
-              ("occlude", "15 % occluded"), ("noise", "Gaussian noise, sigma 25"), ("saltpepper", "Salt-and-pepper, 5 % of pixels")]
+CONDITIONS = [("clean", "Clean"), ("lowres", "Down to 96 px and back"), ("rotate", "Rotation, 15 degrees"), ("blur", "Blur, radius 2 px"),
+              ("noise", "Noise, sigma 25"), ("saltpepper", "Salt and pepper, 5 %"), ("occlude", "15 % hidden")]
 
 
 def t_mm_drawings():
-    """Clean and corrupted test drawings (seed 0): the assistant's model, the image-only CLIP and the U-Net, each with its own gate
-    calibrated by the same rule: median static-margin error with every drawing answered (an unreadable one counts as the largest
-    error), and the share left without an answer (refused by the gate, or a planform that cannot be measured). JPEG compression
-    and two more noise levels are in the result files."""
-    two = _load(f"{MM}/robustness_test_sketch.json")["kinds"]
-    clip = _load(f"{ONLY}/robustness_test_sketch.json")["kinds"]
-    unet = _load("results/gate_v1/gate_eval_test_sketch.json")["conditions"]
-    cell = lambda c: f"{c['sm_medae_pct_mac']:.1f}; {_share(c['no_answer_share'])}"
-    rows = []
-    for k, label in CONDITIONS:
-        u = unet[k]
-        none = u["rejected"] + u["accepted"]["n_no_answer"] / u["all"]["n"]
-        rows.append([label, cell(two[k]), cell(clip[k]), f"{u['all']['sm_medae_pct_mac']:.1f}; {_share(none)}"])
-    return "| Test drawings, seed 0: median error; no answer | Two-tower CLIP | Image-only CLIP | U-Net |", rows
+    """Clean and damaged test drawings read by the assistant's model (seed 0): median static-margin error with every drawing
+    answered (an unreadable one counts as the largest error), and the share left without an answer (refused by the gate, or a
+    planform that cannot be measured). JPEG compression and two more noise levels are in the result file, the image-only CLIP
+    and the U-Net on the same drawings in results/clip_path_v1/ and results/gate_v1/."""
+    kinds = _load(f"{MM}/robustness_test_sketch.json")["kinds"]
+    return ("| Test drawings, seed 0 | " + " | ".join(label for _, label in CONDITIONS) + " |",
+            [["Median error, % MAC", *(f"{kinds[k]['sm_medae_pct_mac']:.1f}" for k, _ in CONDITIONS)],
+             ["No answer", *(_share(kinds[k]["no_answer_share"]) for k, _ in CONDITIONS)]])
 
 
 def t_mm_real():
-    """The nine real top views: chord and neutral-point errors of the assistant's model, the image-only CLIP and the
-    U-Net, with the decision of the first two readers' own gates (the U-Net's gate refuses all nine)."""
-    two = _load(f"{MM}/real_drawings.json")
-    dense = _load(f"{ONLY}/real_drawings_gate.json")
-    unet = _load("results/real_v4/perception_dr.json")
-    err = lambda r: "not read" if r is None else f"{r['mac_error_pct']:+.0f} %, {r['np_error_pct_mac']:+.1f}"
-    gate = lambda r: "refused" if r["gate_failed"] else "passed"
-    rows = []
+    """The nine real top views read by the assistant's model: chord and neutral-point errors and the gate's decision (the
+    image-only CLIP and the U-Net on the same drawings: results/clip_path_v1/real_drawings_gate.json, results/real_v4/)."""
+    two, rows = _load(f"{MM}/real_drawings.json"), []
     for group, note in (("earlier", ""), ("heldout", "*")):                    # *: played no part in designing the technical style
         for name, r in two[group].items():
-            if name.startswith("_"):
-                continue
-            d = dense[group][name]
-            rows.append([name.replace("UCSD ", "") + note, err(r["clip_multimodal"]), gate(r), err(d["clip_dense"]), gate(d),
-                         err(unet[group][name]["unet_old"]["unet"])])
-    return ("| Real drawing | Two-tower CLIP: MAC, NP error | Its gate | Image-only CLIP: MAC, NP error | Its gate | "
-            "U-Net: MAC, NP error |"), rows
+            if not name.startswith("_"):
+                e = r["clip_multimodal"]
+                rows.append([name.replace("UCSD ", "") + note, f"{e['mac_error_pct']:+.0f} %", f"{e['np_error_pct_mac']:+.1f}",
+                             "refused" if r["gate_failed"] else "passed"])
+    return "| Real drawing | Chord error | Neutral-point error, % MAC | Quality gate |", rows
 
 
 def t_mm_items():
-    """The other evaluation items (test split, seed 0) with each reader in the assistant's place."""
-    gates = [_load(f"{MM}/gate_thresholds.json"), _load(f"{ONLY}/gate_thresholds.json"), _load("results/gate_v1/thresholds.json")]
-    advice = [_load(f"{MM}/system_test_sketch_clip_multimodal_vlm.json"), _load(f"{ONLY}/system_test_sketch_clip_dense_vlm.json"),
-              _load("results/system_v2/system_test_sketch_unet_vlm.json")]
-    use = [_load(f"{MM}/resources_sketch.json")["paths"]["clip_multimodal"], _load(f"{ONLY}/resources_sketch.json")["paths"]["clip_dense"],
-           _load("results/resources_v1/resources_sketch.json")["paths"]["hybrid"]]
-    a, b, c = (u["models"] for u in use)
-    rows = [["Clean validation drawings refused by the gate (its calibration)", *(_share(g["clean_rejected_fraction"]) for g in gates)],
-            ["True margin in the 5-25 % band after the battery advice",
-             *(f"{100 * s['success_in_band']:.1f} % {_ci(s['success_in_band_95ci'], 100)}" for s in advice)],
-            ["Distance to the 10 % target, median / P90 (% MAC)",
-             *(f"{s['target_error_median_pct_mac']:.1f} / {s['target_error_p90_pct_mac']:.1f}" for s in advice)],
-            ["\"Fits in the fuselage\" answer right", *(f"{100 * s['fits_agreement']:.1f} %" for s in advice)],
-            ["Reader parameters (weights file)", f"{a['params'] / 1e6:.1f} M ({a['file_mib']:.0f} MiB)",
-             f"{b['dense_params'] / 1e6:.1f} M ({b['dense_file_mib']:.0f} MiB)", f"{c['unet_params'] / 1e6:.2f} M ({c['unet_file_mib']:.1f} MiB)"],
-            ["Peak memory of the whole assistant (MiB)", *(f"{u['peak_mib_after_queries']:.0f}" for u in use)],
-            ["Time per query, P50 / P95 (ms)", *(f"{u['query_ms']['p50']:.0f} / {u['query_ms']['p95']:.0f}" for u in use)]]
-    return "| Item (test split, seed 0) | Two-tower CLIP | Image-only CLIP | U-Net |", rows
+    """The other evaluation items of the assistant with its model (test split, seed 0)."""
+    s = _load(f"{MM}/system_test_sketch_clip_multimodal_vlm.json")
+    u = _load(f"{MM}/resources_sketch.json")["paths"]["clip_multimodal"]
+    rows = [["Clean validation drawings refused by the gate (its calibration)", _share(_load(f"{MM}/gate_thresholds.json")["clean_rejected_fraction"])],
+            ["True margin in the 5-25 % band after the battery advice", f"{100 * s['success_in_band']:.1f} % {_ci(s['success_in_band_95ci'], 100)}"],
+            ["Distance to the 10 % target, median / P90", f"{s['target_error_median_pct_mac']:.1f} / {s['target_error_p90_pct_mac']:.1f} % MAC"],
+            ["\"Fits in the fuselage\" answer right", f"{100 * s['fits_agreement']:.1f} %"],
+            ["Model parameters (weights file)", f"{u['models']['params'] / 1e6:.1f} M ({u['models']['file_mib']:.0f} MiB)"],
+            ["Peak memory of the whole assistant", f"{u['peak_mib_after_queries']:.0f} MiB"],
+            ["Time per query on a CPU, P50 / P95", f"{u['query_ms']['p50']:.0f} / {u['query_ms']['p95']:.0f} ms"]]
+    return "| The assistant (test split, seed 0) | Value |", rows
 
 
 def t_mm_sources():
