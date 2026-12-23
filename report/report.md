@@ -566,7 +566,7 @@ aircraft is built, so that the warning about the wingspan compares like with lik
 - **Claude** (Anthropic, through Claude Code), the main AI tool of this project, worked out the architecture and the training, wrote most of the code, generated the data, ran the experiments, checked the
   references against their publishers' pages, and drafted most of this report and the README.
 - **The student** chose the problem and decided what to build: a CLIP trained for this task, one model for both inputs, nothing that resembles the unseen shapes in its training data, and the other direction, a UAV
-  drawn from masses and words. The student also decided on Claude's proposals, such as the exam of Section 5, predicted the outcome of key experiments before seeing it, and reviewed the results.
+  drawn from masses and words. The student also decided on Claude's proposals, such as the exam of Section 5, predicted the outcome of several experiments before seeing it, and reviewed the results.
 
 ## References
 
