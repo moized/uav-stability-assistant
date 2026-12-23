@@ -4,10 +4,10 @@
   "what": "words: \"Wing 400 g, fuselage 700 g, battery 500 g, tail 60 g, motor 120 g. Draw the UAV with a static margin of 10 %.\"",
   "answer": "Drawn: wingspan 180 cm, length 121 cm, wing area 31 dm2, low tail. Static margin 10.0 % by physics; the assistant reads 8.4 % from the finished drawing. Battery 500 g at 49 cm from the nose, centre of gravity at 50 cm.",
   "margin": 0.10000000000000014,
-  "read_back": 0.08447462765717122,
+  "read_back": 0.08447462766060831,
   "margin_before": null,
   "picture": "examples/drawn/scene1.png",
-  "seconds": 5.3,
+  "seconds": 16.8,
   "aircraft": {
    "family": "classic",
    "span": 1.8049176010270807,
@@ -77,10 +77,10 @@
   "what": "words: \"Uzun ince kanatlı, T kuyruklu bir İHA çiz. Kanat 650 g, gövde 800 g, kuyruk 110 g, pil 600 g, motor 150 g, kamera 200 g. Marj %12 olsun.\"",
   "answer": "Drawn: wingspan 264 cm, length 167 cm, wing area 62 dm2, T-tail. Static margin 12.0 % by physics; the assistant reads 12.6 % from the finished drawing. Battery 600 g at 42 cm from the nose, centre of gravity at 58 cm.",
   "margin": 0.1199999999999998,
-  "read_back": 0.12634060340763095,
+  "read_back": 0.1263406034106826,
   "margin_before": null,
   "picture": "examples/drawn/scene2.png",
-  "seconds": 3.3,
+  "seconds": 4.2,
   "aircraft": {
    "family": "t_tail",
    "span": 2.641505113285827,
@@ -134,7 +134,7 @@
   "equipment_kg_m": {
    "battery": [
     0.6,
-    0.41745683571379794
+    0.41745683571300785
    ],
    "motor": [
     0.15,
@@ -145,28 +145,28 @@
     0.29153116749209707
    ]
   },
-  "x_cg_m": 0.5844386263861373,
-  "x_np_m": 0.6126182252058792,
+  "x_cg_m": 0.5844386263859485,
+  "x_np_m": 0.6126182252056903,
   "before": null
  },
  {
   "scene": 3,
   "what": "a drawing whose balance the battery alone cannot save",
   "answer": "Static margin now -25 %. Move the wing 13 cm aft (leading edge at the root 54 cm from the nose) and the battery 73 cm forward (to 19 cm from the nose). Then the margin is 10 %.",
-  "margin": 0.10000409606630276,
+  "margin": 0.10000409607247135,
   "read_back": null,
-  "margin_before": -0.2472977079999985,
+  "margin_before": -0.24729770800135104,
   "picture": "examples/drawn/scene3.png",
-  "seconds": 4.2,
+  "seconds": 6.3,
   "aircraft": {
    "family": "classic",
    "span": 2.67,
    "fus_len": 1.8329619032467552,
    "fus_width": 0.15536684396689857,
    "wing": {
-    "x_le_root": 0.5382109557622282,
+    "x_le_root": 0.5382109557591758,
     "chord_root": 0.5873406551385949,
-    "x_le_tip": 0.6558246986046452,
+    "x_le_tip": 0.6558246986015928,
     "chord_tip": 0.42402952268300964,
     "semi_span": 1.335,
     "z": 0.0
@@ -203,8 +203,8 @@
     0.9400000000000001
    ]
   },
-  "x_cg_m": 0.7465045435958031,
-  "x_np_m": 0.7975146532523516,
+  "x_cg_m": 0.7465045435944688,
+  "x_np_m": 0.7975146532541638,
   "before": {
    "aircraft": {
     "family": "classic",
@@ -259,9 +259,9 @@
   "answer": "Changed: wing aspect ratio 8.5 -> 10.1; tail: T-tail. Static margin now -5 %. Move the battery 12 cm forward (to 78 cm from the nose). Then the margin is 10 %.",
   "margin": 0.10000000000000007,
   "read_back": null,
-  "margin_before": -0.04822108385464176,
+  "margin_before": -0.0482210838594869,
   "picture": "examples/drawn/scene4.png",
-  "seconds": 3.5,
+  "seconds": 4.6,
   "aircraft": {
    "family": "t_tail",
    "span": 2.88,
@@ -319,7 +319,7 @@
    ],
    "battery": [
     0.47000000000000003,
-    0.7790068484167955
+    0.7790068484361559
    ],
    "avionics": [
     0.1,
@@ -330,8 +330,8 @@
     0.34
    ]
   },
-  "x_cg_m": 0.7399249003687179,
-  "x_np_m": 0.7686586664565157,
+  "x_cg_m": 0.739924900371723,
+  "x_np_m": 0.7686586664595207,
   "before": {
    "aircraft": {
     "family": "classic",
@@ -386,13 +386,13 @@
  },
  {
   "scene": 5,
-  "what": "a failure: \"Draw a flying wing without a tail. Wing 900 g, battery 500 g, motor 150 g. Static margin 8 %.\"",
-  "answer": "Drawn: wingspan 286 cm, length 191 cm, wing area 72 dm2, T-tail. Static margin 8.0 % by physics; the assistant reads 8.4 % from the finished drawing. Battery 500 g at 28 cm from the nose, centre of gravity at 69 cm. Not in the request, so a usual mass was taken: horizontal tail, fin, fuselage. The drawer knows only aircraft with a tail behind the wing and does not say that it was asked for something else.",
+  "what": "outside what it knows: \"Draw a flying wing without a tail. Wing 900 g, battery 500 g, motor 150 g. Static margin 8 %.\"",
+  "answer": "Drawn: wingspan 286 cm, length 191 cm, wing area 72 dm2, T-tail. Static margin 8.0 % by physics; the assistant reads 8.4 % from the finished drawing. Battery 500 g at 28 cm from the nose, centre of gravity at 69 cm. Not what was asked for: the request names a flying wing, and this model draws only a wing with a tail behind it. Not in the request, so a usual mass was taken: horizontal tail, fin, fuselage.",
   "margin": 0.08000000000000018,
-  "read_back": 0.08384563887279509,
+  "read_back": 0.08384563887838162,
   "margin_before": null,
   "picture": "examples/drawn/scene5.png",
-  "seconds": 3.0,
+  "seconds": 3.9,
   "aircraft": {
    "family": "t_tail",
    "span": 2.8554944728829836,
@@ -446,15 +446,15 @@
   "equipment_kg_m": {
    "battery": [
     0.5,
-    0.27977914866659237
+    0.2797791486614245
    ],
    "motor": [
     0.15,
     0.031270246134101086
    ]
   },
-  "x_cg_m": 0.6926946499905465,
-  "x_np_m": 0.7129293290445543,
+  "x_cg_m": 0.6926946499895983,
+  "x_np_m": 0.7129293290436061,
   "before": null
  }
 ]

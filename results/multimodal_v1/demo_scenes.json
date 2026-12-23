@@ -261,7 +261,7 @@
         0.8337924178743371
       ]
     },
-    "message": "Static margin 22 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 58 and 67 cm from the nose (ideal 65 cm; now 59 cm). For a 10 % margin, move the battery 34 cm aft (to 59 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 310 cm (259-370 cm), which would give a margin of about 72 % (57 to 83 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read winglets (408 g at 64 cm) as written; the rule-based reader, which is exact for a list in this form, was used instead.",
+    "message": "Static margin 22 % of the mean chord (stable, inside the 5-25 % band). Keep the centre of gravity between 58 and 67 cm from the nose (ideal 65 cm; now 59 cm). For a 10 % margin, move the battery 34 cm aft (to 59 cm from the nose; inside the fuselage). Check the input: the wingspan in the text is 183 cm, but the masses and the drawing's proportions together fit about 310 cm (259-370 cm), which would give a margin of about 72 % (57 to 83 %). Check the wingspan, or whether the list belongs to this drawing. Note: the tail's height is not visible from above, so a typical one was assumed; write 'T-tail' or 'low tail' in the list for a better answer; the model did not read winglets (408 g at 64 cm) as written; the rule-based reader, which found a place for every number of this list, was used instead.",
     "static_margin_low_tail": 0.19067025941093432
   }
 ]

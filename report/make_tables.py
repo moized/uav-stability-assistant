@@ -154,6 +154,7 @@ def t_mm_text():
     return ("| Parts lists (number) | CLIP's text tower: values right / whole lists right | Rules: values right / whole lists right |",
             [[f"{label} ({r[k]['lists']})", cell(r[k]["clip"]), cell(r[k]["rules"])] for k, label in (
                 ("template", "The test split's template"), ("new names", "Part names never used in training, English and Turkish"),
+                ("one sentence with commas", "Everything in one sentence, with commas"),
                 ("frozen free texts", "Free texts written for the rules, English and Turkish"))])
 
 

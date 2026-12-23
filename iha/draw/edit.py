@@ -51,6 +51,9 @@ def change(u: UAV, with_wish: np.ndarray, without: np.ndarray, moved: float = MO
         lo, hi = np.quantile(with_wish[:, f], KEEP)
         a, b = (from_z(np.where(np.arange(len(FIELDS)) == f, q, 0.0)[None])["values"][0, KEYS.index(k)] for q in (lo, hi))
         new = float(np.clip(v[KEYS.index(k)], a, b))
+        way = np.median(with_wish[:, f] - without[:, f]) * (1 if from_z(np.eye(len(FIELDS))[None, f])["values"][0, KEYS.index(k)] > from_z(np.zeros((1, len(FIELDS))))["values"][0, KEYS.index(k)] else -1)
+        if (new - v[KEYS.index(k)]) * way < 0:                                     # a large tail does not shrink when a large tail is wished for
+            new = v[KEYS.index(k)]
         if abs(new - v[KEYS.index(k)]) > 1e-9:
             v[KEYS.index(k)] = new
             names.append(k)

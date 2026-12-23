@@ -1,0 +1,1838 @@
+{
+ "split": "test",
+ "patterns": "new",
+ "messages": 100,
+ "done_right_pct": 95.0,
+ "asked_pct": 95.0,
+ "others_kept_pct": 100.0,
+ "margin_ok_pct": 100.0,
+ "battery_inside_pct": 100.0,
+ "read_right_pct": {
+  "model, list as context, second reader": 95.0,
+  "model, list as context": 85.0,
+  "model, message alone": 85.0
+ },
+ "by_kind": {
+  "battery": 100.0,
+  "difference": 50.0,
+  "margin": 100.0,
+  "camera": 100.0,
+  "span": 100.0,
+  "wing": 100.0,
+  "fuselage": 100.0,
+  "two": 100.0,
+  "shape": 100.0
+ },
+ "rows": [
+  {
+   "id": "g00002_l0",
+   "kind": "battery",
+   "message": "Pilin kütlesini 1170 g olarak değiştir",
+   "want": {
+    "battery": 1.17
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": false,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00011_l0",
+   "kind": "difference",
+   "message": "We found a battery that is 40 g lighter.",
+   "want": {
+    "battery": 0.13599999999999998
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": false,
+    "model, message alone": false
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00012_l0",
+   "kind": "margin",
+   "message": "Go for a 19 % margin.",
+   "want": {
+    "margin": 0.19
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00026_l0",
+   "kind": "camera",
+   "message": "It also carries a camera of 170 g.",
+   "want": {
+    "camera": 0.17
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00034_l0",
+   "kind": "span",
+   "message": "Açıklığı 140 cm yap",
+   "want": {
+    "span": 1.4
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00038_l0",
+   "kind": "wing",
+   "message": "Our wing came out at 340 g.",
+   "want": {
+    "wing": 0.34
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": false
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00041_l0",
+   "kind": "fuselage",
+   "message": "Gövdemiz 620 g",
+   "want": {
+    "fuselage": 0.62
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00042_l0",
+   "kind": "two",
+   "message": "Use a 1020 g battery and a 8 % margin.",
+   "want": {
+    "battery": 1.02,
+    "margin": 0.08
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00058_l0",
+   "kind": "shape",
+   "message": "düşük en-boy oranlı kanat kullan",
+   "want": {
+    "shape": "short wing"
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00062_l0",
+   "kind": "shape",
+   "message": "change it to untapered wing",
+   "want": {
+    "shape": "rectangular wing"
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00070_l0",
+   "kind": "battery",
+   "message": "What if the battery were 300 g?",
+   "want": {
+    "battery": 0.3
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00072_l0",
+   "kind": "difference",
+   "message": "We found a battery that is 50 g lighter.",
+   "want": {
+    "battery": 0.12000000000000001
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": false,
+    "model, message alone": false
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00079_l0",
+   "kind": "margin",
+   "message": "Set the static margin to 14 percent.",
+   "want": {
+    "margin": 0.14
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00086_l0",
+   "kind": "camera",
+   "message": "130 g ağırlığında bir kamera takıyoruz",
+   "want": {
+    "camera": 0.13
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": false,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00100_l0",
+   "kind": "span",
+   "message": "Açıklığı 130 cm yap",
+   "want": {
+    "span": 1.3
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00102_l0",
+   "kind": "wing",
+   "message": "Kanat 880 g çıktı",
+   "want": {
+    "wing": 0.88
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00106_l0",
+   "kind": "fuselage",
+   "message": "The body is 750 g now.",
+   "want": {
+    "fuselage": 0.75
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00112_l0",
+   "kind": "two",
+   "message": "Use a 820 g battery and a 15 % margin.",
+   "want": {
+    "battery": 0.82,
+    "margin": 0.15
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00117_l0",
+   "kind": "shape",
+   "message": "kısa geniş kanat yapar mısın",
+   "want": {
+    "shape": "short wing"
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00118_l0",
+   "kind": "shape",
+   "message": "uca doğru daralan kanat kullan",
+   "want": {
+    "shape": "tapered wing"
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00125_l0",
+   "kind": "battery",
+   "message": "The battery should weigh 340 g.",
+   "want": {
+    "battery": 0.34
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00131_l0",
+   "kind": "difference",
+   "message": "Cut the battery by 80 g.",
+   "want": {
+    "battery": 0.655
+   },
+   "read": {
+    "model, list as context, second reader": false,
+    "model, list as context": false,
+    "model, message alone": false
+   },
+   "asked": false,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": false
+  },
+  {
+   "id": "g00143_l0",
+   "kind": "margin",
+   "message": "Hedef marj %11",
+   "want": {
+    "margin": 0.11
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00144_l0",
+   "kind": "camera",
+   "message": "It also carries a camera of 110 g.",
+   "want": {
+    "camera": 0.11
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00158_l0",
+   "kind": "span",
+   "message": "230 cm kanat açıklığı istiyorum",
+   "want": {
+    "span": 2.3
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00162_l0",
+   "kind": "wing",
+   "message": "Our wing came out at 560 g.",
+   "want": {
+    "wing": 0.56
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": false
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00168_l0",
+   "kind": "fuselage",
+   "message": "Gövdemiz 560 g",
+   "want": {
+    "fuselage": 0.56
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00174_l0",
+   "kind": "two",
+   "message": "With a battery of 640 g, keep the margin at 9 %.",
+   "want": {
+    "battery": 0.64,
+    "margin": 0.09
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00178_l0",
+   "kind": "shape",
+   "message": "redraw it with big tail",
+   "want": {
+    "shape": "large tail"
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00195_l0",
+   "kind": "shape",
+   "message": "change it to swept-back wing",
+   "want": {
+    "shape": "swept wing"
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00197_l0",
+   "kind": "battery",
+   "message": "The battery should weigh 470 g.",
+   "want": {
+    "battery": 0.47
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00202_l0",
+   "kind": "difference",
+   "message": "Cut the battery by 50 g.",
+   "want": {
+    "battery": 0.373
+   },
+   "read": {
+    "model, list as context, second reader": false,
+    "model, list as context": false,
+    "model, message alone": false
+   },
+   "asked": false,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": false
+  },
+  {
+   "id": "g00205_l0",
+   "kind": "margin",
+   "message": "Hedef marj %7",
+   "want": {
+    "margin": 0.07
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00214_l0",
+   "kind": "camera",
+   "message": "Put a 340 g camera in it.",
+   "want": {
+    "camera": 0.34
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00224_l0",
+   "kind": "span",
+   "message": "I need a wingspan of 2.7 m.",
+   "want": {
+    "span": 2.7
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00245_l0",
+   "kind": "wing",
+   "message": "Our wing came out at 530 g.",
+   "want": {
+    "wing": 0.53
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00251_l0",
+   "kind": "fuselage",
+   "message": "The body is 810 g now.",
+   "want": {
+    "fuselage": 0.81
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00258_l0",
+   "kind": "two",
+   "message": "Use a 310 g battery and a 13 % margin.",
+   "want": {
+    "battery": 0.31,
+    "margin": 0.13
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00266_l0",
+   "kind": "shape",
+   "message": "sivrilen kanat istiyorum",
+   "want": {
+    "shape": "tapered wing"
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00282_l0",
+   "kind": "shape",
+   "message": "add untapered wing",
+   "want": {
+    "shape": "rectangular wing"
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00290_l0",
+   "kind": "battery",
+   "message": "Batarya olarak 670 g kullan",
+   "want": {
+    "battery": 0.67
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00292_l0",
+   "kind": "difference",
+   "message": "Cut the battery by 130 g.",
+   "want": {
+    "battery": 0.656
+   },
+   "read": {
+    "model, list as context, second reader": false,
+    "model, list as context": false,
+    "model, message alone": false
+   },
+   "asked": false,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": false
+  },
+  {
+   "id": "g00296_l0",
+   "kind": "margin",
+   "message": "Statik marjı %19 yap",
+   "want": {
+    "margin": 0.19
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00301_l0",
+   "kind": "camera",
+   "message": "200 g ağırlığında bir kamera takıyoruz",
+   "want": {
+    "camera": 0.2
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00302_l0",
+   "kind": "span",
+   "message": "Scale it to a 140 cm span.",
+   "want": {
+    "span": 1.4
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00307_l0",
+   "kind": "wing",
+   "message": "Kanat 240 g çıktı",
+   "want": {
+    "wing": 0.24
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": false
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00312_l0",
+   "kind": "fuselage",
+   "message": "The body is 730 g now.",
+   "want": {
+    "fuselage": 0.73
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00325_l0",
+   "kind": "two",
+   "message": "Use a 230 g battery and a 20 % margin.",
+   "want": {
+    "battery": 0.23,
+    "margin": 0.2
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00326_l0",
+   "kind": "shape",
+   "message": "I want large tail",
+   "want": {
+    "shape": "large tail"
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00327_l0",
+   "kind": "shape",
+   "message": "düşük en-boy oranlı kanat kullan",
+   "want": {
+    "shape": "short wing"
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00328_l0",
+   "kind": "battery",
+   "message": "Pilin kütlesini 510 g olarak değiştir",
+   "want": {
+    "battery": 0.51
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": false,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00338_l0",
+   "kind": "difference",
+   "message": "Cut the battery by 70 g.",
+   "want": {
+    "battery": 0.188
+   },
+   "read": {
+    "model, list as context, second reader": false,
+    "model, list as context": false,
+    "model, message alone": false
+   },
+   "asked": false,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": false
+  },
+  {
+   "id": "g00345_l0",
+   "kind": "margin",
+   "message": "Marjı yüzde 17 olarak ayarla",
+   "want": {
+    "margin": 0.17
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00348_l0",
+   "kind": "camera",
+   "message": "190 g ağırlığında bir kamera takıyoruz",
+   "want": {
+    "camera": 0.19
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": false,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00350_l0",
+   "kind": "span",
+   "message": "I need a wingspan of 3.0 m.",
+   "want": {
+    "span": 3.0
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00351_l0",
+   "kind": "wing",
+   "message": "Our wing came out at 560 g.",
+   "want": {
+    "wing": 0.56
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": false
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00384_l0",
+   "kind": "fuselage",
+   "message": "Gövdemiz 630 g",
+   "want": {
+    "fuselage": 0.63
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00390_l0",
+   "kind": "two",
+   "message": "Use a 990 g battery and a 17 % margin.",
+   "want": {
+    "battery": 0.99,
+    "margin": 0.17
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00392_l0",
+   "kind": "shape",
+   "message": "give it swept-back wing",
+   "want": {
+    "shape": "swept wing"
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00393_l0",
+   "kind": "shape",
+   "message": "düşük en-boy oranlı kanat istiyorum",
+   "want": {
+    "shape": "short wing"
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00398_l0",
+   "kind": "battery",
+   "message": "Pilin kütlesini 660 g olarak değiştir",
+   "want": {
+    "battery": 0.66
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": false,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00421_l0",
+   "kind": "difference",
+   "message": "Cut the battery by 100 g.",
+   "want": {
+    "battery": 0.751
+   },
+   "read": {
+    "model, list as context, second reader": false,
+    "model, list as context": false,
+    "model, message alone": false
+   },
+   "asked": false,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": false
+  },
+  {
+   "id": "g00426_l0",
+   "kind": "margin",
+   "message": "Can we have 19 % margin?",
+   "want": {
+    "margin": 0.19
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00429_l0",
+   "kind": "camera",
+   "message": "It also carries a camera of 290 g.",
+   "want": {
+    "camera": 0.29
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00430_l0",
+   "kind": "span",
+   "message": "Scale it to a 2.0 m span.",
+   "want": {
+    "span": 2.0
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00431_l0",
+   "kind": "wing",
+   "message": "Kanat 390 g çıktı",
+   "want": {
+    "wing": 0.39
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00432_l0",
+   "kind": "fuselage",
+   "message": "Gövdemiz 310 g",
+   "want": {
+    "fuselage": 0.31
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00433_l0",
+   "kind": "two",
+   "message": "Use a 210 g battery and a 19 % margin.",
+   "want": {
+    "battery": 0.21,
+    "margin": 0.19
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00439_l0",
+   "kind": "shape",
+   "message": "uca doğru daralan kanat olsun",
+   "want": {
+    "shape": "tapered wing"
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00444_l0",
+   "kind": "shape",
+   "message": "give it swept-back wing",
+   "want": {
+    "shape": "swept wing"
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00448_l0",
+   "kind": "battery",
+   "message": "Pil 540 g olsa nasıl olur?",
+   "want": {
+    "battery": 0.54
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00455_l0",
+   "kind": "difference",
+   "message": "Bataryadan 20 g eksilt",
+   "want": {
+    "battery": 0.134
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": false,
+    "model, message alone": false
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00478_l0",
+   "kind": "margin",
+   "message": "Marjı yüzde 17 olarak ayarla",
+   "want": {
+    "margin": 0.17
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00480_l0",
+   "kind": "camera",
+   "message": "Bir de 360 g kamera koy",
+   "want": {
+    "camera": 0.36
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00481_l0",
+   "kind": "span",
+   "message": "Açıklığı 170 cm yap",
+   "want": {
+    "span": 1.7
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00491_l0",
+   "kind": "wing",
+   "message": "Kanat 520 g çıktı",
+   "want": {
+    "wing": 0.52
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00499_l0",
+   "kind": "fuselage",
+   "message": "Gövdemiz 820 g",
+   "want": {
+    "fuselage": 0.82
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00503_l0",
+   "kind": "two",
+   "message": "Use a 520 g battery and a 18 % margin.",
+   "want": {
+    "battery": 0.52,
+    "margin": 0.18
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00515_l0",
+   "kind": "shape",
+   "message": "uzun dar kanat koy",
+   "want": {
+    "shape": "long wing"
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00523_l0",
+   "kind": "shape",
+   "message": "kısa gövde",
+   "want": {
+    "shape": "short fuselage"
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00531_l0",
+   "kind": "battery",
+   "message": "Pil 780 g olsa nasıl olur?",
+   "want": {
+    "battery": 0.78
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00537_l0",
+   "kind": "difference",
+   "message": "We found a battery that is 140 g lighter.",
+   "want": {
+    "battery": 0.515
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": false,
+    "model, message alone": false
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00538_l0",
+   "kind": "margin",
+   "message": "Hedef marj %20",
+   "want": {
+    "margin": 0.2
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00540_l0",
+   "kind": "camera",
+   "message": "It also carries a camera of 250 g.",
+   "want": {
+    "camera": 0.25
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00545_l0",
+   "kind": "span",
+   "message": "Açıklığı 320 cm yap",
+   "want": {
+    "span": 3.2
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00553_l0",
+   "kind": "wing",
+   "message": "Kanat 960 g çıktı",
+   "want": {
+    "wing": 0.96
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00554_l0",
+   "kind": "fuselage",
+   "message": "Gövdemiz 490 g",
+   "want": {
+    "fuselage": 0.49
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": false
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00558_l0",
+   "kind": "two",
+   "message": "With a battery of 860 g, keep the margin at 12 %.",
+   "want": {
+    "battery": 0.86,
+    "margin": 0.12
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00560_l0",
+   "kind": "shape",
+   "message": "please use low tail",
+   "want": {
+    "shape": "low tail"
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00561_l0",
+   "kind": "shape",
+   "message": "buna düşük en-boy oranlı kanat yap",
+   "want": {
+    "shape": "short wing"
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00565_l0",
+   "kind": "battery",
+   "message": "Batarya olarak 370 g kullan",
+   "want": {
+    "battery": 0.37
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00566_l0",
+   "kind": "difference",
+   "message": "Pili 80 g hafiflet",
+   "want": {
+    "battery": 0.3
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": false,
+    "model, message alone": false
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00567_l0",
+   "kind": "margin",
+   "message": "Marjı yüzde 16 olarak ayarla",
+   "want": {
+    "margin": 0.16
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00574_l0",
+   "kind": "camera",
+   "message": "Bir de 370 g kamera koy",
+   "want": {
+    "camera": 0.37
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00576_l0",
+   "kind": "span",
+   "message": "320 cm kanat açıklığı istiyorum",
+   "want": {
+    "span": 3.2
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00582_l0",
+   "kind": "wing",
+   "message": "Kanat 460 g çıktı",
+   "want": {
+    "wing": 0.46
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00601_l0",
+   "kind": "fuselage",
+   "message": "Gövdemiz 610 g",
+   "want": {
+    "fuselage": 0.61
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00609_l0",
+   "kind": "two",
+   "message": "Use a 1160 g battery and a 14 % margin.",
+   "want": {
+    "battery": 1.16,
+    "margin": 0.14
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00610_l0",
+   "kind": "shape",
+   "message": "it should have big tail",
+   "want": {
+    "shape": "large tail"
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  },
+  {
+   "id": "g00626_l0",
+   "kind": "shape",
+   "message": "redraw it with long body",
+   "want": {
+    "shape": "long fuselage"
+   },
+   "read": {
+    "model, list as context, second reader": true,
+    "model, list as context": true,
+    "model, message alone": true
+   },
+   "asked": true,
+   "others_kept": true,
+   "margin_ok": true,
+   "battery_inside": true,
+   "ok": true
+  }
+ ]
+}

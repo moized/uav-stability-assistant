@@ -82,6 +82,13 @@ def text(reader, data: Path, split: str = "test", seed: int = 0) -> dict:
         t = assemble(w["numbers"], w["classes"], piece)
         new.append((w["text"], {"span": t["span"], "struct": t["struct"], "comps": t["comps"]}))
     sets["new names"] = new
+    g, commas = lambda m: f"{1000 * m:.0f} g", []             # everything in one sentence, as people also write: the generator never does
+    for r in recs:
+        st, comps = r["struct_m"], {k: tuple(v) for k, v in r["comps"].items()}
+        t = (f"Wingspan {100 * r['span']:.0f} cm. Wing {g(st['wing'])}, fuselage {g(st['fuselage'])}, horizontal tail {g(st['htail'])}, fin {g(st['vtail'])}, "
+             + ", ".join(f"{k} {g(m)} at {100 * x:.0f} cm from the nose" for k, (m, x) in comps.items()) + ".")
+        commas.append((t, {"span": round(r["span"], 2), "struct": {k: round(v, 3) for k, v in st.items()}, "comps": {k: (round(m, 3), round(x, 2)) for k, (m, x) in comps.items()}}))
+    sets["one sentence with commas"] = commas
     frozen = []
     for f in ("tests/freetext_cases.json", "tests/freetext_cases_gemini.json"):
         for c in json.loads(Path(f).read_text(encoding="utf-8"))["cases"]:
@@ -102,9 +109,11 @@ def text(reader, data: Path, split: str = "test", seed: int = 0) -> dict:
             if who == "clip":
                 right = s[:, 0] == s[:, 1]
         told = [_model_reads_list(reader, t, None, r) for (t, _), r in zip(items, got["rules"])]
-        does = np.array(["asks" if d["missing"] else "warns" if d["differs"] else "answers" for d in told])
+        does = np.array(["asks" if d["missing"] else "warns" if d["differs"] else "corrects" if d["corrected"] else "answers" for d in told])
         res[name]["assistant"] = {f"{w}_and_{k}": int(((does == k) & (right == (w == "right"))).sum())
-                                  for w in ("right", "wrong") for k in ("answers", "warns", "asks")}
+                                  for w in ("right", "wrong") for k in ("answers", "warns", "asks", "corrects")}
+        final = np.array([(lambda q: q[0] == q[1])(fields(w, d)) for (_, w), d in zip(items, told)])               # what it then uses
+        res[name]["assistant"]["corrected_and_then_right"] = int(((does == "corrects") & final).sum())
     return res
 
 

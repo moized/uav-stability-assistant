@@ -70,6 +70,19 @@ The real aircraft is BRICK of the University of New South Wales, one of the top 
 sizes; the list is the team's weight table in grams and centimetres. It is the one with the middle error of the three real aircraft whose
 lists place every part, by a rule written before any result (`real/uav_truth.json`; all eleven lists: `results/real_aircraft_v1/`).
 
+## A photo of a drawing on paper
+
+```bash
+python -m iha.assistant --image examples/photo/uav_photo.jpg --text-file examples/photo/uav_text.txt
+```
+
+A phone's photo of a hand-drawn test aircraft: slanted, on a table, in uneven light. The photo is simulated; it is the first one of the photo test whose
+aircraft is not another example here. The assistant lays the sheet flat, keeps only the lines, says so in its answer, and finds a margin of -5 % (true: -1.0 %,
+`photo/uav_truth.json`). To try your own drawing: dark lines on plain paper, the whole sheet in view, nose up.
+
+`studio_recording.mp4` is a captioned recording of the page in the browser (`python -m iha.studio`): a drawing, this photo, changes in words, a corrected
+aircraft, one drawn from a sentence, and the hidden nose, a failure. Waiting times are cut.
+
 ## Drawing and correcting: five scenes
 
 ```bash
@@ -82,7 +95,7 @@ python -m iha.draw.demo
 | 2 | A Turkish sentence: long slender wing, T-tail, margin 12 % | Draws it: aspect ratio 11.3, a T-tail, margin 12 % (read back: 13 %) |
 | 3 | A drawing and its list whose battery cannot be moved far enough (`nofit/`) | From -25 % to 10 %: the wing 13 cm aft and the battery 73 cm forward |
 | 4 | The example aircraft and the wish "Give it a T-tail and a long slender wing." | Changed: wing aspect ratio 8.5 -> 10.1; tail: T-tail. Then balanced: from -5 % to 10 % |
-| 5 | A flying wing without a tail | A failure: it draws an ordinary UAV with a tail and does not say that it was asked for something else |
+| 5 | A flying wing without a tail | Outside what it knows: it draws an ordinary UAV with a tail and says that this is not what was asked for |
 
 It takes about half a minute on a CPU and writes its pictures to `build/drawn/`; ours are in `drawn/`. `nofit/` is the first record of the test split whose battery has no place in the fuselage for a 10 % margin
 (`nofit/uav_truth.json`); the rule was written before the drawer was trained.

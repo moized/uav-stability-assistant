@@ -168,9 +168,49 @@ def test_the_page_has_its_examples_and_the_readmes_numbers():
         assert f"| {familiar} | {new} |" in readme or f"| {familiar} / 8.1 | {new} / 13.1 |" in readme, name
     for i, (_, folder, hidden) in enumerate(DRAWINGS):
         e = example(i)
-        assert e["image"].startswith("data:image/png;base64,") and "Wingspan" in e["text"]
+        assert e["image"].startswith("data:image/") and "Wingspan" in e["text"]
         assert hidden == (e["image"] != example(0)["image"] and folder == "")
     assert "__" not in PAGE.replace("__EXAMPLES__", "").replace("__DRAWINGS__", "").replace("__ERRORS__", "") and json.dumps(e)
+
+
+def number(text: str) -> dict:
+    return numbers_in(text)[0]
+
+
+def test_a_message_is_read_with_its_endings_and_directions():
+    from iha.draw.talk import named, plain, step
+    for text, part in (("Pili 600 grama düşür", "battery"), ("Gövdeyi 900 g yap", "fuselage"), ("a horizontal tail of 50 g", "htail"), ("kuyruğu 80 g yap", "whole tail"), ("marjı %15'e çıkar", "margin"),
+                       ("Kanat açıklığı 200 cm", "span"), ("something else 90 g", None), ("battery and motor 90 g", "motor")):
+        assert named(plain(text), number(plain(text))) == part, text
+    for text, way in (("make the battery 100 g lighter", -1), ("cut the battery by 80 g", -1), ("increase the battery by 80 g", 1), ("pili 50 g azalt", -1), ("bataryayı 50 g artır", 1), ("Pili 600 grama düşür", 0),
+                      ("battery 700 g", 0), ("reduce the battery to 400 g", 0), ("change the battery by 80 g", None)):
+        assert step(text, number(plain(text)), plain(text)) == way, text
+
+
+@needs_weights
+def test_a_conversation_changes_only_what_is_said():
+    from iha.draw.design import Designer
+    from iha.draw.talk import revise
+    des = Designer(threads=2)
+    a = des("Wing 400 g, fuselage 700 g, tail 60 g, battery 500 g, motor 150 g. Margin 10 %.", k=16, check=False)
+    b = revise(a, "Pili 600 grama düşür", des)
+    assert b["comps"]["battery"][0] == pytest.approx(0.6) and b["struct"] == a["struct"] and b["uav"].htail == a["uav"].htail and abs(b["margin"] - 0.10) < 0.005
+    c = revise(b, "margin 15 % and add a 200 g camera", des)
+    assert c["comps"]["camera"][0] == pytest.approx(0.2) and c["comps"]["battery"][0] == pytest.approx(0.6) and abs(c["margin"] - 0.15) < 0.005
+    e = revise(c, "hello there", des)
+    assert not e["understood"] and e["uav"].wing == c["uav"].wing and not revise(c, "change the battery by 80 g", des)["understood"]
+
+
+def test_a_kind_of_aircraft_it_does_not_know_is_named():
+    from iha.draw.design import other_kind
+    from iha.draw.text import MORE, PHRASES
+    for text, kind in (("Draw a flying wing without a tail.", "a flying wing"), ("Kuyruksuz bir İHA çiz.", "a flying wing"), ("a UAV with a V-tail", "a V-tail"),
+                       ("V kuyruklu olsun", "a V-tail"), ("Can you draw a quadcopter?", "an aircraft with rotors"), ("Çift kanatlı uçak çiz", "a biplane")):
+        assert other_kind(text) == kind, text
+    strings = lambda x: [x] if isinstance(x, str) else [w for y in (x.values() if isinstance(x, dict) else x) for w in strings(y)] if isinstance(x, (dict, list, tuple)) else []
+    known = strings([list(PHRASES.values()), list(MORE.values())])
+    assert len(known) > 100 and not any(other_kind(w) for w in known)
+    assert other_kind("Draw a UAV with a T-tail. Wing 400 g, no tail mass given.") is None
 
 
 @needs_weights

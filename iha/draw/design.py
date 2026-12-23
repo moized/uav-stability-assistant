@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -32,6 +33,13 @@ DENSITY = {"wing": (0.8, 1.6), "htail": (0.5, 1.0), "vtail": (0.5, 1.0), "fusela
 USUAL_BATTERY, TARGET, BAND = 0.5, 0.10, (0.05, 0.25)
 TAIL_MOST, TAIL_BEHIND = 0.5, 0.25   # tail area as a share of the wing's, at most; its distance behind the wing in mean chords, at least (tidy)
 TAIL_HEAVY = 0.45                   # a tail of more than this share of the wing's mass does not steer the drawing (98 % of the training lists are below)
+OTHER_KINDS = {                     # kinds of aircraft that the drawer never saw: named in the request, the answer says so (key words, not the model)
+    "a flying wing": r"flying[- ]?wing|tail-?less|(?:without|no) (?:a |any )?tail\b(?! (?:mass|weight))|\bdelta[- ](?:wing|kanat)|blended[- ]wing|uçan kanat|kuyruksuz|kuyru(?:k|ğu) (?:yok|olmasın|olmayan)",
+    "a canard": r"\b[ck]anard|tail[- ]first|tail (?:\w+ ){0,2}(?:in front|at the front)|kuyruk (?:\w+ )?önde|kuyruk (?:\w+ )?önünde",
+    "a V-tail": r"\bv[- ]?(?:tail|kuyruk)",
+    "a biplane": r"\bbi-?plane|\btwo (?:main )?wings|tandem wing|çift kanat|iki kanat(?:lı|\b)(?! uc)",
+    "a twin-boom aircraft": r"twin[- ]?boom|twin[- ]?tail|çift (?:bom|kuyruk)",
+    "an aircraft with rotors": r"copter|helikopter|\bvtol\b|(?:multi|quad)-?rotor|(?:dört|döner) (?:pervane|kanat)"}
 GUIDANCE = 2.0                      # how hard a draft leans on the request (chosen on validation lists among 1, 1.5, 2 and 3)
 SPAN, WING_X = KEYS.index("span"), KEYS.index("wing_x_ratio")
 
@@ -297,9 +305,16 @@ class Designer:
         return d
 
 
+def other_kind(text: str) -> str | None:
+    """A kind of aircraft in the request that the drawer cannot draw."""
+    return next((name for name, words in OTHER_KINDS.items() if re.search(f"(?i){words}", text)), None)
+
+
 def notes(d: dict) -> list[str]:
     """What the reader of the sheet should know: what was assumed, what does not fit."""
     req, out = d["read"], []
+    if other_kind(d["request"]):
+        out.append(f"Not what was asked for: the request names {other_kind(d['request'])}, and this model draws only a wing with a tail behind it.")
     target = TARGET if req["margin"] is None else req["margin"]
     name = {**STRUCT_NAMES, "battery": "battery", "tail": "tail"}
     if req["margin"] is None:

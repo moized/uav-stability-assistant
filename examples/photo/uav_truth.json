@@ -1,0 +1,14 @@
+{
+  "source": "a simulated phone photo (iha/eval_photo.py, seed 9) of record g00011_l0 of the synthetic test split, dataset v1 (seed 1); never used in training",
+  "true_static_margin": -0.00999257155439081,
+  "true_x_np_m": 0.6712894247075126,
+  "true_x_cg_m": 0.6734045388820831,
+  "true_mac_m": 0.21166865436565685,
+  "family": "classic",
+  "span_m": 2.3177100032621945,
+  "fuselage_length_m": 1.508790219815121,
+  "true_battery_x_for_10pct_margin_m": 0.7655572019568699,
+  "selection": {
+    "rule": "the first photo of the photo test (results/photo_v1/test.json) whose aircraft is not already another example"
+  }
+}

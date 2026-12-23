@@ -49,7 +49,7 @@ def scenes(out: Path, seed: int = 0) -> list[dict]:
     row(4, f'the example drawing and a wish: "{WISH}"', words(d) + " " + advice(d), d, save_fix(d, out), t)
     t = time.perf_counter()
     d = des(STRANGE, seed=seed)
-    row(5, f'a failure: "{STRANGE}"', summary(d) + " The drawer knows only aircraft with a tail behind the wing and does not say that it was asked for something else.", d, save(d, out), t)
+    row(5, f'outside what it knows: "{STRANGE}"', summary(d), d, save(d, out), t)
     for f in ("drawing.png", "design.json"):
         (out / f).unlink(missing_ok=True)
     return rows

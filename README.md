@@ -1,6 +1,6 @@
 # A multimodal CLIP stability assistant for small UAVs (YZM5110 practical project)
 
-**Input, read together by one model:** a top-view drawing of a small fixed-wing UAV (clean or hand-drawn) and its parts list in
+**Input, read together by one model:** a top-view drawing of a small fixed-wing UAV (clean, hand-drawn, or a phone's photo of a drawing on paper) and its parts list in
 text: the wingspan (the scale), the masses of the structural parts (their positions come from the drawing), and the mass and
 position of each payload part (motor, battery, camera, avionics). The list may follow the generated template or be written in
 English or Turkish sentences in any order, with g, kg, oz, lb and mm, cm, m, in, ft.
@@ -10,8 +10,8 @@ margin, the battery position for a 10 % margin and whether it fits, and contradi
 reading-quality gate refuses drawings it flags as unreliable and asks for a few planform numbers instead. With only the drawing the
 assistant says where to balance the aircraft; with only text that gives the planform it needs no drawing.
 
-**The other direction:** a request in ordinary words in, a balanced UAV out, as a design sheet; or your own drawing in, corrected (`python -m iha.studio`
-opens a page for it in your browser).
+**The other direction:** a request in ordinary words in, a balanced UAV out, as a design sheet; or your own drawing in, corrected. Either aircraft can then be
+changed by talking about it: "battery 700 g", "marj %15 olsun", "make the wing longer" (`python -m iha.studio` opens a page for all this in your browser).
 
 **The model** (`iha/multimodal.py`) has both towers of CLIP ViT-B/32, trained together on drawings and parts lists:
 
@@ -39,20 +39,22 @@ opens a page for it in your browser).
 "Unseen" means wings and tails beyond the training ranges; nothing similar was added to the training data.
 
 **What to send it:** a plain top view of one aircraft, to scale, nose up, on a light background; the sheet may have any format. A hand
-sketch in the style of `examples/`, outlines from a slide or a CAD program, and coloured or grey shapes all work. Photographs, light
+sketch in the style of `examples/`, outlines from a slide or a CAD program, and coloured or grey shapes all work. So does a photo of a drawing on
+paper, taken with a phone (JPG or PNG): the whole sheet in view, dark lines on plain paper, no flash (`iha/photo.py` lays the sheet flat and keeps only
+the lines; tested on simulated photos). Photos of real aircraft, light
 lines on a dark background and drawings on their side are as a rule refused, not guessed. All training data are synthetic. Of nine real technical
 drawings (CAD three-views with ribs, dimension lines and labels) the model read six within 15 % of the chord, but its gate passed only
 two; for such a drawing, type the planform into the text (`examples/uav_planform.txt`).
 
 Write the list in the form of `examples/uav_text.txt`: in that form every part is read, whatever its name. Ordinary sentences work too,
 English or Turkish (`examples/uav_text_tr.txt`), but part names the model has never seen are often misread there, so check any warning
-about the text. This is no chat assistant: it needs the numbers, says which ones are missing, and answers one question, in English. Say
+about the text. The check itself is no conversation: it needs the numbers, says which ones are missing, and answers in English. Say
 "T-tail" or "low tail" in the list: a top view does not show it, and the answer gets better. The warning about the wingspan is a question,
 not a verdict: it was wrong for three of four real aircraft (`results/real_aircraft_v1/`), whose structures are heavier for their area
 than any in the training data.
 
 **Scope:** first-order, 2D planform, longitudinal static stability. Not covered: lateral and dynamic stability, the pitching moment of
-the fuselage and of camber, configurations other than conventional and T-tails, photographs. It is a design aid, not a proof of flight
+the fuselage and of camber, configurations other than conventional and T-tails, photographs of aircraft. It is a design aid, not a proof of flight
 safety.
 
 ## Start here
@@ -88,7 +90,9 @@ python -m iha.draw.design --text "Draw a UAV with a long slender wing and a T-ta
 python -m iha.draw.correct --image examples/nofit/uav_sketch.png --text-file examples/nofit/uav_text.txt --out build/drawn
 # the same with a wish in words: only what the wish is about changes
 python -m iha.draw.edit --image examples/uav_sketch.png --text-file examples/uav_text.txt --wish "a T-tail and a long slender wing" --out build/drawn
-# five scenes of all this, one of them a failure (ours: examples/drawn/)
+# a sentence, and then changes in your own words, English or Turkish (build/drawn/turn1.png, turn2.png, ...)
+python -m iha.draw.talk --text "Wing 400 g, fuselage 700 g, tail 60 g, battery 500 g, motor 150 g. Margin 10 %." --then "battery 700 g" "marj %15 olsun" "make the wing longer" --out build/drawn
+# five scenes of all this, one of them outside what it knows (ours: examples/drawn/)
 python -m iha.draw.demo
 ```
 
@@ -97,7 +101,7 @@ python -m iha.draw.demo
 What to write: masses with units, a static margin in per cent, a wingspan if you want one, and words about the shape: a long slender or a
 short wide wing, tapered or rectangular, swept or not, a T-tail or a low tail, a large or a small tail, a long or a short fuselage. What you
 leave out is chosen for you, and the sheet says so. A tail heavier than about half the wing is drawn in a usual size, with a note that it is heavy. The drawer knows one kind of aircraft, a wing with a tail behind it, in the sizes of the
-training data (span 1.2-3.0 m). Asked for a flying wing it draws an ordinary UAV and does not say so.
+training data (span 1.2-3.0 m). Asked for a flying wing, a V-tail or a quadcopter it still draws an ordinary UAV, and says that this is not what was asked for.
 
 ## Setup
 
@@ -183,6 +187,7 @@ python -m iha.soft_measure --data data/iha_v1                                   
 python -m iha.dataset --out data/iha_fresh --n 2000 --n-ood 300 --layouts 2 --seed 3
 python -m iha.eval_fresh --data data/iha_v1 --fresh data/iha_fresh --out results/fresh_v1
 for w in tokens gate text robustness advice sources failures; do python -m iha.eval_multimodal --data data/iha_v1 --what $w; done
+for sp in test ood; do python -m iha.eval_photo --data data/iha_v1 --split $sp --out results/photo_v1/$sp.json; done             # simulated phone photos
 python -m iha.eval_multimodal --what real --real-drawings EARLIER_DIR DRAWINGS_DIR                # nine real drawings (not redistributed)
 python -m iha.eval_resources --data data/iha_v1 --paths clip_multimodal --out results/multimodal_v1
 python -m iha.eval_real_aircraft --models weights/multimodal_final_seed{0,1,2}.pt                  # five real aircraft, eleven parts lists
@@ -217,6 +222,7 @@ python -m iha.draw.evaluate a3 $D --pool data/drawer --data data/iha_v1 --split 
 python -m iha.draw.evaluate real $D --pool data/drawer --out results/drawer_v1/real.json
 python -m iha.draw.evaluate_fix --data data/iha_v1 --split test --out results/drawer_v1/fix_test.json
 python -m iha.draw.evaluate_edit $D --data data/iha_v1 --split test --out results/drawer_v1/edit_test.json
+python -m iha.draw.evaluate_talk --data data/iha_v1 --split test --patterns new --out results/drawer_v1/talk_test.json                 # changes by talking
 python -m iha.draw.demo --out examples/drawn --json results/drawer_v1/demo.json                   # the five scenes
 python report/figure_drawn.py                                                                     # the report's figure of a drawn UAV
 ```

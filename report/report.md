@@ -12,16 +12,14 @@ list means; CLIP's similarity matches each mass with its part in the drawing. Ph
 centre of gravity lies ahead of the neutral point in % of the mean aerodynamic chord (MAC), and in training the margin's error
 reaches both towers. On synthetic aircraft beyond the training ranges, with nothing similar in the training data, the median error
 is 3.2 % MAC (mean of three seeds), against 6.1 for CLIP reading the drawing alone, 5.7 for a U-Net, 7.2 for classical image
-processing (on the 93 % of the drawings it reads) and 12.2 or more for CLIP used end to end; on familiar shapes it is 1.9. Newly generated aircraft, scored once after that
-test, confirm this (3.3 and 1.9). Without the list, or without the drawing, the same model does worse than a constant answer. On synthetic lists the
-two inputs together catch 100 % of wrong wingspans at 0.9 % false alarms, and one word in the list, the type of the tail, which no top view shows,
-lowers the errors to 2.9 and 1.3 (a rule added after the final test). Of nine real technical drawings the model reads six within 15 % of
-the chord, but its quality gate passes only two; for such drawings the supported route is to type a few numbers of the planform, the outline
-seen from above. Five real aircraft that we drew from their published sizes, with their teams' own parts lists, get an answer for ten of
-eleven lists, in the median 4.4 points from the team's margin; there the wingspan check raises false alarms for three of four aircraft.
-The system also works in the other direction (Section 6): from a request in ordinary words it draws a UAV, balances it by physics and reads
-its own drawing back; and it corrects a user's drawing whose battery alone cannot give the margin (69 of 69 test cases come into the safe
-band).
+processing (on the 93 % it reads) and 12.2 or more for CLIP used end to end; on familiar shapes it is 1.9. Newly generated aircraft
+confirm this (3.3 and 1.9). Without the list, or without the drawing, the same model does worse than a constant answer; together the
+two inputs catch 100 % of wrong wingspans at 0.9 % false alarms. A phone's photo of a drawing on paper (simulated) is answered in 96 of
+100 cases, with an error of 2.0 %. Of nine real technical drawings the model reads six within 15 % of the chord, but its quality gate
+passes only two; for the others a team types a few numbers of the outline. Five real aircraft, drawn by us from their published sizes, get an
+answer for ten of eleven parts lists, in the median 4.4 points from the team's margin, with false alarms about the wingspan for three of four.
+The system also works in the other direction: it draws a balanced UAV from a request in ordinary words, corrects a drawing whose battery alone
+cannot give the margin (69 of 69 test cases come into the safe band), and changes the aircraft when told to (95 of 100 messages done right).
 
 ## 1. Problem, intended use, and measurable success criteria
 
@@ -76,7 +74,7 @@ lower on average (at most 3.33 % MAC); (b) it catches at least 90 % of wrong win
 the list costs at most 0.1 points. Only a design that passes is scored on the test splits, once.
 
 **Not tested.** Lateral and dynamic stability; the pitching moment of the fuselage and of camber; flying wings, canards, V-tails
-and twin booms; photographs; 3D flow computations and flexible structures.
+and twin booms; photographs of aircraft; 3D flow computations and flexible structures.
 
 ## 3. Modalities, data, access conditions, and ethical considerations
 
@@ -165,11 +163,12 @@ points: match, check, and the training signal.
   of the text, no physics.
 - *Is one input enough?* The drawing (CLIP, ridge regression) or the list (boosted trees).
 
-**In use.** A drawing on a wide or tall sheet is first laid on a square one, so that its proportions stay. A *quality gate* then scores
+**In use.** A drawing on a wide or tall sheet is first laid on a square one, so that its proportions stay. A phone's photo of a drawing on paper is laid flat and
+reduced to its lines by ordinary image processing (`iha/photo.py`; nothing is trained). A *quality gate* then scores
 pixel noise, scattered parts and asymmetry, and refuses a drawing beyond the 99.5th percentile of clean validation drawings; a shape without a
 tail behind the wing (an upside-down drawing) is refused too. The model reads through noise, so its noise threshold is higher: the strongest
-noise that costs at most 0.5 % MAC on validation drawings (sigma 50 of 255). A rule-based *second reader* of the list reports where it disagrees with the model; in a list of the README's form, which it reads exactly, its
-numbers replace what the model misreads, and the answer says so (added after the test on real lists, Section 6).
+noise that costs at most 0.5 % MAC on validation drawings (sigma 50 of 255). A rule-based *second reader* of the list reports where it disagrees with the model. Where it reads exactly (the README's form, or any text in which every
+number finds its place), its numbers replace what the model misreads, and the answer says so (added after the tests, Section 6).
 With the drawing alone the assistant says where to balance the aircraft; with a typed planform it needs no drawing.
 
 ## 5. Experimental protocol, baselines, and controls
@@ -260,7 +259,16 @@ the list for all but ours.
 
 ### What each input contributes
 
-The same trained model, with one input withheld or replaced:
+The same trained model, with one input withheld or replaced (the table follows the findings):
+
+- *Both inputs are needed.* Without the list the masses are missing, without the drawing the neutral point and the places of the
+  structure. Either way the answer is worse than a constant one.
+- *The two inputs replace a missing scale.* Without a wingspan the one implied by masses and drawing gives 3.4 and 6.8 % MAC.
+- *One word helps.* With the type of the tail in the list the same readings give 1.31 and 2.94, 32 and 7 %
+  less; on the new aircraft 1.33 and 2.80 instead of 1.85 and 3.27.
+- *Where the text did not help.* The model can also infer the tail's height from the drawing and the fin's mass. On the exam this changed little
+  (2.04 to 2.01), so the answer does not use it. In the final test it would have helped on familiar shapes (1.61 instead of 1.91) and hardly
+  on unseen ones (3.13 instead of 3.18). The drawing alone does it as well (1.59 and 3.14): the fin's mass adds nothing.
 
 | What the two-tower model is given | Familiar shapes (test) | Unseen shapes | "Stable?" right, unseen shapes |
 |---|---|---|---|
@@ -272,15 +280,6 @@ The same trained model, with one input withheld or replaced:
 | The drawing alone (a typical centre of gravity) | 22.9 ± 0.1 | 44.2 ± 0.3 | 72.2 % |
 | The list alone (a typical planform) | 20.2 | 30.3 | 43.0 % |
 | Neither: always the training median margin | 11.6 | 13.4 | 79.7 % |
-
-- *Both inputs are needed.* Without the list the masses are missing, without the drawing the neutral point and the places of the
-  structure. Either way the answer is worse than a constant one.
-- *The two inputs replace a missing scale.* Without a wingspan the one implied by masses and drawing gives 3.4 and 6.8 % MAC.
-- *One word helps.* With the type of the tail in the list the same readings give 1.31 and 2.94, 32 and 7 %
-  less; on the new aircraft 1.33 and 2.80 instead of 1.85 and 3.27.
-- *Where the text did not help.* The model can also infer the tail's height from the drawing and the fin's mass. On the exam this changed little
-  (2.04 to 2.01), so the answer does not use it. In the final test it would have helped on familiar shapes (1.61 instead of 1.91) and hardly
-  on unseen ones (3.13 instead of 3.18). The drawing alone does it as well (1.59 and 3.14): the fin's mass adds nothing.
 
 **The two inputs check each other.** 300 lists per split that contradict their drawing, and the correct lists:
 
@@ -303,11 +302,14 @@ The same trained model, with one input withheld or replaced:
 |---|---|---|
 | The test split's template (300) | 100.0 % / 100.0 % | 100.0 % / 100.0 % |
 | Part names never used in training, English and Turkish (300) | 78.6 % / 12.3 % | 54.3 % / 2.7 % |
+| Everything in one sentence, with commas (300) | 73.9 % / 0.0 % | 100.0 % / 100.0 % |
 | Free texts written for the rules, English and Turkish (32) | 95.0 % / 84.4 % | 100.0 % / 100.0 % |
 
 - *New vocabulary is the weak point.* With part names never met in training ("hull", "powerplant", "taşıyıcı kanat") most lists contain at least one
-  misread value. The assistant nearly always notices: of the 268 misread lists it asks for a missing value in 231 and warns that the second
-  reader disagrees in 35; 2 would pass.
+  misread value. The assistant nearly always notices: of these 263 misread lists it asks for a missing value in 223, warns that the second
+  reader disagrees in 35 and corrects 3; 2 would pass.
+- *One long sentence* is misread every time, because the generator never writes one. The second reader finds a place for every number there; wherever it does,
+  it was right (429 of 429 validation lists), so the assistant uses it and answers all 300 lists right.
 
 **Damaged drawings** (the error with every drawing answered, and the share that the gate refuses or that cannot be measured):
 
@@ -316,11 +318,17 @@ The same trained model, with one input withheld or replaced:
 | Median error, % MAC | 1.8 | 2.0 | 3.5 | 2.4 | 1.9 | 2.6 | 53.8 |
 | No answer | 0.3 % | 2.3 % | 22.0 % | 2.3 % | 2.0 % | 8.7 % | 93.0 % |
 
+- *Photos of drawings on paper* are simulated: 100 test aircraft drawn by hand on a sheet and photographed by a phone, slanted, on a table, in uneven light, with
+  shadows (`iha/eval_photo.py`). 96 get an answer, with a median error of 2.0 % MAC (unseen shapes: 92, 3.2). Without the photo step it was 4 (and 0).
 - *Noise, blur, low resolution and rotation cost little:* the error stays between 1.9 and 3.5, against 4.1-9.0 for the image-only CLIP and 7.1-25.9 for the U-Net.
 - *Hidden parts are where this model is worse.* With a white box over 15 % of the image its error is 54, against 13 for those two. In
   use 93 % of these drawings get no answer, and 1.3 % are answered more than 20 % MAC off without a warning.
 
-**Real drawings.** Nine technical drawings from design reports (a reading counts as good within 15 % of the chord; * played no part in designing the generator's technical style):
+**Real drawings.** Nine technical drawings from design reports (a reading counts as good within 15 % of the chord; * in the table played no part in designing the generator's technical style):
+
+- Six of nine are read well, among them all three marked ones (image-only CLIP three, U-Net two). Redrawing helps here: of the exam's two seed-0 models, the one trained on redrawn drawings reads six well, the other four.
+- The gate passes two, both read well, and refuses all three misread ones, but also four good ones. A team with a technical drawing should
+  expect to be asked for planform numbers.
 
 | Real drawing | Chord error | Neutral-point error, % MAC | Quality gate |
 |---|---|---|---|
@@ -333,10 +341,6 @@ The same trained model, with one input withheld or replaced:
 | XE-23* | -7 % | +0.8 | refused |
 | AirHERCULES* | -13 % | -9.4 | refused |
 | Cornell 2021-22* | -7 % | +8.2 | refused |
-
-- Six of nine are read well, among them all three marked ones (image-only CLIP three, U-Net two). Redrawing helps here: of the exam's two seed-0 models, the one trained on redrawn drawings reads six well, the other four.
-- The gate passes two, both read well, and refuses all three misread ones, but also four good ones. A team with a technical drawing should
-  expect to be asked for planform numbers.
 
 ### Battery advice, time and memory
 
@@ -400,13 +404,12 @@ assumed tail height is 4 times too low for this tall T-tail. With the true heigh
 - *CG from the parts list.* With every part's position given, the CG is within 0.04-0.72 % MAC of the team's own table. Without the structural
   positions it fails on pod-and-boom aircraft (up to 46 % MAC), because the assistant places the fuselage's mass at 45 % of its length.
 - *From text alone* (typed planform and parts list): VIPER 18.5 % against the team's 17.8-18.4 %; Duck Force One 22.6 against 21.8 % and 22.5 against
-  20.0 % (missions 1 and 2). For three more aircraft with only a stated CG the answer is 0.2-7.2 points from the team's margin
-  (`results/freetext_v1/real_text_only.json`). On the synthetic test aircraft the typed route has a median error of 0.26 % MAC.
+  20.0 % (missions 1 and 2); three more aircraft with only a stated CG are 0.2-7.2 points off (`results/freetext_v1/real_text_only.json`). Median error on
+  the synthetic test aircraft: 0.26 % MAC.
 
 *Drawing and list together* (`iha/eval_real_aircraft.py`, `results/real_aircraft_v1/`; rule written before any result). Five DBF aircraft whose
-reports give the sizes and a weight table, eleven lists in all; the numbers of BRICK and Bell-Air were taken from their reports only after the assistant's
-models were finished. The teams' drawings may not be redistributed, so we drew each aircraft once from its published sizes in the sketch style: this tests real shapes and lists, not real
-drawings. Static margins in % MAC, seed 0:
+reports give the sizes and a weight table, eleven lists in all (BRICK and Bell-Air were added after the models were finished). The teams' drawings may not be
+redistributed, so we drew each aircraft once from its published sizes in the sketch style: this tests real shapes and lists, not real drawings. Static margins in % MAC, seed 0:
 
 | Real aircraft (missions) | Static margin, the team's | Our physics on the published sizes | The assistant | With "low tail" in the list | Wingspan check |
 |---|---|---|---|---|---|
@@ -418,10 +421,9 @@ drawings. Static margins in % MAC, seed 0:
 
 - *Shapes.* Ten lists get an answer, 0.8-3.0 points from our physics on the published sizes and in the median 4.4 from the team's margin
   (1.9 with "low tail" in the list). All say "stable", which is right. Bell-Air differs most (7.2): its report leaves 22 % of the mass without a position.
-- *Names.* The text tower reads the wingspan and every structural mass and position of all eleven lists right and adds no number of its own, but in each it
-  leaves out one or two parts whose names it has not met, such as "winglets" or "tail boom" (`list_reading.json`). The first run therefore
-  answered only five lists (`results_first_run.json`); the exact rule-based reader for lists of the README's form was added after it.
-  The other two seeds' models then answer nine and eight lists, in the median 5.8 and 4.5 points from the team's margin.
+- *Names.* The text tower reads the wingspan and every structural mass and position right and adds no number of its own, but in each list it leaves out one or
+  two parts whose names it has not met, such as "winglets" or "tail boom". The first run therefore answered only five lists (`results_first_run.json`); the exact
+  rule-based reader was added after it. The other two seeds' models then answer nine and eight lists, 5.8 and 4.5 points from the team's margin in the median.
 - *The wingspan check* doubts the right wingspan of three aircraft. Their wings or tails are heavier for their area than any the generator makes, and
   BRICK's wing is weighed with its motors.
 
@@ -437,6 +439,10 @@ late rule"). In the nearest work we found, AGENT, a language model writes UAV de
   end of the fuselage.
 - *A wish about one's own drawing* ("give it a T-tail"; 20 aircraft for each of 12 kinds of wish): with a wording met in training 100 % are
   fulfilled and nothing else changes; with one never met 55 %, and something else changes in 19 %.
+
+- *Changing the aircraft by talking* ("cut the battery by 80 g", "marj da %12 olsun"; one message for each of 100 drawn test aircraft, in sentence patterns never tried
+  before): 95 % are done right, that is, the asked value is there, nothing else changed and the margin is met. All five errors are the verb "cut", taken for an increase; the
+  assistant now asks when the direction is unclear. The text tower alone reads 85 % right, with or without the aircraft's list before the message; the second reader does the rest.
 
 ![Drawn and corrected aircraft](figures/drawn.png)
 
@@ -467,13 +473,8 @@ battery is inside the fuselage and every written mass is usual for the size of i
 ### Demonstration
 
 `python -m iha.demo` runs twelve scenes in 15-30 s on a CPU (`results/multimodal_v1/demo_scenes.json`); a captioned recording of the run is in
-`examples/demo_recording.mp4`. For a live demonstration, `python -m iha.studio` opens the assistant as a page in the browser with four ready drawings
-and four ready sentences (recording: `examples/studio_recording.mp4`); `python -m iha.draw.demo` runs five scenes of the drawing part.
-
-![The assistant's answer for the example aircraft](figures/demo/scene1.png)
-
-*Figure 4. The answer for the example aircraft (scene 1). Left: the planform as read, with the CG (circle) and the NP (triangle). Right: the allowed
-CG range, the CG now, the NP and the advised battery move, enlarged.*
+`examples/demo_recording.mp4`. For a live demonstration, `python -m iha.studio` opens the assistant as a page in the browser: a drawing or a photo of one,
+or a sentence, goes in, and the aircraft that comes out can be changed by talking about it (recording: `examples/studio_recording.mp4`); `python -m iha.draw.demo` runs five scenes of the drawing part.
 
 - *Typical.* On a test aircraft (Figure 4) the model finds a margin of -5 % (true -7.9 %) and moves the battery to a place that gives 7.0 % on the
   true aircraft; the same list in free Turkish gives the same answer. On an unseen T-tail shape it finds 19 % (true 21.0 %).
@@ -484,18 +485,23 @@ CG range, the CG now, the NP and the advised battery move, enlarged.*
   implausible but does not refuse: the weak point measured above ("15 % hidden").
 - *Real.* The last scene is the aircraft BRICK, chosen by rule as the middle one of three: 22 %, and 19 % with "low tail", against the team's 17.4 %.
 
+![The assistant's answer for the example aircraft](figures/demo/scene1.png)
+
+*Figure 4. The answer for the example aircraft (scene 1). Left: the planform as read, with the CG (circle) and the NP (triangle). Right: the allowed
+CG range, the CG now, the NP and the advised battery move, enlarged.*
+
 ## 7. Limitations and conclusions supported by the evidence
 
 **Limitations.**
 - *Synthetic evidence.* One generator made all training data and, except for the small checks on real aircraft and real drawings, all test data, the new
-  aircraft included. The labels come from the solver the assistant uses. AVL supports the ranking of the methods, not their physical accuracy.
+  aircraft included; the phone photos are simulated too. The labels come from the solver the assistant uses. AVL supports the ranking of the methods, not their physical accuracy.
 - *Real drawings.* Nine are few, and three are misread badly (chord 30-39 % off).
 - *Hidden parts* defeat the reading, and the gate does not notice a clean white area.
 - *The wingspan check* rests on our generator's mass per area. It doubts the right wingspan of three of the four real aircraft it checked, whose structures are heavier for their area. There it is a question to the team, no more.
 - *Lists* were tested on generated texts, on 32 written by us and a second AI, and on eleven real weight tables that we typed in our form; not on
   a real team's own wording.
 - *Drawing from words* knows one kind of aircraft, a wing with a tail behind it, in the training ranges, and the words it was trained on. Of
-  the wordings it had never met it follows about half, and asked for a flying wing it draws an ordinary aircraft without a warning. Nobody has
+  the wordings it had never met it follows about half. Asked for a flying wing it draws an ordinary aircraft; only a list of key words, added last, makes it say so. Nobody has
   built one of its designs.
 - *Physics.* Lifting surfaces only; the masses of the structure sit at fixed fractions unless the text gives their positions.
 

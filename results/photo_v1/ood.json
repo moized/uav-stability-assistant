@@ -1,0 +1,721 @@
+{
+ "split": "ood",
+ "seed": 9,
+ "with_the_photo_step": {
+  "answered": 92,
+  "photos": 100,
+  "median_error_pct_mac": 3.1877591714691027,
+  "p90_error_pct_mac": 8.345503862247229,
+  "stable_right_pct": 94.56521739130434
+ },
+ "without": {
+  "answered": 0,
+  "photos": 100,
+  "median_error_pct_mac": null,
+  "p90_error_pct_mac": null,
+  "stable_right_pct": null
+ },
+ "taken_for_a_photo": 100,
+ "rows": [
+  {
+   "id": "o00000_l0",
+   "true": 0.07545814545508034,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": -0.021202754941406613,
+   "without": null
+  },
+  {
+   "id": "o00001_l0",
+   "true": -0.0316659868238727,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": -0.058337293343178026,
+   "without": null
+  },
+  {
+   "id": "o00002_l0",
+   "true": 0.2293117660156899,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.2396517553709355,
+   "without": null
+  },
+  {
+   "id": "o00003_l0",
+   "true": 0.10533741945885403,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.0781120773985961,
+   "without": null
+  },
+  {
+   "id": "o00004_l0",
+   "true": 0.17453090596551132,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": null,
+   "without": null
+  },
+  {
+   "id": "o00005_l0",
+   "true": 0.19220898458871513,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.11950732613422034,
+   "without": null
+  },
+  {
+   "id": "o00006_l0",
+   "true": 0.13562731657102514,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.09027267930859088,
+   "without": null
+  },
+  {
+   "id": "o00007_l0",
+   "true": 0.1690348912088629,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.1564541353181832,
+   "without": null
+  },
+  {
+   "id": "o00008_l0",
+   "true": -0.23934753719964638,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": -0.28385920782913787,
+   "without": null
+  },
+  {
+   "id": "o00009_l0",
+   "true": 0.20233270935726996,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.18737050312424725,
+   "without": null
+  },
+  {
+   "id": "o00010_l0",
+   "true": 0.017825703691272444,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": null,
+   "without": null
+  },
+  {
+   "id": "o00011_l0",
+   "true": 0.031033107911725998,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.012994217432374222,
+   "without": null
+  },
+  {
+   "id": "o00012_l0",
+   "true": 0.05626598855869087,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.014550495070823509,
+   "without": null
+  },
+  {
+   "id": "o00013_l0",
+   "true": 0.14146512204125555,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.13003909330341437,
+   "without": null
+  },
+  {
+   "id": "o00014_l0",
+   "true": 0.007354263352592911,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": null,
+   "without": null
+  },
+  {
+   "id": "o00015_l0",
+   "true": 0.21506499384526914,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.18199948301131685,
+   "without": null
+  },
+  {
+   "id": "o00016_l0",
+   "true": 0.18789683108596036,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.1931495607397318,
+   "without": null
+  },
+  {
+   "id": "o00017_l0",
+   "true": 0.2908250851546684,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.28691868365694245,
+   "without": null
+  },
+  {
+   "id": "o00018_l0",
+   "true": 0.09816286644339266,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": null,
+   "without": null
+  },
+  {
+   "id": "o00019_l0",
+   "true": -0.13844265068212866,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": -0.1871007616855682,
+   "without": null
+  },
+  {
+   "id": "o00020_l0",
+   "true": 0.33696538930793496,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.3093630052071123,
+   "without": null
+  },
+  {
+   "id": "o00021_l0",
+   "true": 0.4133429406323239,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": null,
+   "without": null
+  },
+  {
+   "id": "o00022_l0",
+   "true": 0.21009551758277653,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.18591476290028902,
+   "without": null
+  },
+  {
+   "id": "o00023_l0",
+   "true": 0.18478507768895383,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.26618599119058217,
+   "without": null
+  },
+  {
+   "id": "o00024_l0",
+   "true": 0.21800850870969074,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.20857471372080624,
+   "without": null
+  },
+  {
+   "id": "o00025_l0",
+   "true": 0.11091380936531217,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.016233378561258286,
+   "without": null
+  },
+  {
+   "id": "o00026_l0",
+   "true": 0.05597884523452535,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": -0.026228667050662933,
+   "without": null
+  },
+  {
+   "id": "o00027_l0",
+   "true": 0.25337906973550517,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.24500289543351977,
+   "without": null
+  },
+  {
+   "id": "o00028_l0",
+   "true": 0.20495771022310938,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.1755987083138017,
+   "without": null
+  },
+  {
+   "id": "o00029_l0",
+   "true": 0.23513358082282207,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.24009885649289003,
+   "without": null
+  },
+  {
+   "id": "o00030_l0",
+   "true": -0.011513528840751993,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": -0.024651997333509888,
+   "without": null
+  },
+  {
+   "id": "o00031_l0",
+   "true": 0.3391556197006835,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.2617623376546121,
+   "without": null
+  },
+  {
+   "id": "o00032_l0",
+   "true": 0.3078660568295484,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.09283047175936215,
+   "without": null
+  },
+  {
+   "id": "o00033_l0",
+   "true": 0.27298695601142475,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.2319031829264161,
+   "without": null
+  },
+  {
+   "id": "o00034_l0",
+   "true": 0.05592775695461456,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": -0.015217681713481339,
+   "without": null
+  },
+  {
+   "id": "o00035_l0",
+   "true": 0.09809817588875722,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.07075407983150747,
+   "without": null
+  },
+  {
+   "id": "o00036_l0",
+   "true": -0.03515013233610922,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": -0.09168041659520618,
+   "without": null
+  },
+  {
+   "id": "o00037_l0",
+   "true": -0.5694653183781101,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": -0.6246302052065337,
+   "without": null
+  },
+  {
+   "id": "o00038_l0",
+   "true": 0.279321591936823,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.22857791300052052,
+   "without": null
+  },
+  {
+   "id": "o00039_l0",
+   "true": 0.2697000583924948,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.20671076633123317,
+   "without": null
+  },
+  {
+   "id": "o00040_l0",
+   "true": 0.29247612484502056,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": null,
+   "without": null
+  },
+  {
+   "id": "o00041_l0",
+   "true": 0.20405916668982144,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.1941829831713366,
+   "without": null
+  },
+  {
+   "id": "o00042_l0",
+   "true": 0.24352183555305634,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.1845406597417061,
+   "without": null
+  },
+  {
+   "id": "o00043_l0",
+   "true": -0.3307344848001914,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": -0.3589561695857075,
+   "without": null
+  },
+  {
+   "id": "o00044_l0",
+   "true": 0.21441962069165144,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.10559770706410193,
+   "without": null
+  },
+  {
+   "id": "o00045_l0",
+   "true": -0.12604233101505666,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": -0.10942018316916768,
+   "without": null
+  },
+  {
+   "id": "o00046_l0",
+   "true": 0.31342113802672533,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.32185644873455604,
+   "without": null
+  },
+  {
+   "id": "o00047_l0",
+   "true": 0.14866653612856418,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.12631382980244274,
+   "without": null
+  },
+  {
+   "id": "o00048_l0",
+   "true": 0.220558273461933,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.18089791341753503,
+   "without": null
+  },
+  {
+   "id": "o00049_l0",
+   "true": 0.07626931246600478,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.04189562055448169,
+   "without": null
+  },
+  {
+   "id": "o00050_l0",
+   "true": 0.14702735163687797,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.08101696546105056,
+   "without": null
+  },
+  {
+   "id": "o00051_l0",
+   "true": 0.4818385873455402,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.4069130188043254,
+   "without": null
+  },
+  {
+   "id": "o00052_l0",
+   "true": 0.3521719500797166,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.23114956690758656,
+   "without": null
+  },
+  {
+   "id": "o00053_l0",
+   "true": 0.1945283455337587,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.1494450999361011,
+   "without": null
+  },
+  {
+   "id": "o00054_l0",
+   "true": 0.11359045064439748,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.07460062667750605,
+   "without": null
+  },
+  {
+   "id": "o00055_l0",
+   "true": 0.14448973221718686,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.11951614962907248,
+   "without": null
+  },
+  {
+   "id": "o00056_l0",
+   "true": 0.3096003463236635,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.30212592653955067,
+   "without": null
+  },
+  {
+   "id": "o00057_l0",
+   "true": -0.2588611413792174,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": -0.20078751555612698,
+   "without": null
+  },
+  {
+   "id": "o00058_l0",
+   "true": 0.19566216581865023,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.1419554435995024,
+   "without": null
+  },
+  {
+   "id": "o00059_l0",
+   "true": 0.24029436909532453,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.14552981385875885,
+   "without": null
+  },
+  {
+   "id": "o00060_l0",
+   "true": 0.3105197029975719,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.26252206414320794,
+   "without": null
+  },
+  {
+   "id": "o00061_l0",
+   "true": 0.353656152756224,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.33791308796959835,
+   "without": null
+  },
+  {
+   "id": "o00062_l0",
+   "true": 0.22622533472749604,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.1846534516195265,
+   "without": null
+  },
+  {
+   "id": "o00063_l0",
+   "true": 0.4002116742713283,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.33610124954512366,
+   "without": null
+  },
+  {
+   "id": "o00064_l0",
+   "true": 0.3040304727004919,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.2829517148558558,
+   "without": null
+  },
+  {
+   "id": "o00065_l0",
+   "true": 0.36838241434588886,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.36405406767377907,
+   "without": null
+  },
+  {
+   "id": "o00066_l0",
+   "true": -0.2321606495139691,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": null,
+   "without": null
+  },
+  {
+   "id": "o00067_l0",
+   "true": 0.021632839578859014,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": -0.013986809546078541,
+   "without": null
+  },
+  {
+   "id": "o00068_l0",
+   "true": 0.28465069587415365,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.26771304608704355,
+   "without": null
+  },
+  {
+   "id": "o00069_l0",
+   "true": 0.17875148757032788,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.16924937471885668,
+   "without": null
+  },
+  {
+   "id": "o00070_l0",
+   "true": 0.18613705821399285,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.1354610127690278,
+   "without": null
+  },
+  {
+   "id": "o00071_l0",
+   "true": 0.4684967449936859,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.44076125462758886,
+   "without": null
+  },
+  {
+   "id": "o00072_l0",
+   "true": 0.44278574305491314,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.35919209039496486,
+   "without": null
+  },
+  {
+   "id": "o00073_l0",
+   "true": 0.4412748519290662,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.42803708408158775,
+   "without": null
+  },
+  {
+   "id": "o00074_l0",
+   "true": -0.026785901657616434,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": -0.14233183184954998,
+   "without": null
+  },
+  {
+   "id": "o00075_l0",
+   "true": -0.11075017593376266,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": -0.20273552556404756,
+   "without": null
+  },
+  {
+   "id": "o00076_l0",
+   "true": -0.08199265224227184,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": -0.09896784807036357,
+   "without": null
+  },
+  {
+   "id": "o00077_l0",
+   "true": 0.12451019030608264,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.12855183959318653,
+   "without": null
+  },
+  {
+   "id": "o00078_l0",
+   "true": 0.24924715513187348,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.26890155853065667,
+   "without": null
+  },
+  {
+   "id": "o00079_l0",
+   "true": 0.13172092967293098,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.18479020539034524,
+   "without": null
+  },
+  {
+   "id": "o00080_l0",
+   "true": 0.18678104219222108,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.13596267028861483,
+   "without": null
+  },
+  {
+   "id": "o00081_l0",
+   "true": 0.09187287263623152,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.07717678165913062,
+   "without": null
+  },
+  {
+   "id": "o00082_l0",
+   "true": -0.24880590122725318,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": -0.2508974536009654,
+   "without": null
+  },
+  {
+   "id": "o00083_l0",
+   "true": 0.19301668422549634,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": -0.0013893365363345858,
+   "without": null
+  },
+  {
+   "id": "o00084_l0",
+   "true": -0.02569058768797502,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": -0.056380260283404794,
+   "without": null
+  },
+  {
+   "id": "o00085_l0",
+   "true": 0.307209014620485,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.2708376494391409,
+   "without": null
+  },
+  {
+   "id": "o00086_l0",
+   "true": 0.18554651969112745,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.17546695171314697,
+   "without": null
+  },
+  {
+   "id": "o00087_l0",
+   "true": 0.2488545188788797,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": null,
+   "without": null
+  },
+  {
+   "id": "o00088_l0",
+   "true": 0.22018115016538753,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.20876594882062507,
+   "without": null
+  },
+  {
+   "id": "o00089_l0",
+   "true": -0.022190268271706497,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": -0.07167395684276745,
+   "without": null
+  },
+  {
+   "id": "o00090_l0",
+   "true": -0.06301023059191879,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": -0.07913899051224524,
+   "without": null
+  },
+  {
+   "id": "o00091_l0",
+   "true": 0.16940698837484983,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.11702624941730379,
+   "without": null
+  },
+  {
+   "id": "o00092_l0",
+   "true": 0.18685556401628892,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.15821320261358776,
+   "without": null
+  },
+  {
+   "id": "o00093_l0",
+   "true": 0.3043535074322802,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.24440354376079057,
+   "without": null
+  },
+  {
+   "id": "o00094_l0",
+   "true": 0.2032256637668395,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.16992541167252628,
+   "without": null
+  },
+  {
+   "id": "o00095_l0",
+   "true": 0.1337949069893522,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.13402040550416378,
+   "without": null
+  },
+  {
+   "id": "o00096_l0",
+   "true": 0.12982840141749297,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.13202570302554711,
+   "without": null
+  },
+  {
+   "id": "o00097_l0",
+   "true": 0.2672201099231574,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.240139253425971,
+   "without": null
+  },
+  {
+   "id": "o00098_l0",
+   "true": 0.01729553100230982,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.019154235606095502,
+   "without": null
+  },
+  {
+   "id": "o00099_l0",
+   "true": 0.0773493303551552,
+   "taken_for_a_photo": true,
+   "with_the_photo_step": 0.1000428665655448,
+   "without": null
+  }
+ ]
+}

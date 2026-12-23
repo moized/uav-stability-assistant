@@ -14,9 +14,12 @@
    "right_and_answers": 300,
    "right_and_warns": 0,
    "right_and_asks": 0,
+   "right_and_corrects": 0,
    "wrong_and_answers": 0,
    "wrong_and_warns": 0,
-   "wrong_and_asks": 0
+   "wrong_and_asks": 0,
+   "wrong_and_corrects": 0,
+   "corrected_and_then_right": 0
   }
  },
  "new names": {
@@ -41,9 +44,42 @@
    "right_and_answers": 1,
    "right_and_warns": 36,
    "right_and_asks": 0,
+   "right_and_corrects": 0,
    "wrong_and_answers": 2,
    "wrong_and_warns": 35,
-   "wrong_and_asks": 226
+   "wrong_and_asks": 223,
+   "wrong_and_corrects": 3,
+   "corrected_and_then_right": 3
+  }
+ },
+ "one sentence with commas": {
+  "lists": 300,
+  "clip": {
+   "values_right": 0.738593666129898,
+   "lists_all_right": 0.0,
+   "wrong_examples": [
+    "Wingspan 267 cm. Wing 2126 g, fuselage 1429 g, horizontal tail 153 g, fin 117 g, motor 96 g at 1 cm from the nose, battery 803 g at 92 cm from the nose, avionics 140 g at 94 cm from the nose.",
+    "Wingspan 232 cm. Wing 461 g, fuselage 647 g, horizontal tail 41 g, fin 29 g, motor 129 g at 1 cm from the nose, battery 176 g at 99 cm from the nose, avionics 82 g at 88 cm from the nose, camera 140 g at 41 cm from the nose.",
+    "Wingspan 271 cm. Wing 1578 g, fuselage 584 g, horizontal tail 213 g, fin 80 g, motor 108 g at 6 cm from the nose, battery 352 g at 62 cm from the nose, avionics 77 g at 68 cm from the nose.",
+    "Wingspan 229 cm. Wing 1139 g, fuselage 649 g, horizontal tail 112 g, fin 52 g, motor 104 g at 4 cm from the nose, battery 809 g at 76 cm from the nose, avionics 109 g at 50 cm from the nose, camera 408 g at 26 cm from the nose.",
+    "Wingspan 142 cm. Wing 172 g, fuselage 399 g, horizontal tail 13 g, fin 14 g, motor 153 g at 0 cm from the nose, battery 517 g at 34 cm from the nose, avionics 40 g at 42 cm from the nose.",
+    "Wingspan 157 cm. Wing 314 g, fuselage 388 g, horizontal tail 40 g, fin 17 g, motor 148 g at 0 cm from the nose, battery 203 g at 7 cm from the nose, avionics 94 g at 52 cm from the nose, camera 260 g at 53 cm from the nose."
+   ]
+  },
+  "rules": {
+   "values_right": 1.0,
+   "lists_all_right": 1.0
+  },
+  "assistant": {
+   "right_and_answers": 0,
+   "right_and_warns": 0,
+   "right_and_asks": 0,
+   "right_and_corrects": 0,
+   "wrong_and_answers": 0,
+   "wrong_and_warns": 0,
+   "wrong_and_asks": 0,
+   "wrong_and_corrects": 300,
+   "corrected_and_then_right": 300
   }
  },
  "frozen free texts": {
@@ -68,9 +104,12 @@
    "right_and_answers": 23,
    "right_and_warns": 0,
    "right_and_asks": 4,
+   "right_and_corrects": 0,
    "wrong_and_answers": 0,
    "wrong_and_warns": 0,
-   "wrong_and_asks": 5
+   "wrong_and_asks": 1,
+   "wrong_and_corrects": 4,
+   "corrected_and_then_right": 4
   }
  }
 }
