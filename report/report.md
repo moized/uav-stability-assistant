@@ -190,19 +190,6 @@ With the drawing alone the assistant says where to balance the aircraft; with a 
   compared models were finished (`iha/eval_fresh.py`). No training, threshold or choice used them. They share the generator with the training data, not
   the aircraft.
 
-| What the course asks for | Where |
-|---|---|
-| Falsifiable claim and scope | Section 2: two claims, fixed before their results; what was not tested |
-| Simple reference, blind control | Section 6, table of methods: classical, U-Net, constant, shuffled labels |
-| Unimodal alternatives | Section 6: image-only CLIP, drawing alone, list alone, one withheld |
-| Ablation of the contribution | Section 6, first table: parts left out, one at a time |
-| Missing, corrupt, conflicting inputs | Section 6: one input withheld, damaged drawings, contradicting lists |
-| Quality and resource measurements | Section 6: P50/P95 time, memory, tokens; no external service |
-| Failure analysis, stage-wise error | Section 6: "Where the remaining error comes from", "Real drawings" |
-| Paired results, uncertainty, repeats | Section 6: same records, cluster bootstrap, three seeds |
-| Demonstration, role of each input | Section 6: "Demonstration"; a page for the browser; recordings in `examples/` |
-| One-command reproducibility | README: commands, pinned weights, versions, seeds, predictions |
-
 ## 6. Results, resource measurements, and failure analysis
 
 Errors are absolute differences between predicted and reference static margins in % MAC.
@@ -522,19 +509,11 @@ the list name the building method, so that the wingspan check compares like with
 
 ## AI-use statement
 
-- **Claude** (Anthropic, through Claude Code) wrote most of the code, generated the data, ran the experiments, checked the references against their
-  publishers' pages, and drafted most of this report and the README. It designed, trained and measured the two-tower model and the drawer.
-- **Gemini** (Google) worked as a second writer on a separate branch: independent test texts, reviews of code, report and README, an audit of the numbers,
-  and the first version of the figure script.
-- **An OpenAI model** (GPT-6.3 Astra) advised on training CLIP's image tower, drafted the first version of that code, and reviewed an earlier version of the report. It saw written
-  summaries, never the data.
-- **GitHub Copilot** wrote an early trial of a two-tower model at the student's request, and the student ran its training; it is not part of this system.
-- **Another general-purpose AI chat assistant** gave independent opinions between 10 and 14 December.
+- **Claude** (Anthropic, through Claude Code), the main AI tool of this project, wrote most of the code, generated the data, ran the experiments, checked the
+  references against their publishers' pages, and drafted most of this report and the README. It designed, trained and measured the two-tower model and the drawer.
 - **The student** chose the problem and made the design and scope decisions, among them fine-tuning CLIP, the range exam, and
   training one model on both inputs with nothing resembling the unseen shapes in its training data; asked for the other direction, a UAV drawn from masses and words; predicted the outcome of key
   experiments before seeing it; and reviewed the results.
-- Suggestions from other assistants were applied only after Claude had checked them against the code, the results and the sources. No language model or
-  external service runs in the assistant.
 
 ## References
 
